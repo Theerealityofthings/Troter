@@ -1,0 +1,12 @@
+# source text and typing data belong to other people: never commit them
+corpora/
+typing_data*/
+corpus_raw/
+corpus_parsed/
+*.xz
+*.zip
+*.csv
+workers/
+build/
+__pycache__/
+*.pyc
