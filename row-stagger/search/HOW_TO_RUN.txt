@@ -1,6 +1,8 @@
-T7: START WITH   cd ~/Downloads/Tetra_T7 && bash tetra_t7.sh        (6 hours; stop with Ctrl+C)
-Results: results/t7_<date-time>_stage2/summary.txt, then ..._stage3 ; timeline: tetra_t7_log.txt
-What changed since the notes below (written for T5): CHANGES.txt.
+T8: START WITH   cd ~/Downloads/Tetra_T8 && bash tetra_t8.sh        (3 hours; stop with Ctrl+C)
+      bash tetra_t8.sh 300   = 5 hours
+Results: results/t8_<date-time>/summary.txt (updated every half minute). What changed: CHANGES.txt, "T8".
+Compare with other layouts:  python3 compare.py results/t8_<date-time>/phase2.json
+The notes below were written for T5; the scoring parts still apply except where CHANGES.txt says otherwise.
 
 Tetra_T5: layout search with Shift-stacked punctuation, the pinky alt key and measured weights (20-21 Dec)
 ==========================================================================================================

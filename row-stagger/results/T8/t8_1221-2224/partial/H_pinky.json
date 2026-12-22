@@ -1,0 +1,81 @@
+{
+ "g": [
+  "flat",
+  [
+   -2,
+   -2,
+   -2,
+   -2,
+   -2,
+   -2
+  ],
+  [
+   -2,
+   -2,
+   -2,
+   -2,
+   -2,
+   -2
+  ],
+  "{\"A\": [\"magic\", \"shift\", \"x\"], \"B\": [\"x\", \"space\", \"enter\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+ ],
+ "share": 10.7,
+ "name": "H pinky",
+ "stage": "1 round 3",
+ "score": -62.775763745452096,
+ "rows": [
+  "< x l d m w , u o y f >",
+  "b n r t s g . i a e h '",
+  "| q j k c v - p \" ? z &"
+ ],
+ "rules": {
+  "magic": {
+   "y": "e",
+   "u": "c",
+   "i": "c",
+   "a": "y",
+   "q": "u"
+  },
+  "adapt": {
+   "fe": "d",
+   "fd": "e",
+   "mp": "h",
+   "mh": "p",
+   "lo": "h",
+   "lh": "o"
+  },
+  "chiral": false,
+  "thumb": {},
+  "mswap": {
+   "m": [
+    "s",
+    "h"
+   ]
+  },
+  "magic2": {
+   "ev": "e",
+   "wa": "s",
+   "ma": "k",
+   "li": "k"
+  },
+  "adapt2": {
+   "ing": "r",
+   "inr": "g",
+   "and": "r",
+   "anr": "d",
+   "hey": "b",
+   "heb": "y",
+   "you": "t",
+   "yot": "u"
+  },
+  "cswap": {
+   "p": "w"
+  },
+  "shiftp": {
+   "!": ",",
+   ":": "."
+  }
+ },
+ "pins": "h",
+ "time": "23:18:53"
+}

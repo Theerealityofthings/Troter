@@ -1,0 +1,225 @@
+Tetra T8, 1/2 top and 1/2 bottom on both hands. STATUS: stage 2, 0/14 finished
+Higher (closer to 0) is better.
+
+RUNNING NOW
+    -60.32  H index                        2  at 00:13:41
+    -60.38  free 3 (from Gallium)          2  at 00:16:59
+    -60.62  H index, P-X                   2 polished at 00:10:36
+    -60.64  free 4 (from Cure)             2  at 00:16:40
+    -60.68  free 5 (from chog-v2)          2 polished at 00:10:18
+    -60.79  free 2 (random)                2 polished at 00:10:06
+    -60.89  H index, B by L                2 polished at 00:09:46
+    -60.89  H index, J on pinky            2 round 1 at 00:18:02
+    -61.03  H pinky                        2  at 00:17:52
+    -61.15  H pinky, B by L                2  at 00:17:48
+    -61.18  H index, . , on pinky          2 polished at 00:10:00
+    -61.44  H index, B by H                2 polished at 00:09:50
+    -61.50  H index, . , on pinky, - in    2 polished at 00:09:58
+    -65.25  free 1 (random)                2 polished at 00:10:21
+
+BEST OF EACH VERSION
+
+  -60.33  H index  (stage 1)
+       x l m d w      y f o u -
+     b n r t s g      . h a e i ,
+       q j k c v      ' p " z ?
+     thumbs: left (outer to inner) - Space Enter | right (inner to outer) Shift Magic -
+     Magic after a letter: i>c, u>e, h>y, w>s, a>y
+     two-key Magic: ev>e, ma>k, wa>s, li>k
+     adaptive swaps: after i: o<>h, after y: .<>v, after r: l<>x, after l: o<>h, after s: c<>x, after m: o<>h, after b: o<>h, after i: f<>w
+     two-key swaps: after in: g<>r, after an: d<>r, after he: y<>b, after us: e<>r
+     Magic swaps: after d: Magic=s, x=repeat
+     chiral: p<>x
+     Shift: ! on ', : on .
+     cheaper covers -58.37, dearer covers -62.25 | typing check: 159 wrong of 9961183
+     {'usfb': 0.006, 'asfb': 0.258, 'ksfb': 0.068, 'usfs': 0.081, 'asfs': 2.299, 'ksfs': 0.765, 'sks': 2.503, 'tsfb': 0.036, 'lsb': 0.746, 'vsb': 0.998, 'fullscissor': 0.029, 'reach': 25.982, 'offpinky': 3.228, 'redirectnothumbs': 0.527, 'rollnothumbs': 20.289, 'lefthand': 38.324, 'righthand': 39.325, 'afu-LP': 7.545, 'afu-RP': 6.725}
+
+  -60.40  free 3 (from Gallium)  (stage 1)
+       " l d m w      y f o u ,
+     b n r t s c      k h a e i .
+       q z x g v      ' p - ? j
+     thumbs: left (outer to inner) Enter Space - | right (inner to outer) Shift Magic -
+     Magic after a letter: u>e, i>c, a>y, w>s, h>y
+     two-key Magic: wa>s, ev>e, ca>u, ou>'
+     adaptive swaps: after i: o<>h, after k: e<>r, after l: y<>h, after m: s<>h, after i: f<>w, after s: c<>j, after b: o<>h
+     two-key swaps: after in: g<>r, after he: y<>b, after ur: e<>h, after an: d<>r
+     Magic swaps: after r: Magic=l, j=repeat
+     chiral: x<>j, n<>p
+     Shift: ! on ', : on .
+     cheaper covers -58.35, dearer covers -62.35 | typing check: 86 wrong of 9961183
+     {'usfb': 0.018, 'asfb': 0.289, 'ksfb': 0.064, 'usfs': 0.075, 'asfs': 2.308, 'ksfs': 0.85, 'sks': 2.594, 'tsfb': 0.036, 'lsb': 1.183, 'vsb': 0.924, 'fullscissor': 0.005, 'reach': 25.875, 'offpinky': 3.377, 'redirectnothumbs': 0.605, 'rollnothumbs': 20.65, 'lefthand': 37.775, 'righthand': 39.919, 'afu-LP': 7.207, 'afu-RP': 7.515}
+
+  -60.46  free 5 (from chog-v2)  (stage 1)
+       x m l c p      f y o u .
+     b n t r d w      k s a e i ,
+       q " j g '      v h - z ?
+     thumbs: left (outer to inner) Enter Space - | right (inner to outer) Shift Magic -
+     Magic after a letter: u>e, a>y, i>o, '>t, y>s
+     two-key Magic: ha>v, ev>e, gh>t
+     adaptive swaps: after t: h<>d, after s: h<>r, after k: e<>t, after f: o<>d, after k: s<>d, after i: v<>w, after b: l<>d, after s: k<>j
+     two-key swaps: after us: e<>r, after ca: n<>e, after ti: m<>w, after in: g<>r
+     chiral: v<>x, n<>h
+     Shift: ! on ', : on -
+     cheaper covers -58.59, dearer covers -62.27 | typing check: 5084 wrong of 9961183
+     {'usfb': 0.01, 'asfb': 0.321, 'ksfb': 0.058, 'usfs': 0.06, 'asfs': 2.051, 'ksfs': 0.812, 'sks': 2.692, 'tsfb': 0.036, 'lsb': 1.184, 'vsb': 1.154, 'fullscissor': 0.004, 'reach': 24.915, 'offpinky': 3.498, 'redirectnothumbs': 1.113, 'rollnothumbs': 19.981, 'lefthand': 37.544, 'righthand': 39.978, 'afu-LP': 7.795, 'afu-RP': 7.461}
+
+  -60.49  H index, P-X  (stage 1)
+       x l d m w      y f o u -
+     b n r t s g      . h a e i ,
+       q j k c v      ' p " z ?
+     thumbs: left (outer to inner) Enter Space - | right (inner to outer) Shift Magic -
+     Magic after a letter: u>e, i>c, a>y, h>y, w>s
+     two-key Magic: ev>e, li>k, ca>u, ma>k
+     adaptive swaps: after b: o<>h, after i: f<>w, after m: p<>h, after l: y<>h, after y: .<>v, after i: o<>h, after s: c<>x, after y: o<>g
+     two-key swaps: after in: g<>r, after an: d<>r, after he: y<>b, after wa: s<>h
+     Magic swaps: after r: Magic=l, x=repeat, after m: Magic=s, h=repeat
+     chiral: p<>x
+     Shift: ! on ', : on .
+     cheaper covers -58.43, dearer covers -62.48 | typing check: 13419 wrong of 9961183
+     {'usfb': 0.006, 'asfb': 0.25, 'ksfb': 0.063, 'usfs': 0.082, 'asfs': 2.486, 'ksfs': 0.752, 'sks': 2.538, 'tsfb': 0.036, 'lsb': 0.548, 'vsb': 0.99, 'fullscissor': 0.029, 'reach': 26.001, 'offpinky': 3.208, 'redirectnothumbs': 0.456, 'rollnothumbs': 19.882, 'lefthand': 38.591, 'righthand': 39.146, 'afu-LP': 7.527, 'afu-RP': 6.726}
+
+  -60.61  free 2 (random)  (stage 1)
+       j l m d w      f y u o -
+     p n r t s g      . h e a i ,
+       q x v c b      ' k " z ?
+     thumbs: left (outer to inner) Enter Space - | right (inner to outer) Shift Magic -
+     Magic after a letter: i>c, u>e, a>c, w>s
+     two-key Magic: ev>e, th>o, wa>s
+     adaptive swaps: after i: o<>h, after m: p<>h, after b: o<>h, after l: o<>h, after r: l<>j, after s: c<>j, after k: e<>t, after i: v<>w
+     two-key swaps: after yo: u<>t, after an: d<>r, after he: y<>g, after in: g<>r
+     Magic swaps: after m: Magic=b, h=repeat, after b: Magic=s, n=repeat
+     chiral: .<>j
+     Shift: ! on ., : on ,
+     cheaper covers -58.37, dearer covers -62.73 | typing check: 13137 wrong of 9961183
+     {'usfb': 0.004, 'asfb': 0.32, 'ksfb': 0.062, 'usfs': 0.106, 'asfs': 2.511, 'ksfs': 0.799, 'sks': 2.541, 'tsfb': 0.036, 'lsb': 0.702, 'vsb': 0.947, 'fullscissor': 0.02, 'reach': 25.528, 'offpinky': 3.149, 'redirectnothumbs': 0.515, 'rollnothumbs': 20.095, 'lefthand': 38.899, 'righthand': 38.717, 'afu-LP': 7.402, 'afu-RP': 6.781}
+
+  -60.66  free 4 (from Cure)  (stage 1)
+       x l d m c      p f o u -
+     b n r t s w      k h a e i ,
+       q z j g v      ' y . " ?
+     thumbs: left (outer to inner) Enter Space - | right (inner to outer) Shift Magic -
+     Magic after a letter: i>c, a>y, u>e, h>y, w>s
+     two-key Magic: wa>s, ca>u, ev>e
+     adaptive swaps: after i: o<>h, after k: e<>t, after s: c<>j, after i: f<>w, after b: o<>h, after m: p<>h, after l: y<>h, after t: u<>k
+     two-key swaps: after an: d<>r, after he: y<>b, after in: g<>r, after te: d<>h
+     Magic swaps: after r: Magic=l, j=repeat, after m: Magic=s, h=repeat
+     chiral: p<>x
+     Shift: ! on ', : on ,
+     cheaper covers -58.72, dearer covers -62.51 | typing check: 13418 wrong of 9961183
+     {'usfb': 0.004, 'asfb': 0.255, 'ksfb': 0.061, 'usfs': 0.071, 'asfs': 2.27, 'ksfs': 0.794, 'sks': 2.552, 'tsfb': 0.036, 'lsb': 0.717, 'vsb': 1.092, 'fullscissor': 0.013, 'reach': 26.042, 'offpinky': 3.126, 'redirectnothumbs': 0.476, 'rollnothumbs': 20.457, 'lefthand': 37.753, 'righthand': 39.975, 'afu-LP': 7.382, 'afu-RP': 6.776}
+
+  -60.74  H index, B by L  (stage 1)
+       b l d m c      y f o u ,
+     x n r t s w      k h a e i .
+       q " j g v      ' p - z ?
+     thumbs: left (outer to inner) Enter Space - | right (inner to outer) Shift Magic -
+     Magic after a letter: u>e, i>c, a>y, w>s, h>y
+     two-key Magic: wa>s, ev>e, ca>u, ou>'
+     adaptive swaps: after k: e<>r, after m: o<>h, after b: o<>h, after l: y<>h, after i: o<>h, after s: c<>j, after i: f<>w, after t: u<>k
+     two-key swaps: after in: g<>r, after an: d<>r, after he: y<>g, after te: d<>h
+     Magic swaps: after r: Magic=l, j=repeat, after m: Magic=s, h=repeat
+     Shift: ! on ', : on .
+     cheaper covers -58.86, dearer covers -62.66 | typing check: 25232 wrong of 9961183
+     {'usfb': 0.016, 'asfb': 0.308, 'ksfb': 0.042, 'usfs': 0.082, 'asfs': 2.211, 'ksfs': 0.856, 'sks': 2.549, 'tsfb': 0.036, 'lsb': 0.847, 'vsb': 1.12, 'fullscissor': 0.007, 'reach': 25.891, 'offpinky': 3.329, 'redirectnothumbs': 0.594, 'rollnothumbs': 20.526, 'lefthand': 37.329, 'righthand': 40.373, 'afu-LP': 6.821, 'afu-RP': 7.515}
+
+  -60.77  H index, J on pinky  (stage 1)
+       b l d m w      p y o u j
+     x n r t s g      . h a e i ,
+       q z k c v      ' f - " ?
+     thumbs: left (outer to inner) Enter Space - | right (inner to outer) Shift Magic -
+     Magic after a letter: u>e, i>c, a>y, w>s
+     two-key Magic: ev>e, li>k, ma>k, ca>u
+     adaptive swaps: after i: o<>h, after l: o<>h, after s: c<>x, after r: l<>j, after m: o<>h, after i: f<>w, after y: .<>j, after b: o<>h
+     two-key swaps: after in: g<>r, after an: d<>r, after he: y<>b, after wa: s<>h
+     Magic swaps: after m: Magic=s, h=repeat
+     chiral: p<>x
+     Shift: ! on ., : on '
+     cheaper covers -58.64, dearer covers -62.84 | typing check: 25144 wrong of 9961183
+     {'usfb': 0.009, 'asfb': 0.25, 'ksfb': 0.079, 'usfs': 0.08, 'asfs': 2.582, 'ksfs': 0.702, 'sks': 2.504, 'tsfb': 0.036, 'lsb': 0.615, 'vsb': 0.99, 'fullscissor': 0.033, 'reach': 25.872, 'offpinky': 3.219, 'redirectnothumbs': 0.486, 'rollnothumbs': 20.266, 'lefthand': 38.056, 'righthand': 39.695, 'afu-LP': 7.461, 'afu-RP': 6.814}
+
+  -61.04  H index, . , on pinky  (stage 1)
+       x l d m c      p y o u ,
+     b n r t s w      k h a e i .
+       q " j g v      ' f - z ?
+     thumbs: left (outer to inner) Enter Space - | right (inner to outer) Shift Magic -
+     Magic after a letter: u>e, i>c, a>y, w>s, h>y
+     two-key Magic: ev>e, wa>s, ou>'
+     adaptive swaps: after i: o<>h, after k: e<>r, after i: f<>w, after l: o<>h, after m: e<>h, after s: c<>j, after b: o<>h, after p: h<>w
+     two-key swaps: after an: d<>r, after in: g<>r, after he: y<>b, after us: e<>r
+     Magic swaps: after r: Magic=l, j=repeat
+     Shift: ! on ', : on .
+     cheaper covers -58.98, dearer covers -63.02 | typing check: 85 wrong of 9961183
+     {'usfb': 0.009, 'asfb': 0.321, 'ksfb': 0.044, 'usfs': 0.07, 'asfs': 2.309, 'ksfs': 0.917, 'sks': 2.51, 'tsfb': 0.036, 'lsb': 0.837, 'vsb': 1.134, 'fullscissor': 0.006, 'reach': 26.152, 'offpinky': 3.405, 'redirectnothumbs': 0.601, 'rollnothumbs': 20.509, 'lefthand': 37.613, 'righthand': 40.114, 'afu-LP': 6.899, 'afu-RP': 7.513}
+
+  -61.23  H pinky  (stage 1)
+       x l m d w      . u o y f
+     b n r t s g      , i a e h j
+       q " k c v      - p ' ? z
+     thumbs: left (outer to inner) Enter Space - | right (inner to outer) Shift Magic -
+     Magic after a letter: y>e, u>c, i>c, a>y, q>u
+     two-key Magic: ev>e, wa>s, ma>k, li>k
+     adaptive swaps: after f: e<>d, after l: o<>h, after m: p<>h, after r: l<>x, after s: c<>x, after p: u<>', after s: w<>j
+     two-key swaps: after in: g<>r, after an: d<>r, after yo: u<>t, after he: y<>b
+     Magic swaps: after d: Magic=s, x=repeat
+     chiral: p<>w
+     Shift: ! on ., : on ,
+     cheaper covers -58.82, dearer covers -63.54 | typing check: 159 wrong of 9961183
+     {'usfb': 0.008, 'asfb': 0.408, 'ksfb': 0.054, 'usfs': 0.064, 'asfs': 2.577, 'ksfs': 0.736, 'sks': 2.487, 'tsfb': 0.036, 'lsb': 0.468, 'vsb': 1.014, 'fullscissor': 0.034, 'reach': 26.246, 'offpinky': 3.5, 'redirectnothumbs': 0.536, 'rollnothumbs': 20.428, 'lefthand': 38.011, 'righthand': 39.538, 'afu-LP': 7.053, 'afu-RP': 6.06}
+
+  -61.31  H index, B by H  (stage 1)
+       " l d m w      b y o u -
+     p n r t s g      . h a e i ,
+       q j k c v      ' f x z ?
+     thumbs: left (outer to inner) Enter Space - | right (inner to outer) Shift Magic -
+     Magic after a letter: u>e, i>c, a>y, w>s
+     two-key Magic: wa>s, ev>e, li>k, ma>k
+     adaptive swaps: after i: o<>h, after b: y<>n, after l: o<>h, after y: .<>v, after m: p<>h, after i: f<>w, after r: l<>x, after b: o<>g
+     two-key swaps: after in: g<>r, after an: d<>r, after he: y<>g, after us: e<>r
+     Magic swaps: after m: Magic=s, h=repeat
+     Shift: ! on ', : on .
+     cheaper covers -58.9, dearer covers -63.64 | typing check: 13332 wrong of 9961183
+     {'usfb': 0.015, 'asfb': 0.38, 'ksfb': 0.061, 'usfs': 0.086, 'asfs': 2.546, 'ksfs': 0.699, 'sks': 2.509, 'tsfb': 0.036, 'lsb': 0.751, 'vsb': 1.125, 'fullscissor': 0.034, 'reach': 26.128, 'offpinky': 2.649, 'redirectnothumbs': 0.475, 'rollnothumbs': 20.687, 'lefthand': 38.147, 'righthand': 39.588, 'afu-LP': 7.028, 'afu-RP': 6.725}
+
+  -61.34  H index, . , on pinky, - in  (stage 1)
+       x l m d w      y f o u ,
+     b n r t s g      - h a e i .
+       q j k c v      ' p " z ?
+     thumbs: left (outer to inner) Enter Space - | right (inner to outer) Shift Magic -
+     Magic after a letter: u>e, i>c, h>y, w>s, a>y
+     two-key Magic: ev>e, li>k, ma>k, wa>s
+     adaptive swaps: after i: o<>h, after r: l<>x, after l: y<>h, after i: f<>w, after b: o<>h, after y: o<>g, after s: c<>x, after m: o<>h
+     two-key swaps: after an: d<>r, after us: e<>r, after he: y<>b, after in: g<>r
+     Magic swaps: after d: Magic=s, x=repeat
+     Shift: ! on ', : on -
+     cheaper covers -59.31, dearer covers -63.36 | typing check: 158 wrong of 9961183
+     {'usfb': 0.016, 'asfb': 0.292, 'ksfb': 0.056, 'usfs': 0.074, 'asfs': 2.373, 'ksfs': 0.724, 'sks': 2.538, 'tsfb': 0.036, 'lsb': 0.453, 'vsb': 1.075, 'fullscissor': 0.029, 'reach': 25.972, 'offpinky': 3.507, 'redirectnothumbs': 0.635, 'rollnothumbs': 19.926, 'lefthand': 38.128, 'righthand': 39.521, 'afu-LP': 7.049, 'afu-RP': 7.461}
+
+  -61.37  H pinky, B by L  (stage 1)
+       b l m d w      . u o y f
+     x n r t s g      , i a e h j
+       q " k c v      - p ' ? z
+     thumbs: left (outer to inner) Enter Space - | right (inner to outer) Shift Magic -
+     Magic after a letter: i>c, a>y, y>e, u>c, q>u
+     two-key Magic: ou>', ev>e, ma>k, li>k
+     adaptive swaps: after f: e<>d, after r: l<>j, after m: p<>h, after p: u<>', after s: w<>j, after s: c<>x, after l: o<>h
+     two-key swaps: after in: g<>r, after an: d<>r, after he: y<>x, after wa: s<>e
+     Magic swaps: after d: Magic=s, x=repeat
+     chiral: p<>w
+     Shift: ! on ., : on ,
+     cheaper covers -59.01, dearer covers -63.67 | typing check: 159 wrong of 9961183
+     {'usfb': 0.008, 'asfb': 0.42, 'ksfb': 0.055, 'usfs': 0.066, 'asfs': 2.543, 'ksfs': 0.733, 'sks': 2.481, 'tsfb': 0.036, 'lsb': 0.419, 'vsb': 1.017, 'fullscissor': 0.035, 'reach': 26.532, 'offpinky': 3.5, 'redirectnothumbs': 0.517, 'rollnothumbs': 20.464, 'lefthand': 37.629, 'righthand': 39.948, 'afu-LP': 7.003, 'afu-RP': 6.11}
+
+  -64.72  free 1 (random)  (stage 1)
+       j o u f p      w y r l v
+     , i a e h .      m d n t s k
+       ? " - b '      g c x q z
+     thumbs: left (outer to inner) Enter Space - | right (inner to outer) Shift Magic -
+     Magic after a letter: a>r, i>c, u>e, h>o, v>e
+     two-key Magic: ou>', la>t, li>t, fi>r
+     adaptive swaps: after b: o<>d, after m: y<>h, after y: o<>h, after p: r<>n, after i: o<>h, after t: s<>d, after p: h<>w, after l: t<>h
+     two-key swaps: after de: r<>h, after us: e<>d, after yo: u<>e, after wi: t<>a
+     Magic swaps: after t: Magic=l, k=repeat
+     chiral: k<>b, g<>f
+     Shift: ! on ., : on ,
+     cheaper covers -62.54, dearer covers -67.83 | typing check: 78 wrong of 9961183
+     {'usfb': 0.019, 'asfb': 0.377, 'ksfb': 0.051, 'usfs': 0.061, 'asfs': 2.249, 'ksfs': 0.783, 'sks': 2.52, 'tsfb': 0.036, 'lsb': 0.953, 'vsb': 1.094, 'fullscissor': 0.014, 'reach': 27.402, 'offpinky': 2.514, 'redirectnothumbs': 0.686, 'rollnothumbs': 18.695, 'lefthand': 40.253, 'righthand': 36.454, 'afu-LP': 6.756, 'afu-RP': 6.088}

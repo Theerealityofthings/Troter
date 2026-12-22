@@ -402,8 +402,9 @@ def rows_for(rows,rules):
     return out
 def write_layout(name,rows,space_side,rules):
     json.dump(mk.layout(rows_for(rows,rules),thumbs_for(space_side,rules)),open(f'{M}/data/layouts/{name}.jsonc','w'),indent=1)
+EXTRA_PINS=''   # T8: letters a search version keeps in place (search_t8.py)
 def pins_for(rules):
-    return ' @#'+(SHIFT+ENTER+XA+XB if T3 else '')+DEAD+''.join(rules.get('thumb',{}).values())
+    return EXTRA_PINS+' @#'+(SHIFT+ENTER+XA+XB if T3 else '')+DEAD+''.join(rules.get('thumb',{}).values())
 
 THUMB_SYMBOLS = True   # False on the 16-key board: one thumb key per hand, no thumb symbols
 REQUIRED = set('abcdefghijklmnopqrstuvwxyz') | set(".,';")
@@ -608,7 +609,7 @@ def apply(rules,cand):
     if cand[0]=='mswap': r['mswap'][cand[1]]=[cand[2],cand[3]]
     if cand[0]=='thumb': r['thumb'][cand[2]]=cand[1]
     if cand[0]=='magic': r['magic'][cand[1]]=cand[2]
-    elif cand[0]=='adapt': r['adapt'][(cand[1],cand[2])]=cand[3]
+    elif cand[0]=='adapt': r['adapt'][(cand[1],cand[2])]=cand[3]; r['adapt'][(cand[1],cand[3])]=cand[2]   # T8: a true swap, both ways (one way left the other key's letter untypable there)
     elif cand[0]=='chiral': r['chiral']=not r['chiral']
     return r
 
@@ -626,7 +627,13 @@ def adapt_rule_count(adapt):
 def within_budget(rules):
     return (adapt_rule_count(rules.get('adapt',{}))<=MAX_ADAPT and len(rules.get('magic',{}))<=MAX_MAGIC
             and len(rules.get('mswap',{}))<=MAX_MSWAP and len(rules.get('magic2',{}))<=MAX_MAGIC2 and adapt2_rule_count(rules.get('adapt2',{}))<=MAX_ADAPT2
-            and len(rules.get('cswap',{}))<=MAX_CSWAP and cswap_ok(rules))
+            and len(rules.get('cswap',{}))<=MAX_CSWAP and cswap_ok(rules) and swaps_ok(rules))
+def swaps_ok(rules):
+    """T8: after a given letter (or two) the adaptive swaps only trade keys among themselves, so every letter stays typable."""
+    g={}
+    for (a,c),b in rules.get('adapt',{}).items(): g.setdefault((a,),[]).append((c,b))
+    for (x,y,z),k in rules.get('adapt2',{}).items(): g.setdefault((x,y),[]).append((z,k))
+    return all({c for c,_ in v}=={b for _,b in v} and len({b for _,b in v})==len(v) for v in g.values())
 def cswap_ok(rules):
     """Chiral swaps: every letter in one pair at most, and never paired with itself."""
     cs=rules.get('cswap',{})

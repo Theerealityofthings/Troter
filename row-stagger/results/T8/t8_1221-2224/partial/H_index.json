@@ -1,0 +1,95 @@
+{
+ "g": [
+  "flat",
+  [
+   -2,
+   -2,
+   -2,
+   -2,
+   -2,
+   -2
+  ],
+  [
+   -2,
+   -2,
+   -2,
+   -2,
+   -2,
+   -2
+  ],
+  "{\"A\": [\"magic\", \"shift\", \"x\"], \"B\": [\"x\", \"space\", \"enter\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+ ],
+ "share": 10.7,
+ "name": "H index",
+ "stage": "2 ",
+ "score": -60.32413274545209,
+ "rows": [
+  "< x l m d w y f o u - >",
+  "b n r t s g . h a e i ,",
+  "| q j k c v ' p \" z ? &"
+ ],
+ "rules": {
+  "magic": {
+   "i": "c",
+   "u": "e",
+   "h": "y",
+   "w": "s",
+   "a": "y"
+  },
+  "adapt": {
+   "io": "h",
+   "ih": "o",
+   "y.": "v",
+   "yv": ".",
+   "rl": "x",
+   "rx": "l",
+   "lo": "h",
+   "lh": "o",
+   "sc": "x",
+   "sx": "c",
+   "mo": "h",
+   "mh": "o",
+   "bo": "h",
+   "bh": "o",
+   "if": "w",
+   "iw": "f"
+  },
+  "chiral": false,
+  "thumb": {},
+  "mswap": {
+   "d": [
+    "s",
+    "x"
+   ],
+   "m": [
+    "b",
+    "h"
+   ]
+  },
+  "magic2": {
+   "ev": "e",
+   "ma": "k",
+   "wa": "s",
+   "li": "k"
+  },
+  "adapt2": {
+   "ing": "r",
+   "inr": "g",
+   "and": "r",
+   "anr": "d",
+   "hey": "b",
+   "heb": "y",
+   "use": "r",
+   "usr": "e"
+  },
+  "cswap": {
+   "p": "x"
+  },
+  "shiftp": {
+   "!": "'",
+   ":": "."
+  }
+ },
+ "pins": "h",
+ "time": "00:13:41"
+}

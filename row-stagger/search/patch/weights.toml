@@ -58,7 +58,9 @@ sfbw = [0]
 sfs = [0]
 sfsw = [0]
 skb = [-4, 0.5, -13, 1, -26] # skb and sks are given the same weights as sfbw and sfsw
-sks = [-2, 2, -8.2]
+# T8: same key again after one letter (e v e). 136M trigrams: 0.01 to 0.31 of a same finger pair, no slower than moving
+# that finger to another key (0.31 to 0.39), so -2 per % without the step to -8.2, which made it the dearer of the two.
+sks = [-2]
 # Scissors
 # measured: 12 ms per 100 rating units, 0.19 of a same-finger pair (was -2 then -4)
 vsb = [-2.3]
@@ -172,4 +174,5 @@ thumbreach = [-0.5]
 # speed is not comfort, Tetra's split column board differs from the typists' boards, and part may be habit.
 # Sensitivity (21 Dec): T5's best ranks first at 0, 1/4 and 1/2, so this choice does not flip the winner.
 # T7: centred: +0.4125 inward, -0.4125 outward (the same 0.825 between them), so it no longer pays for same-hand typing
-inpair = [0.4125]
+# T8: off. Both directions feel the same to type; rolls keep their small reward, equal both ways.
+inpair = [0]

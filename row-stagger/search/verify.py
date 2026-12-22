@@ -1,0 +1,45 @@
+"""An independent check of the rules: a keyboard simulator that knows only the rules is fed the key presses the
+search scores, and must type the original text back."""
+import collections
+import driver as d
+
+def simulate(keys, held, ru, I):
+    magic=ru.get('magic',{}); ms=ru.get('mswap',{}); m2=ru.get('magic2',{}); cs=ru.get('cswap') or {}
+    ad={(p,k):c for (p,c),k in ru.get('adapt',{}).items()}
+    a2={(x,y,k):z for (x,y,z),k in ru.get('adapt2',{}).items()}
+    sym={b:s for s,b in (ru.get('shiftp') or {}).items() if s not in I and b in I}
+    aside=d.T3.get('aside',0); hand={k:(0 if v['f']<=4 else 1) for k,v in I.items()}
+    hand.update({d.SHIFT:aside,'@':aside,d.ENTER:1-aside,' ':1-aside})
+    pair={}
+    for a,b in cs.items():
+        if a in hand and b in hand and hand[a]!=hand[b]: pair[a]=(b,hand[a]); pair[b]=(a,hand[a])
+    out=[]; p1=p2=''; mg=False; last=None; use=collections.Counter()
+    for k,h in zip(keys,held):
+        kh=hand.get(k)
+        if k==d.SHIFT: last=kh; continue
+        if k==d.ENTER: out.append('\n'); p2,p1,mg=p1,'\n',False; last=kh; continue
+        if k in pair and last==pair[k][1]: k=pair[k][0]; use['cswap']+=1
+        if kh is not None: last=kh
+        if h and k in sym: out.append(sym[k]); p2,p1,mg=p1,'\x01',False; continue   # Shift + a punctuation key is always its Shift symbol
+        act=p1 in d.RULECH and not mg; c=k; nm=False
+        if k=='@':
+            nm=True
+            if act and (p2,p1) in m2: c=m2[(p2,p1)]; use['magic2']+=1
+            elif act and p1 in ms: c=ms[p1][0]; use['mswap']+=1
+            elif act and p1 in magic: c=magic[p1]; use['magic']+=1
+            else: c=p1; use['repeat']+=1
+        elif act and (p2,p1,k) in a2: c=a2[(p2,p1,k)]; use['adapt2']+=1
+        elif act and p1 in ms and k==ms[p1][1]: c=p1; use['mswap']+=1
+        elif act and p1 in ms and k==ms[p1][0]: c=ms[p1][1]; use['mswap']+=1
+        elif act and (p1,k) in ad: c=ad[(p1,k)]; use['adapt']+=1
+        out.append(c.upper() if h and c.isalpha() else c); p2,p1,mg=p1,c,nm
+    return ''.join(out),use
+
+def check(rows, rules, raw=None):
+    """(wrong ASCII characters, characters, how often each kind of rule fired, examples)"""
+    raw=d.RAW_CASE if raw is None else raw
+    I=d.keyinfo(rows); ru=dict(rules, shiftp={s:b for s,b in (rules.get('shiftp') or {}).items() if b in I and s not in I})
+    keys=d.transform_t3(ru,I,raw); _,held=d.t3_emissions(ru,raw); got,use=simulate(keys,held,ru,I)
+    bad=[i for i in range(min(len(got),len(raw))) if got[i]!=raw[i] and ord(raw[i])<128]
+    ex=collections.Counter((raw[max(0,i-3):i+1],got[max(0,i-3):i+1]) for i in bad).most_common(5)
+    return len(bad)+abs(len(got)-len(raw)),len(raw),dict(use),ex

@@ -178,7 +178,7 @@ func CoverPrice(r float64) float64 {
 var fixChoice = envFloat("TETRA_FIX_CHOICE", 1) == 1
 var fixDodge = envFloat("TETRA_FIX_DODGE", 1) == 1
 
-const costInward = -41.25 / 12 // inpair 0.4125 per %, + inward, - outward
+const costInward = 0.0 // T8: no inward bonus (inpair 0)
 
 // InwardPair: +1 a same-hand pair on two fingers that moves toward the index, -1 one that moves
 // toward the pinky, 0 anything else (another hand, the same finger, a thumb).

@@ -1,0 +1,86 @@
+{
+ "g": [
+  "flat",
+  [
+   -2,
+   -2,
+   -2,
+   -2,
+   -2,
+   -2
+  ],
+  [
+   -2,
+   -2,
+   -2,
+   -2,
+   -2,
+   -2
+  ],
+  "{\"A\": [\"magic\", \"shift\", \"x\"], \"B\": [\"x\", \"space\", \"enter\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+ ],
+ "share": 10.7,
+ "name": "free 5 (from chog-v2)",
+ "stage": "2 polished",
+ "score": -60.67519174545208,
+ "rows": [
+  "< x m l c p f y o u . >",
+  "b n t r d w k s a e i ,",
+  "| q \" j g ' v h - z ? &"
+ ],
+ "rules": {
+  "magic": {
+   "u": "e",
+   "a": "y",
+   "i": "o",
+   "'": "t",
+   "y": "s"
+  },
+  "adapt": {
+   "th": "d",
+   "td": "h",
+   "sh": "r",
+   "sr": "h",
+   "ke": "t",
+   "kt": "e",
+   "fo": "d",
+   "fd": "o",
+   "ks": "d",
+   "kd": "s",
+   "iv": "w",
+   "iw": "v",
+   "bl": "d",
+   "bd": "l",
+   "sk": "j",
+   "sj": "k"
+  },
+  "chiral": false,
+  "thumb": {},
+  "mswap": {},
+  "magic2": {
+   "ha": "v",
+   "ev": "e",
+   "gh": "t"
+  },
+  "adapt2": {
+   "use": "r",
+   "usr": "e",
+   "can": "e",
+   "cae": "n",
+   "tim": "w",
+   "tiw": "m",
+   "ing": "r",
+   "inr": "g"
+  },
+  "cswap": {
+   "v": "x",
+   "n": "h"
+  },
+  "shiftp": {
+   "!": "'",
+   ":": "-"
+  }
+ },
+ "pins": "",
+ "time": "00:10:18"
+}

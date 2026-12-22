@@ -112,3 +112,19 @@ References on 1/2-1/2: Cure -85.74, Gallium -87.29, chog-v2 -87.90, Eclipse -96.
 11. A key could be lost between stage 2 and the deep search: the layouts handed over had their two outer pinky keys
     cut off, and a . , or ' that sat there was not put back (the layout then scored better, never typing it). Now all 12
     keys are handed over, missing symbols are restored, and incomplete layouts are refused. No saved T5/T6 result had it.
+
+T8 (21 Dec, night): one board (1/2 top, 1/2 bottom, both hands) and a new search script (search_t8.py). T8 and T7 scores
+are on different scales: do not compare them with each other.
+1. No inward bonus (inpair 0): both roll directions count the same; rolls keep their small reward.
+2. Same key again after one letter (e v e, "sks"): -2 per %, no longer -8.2 above 2%. In the 136M trigrams it costs 0.01 to
+   0.31 of a same finger pair, no more than moving that finger to another key (0.31 to 0.39).
+3. Far more rule candidates. Before, a rule was only considered for a same finger pair or skip (and not for the same key
+   twice), with 15 two-key Magic rules, 15 two-key swaps and 9 chiral pairs at a time. Now every step starts from about
+   1,350: common letter pairs and triples whatever their problem, and every chiral pair (about 450).
+4. One-key adaptive swaps go both ways (after p, u and ' trade keys). Before, only one way, so about 1 character in
+   50,000 could not be typed.
+5. verify.py: a separate keyboard simulator types the text back from the scored key presses. It runs on every final layout.
+6. 14 versions are searched side by side, and the best of EACH is reported: H on the index or pinky; B on the outer
+   pinky, by L, or by H; period and comma or J on the right pinky; and free ones (2 random, Gallium, Cure, chog-v2).
+   A version's named letters stay on their keys; everything else moves. Stage 2 offers each one every rule any search found.
+7. Every final layout is also scored with cheaper and dearer covers (0.5 and 1.5 instead of 1), the main judgment call.

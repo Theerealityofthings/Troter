@@ -1,0 +1,90 @@
+{
+ "g": [
+  "flat",
+  [
+   -2,
+   -2,
+   -2,
+   -2,
+   -2,
+   -2
+  ],
+  [
+   -2,
+   -2,
+   -2,
+   -2,
+   -2,
+   -2
+  ],
+  "{\"A\": [\"magic\", \"shift\", \"x\"], \"B\": [\"x\", \"space\", \"enter\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+ ],
+ "share": 10.7,
+ "name": "H index, J on pinky",
+ "stage": "2 round 1",
+ "score": -60.89211074545209,
+ "rows": [
+  "< b l d m w p y o u j >",
+  "x n r t s g . h a e i ,",
+  "| q z k c v ' f - \" ? &"
+ ],
+ "rules": {
+  "magic": {
+   "u": "e",
+   "i": "c",
+   "a": "y",
+   "w": "s"
+  },
+  "adapt": {
+   "io": "h",
+   "ih": "o",
+   "lo": "h",
+   "lh": "o",
+   "sc": "x",
+   "sx": "c",
+   "rl": "j",
+   "rj": "l",
+   "mo": "h",
+   "mh": "o",
+   "if": "w",
+   "iw": "f",
+   "y.": "j",
+   "yj": ".",
+   "bo": "h",
+   "bh": "o"
+  },
+  "chiral": false,
+  "thumb": {},
+  "mswap": {
+   "m": [
+    "s",
+    "h"
+   ]
+  },
+  "magic2": {
+   "ev": "e",
+   "li": "k",
+   "ma": "k",
+   "ca": "u"
+  },
+  "adapt2": {
+   "ing": "r",
+   "inr": "g",
+   "and": "r",
+   "anr": "d",
+   "hey": "b",
+   "heb": "y",
+   "was": "h",
+   "wah": "s"
+  },
+  "cswap": {
+   "p": "x"
+  },
+  "shiftp": {
+   "!": ".",
+   ":": "'"
+  }
+ },
+ "pins": "hj",
+ "time": "00:18:02"
+}
