@@ -223,5 +223,5 @@ Limits: speed is not comfort; the typists are fast volunteers on ordinary keyboa
 Scores are NOT comparable with T13's. Test (16 minutes, two starts): a RANDOM start won (57.1) against T13's test layout after the same work (50.5; 41.3 before it).
 So the new costs want another kind of layout, and most starts are now random ones: the T11 winner, the best of the T14 and
 T13 tests, T13's best three so far, and eight random ones. That test layout has 28% same-hand pairs (T13's: 16, Opal: 21.5),
-13 rules instead of 94, but more redirects (3.3%, Opal 3.0) and more scissors. If rolls were worth 4.6 points or less instead
-of 6, T13's kind would win again, so the finalists have to be compared at 4, 5 and 6 as well.
+13 rules instead of 94, but more redirects (3.3%, Opal 3.0) and more scissors. If rolls were worth about 5.3 points or less
+instead of 6 (4.6 against T13's layout before its extra work), T13's kind would win again. The measured range reaches that low, so the finalists have to be compared at 4, 5 and 6 as well.
