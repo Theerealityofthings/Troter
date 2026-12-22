@@ -2,9 +2,27 @@ package stats
 
 import (
 	"math"
+	"os"
+	"strconv"
 
 	"codeberg.org/zakkkk/mana2/core"
 )
+
+// T6 (21 Dec): every cover that rescues a same finger pair costs at least this much reach x helper
+// weight (1.0 = a full key width with an index or middle finger = a quarter of a same finger pair;
+// the default 2.0 = half a same finger pair, the top of the filmed typists' range),
+// however short the reach. Without it the search stacked common letters in one column (u i m on
+// the right index: 1.16% same finger pairs before covers) and leaned on covers to rescue them.
+// Filmed typists' own covers cost 0.08 of a same finger pair (up to 0.45), but they cover only
+// where it is easy. TETRA_COVER_FLOOR overrides (0 = no floor, the T5 behaviour).
+var coverFloor = func() float64 {
+	if v, err := strconv.ParseFloat(os.Getenv("TETRA_COVER_FLOOR"), 64); err == nil {
+		return v
+	}
+	return 2.0
+}()
+
+func coverReach(e escape) float64 { return math.Max(e.reach*e.h, coverFloor) }
 
 // Tetra alt-fingering stats.
 //
@@ -39,7 +57,7 @@ import (
 //	       not one: the typist just uses the same finger.
 type escape struct{ reach, t, h, c float64 }
 
-func escapeCost(e escape) float64 { return (1-e.t)*0.25*e.reach*e.h + e.t*2.0/3 + e.c }
+func escapeCost(e escape) float64 { return (1-e.t)*0.25*coverReach(e) + e.t*2.0/3 + e.c }
 
 // first-band weights: same finger pairs / skips (usfbw / usfsw) and alt reach (rsfbw / rsfsw)
 func sfRates(strict bool) (sf, r float64) {
@@ -178,7 +196,7 @@ func init() {
 		}
 		rateSF, rateR := sfRates(strict)
 		w := board.WeightedSfb(ngram)
-		return (1-e.t)*0.5*e.reach*e.h*w + e.c*w*rateSF/rateR
+		return (1-e.t)*0.5*coverReach(e)*w + e.c*w*rateSF/rateR
 	})
 	// alt presses outside same finger pairs (a neighbour taking a key to avoid a stretch or a
 	// scissor, e.g. p then o with the ring taking o), same rate as rsfbw. Computed with the

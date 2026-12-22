@@ -45,7 +45,9 @@ finger-usage-RM = [0]
 finger-usage-RR = [0]
 finger-usage-RP = [0]
 
-offpinky = [-0.6]
+offpinky = [-0.6, 3.5, -3.6]   # T6: the pinky alt key counts as off home; with reach this gives -1.6 per %, measured -1.7 (7.5 ms).
+# T6 COMFORT RULE (judgment, not measured): above 3.5% of presses (the six references sit at 2.6-3.5%) each
+# extra % costs -3.6 (typing speed cannot see pinky strain; per-finger speed from the 136M data was not usable)
 
 # Bigram weights
 # Same finger usage
@@ -67,7 +69,7 @@ vss = [-1.2]
 # vss = [-1.5, 3, -2.8, 3.8, -5.5]
 
 # Stretches
-lsb = [-1.5, 1.5, -3, 3.5, -6]   # x1.5 (tested 2026-12-20: fewer stretches and redirects, and a better layout even by the old weights)
+lsb = [-2.9, 1.5, -5.8, 3.5, -11.6]   # T6: measured 12.7 ms = 0.24 SFB (136M, accurate typists) -> -2.9 first band (was -1.5)   # x1.5 (tested 2026-12-20: fewer stretches and redirects, and a better layout even by the old weights)
 lss = [-0.4, 3.4, -1.2, 3.8, -2.5]
 
 # Trigram weights
@@ -164,3 +166,9 @@ tsfsw = [-5]
 
 # thumb reach: distance of each thumb press from the middle thumb key (same rate as finger reach)
 thumbreach = [-0.5]
+
+# T6 (21 Dec): inward same-hand pairs, measured 14.6 ms faster than outward = 0.28 SFB = +3.3 per %
+# (other layouts' typists: QWERTZ 5.6, AZERTY 13.2, Dvorak 10.5 ms, all inward-faster). Set to a QUARTER (0.825):
+# speed is not comfort, Tetra's split column board differs from the typists' boards, and part may be habit.
+# Sensitivity (21 Dec): T5's best ranks first at 0, 1/4 and 1/2, so this choice does not flip the winner.
+inpair = [0.825]

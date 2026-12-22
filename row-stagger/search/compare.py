@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare a Tetra result with Gallium, chog-v2, Opal, Eclipse and Cure on the same board.
+"""Compare a Tetra result with Gallium, chog-v2, Opal, Eclipse, Cure and Amber on the same board.
 
     python3 compare.py results/<run>/phase2.json [rank]     # rank 1 = best (default)
     python3 compare.py results/<run>/partial/3.json
@@ -16,13 +16,14 @@ from search_all import unclean
 
 PLAIN = {'magic': {}, 'adapt': {}, 'chiral': False, 'thumb': {}, 'mswap': {}}
 # Layouts we compare against, scored as their authors designed them (Magic repeats unless listed).
-# chog-v2 by lenchog (akl.gg); its o+a combo is left out (Tetra uses no combos).
+# chog-v2 by lenchog (akl.gg); its four combos (dg e; lr oa) are left out (Tetra uses no combos).
 REF = {
     # name: (rows, magic rules, adaptive swaps {(after, key): types}, Magic on a thumb?)
     # 10-token rows are standard 3x10 layouts widened onto Tetra's 18 keys; 12-token rows are
     # already placed (outer pinky column at both ends). From akl.gg, as their authors posted them.
     'Gallium': (["b l d c v j f o u ,", "n r t s g y h a e i", "x q m w z k p ' ; ."], {}, {}, True),
-    # chog-v2 (lenchog); its o+a combo is left out (Tetra uses no combos)
+    # chog-v2 (lenchog); its combos dg e; lr oa are left out (Tetra uses no combos), and its
+    # Magic-after-Space = Shift rule too (Shift sits beside Magic on the same thumb here)
     'chog-v2': (["x k l c p z y o h ,", "n t r d m ' s a e i", "b v j g w q f u ; ."],
                 {'a': 'u', 'b': 'l', 'g': 'l', 'h': 'e', 'm': 'p', 'o': 'u', 'r': 'l', 'u': 'a',
                  'w': 'l', 'y': 's', "'": 's'}, {}, True),
@@ -37,6 +38,16 @@ REF = {
     'Cure': (["- b l d m v ' f o u j ,", "! n r t s g y h a e i :", "; x q c w z k p . \" ? /"], {},
              {('p', 'h'): 'n', ('p', 'n'): 'h', ('s', 'c'): 'd', ('s', 'd'): 'c',
               ('u', 'e'): 'o', ('u', 'o'): 'e'}, True),
+    # amber (nathrema, akl.gg, the version the user sent 21 Dec): E on the thumb with Magic and Shift,
+    # Space on the other thumb, as Tetra's thumbs are. Placed by finger column: ' and y on the right
+    # inner column, , and . on the right outer pinky column. Its io combo is left out (Tetra uses no
+    # combos); its six adaptive swaps work both ways.
+    'Amber': (["< b p m f z > j o u k ,", "| n t s d g ' r i a h .", "& q v c w { y l / ; x }"],
+              {"'": 'r', 'a': 'u', 'h': ',', 'i': 'o', 'k': 'i', 'u': 'a', 'y': "'"},
+              {('a', 'y'): 'e', ('a', 'e'): 'y', ('e', 'e'): 'u', ('e', 'u'): 'e',
+               ('i', 'k'): 'h', ('i', 'h'): 'k', ('l', 'y'): 'h', ('l', 'h'): 'y',
+               ('n', 'g'): 'w', ('n', 'w'): 'g', ('r', 'y'): 'h', ('r', 'h'): 'y'}, True,
+              {'x': 'e', 'xa': True, 'xb': False, 'xf': False}),
 }
 
 
@@ -73,7 +84,7 @@ def stats(rows, rules, tag, thumb_magic=True):
     if '_FREQ' not in globals():
         _FREQ = collections.Counter(ch for ch in d.RAW if ch.isalpha() or ch in ".,'")
     tot = sum(_FREQ.values())
-    out['homerow'] = 100 * sum(_FREQ[t] for t in rows[1].split()) / tot
+    out['homerow'] = 100 * sum(_FREQ[t] for t in rows[1].split()[1:11]) / tot   # T6: the pinky alt keys are not home row
     return out
 
 
@@ -95,6 +106,7 @@ LINES = [  # (label, stat id, better: +1 higher / -1 lower, format)
     ('  weak (no index)', 'redirectweak', -1, '{:.2f}%'),
     ('Pinky off home row', 'offpinky', -1, '{:.2f}%'),
     ('Pinky/ring curl', 'pinkyringcurl', -1, '{:.2f}%'),
+    ('Inward same-hand pairs', 'inpair', 1, '{:.2f}%'),
     ('New Shift presses for Shift symbols', 'shifthold', -1, '{:.3f}%'),
     ('Home row share of letters', 'homerow', 1, '{:.1f}%'),
     ('Reach (avg distance from home, u x100)', 'reach', -1, '{:.1f}'),
@@ -135,7 +147,11 @@ def main():
         d.T3 = dict(d.T3, x=None, dup=None)
         geo.set_board18(g[0], tuple(g[1]), tuple(g[2]))
     others = {}
-    for name, (base, magic, adapt, thumb_magic) in REF.items():
+    T3_plain = d.T3
+    for name, (base, magic, adapt, thumb_magic, *t3o) in REF.items():
+        # a reference with its own thumb letter (Amber's E) keeps it on the same thumb keys
+        d.T3 = dict(T3_plain, **t3o[0]) if (t3o and T3_plain) else T3_plain
+        geo.set_board18(g[0], tuple(g[1]), tuple(g[2]))
         rw = base if len(base[0].split()) == 12 else geo.widen(base)
         if geo.KEYS16:
             rw = geo.apply_dead(rw)
@@ -145,6 +161,8 @@ def main():
         fn = None if thumb_magic else (lambda rw_, r_, t='cmps_' + name[:2].lower(): stats(rw_, r_, t, False)['score'])
         rw, ref_rules, _ = d.best_shiftp(rw, ref_rules, tag='cmps', log=lambda *x: None, score_fn=fn)
         others[name] = (rw, stats(rw, ref_rules, 'cmp_' + name[:2].lower(), thumb_magic))
+    d.T3 = T3_plain
+    geo.set_board18(g[0], tuple(g[1]), tuple(g[2]))
     names = {-2: '1/2 key toward pinky', -1: '1/4 key toward pinky', 0: 'straight',
              1: '1/4 key toward index', 2: '1/2 key toward index'}
     board = f"TOP {names.get(g[1][0], g[1][0])} | BOTTOM {names.get(g[2][0], g[2][0])}"
@@ -186,7 +204,7 @@ def draw(R, ours, others, table, board, path, rank):
     else:
         rowsL = rowsR = geo.board18(g[0], tuple(g[1]), tuple(g[2]))
     FC = {0: '#c75b7a', 1: '#d99a3e', 2: '#5b8fc7', 3: '#4fa36b', 6: '#4fa36b', 7: '#5b8fc7', 8: '#d99a3e', 9: '#c75b7a'}
-    fig = plt.figure(figsize=(16, 17))
+    fig = plt.figure(figsize=(16, 20))
     def kb(ax, L, title):
         ax.set_aspect('equal'); ax.axis('off'); GAP = 45
         for r in range(3):
@@ -210,7 +228,7 @@ def draw(R, ours, others, table, board, path, rank):
     refs = list(REF)
     boards = [(R['rows'], 'Tetra (this run)')] + [(others[n][0], n) for n in refs]
     for i, (L, t) in enumerate(boards):
-        kb(fig.add_axes([0.02 + 0.49*(i % 2), 0.84 - 0.115*(i // 2), 0.47, 0.105]), L, t)
+        kb(fig.add_axes([0.02 + 0.49*(i % 2), 0.865 - 0.095*(i // 2), 0.47, 0.088]), L, t)
     rl = R['rules']
     rtxt = ('Magic: ' + ', '.join(f'{a}→{b}' for a, b in sorted(rl.get('magic', {}).items())) + ' (otherwise repeat)\n'
             + 'Adaptive: ' + ', '.join(f'{k}→{k[0]}{v}' for k, v in list(rl.get('adapt', {}).items())[:14])
@@ -218,12 +236,12 @@ def draw(R, ours, others, table, board, path, rank):
             + 'Magic-swaps: ' + (', '.join(f'{k}:{v}' for k, v in rl.get('mswap', {}).items()) or 'none')
             + '\n2-letter Magic (after these 2 letters Magic types): ' + (', '.join(f'{k}·Magic→{v}' for k, v in rl.get('magic2', {}).items()) or 'none')
             + '   2-letter swaps (after these 2 letters the two keys trade): ' + (', '.join(f'{k[:2]}: {k[2]}↔{v}' for k, v in list(rl.get('adapt2', {}).items())[::2]) or 'none'))
-    fig.text(0.5, 0.585, 'Tetra rules — ' + rtxt.replace('\n', '   |   '), ha='center', va='top', fontsize=8.5, color='#333', wrap=True)
-    ax = fig.add_axes([0.03, 0.01, 0.94, 0.55]); ax.axis('off')
+    fig.text(0.5, 0.5, 'Tetra rules — ' + rtxt.replace('\n', '   |   '), ha='center', va='top', fontsize=8.5, color='#333', wrap=True)
+    ax = fig.add_axes([0.02, 0.01, 0.96, 0.47]); ax.axis('off')
     cols = ['', 'Tetra'] + refs
     cell = [[lab] + vals for lab, vals, _ in table]
     tb = ax.table(cellText=cell, colLabels=cols, loc='upper center', cellLoc='right', colLoc='right',
-                  colWidths=[0.34] + [0.11]*(len(cols)-1))
+                  colWidths=[0.3] + [0.7/(len(cols)-1)]*(len(cols)-1))
     tb.auto_set_font_size(False); tb.set_fontsize(10); tb.scale(1, 1.4)
     for i, (lab, vals, best) in enumerate(table, start=1):
         tb[i, 0].set_text_props(ha='left'); tb[i, 0]._loc = 'left'
@@ -231,7 +249,7 @@ def draw(R, ours, others, table, board, path, rank):
             tb[i, j + 1].set_facecolor('#d9efdf')
     for j in range(len(cols)):
         tb[0, j].set_text_props(weight='bold')
-    fig.suptitle(f'Tetra vs Gallium, chog-v2, Opal, Eclipse and Cure — board: {board}\nAll scored on the same board with the same English text; '
+    fig.suptitle(f'Tetra vs Gallium, chog-v2, Opal, Eclipse, Cure and Amber — board: {board}\nAll scored on the same board with the same English text; '
                  'the others as their authors designed them (their own Magic and adaptive rules, no combos). Green = best on that line.',
                  fontsize=12, y=0.995)
     run = os.path.basename(os.path.dirname(os.path.abspath(path))).replace('partial', '')

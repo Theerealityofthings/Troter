@@ -20,7 +20,9 @@ func init() {
 		IsPercentage: true,
 		GetStat: func(board *core.Board, ngram core.Monogram) float64 {
 			key := (*board)[ngram[0]]
-			return 100 * boolToF(key.BoardCoord.Row != 1 && (key.Finger == 0 || key.Finger == 9))
+			// T6 (21 Dec): the pinky alt key (home row, outer column) counts as off the home row too
+			outer := key.BoardCoord.Row == 1 && (key.BoardCoord.Column == 0 || key.BoardCoord.Column == 11)
+			return 100 * boolToF((key.BoardCoord.Row != 1 || outer) && (key.Finger == 0 || key.Finger == 9))
 		},
 	}.add()
 
@@ -91,6 +93,26 @@ func init() {
 		Visible:      true,
 		IsPercentage: false,
 	}.add().getSkipgramStatWithName("lss").add()
+
+	// T6 (21 Dec): a same-hand pair on two fingers that moves toward the index. In the 136M data
+	// (accurate fast/mid QWERTY typists, keys with reliable fingering) such a pair is 14.6 ms faster
+	// than the same pair moving outward (0.28 of a same finger pair).
+	bigramStat{
+		Id: "inpair",
+		GetStat: func(board *core.Board, ngram core.Bigram) float64 {
+			a, b := (*board)[ngram[0]], (*board)[ngram[1]]
+			if a.IsThumb() || b.IsThumb() || a.Finger == b.Finger || (a.Finger <= 4) != (b.Finger <= 4) {
+				return 0
+			}
+			if a.Finger <= 4 {
+				return 100 * boolToF(b.Finger > a.Finger)
+			}
+			return 100 * boolToF(b.Finger < a.Finger)
+		},
+		ViewingName:  "Inward pair",
+		Visible:      false,
+		IsPercentage: true,
+	}.add()
 
 	bigramStat{
 		Id: "vsb",

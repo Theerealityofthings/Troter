@@ -1,6 +1,9 @@
 package core
 
-import "os"
+import (
+	"os"
+	"strconv"
+)
 
 // Tetra: shared-key fingering.
 //
@@ -73,7 +76,17 @@ func AltReach(dist float32) float64 {
 // finger press (ksfbw / ksfsw): none at 1/4 key, all of it for a key in its own column
 // (BoardKey.AltStack, set at load time from where the key sits). A slide, where the own
 // finger's other key is a full column away (OtherColumnU), never crowds.
-const StackClearMM = 4.25
+// T6 (21 Dec): the stacking share now fades out over HALF a key (8.5 mm), not a quarter: at 1/4 key the
+// helper still half-overlaps the key's own finger (half-stacked); only at 1/2 key does the key sit evenly
+// between the two fingers. A straight-line fade between the two cases we are sure of (in the column =
+// stacked, half a key over = clear); a judgment, not a measurement. TETRA_STACK_CLEAR_MM overrides
+// (4.25 = the T5 rule).
+var StackClearMM = func() float64 {
+	if v, err := strconv.ParseFloat(os.Getenv("TETRA_STACK_CLEAR_MM"), 64); err == nil && v > 0 {
+		return v
+	}
+	return 8.5
+}()
 const AltStackMM = 12.8           // (the old all-or-nothing limit on the helper's distance, kept for AltOK)
 const OtherColumnU = 16.0 / 19.05 // own finger's other key at least this far sideways = another column
 

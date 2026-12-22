@@ -1,0 +1,86 @@
+Tetra T6 (21 Dec) — what changed from T5, why, and the test numbers
+
+START IT
+  cd ~/Downloads/Tetra_T6 && bash tetra_t6_quick.sh     (about 2 hours: a first look)
+  cd ~/Downloads/Tetra_T6 && bash tetra_t6.sh 600       (10 hours: the full search)
+  Uses 14 search workers (was 19) so the mouse and keyboard stay usable. More or fewer:
+  TETRA_WORKERS=12 bash tetra_t6.sh 600
+
+WHAT CHANGED (weights measured from the 136M-keystroke data, typing_data_v3: accurate fast/mid QWERTY
+typists, keys pressed by their standard finger, 1.28M key pairs; a same finger pair = 52.5 ms)
+1. Lateral stretches (an inner-column key with the middle finger): 12.7 ms extra = 0.24 of a same finger
+   pair. Weight lsb first band -1.5 -> -2.9 (the whole progressive curve scaled by the same factor).
+2. The pinky alt key (home row, outer column) now counts as OFF the home row (offpinky stat, builtin.go).
+   With the reach charge that is -1.6 per % of presses; measured: 7.5 ms = -1.7. compare.py's home-row
+   share no longer counts the two outer keys.
+3. Inward same-hand pairs (two fingers, moving toward the index) are 14.6 ms faster than outward ones
+   (0.28 of a same finger pair = +3.3 per %). New stat "inpair", weight +1.65 (half the measured size,
+   as a first step: some of it may be QWERTY habit).
+4. Full scissors: measured 0.2 +- 2.3 ms beyond the general scissor charge: no change.
+5. Covering fingers: kept at today's price (up to 0.5 of a same finger pair per key width). In the How
+   We Type study (30 typists, fingers filmed) covers that typists chose cost 4 ms (range -13 to +25 ms,
+   0.08 of a same finger pair, up to 0.45), but they only cover where it is easy, so that flatters them.
+   Each press is already charged once, at its cheapest finger, so a hand shifting as a whole is not
+   double-counted.
+6. compare.py: Amber (nathrema) added as the sixth reference; a line for inward same-hand pairs.
+7. seeds.json: T5's starting layouts plus T5's best layouts.
+
+TEST (re-scoring T5's best and the references under the new weights, before any search)
+                 Tetra   Cure    Gallium chog-v2 Eclipse Opal    Amber
+  T5 weights     -63.2   -75.8   -77.4   -83.8   -80.1   -92.2   -107.2
+  T6 weights     -45.7   -63.7   -65.5   -69.1   -69.6   -74.1   -93.9
+  Lead over the next best: 12.6 -> 18.0 points (mostly the inward-pair bonus: Tetra 12.2% of pairs,
+  the others 8-9% except Opal). Pinky off home row for Tetra: 0.92% -> 3.72% (b and f on the pinky alt
+  keys now count), the most of the seven: the search should now move letters off those keys.
+8. Boards (after the 2-hour T6 check): only 1/2-1/2, 1/2-1/4 and 1/4-1/2 (top-bottom, toward the pinky).
+   The two with a straight row were last in every run (T5 full search: 1.7 and 5.8 points behind; T6
+   quick screen: 3.1 and 11.1 behind) and never among T5's 8 best left/right mixes. Stage 2: 6 full
+   searches instead of 10; left/right mixes: 9 instead of 25.
+9. Cover floor (patch/stats/tetra.go, after the 2-hour T6 check): every cover that rescues a same finger
+   pair costs at least half a same finger pair, however short the reach (TETRA_COVER_FLOOR=2.0; 0 = T5).
+   Why: the quick run's leader put u, i and m on the right index (1.16% same finger pairs before covers,
+   T5's best 0.66%, chog-v2 0.30%) and counted on covers to rescue them. Half a same finger pair is the
+   top of what filmed typists' own covers cost (How We Type: 0.08, up to 0.45).
+   Test (T6 weights):            no floor   floor 1/4   floor 1/2
+     T6 quick leader (u i m)      -43.84     -48.08      -55.08
+     T5's best                    -45.73     -48.96      -54.96   <- ahead once covers cost 1/2
+     best reference (Cure)        -63.7      -66.4/-67.7 -72.7/-74.0
+10. Pinky comfort cap (patch/weights.toml offpinky = [-0.6, 3.5, -3.6]), a JUDGMENT rule, not measured: above
+    3.5% of presses off the pinky's home key (the six references sit at 2.6-3.5%) each extra % costs 3 more
+    points. Typing speed cannot see pinky strain, and a per-finger speed cost from the 136M data was not
+    usable (too few clean letters per finger: it put the middle finger slowest). Test (T6 weights + floor):
+                       no cap    cap      pinky off home
+      T5's best        -54.96   -55.61   3.72%
+      run layout B     -56.15   -59.39   4.58%
+      run layout A     -55.41   -62.82   5.97%
+      Cure (best ref)  -72.7    -72.7    2.68%
+11. Shorter run (tetra_t6.sh): default 330 minutes (5.5 h) instead of 712, deep search 2 searches per board
+    instead of 6 (T6_REPEATS3). In T4 and T5 the deep search never beat stage 2, and in T5 all 6 searches per
+    board came out identical. With 6 searches on 14 workers each gets about two cores: 2 h now gives each
+    search about the computing that 6.6 h gave each of 18 (about 280 vs 300 core-minutes).
+    Start:  cd ~/Downloads/Tetra_T6 && bash tetra_t6.sh
+12. Inward-pair bonus lowered to a quarter of the measured size (inpair 1.65 -> 0.825). Cross-check: inward pairs
+    are faster for QWERTZ (5.6 ms), AZERTY (13.2) and Dvorak (10.5, few typists) typists too, but speed is not
+    comfort and Tetra's board differs. Sensitivity (whole layouts, T6 weights + floor + cap):
+                              inpair 0   1/4      1/2
+      T5's best               -75.37    -65.29   -55.20   <- first at every setting
+      this run, quick screen  -79.10    -68.71   -58.32
+      run layout B            -80.63    -69.80   -58.97
+      T6 quick leader (u i m) -81.71    -69.72   -57.72
+      run layout A            -84.99    -73.69   -62.39
+13. Gradual stacking rule (patch/core/fingering.go StackClearMM 4.25 -> 8.5 mm, TETRA_STACK_CLEAR_MM): a cover's
+    "stacking" share (the helper crowding the key's own finger, charged up to 2/3 of a same finger pair) now
+    fades out over HALF a key, not a quarter: a 1/4-key row is half-stacked, only a 1/2-key row sits evenly
+    between two fingers. Judgment (a straight-line fade between the two sure cases), not measured. Found by a
+    stat-by-stat breakdown: under the old cliff, 1/4 and 1/2 rows scored identically for covers, which made
+    1/4-top boards look best.
+    Re-score, same letters (T5's best / this run's quick leader):
+      board (top/bottom)   old rule          new rule
+      1/2 / 1/2            -65.50 / -69.73   -65.50 / -69.73
+      1/2 / straight       -65.50 / -69.89   -65.50 / -69.89
+      1/2 / 1/4            -65.29 / -69.59   -65.61 / -69.83
+      1/4 / 1/2            -64.81 / -68.71   -65.86 / -70.01
+      1/4 / 1/4            -64.52 / -68.43   -68.59 / -75.34
+      1/4 / straight       -64.71 / -68.80   -70.39 / -79.95
+14. Boards: 1/2-1/2, 1/2-1/4, 1/2-straight, 1/4-1/2 (16 left/right mixes); default run 360 min (6 h).
+    Start:  cd ~/Downloads/Tetra_T6 && bash tetra_t6.sh
