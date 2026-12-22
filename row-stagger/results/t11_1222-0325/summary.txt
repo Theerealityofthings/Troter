@@ -1,0 +1,503 @@
+Tetra T11, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: finished
+Higher (closer to 0) is better.
+
+BEST OF EACH VERSION
+
+  -40.12  random 3 b  (stage 3, 79 rules)
+       b l m c d      . y o u f
+     x n r t s w      , i a e h j
+       q " k g v      - p ? z '
+     thumbs: left (outer to inner) Enter Space U | right (inner to outer) Shift Magic D
+     mirrored: D, U (whichever hand did not press last)
+     Magic after a letter: Space>b, i>c, a>y, u>c, w>s
+     two-key Magic: li>k, sSpace>w, tSpace>t, ha>v, ra>l, ta>l, ma>k, eSpace>f, ev>e, Space u>p, ou>g
+     adaptive swaps: after n: d<>r, after h: o<>n, after Space: n<>p, after u: e<>h, after f: e<>m, after Space: m<>r, after s: r<>c, after y: ,<>h, after g: s<>f, after i: f<>h, after l: o<>h, after i: p<>w, after m: o<>h, after y: .<>n, after j: u<>i, after o: i<>p, after p: o<>h, after e: f<>h, after a: f<>h, after r: l<>h, after l: r<>x, after i: l<>r, after Space: u<>f, after n: '<>h, after d: h<>o, after x: n<>p, after s: a<>o, after n: k<>m, after f: n<>o, after d: ,<>t, after b: h<>o, after t: n<>y, after s: d<>k, after i: '<>u, after c: k<>n, after Space: y<>,, after s: j<>w, after m: d<>p, after u: l<>d, after t: l<>d, after l: t<>d, after z: e<>n, after o: m<>d, after r: a<>o, after n: a<>o, after e: v<>w, after n: c<>w
+     two-key swaps: after Space o: f<>s, after Space t: o<>a, after wa: s<>e, after yo: u<>t, after Space y: o<>s, after wi: t<>a, after ti: m<>a, after ti: o<>e, after de: r<>i, after Space c: o<>e, after in: g<>s, after he: t<>y, after ca: e<>n, after te: d<>i
+     Magic swaps: after p: Magic=i, n=repeat
+     chiral: '<>x
+     Shift: ! on ', : on .
+     cheaper covers -39.05, dearer covers -41.18 | typing check: 0 wrong of 6864303
+     {'usfb': 0.005, 'asfb': 0.165, 'ksfb': 0.056, 'usfs': 0.034, 'asfs': 1.25, 'ksfs': 0.468, 'sks': 2.564, 'tsfb': 0.026, 'lsb': 0.375, 'vsb': 0.749, 'fullscissor': 0.016, 'reach': 18.84, 'offpinky': 1.923, 'redirectnothumbs': 0.345, 'rollnothumbs': 18.976, 'lefthand': 36.461, 'righthand': 37.677, 'afu-LP': 7.256, 'afu-RP': 6.436}
+
+  -40.20  leader with Space rules a  (stage 3, 82 rules)
+       x l m d v      f y o u -
+     b n r t s w      . h a e i ?
+       q j k g c      ' p " z ,
+     thumbs: left (outer to inner) Enter Space U | right (inner to outer) Shift Magic C
+     mirrored: C, U (whichever hand did not press last)
+     Magic after a letter: u>e, w>s, Space>b, y>e, i>c, a>d
+     two-key Magic: ev>e, ma>k, li>k, tSpace>t, ti>m, ta>k, Space u>p, si>d, ,Space>i, sSpace>w, ou>g, fi>r, gi>v
+     adaptive swaps: after i: o<>h, after y: .<>v, after r: l<>x, after l: o<>h, after m: o<>h, after b: o<>h, after i: f<>w, after c: k<>n, after n: .<>w, after u: '<>h, after Space: n<>p, after e: d<>h, after a: l<>h, after Space: m<>r, after r: o<>h, after d: o<>h, after z: e<>n, after Space: .<>k, after h: .<>q, after f: o<>s, after l: d<>s, after o: f<>h, after a: y<>e, after n: '<>h, after n: a<>o, after d: .<>m, after d: ,<>t, after h: c<>y, after b: l<>t, after Space: v<>g, after r: c<>m, after s: a<>o, after n: k<>m, after f: e<>n, after s: p<>r, after p: l<>s, after g: l<>t, after t: '<>f, after i: l<>r, after m: t<>y, after m: n<>p, after l: n<>p, after t: d<>l, after l: c<>y, after y: ,<>d, after j: u<>a, after q: u<>a, after b: u<>a
+     two-key swaps: after in: g<>r, after an: d<>r, after Space y: o<>s, after yo: u<>t, after Space t: o<>a, after us: e<>n, after on: e<>r, after he: y<>t, after Space c: e<>o, after pe: i<>n, after wi: a<>t, after no: e<>w, after wa: i<>s
+     Magic swaps: after d: Magic=s, x=repeat
+     chiral: p<>x
+     Shift: ! on ', : on .
+     cheaper covers -39.03, dearer covers -41.36 | typing check: 0 wrong of 6864303
+     {'usfb': 0.009, 'asfb': 0.182, 'ksfb': 0.04, 'usfs': 0.034, 'asfs': 1.379, 'ksfs': 0.524, 'sks': 2.586, 'tsfb': 0.026, 'lsb': 0.378, 'vsb': 0.734, 'fullscissor': 0.008, 'reach': 18.06, 'offpinky': 2.341, 'redirectnothumbs': 0.505, 'rollnothumbs': 18.85, 'lefthand': 36.005, 'righthand': 37.96, 'afu-LP': 7.306, 'afu-RP': 6.647}
+
+  -40.20  start 6 (T8 best 5 (free 2 (random))) a  (stage 3, 82 rules)
+       q l m g w      y . u o -
+     b n r t s d      k h e a i ?
+       p x j c v      ' f z " ,
+     thumbs: left (outer to inner) Enter Space U | right (inner to outer) Shift Magic D
+     mirrored: D, U (whichever hand did not press last)
+     Magic after a letter: i>c, u>e, a>c, w>s, h>y, y>,, Space>b, k>y
+     two-key Magic: ev>e, th>o, li>f, ra>l, ,Space>i, tSpace>t, Space u>p, ou>n, sSpace>w, ci>a, gi>v
+     adaptive swaps: after i: o<>h, after m: p<>h, after b: o<>h, after l: o<>h, after r: l<>j, after k: e<>t, after i: v<>w, after o: f<>h, after t: o<>a, after p: l<>s, after a: y<>h, after s: r<>p, after f: o<>n, after r: o<>h, after d: o<>h, after Space: n<>p, after Space: g<>c, after Space: .<>f, after d: t<>,, after t: d<>,, after h: d<>,, after m: d<>,, after s: a<>o, after s: c<>d, after c: i<>o, after t: k<>', after y: .<>n, after e: .<>h, after Space: m<>d, after n: '<>h, after h: .<>p, after k: .<>c, after Space: y<>k, after b: l<>t, after b: i<>u, after o: m<>d, after a: w<>v, after e: w<>v, after Space: l<>r, after s: j<>w, after g: l<>t, after l: n<>p, after l: q<>r, after u: '<>h
+     two-key swaps: after yo: u<>t, after an: d<>r, after in: g<>r, after ti: m<>a, after on: e<>r, after us: e<>n, after ca: n<>e, after wa: s<>e, after co: n<>e, after wi: t<>a, after pe: n<>i, after Space y: o<>s, after la: r<>e, after no: e<>w, after te: d<>i, after kn: o<>t, after he: t<>y
+     Magic swaps: after z: Magic=e, h=repeat
+     chiral: '<>q
+     Shift: ! on ', : on .
+     cheaper covers -39.15, dearer covers -41.21 | typing check: 0 wrong of 6864303
+     {'usfb': 0.004, 'asfb': 0.129, 'ksfb': 0.043, 'usfs': 0.052, 'asfs': 1.278, 'ksfs': 0.484, 'sks': 2.445, 'tsfb': 0.027, 'lsb': 0.371, 'vsb': 0.716, 'fullscissor': 0.006, 'reach': 19.476, 'offpinky': 2.701, 'redirectnothumbs': 0.272, 'rollnothumbs': 18.826, 'lefthand': 36.147, 'righthand': 37.654, 'afu-LP': 7.486, 'afu-RP': 6.865}
+
+  -40.20  start 6 (T8 best 5 (free 2 (random))) b  (stage 3, 82 rules)
+       q l m g w      y . u o -
+     b n r t s d      k h e a i ?
+       p x j c v      ' f z " ,
+     thumbs: left (outer to inner) Enter Space U | right (inner to outer) Shift Magic D
+     mirrored: D, U (whichever hand did not press last)
+     Magic after a letter: i>c, u>e, a>c, w>s, h>y, y>,, Space>b, k>y
+     two-key Magic: ev>e, th>o, li>f, ra>l, ,Space>i, tSpace>t, Space u>p, ou>n, sSpace>w, ci>a, gi>v
+     adaptive swaps: after i: o<>h, after m: p<>h, after b: o<>h, after l: o<>h, after r: l<>j, after k: e<>t, after i: v<>w, after o: f<>h, after t: o<>a, after p: l<>s, after a: y<>h, after s: r<>p, after f: o<>n, after r: o<>h, after d: o<>h, after Space: n<>p, after Space: g<>c, after Space: .<>f, after d: t<>,, after t: d<>,, after h: d<>,, after m: d<>,, after s: a<>o, after s: c<>d, after c: i<>o, after t: k<>', after y: .<>n, after e: .<>h, after Space: m<>d, after n: '<>h, after h: .<>p, after k: .<>c, after Space: y<>k, after b: l<>t, after b: i<>u, after o: m<>d, after a: w<>v, after e: w<>v, after Space: l<>r, after g: l<>t, after s: j<>w, after l: n<>p, after u: '<>h, after l: q<>r
+     two-key swaps: after yo: u<>t, after an: d<>r, after in: g<>r, after ti: m<>a, after on: e<>r, after us: e<>n, after ca: n<>e, after wa: s<>e, after co: n<>e, after wi: t<>a, after pe: n<>i, after Space y: o<>s, after la: r<>e, after no: e<>w, after te: d<>i, after kn: o<>t, after he: t<>y
+     Magic swaps: after z: Magic=e, h=repeat
+     chiral: '<>q
+     Shift: ! on ', : on .
+     cheaper covers -39.15, dearer covers -41.21 | typing check: 0 wrong of 6864303
+     {'usfb': 0.004, 'asfb': 0.129, 'ksfb': 0.043, 'usfs': 0.052, 'asfs': 1.278, 'ksfs': 0.484, 'sks': 2.445, 'tsfb': 0.027, 'lsb': 0.371, 'vsb': 0.716, 'fullscissor': 0.006, 'reach': 19.476, 'offpinky': 2.701, 'redirectnothumbs': 0.272, 'rollnothumbs': 18.826, 'lefthand': 36.147, 'righthand': 37.654, 'afu-LP': 7.486, 'afu-RP': 6.865}
+
+  -40.21  random 3 a  (stage 3, 78 rules)
+       b l m c d      . y o u f
+     x n r t s w      , i a e h j
+       q " k g v      - p ? z '
+     thumbs: left (outer to inner) Enter Space U | right (inner to outer) Shift Magic D
+     mirrored: D, U (whichever hand did not press last)
+     Magic after a letter: Space>b, i>c, a>y, u>c, w>s
+     two-key Magic: li>k, sSpace>w, tSpace>t, ha>v, ra>l, ta>l, ma>k, eSpace>f, ev>e, Space u>p, ou>g
+     adaptive swaps: after n: d<>r, after h: o<>n, after Space: n<>p, after u: e<>h, after f: e<>m, after Space: m<>r, after s: r<>c, after y: ,<>h, after g: s<>f, after i: f<>h, after l: o<>h, after i: p<>w, after m: o<>h, after y: .<>n, after j: u<>i, after o: i<>p, after p: o<>h, after e: f<>h, after a: f<>h, after r: l<>h, after l: r<>x, after i: l<>r, after Space: u<>f, after n: '<>h, after d: h<>o, after x: n<>p, after s: a<>o, after n: k<>m, after f: n<>o, after d: ,<>t, after b: h<>o, after t: n<>y, after s: d<>k, after i: '<>u, after c: k<>n, after Space: y<>,, after s: j<>w, after m: d<>p, after u: l<>d, after t: l<>d, after l: t<>d, after z: e<>n, after o: m<>d, after r: a<>o, after n: a<>o, after e: v<>w
+     two-key swaps: after Space o: f<>s, after Space t: o<>a, after wa: s<>e, after yo: u<>t, after Space y: o<>s, after wi: t<>a, after ti: m<>a, after ti: o<>e, after de: r<>i, after Space c: o<>e, after in: g<>s, after he: t<>y, after ca: e<>n, after te: d<>i
+     Magic swaps: after p: Magic=i, n=repeat
+     chiral: '<>x
+     Shift: ! on ', : on .
+     cheaper covers -39.13, dearer covers -41.28 | typing check: 0 wrong of 6864303
+     {'usfb': 0.005, 'asfb': 0.165, 'ksfb': 0.056, 'usfs': 0.033, 'asfs': 1.262, 'ksfs': 0.458, 'sks': 2.563, 'tsfb': 0.026, 'lsb': 0.334, 'vsb': 0.773, 'fullscissor': 0.016, 'reach': 18.856, 'offpinky': 1.923, 'redirectnothumbs': 0.345, 'rollnothumbs': 19.005, 'lefthand': 36.461, 'righthand': 37.677, 'afu-LP': 7.256, 'afu-RP': 6.436}
+
+  -40.28  leader with Space rules b  (stage 3, 81 rules)
+       x l m d v      f y o u -
+     b n r t s w      . h a e i ?
+       q j k g c      ' p " z ,
+     thumbs: left (outer to inner) Enter Space U | right (inner to outer) Shift Magic C
+     mirrored: C, U (whichever hand did not press last)
+     Magic after a letter: u>e, w>s, Space>b, y>e, i>c, a>d
+     two-key Magic: ev>e, ma>k, li>k, tSpace>t, ti>m, ta>k, Space u>p, si>d, ,Space>i, sSpace>w, ou>g, fi>r
+     adaptive swaps: after i: o<>h, after y: .<>v, after r: l<>x, after l: o<>h, after m: o<>h, after b: o<>h, after i: f<>w, after c: k<>n, after n: .<>w, after u: '<>h, after Space: n<>p, after e: d<>h, after a: l<>h, after Space: m<>r, after r: o<>h, after d: o<>h, after z: e<>n, after Space: .<>k, after h: .<>q, after f: o<>s, after l: d<>s, after o: f<>h, after a: y<>e, after n: '<>h, after n: a<>o, after d: .<>m, after d: ,<>t, after h: c<>y, after b: l<>t, after Space: v<>g, after r: c<>m, after s: a<>o, after n: k<>m, after f: e<>n, after s: p<>r, after p: l<>s, after g: l<>t, after t: '<>f, after i: l<>r, after m: t<>y, after m: n<>p, after l: n<>p, after t: d<>l, after l: c<>y, after y: ,<>d, after j: u<>a, after q: u<>a, after b: u<>a
+     two-key swaps: after in: g<>r, after an: d<>r, after Space y: o<>s, after yo: u<>t, after Space t: o<>a, after us: e<>n, after on: e<>r, after he: y<>t, after Space c: e<>o, after pe: i<>n, after wi: a<>t, after no: e<>w, after wa: i<>s
+     Magic swaps: after d: Magic=s, x=repeat
+     chiral: p<>x
+     Shift: ! on ', : on .
+     cheaper covers -39.11, dearer covers -41.45 | typing check: 0 wrong of 6864303
+     {'usfb': 0.009, 'asfb': 0.182, 'ksfb': 0.04, 'usfs': 0.034, 'asfs': 1.381, 'ksfs': 0.527, 'sks': 2.606, 'tsfb': 0.026, 'lsb': 0.378, 'vsb': 0.734, 'fullscissor': 0.008, 'reach': 18.078, 'offpinky': 2.341, 'redirectnothumbs': 0.505, 'rollnothumbs': 18.85, 'lefthand': 36.026, 'righthand': 37.96, 'afu-LP': 7.306, 'afu-RP': 6.647}
+
+  -40.30  start 3 (found in the T11 test with mirrored keys) a  (stage 3, 79 rules)
+       x l m c d      f y o u ,
+     b n r t s w      . h a e i -
+       " j k g v      ' p q z ?
+     thumbs: left (outer to inner) Enter Space U | right (inner to outer) Shift Magic D
+     mirrored: D, U (whichever hand did not press last)
+     Magic after a letter: i>c, u>e, h>y, w>s, q>u, y>e, Space>b, a>c
+     two-key Magic: ev>e, ma>k, wa>s, li>k, tSpace>t, ,Space>i, ha>v, ti>m, ta>k, ou>g, la>r, sSpace>w
+     adaptive swaps: after i: o<>h, after y: .<>v, after r: l<>x, after l: o<>h, after m: o<>h, after b: o<>h, after i: f<>w, after s: c<>r, after r: h<>k, after c: k<>n, after n: .<>w, after Space: n<>p, after f: o<>n, after a: l<>h, after Space: m<>r, after e: ,<>h, after Space: .<>k, after n: d<>t, after z: e<>n, after u: h<>p, after d: o<>h, after h: .<>c, after o: f<>h, after a: y<>e, after a: w<>v, after e: w<>v, after r: w<>v, after m: s<>p, after x: s<>p, after j: u<>a, after b: u<>a, after n: '<>h, after n: a<>o, after i: l<>r, after t: ,<>d, after n: k<>m, after b: l<>t, after g: l<>t, after s: a<>o, after s: d<>k, after t: '<>f, after d: ,<>t, after o: d<>m, after m: t<>y
+     two-key swaps: after in: g<>r, after Space t: o<>a, after yo: u<>t, after Space y: o<>s, after us: e<>n, after on: e<>r, after Space c: e<>o, after an: y<>r, after wi: a<>t, after no: e<>w, after he: t<>y, after pe: i<>n, after wa: i<>s, after te: d<>i
+     chiral: p<>x
+     Shift: ! on ', : on .
+     cheaper covers -39.23, dearer covers -41.4 | typing check: 0 wrong of 6864303
+     {'usfb': 0.012, 'asfb': 0.176, 'ksfb': 0.057, 'usfs': 0.045, 'asfs': 1.311, 'ksfs': 0.409, 'sks': 2.599, 'tsfb': 0.027, 'lsb': 0.368, 'vsb': 0.687, 'fullscissor': 0.008, 'reach': 18.513, 'offpinky': 2.165, 'redirectnothumbs': 0.42, 'rollnothumbs': 18.303, 'lefthand': 35.568, 'righthand': 38.075, 'afu-LP': 7.264, 'afu-RP': 6.597}
+
+  -40.30  start 3 (found in the T11 test with mirrored keys) b  (stage 3, 79 rules)
+       x l m c d      f y o u ,
+     b n r t s w      . h a e i -
+       " j k g v      ' p q z ?
+     thumbs: left (outer to inner) Enter Space U | right (inner to outer) Shift Magic D
+     mirrored: D, U (whichever hand did not press last)
+     Magic after a letter: i>c, u>e, h>y, w>s, q>u, y>e, Space>b, a>c
+     two-key Magic: ev>e, ma>k, wa>s, li>k, tSpace>t, ,Space>i, ha>v, ti>m, ta>k, ou>g, la>r, sSpace>w
+     adaptive swaps: after i: o<>h, after y: .<>v, after r: l<>x, after l: o<>h, after m: o<>h, after b: o<>h, after i: f<>w, after s: c<>r, after r: h<>k, after c: k<>n, after n: .<>w, after Space: n<>p, after f: o<>n, after a: l<>h, after Space: m<>r, after e: ,<>h, after Space: .<>k, after n: d<>t, after z: e<>n, after u: h<>p, after d: o<>h, after h: .<>c, after o: f<>h, after a: y<>e, after a: w<>v, after e: w<>v, after r: w<>v, after m: s<>p, after x: s<>p, after j: u<>a, after b: u<>a, after n: '<>h, after n: a<>o, after i: l<>r, after t: ,<>d, after n: k<>m, after b: l<>t, after g: l<>t, after s: a<>o, after s: d<>k, after t: '<>f, after d: ,<>t, after o: d<>m, after m: t<>y
+     two-key swaps: after in: g<>r, after Space t: o<>a, after yo: u<>t, after Space y: o<>s, after us: e<>n, after on: e<>r, after Space c: e<>o, after an: y<>r, after wi: a<>t, after no: e<>w, after he: t<>y, after pe: i<>n, after wa: i<>s, after te: d<>i
+     chiral: p<>x
+     Shift: ! on ', : on .
+     cheaper covers -39.23, dearer covers -41.4 | typing check: 0 wrong of 6864303
+     {'usfb': 0.012, 'asfb': 0.176, 'ksfb': 0.057, 'usfs': 0.045, 'asfs': 1.311, 'ksfs': 0.409, 'sks': 2.599, 'tsfb': 0.027, 'lsb': 0.368, 'vsb': 0.687, 'fullscissor': 0.008, 'reach': 18.513, 'offpinky': 2.165, 'redirectnothumbs': 0.42, 'rollnothumbs': 18.303, 'lefthand': 35.568, 'righthand': 38.075, 'afu-LP': 7.264, 'afu-RP': 6.597}
+
+  -40.58  random 3  (stage 2, 76 rules)
+       b l m c d      . y o u f
+     x n r t s w      , i a e h j
+       q " k g v      - p ? z '
+     thumbs: left (outer to inner) Enter Space U | right (inner to outer) Shift Magic D
+     mirrored: D, U (whichever hand did not press last)
+     Magic after a letter: Space>b, i>c, a>y, u>c, w>s
+     two-key Magic: li>k, sSpace>w, tSpace>t, ha>v, ra>l, ta>l, ma>k, eSpace>f, ev>e, Space u>p, ou>g
+     adaptive swaps: after n: d<>r, after h: o<>n, after Space: n<>p, after u: e<>h, after f: e<>m, after Space: m<>r, after s: r<>c, after y: ,<>h, after g: s<>f, after i: f<>h, after l: o<>h, after i: p<>w, after m: o<>h, after y: .<>n, after j: u<>i, after o: i<>p, after p: o<>h, after e: f<>h, after a: f<>h, after r: l<>h, after l: r<>x, after i: l<>r, after Space: u<>f, after n: '<>h, after d: h<>o, after x: n<>p, after s: a<>o, after n: k<>m, after f: n<>o, after d: ,<>t, after b: h<>o, after t: n<>y, after s: d<>k, after i: '<>u, after c: k<>n, after Space: y<>,, after s: j<>w, after m: d<>p, after u: l<>d, after t: l<>d, after l: t<>d, after z: e<>n, after o: m<>d, after r: a<>o
+     two-key swaps: after Space o: f<>s, after Space t: o<>a, after wa: s<>e, after yo: u<>t, after Space y: o<>s, after wi: t<>a, after ti: m<>a, after ti: o<>e, after de: r<>i, after Space c: o<>e, after in: g<>s, after he: t<>y, after ca: e<>n, after te: d<>i
+     Magic swaps: after p: Magic=i, n=repeat
+     chiral: '<>x
+     Shift: ! on ', : on .
+     cheaper covers -39.52, dearer covers -41.64 | typing check: 0 wrong of 6864303
+     {'usfb': 0.005, 'asfb': 0.163, 'ksfb': 0.056, 'usfs': 0.037, 'asfs': 1.25, 'ksfs': 0.458, 'sks': 2.571, 'tsfb': 0.026, 'lsb': 0.347, 'vsb': 0.772, 'fullscissor': 0.016, 'reach': 19.06, 'offpinky': 1.923, 'redirectnothumbs': 0.346, 'rollnothumbs': 19.024, 'lefthand': 36.461, 'righthand': 37.677, 'afu-LP': 7.256, 'afu-RP': 6.435}
+
+  -40.79  start 4 (found in the T10 test) b  (stage 3, 76 rules)
+       b l m c d      f y o u j
+     x n r t s w      . h a e i -
+       q z k g v      ' p ? " ,
+     thumbs: left (outer to inner) Enter Space U | right (inner to outer) Shift Magic D
+     mirrored: D, U (whichever hand did not press last)
+     Magic after a letter: i>c, h>y, w>s, y>t, Space>b, a>c, u>l
+     two-key Magic: ev>e, ma>k, wa>s, li>k, ,Space>i, tSpace>t, ta>k, ou>r, mi>l, ti>m, sSpace>w, ci>a, gi>v
+     adaptive swaps: after i: o<>h, after r: l<>x, after l: o<>h, after m: o<>h, after b: o<>h, after i: f<>w, after s: c<>r, after c: k<>n, after n: .<>w, after y: o<>t, after e: d<>h, after t: o<>a, after a: l<>h, after d: o<>h, after Space: n<>p, after o: f<>h, after n: c<>h, after Space: m<>r, after u: h<>p, after r: o<>h, after o: g<>p, after Space: .<>k, after f: o<>s, after y: n<>., after n: o<>a, after s: o<>a, after g: o<>a, after a: w<>v, after e: w<>v, after a: y<>e, after u: o<>e, after n: f<>', after t: f<>', after x: s<>p, after d: ,<>t, after t: ,<>d, after n: k<>m, after d: .<>m, after f: e<>n, after g: l<>t, after b: i<>u, after m: t<>y, after y: ,<>d, after c: i<>o, after m: d<>p, after o: d<>m
+     two-key swaps: after in: g<>r, after an: d<>r, after us: e<>n, after yo: u<>r, after he: y<>t, after no: w<>e, after wi: a<>l, after co: e<>n
+     chiral: p<>x, .<>q
+     Shift: ! on ., : on '
+     cheaper covers -39.73, dearer covers -41.86 | typing check: 0 wrong of 6864303
+     {'usfb': 0.004, 'asfb': 0.156, 'ksfb': 0.049, 'usfs': 0.046, 'asfs': 1.316, 'ksfs': 0.54, 'sks': 2.455, 'tsfb': 0.027, 'lsb': 0.283, 'vsb': 0.679, 'fullscissor': 0.008, 'reach': 18.561, 'offpinky': 2.454, 'redirectnothumbs': 0.521, 'rollnothumbs': 18.184, 'lefthand': 35.527, 'righthand': 38.297, 'afu-LP': 7.253, 'afu-RP': 6.833}
+
+  -40.79  start 4 (found in the T10 test) a  (stage 3, 76 rules)
+       b l m c d      f y o u j
+     x n r t s w      . h a e i -
+       q z k g v      ' p ? " ,
+     thumbs: left (outer to inner) Enter Space U | right (inner to outer) Shift Magic D
+     mirrored: D, U (whichever hand did not press last)
+     Magic after a letter: i>c, h>y, w>s, y>t, Space>b, a>c, u>l
+     two-key Magic: ev>e, ma>k, wa>s, li>k, ,Space>i, tSpace>t, ta>k, ou>r, mi>l, ti>m, sSpace>w, ci>a, gi>v
+     adaptive swaps: after i: o<>h, after r: l<>x, after l: o<>h, after m: o<>h, after b: o<>h, after i: f<>w, after s: c<>r, after c: k<>n, after n: .<>w, after y: o<>t, after e: d<>h, after t: o<>a, after a: l<>h, after d: o<>h, after Space: n<>p, after o: f<>h, after n: c<>h, after Space: m<>r, after u: h<>p, after r: o<>h, after o: g<>p, after Space: .<>k, after f: o<>s, after y: n<>., after n: o<>a, after s: o<>a, after g: o<>a, after a: w<>v, after e: w<>v, after a: y<>e, after u: o<>e, after n: f<>', after t: f<>', after x: s<>p, after d: ,<>t, after t: ,<>d, after n: k<>m, after d: .<>m, after f: e<>n, after g: l<>t, after b: i<>u, after m: t<>y, after y: ,<>d, after c: i<>o, after m: d<>p, after o: d<>m
+     two-key swaps: after in: g<>r, after an: d<>r, after us: e<>n, after yo: u<>r, after he: y<>t, after no: w<>e, after wi: a<>l, after co: e<>n
+     chiral: p<>x, .<>q
+     Shift: ! on ., : on '
+     cheaper covers -39.73, dearer covers -41.86 | typing check: 0 wrong of 6864303
+     {'usfb': 0.004, 'asfb': 0.156, 'ksfb': 0.049, 'usfs': 0.046, 'asfs': 1.316, 'ksfs': 0.54, 'sks': 2.455, 'tsfb': 0.027, 'lsb': 0.283, 'vsb': 0.679, 'fullscissor': 0.008, 'reach': 18.561, 'offpinky': 2.454, 'redirectnothumbs': 0.521, 'rollnothumbs': 18.184, 'lefthand': 35.527, 'righthand': 38.297, 'afu-LP': 7.253, 'afu-RP': 6.833}
+
+  -40.82  start 3 (found in the T11 test with mirrored keys)  (stage 2, 76 rules)
+       x l m c d      f y o u ,
+     b n r t s w      . h a e i -
+       " j k g v      ' p q z ?
+     thumbs: left (outer to inner) Enter Space U | right (inner to outer) Shift Magic D
+     mirrored: D, U (whichever hand did not press last)
+     Magic after a letter: i>c, u>e, h>y, w>s, q>u, y>e, Space>b, a>c
+     two-key Magic: ev>e, ma>k, wa>s, li>k, tSpace>t, ,Space>i, ha>v, ti>m, ta>k, ou>g, la>r, sSpace>w
+     adaptive swaps: after i: o<>h, after y: .<>v, after r: l<>x, after l: o<>h, after m: o<>h, after b: o<>h, after i: f<>w, after s: c<>r, after r: h<>k, after c: k<>n, after n: .<>w, after Space: n<>p, after f: o<>n, after a: l<>h, after Space: m<>r, after e: ,<>h, after Space: .<>k, after n: d<>t, after z: e<>n, after u: h<>p, after d: o<>h, after h: .<>c, after o: f<>h, after a: y<>e, after a: w<>v, after e: w<>v, after r: w<>v, after m: s<>p, after x: s<>p, after j: u<>a, after b: u<>a, after n: '<>h, after n: a<>o, after i: l<>r, after t: ,<>d, after n: k<>m, after b: l<>t, after g: l<>t, after s: a<>o, after s: d<>k, after t: '<>f, after d: ,<>t
+     two-key swaps: after in: g<>r, after Space t: o<>a, after yo: u<>t, after Space y: o<>s, after us: e<>n, after on: e<>r, after Space c: e<>o, after an: y<>r, after wi: a<>t, after no: e<>w, after he: t<>y, after pe: i<>n, after wa: i<>s
+     chiral: p<>x
+     Shift: ! on ., : on '
+     cheaper covers -39.74, dearer covers -41.94 | typing check: 0 wrong of 6864303
+     {'usfb': 0.012, 'asfb': 0.166, 'ksfb': 0.054, 'usfs': 0.046, 'asfs': 1.365, 'ksfs': 0.41, 'sks': 2.586, 'tsfb': 0.027, 'lsb': 0.368, 'vsb': 0.685, 'fullscissor': 0.008, 'reach': 18.83, 'offpinky': 2.165, 'redirectnothumbs': 0.444, 'rollnothumbs': 18.283, 'lefthand': 35.709, 'righthand': 38.083, 'afu-LP': 7.263, 'afu-RP': 6.509}
+
+  -40.88  start 6 (T8 best 5 (free 2 (random)))  (stage 2, 79 rules)
+       q l m g w      y . u o -
+     b n r t s d      k h e a i ?
+       p x j c v      ' f z " ,
+     thumbs: left (outer to inner) Enter Space U | right (inner to outer) Shift Magic D
+     mirrored: D, U (whichever hand did not press last)
+     Magic after a letter: i>c, u>e, a>c, w>s, h>y, y>,, Space>b
+     two-key Magic: ev>e, th>o, ha>v, li>f, ra>l, ,Space>i, tSpace>t, Space u>p, ou>n, sSpace>w, ci>a, gi>v
+     adaptive swaps: after i: o<>h, after m: p<>h, after b: o<>h, after l: o<>h, after r: l<>j, after k: e<>t, after i: v<>w, after o: f<>h, after t: o<>a, after p: l<>s, after a: y<>h, after s: r<>p, after f: o<>n, after r: o<>h, after d: o<>h, after Space: n<>p, after Space: g<>c, after Space: .<>f, after d: t<>,, after t: d<>,, after h: d<>,, after m: d<>,, after s: a<>o, after s: c<>d, after c: i<>o, after t: k<>', after y: .<>n, after e: .<>h, after Space: m<>d, after n: '<>h, after h: .<>p, after k: .<>c, after Space: y<>k, after b: l<>t, after b: i<>u, after o: m<>d, after u: m<>d, after a: w<>v, after e: w<>v, after n: w<>v, after r: w<>v
+     two-key swaps: after yo: u<>t, after an: d<>r, after he: y<>g, after in: g<>r, after ti: m<>a, after on: e<>r, after us: e<>n, after ca: n<>e, after wa: s<>e, after co: n<>e, after wi: t<>a, after pe: n<>i, after Space y: o<>s, after la: r<>e, after no: e<>w, after te: d<>i, after kn: o<>t
+     Magic swaps: after z: Magic=e, h=repeat
+     chiral: '<>q
+     Shift: ! on ', : on .
+     cheaper covers -39.76, dearer covers -41.93 | typing check: 0 wrong of 6864303
+     {'usfb': 0.012, 'asfb': 0.145, 'ksfb': 0.059, 'usfs': 0.049, 'asfs': 1.328, 'ksfs': 0.479, 'sks': 2.418, 'tsfb': 0.027, 'lsb': 0.368, 'vsb': 0.747, 'fullscissor': 0.006, 'reach': 19.602, 'offpinky': 2.704, 'redirectnothumbs': 0.272, 'rollnothumbs': 18.655, 'lefthand': 36.022, 'righthand': 37.655, 'afu-LP': 7.482, 'afu-RP': 6.864}
+
+  -40.89  leader with Space rules  (stage 2, 76 rules)
+       x l m d v      f y o u -
+     b n r t s w      . h a e i ,
+       q j k g c      ' p " z ?
+     thumbs: left (outer to inner) Enter Space U | right (inner to outer) Shift Magic C
+     mirrored: C, U (whichever hand did not press last)
+     Magic after a letter: u>e, w>s, Space>b, y>e, i>c, a>d
+     two-key Magic: ev>e, ma>k, wa>s, li>k, tSpace>t, ti>m, ta>k, Space u>p, si>d, ,Space>i, sSpace>w, ou>g, fi>r, la>r
+     adaptive swaps: after i: o<>h, after y: .<>v, after r: l<>x, after l: o<>h, after m: o<>h, after b: o<>h, after i: f<>w, after c: k<>n, after n: .<>w, after u: '<>h, after Space: n<>p, after e: d<>h, after a: l<>h, after Space: m<>r, after r: o<>h, after d: o<>h, after z: e<>n, after Space: .<>k, after h: .<>q, after f: o<>s, after l: d<>s, after o: f<>h, after a: y<>e, after n: '<>h, after n: a<>o, after d: .<>m, after d: ,<>t, after h: c<>y, after b: l<>t, after Space: v<>g, after r: c<>m, after s: a<>o, after n: k<>m, after f: e<>n, after s: p<>r, after p: l<>s, after g: l<>t, after t: '<>f, after i: l<>r, after m: t<>y, after m: n<>p, after l: n<>p
+     two-key swaps: after in: g<>r, after an: d<>r, after Space y: o<>s, after yo: u<>t, after Space t: o<>a, after us: e<>n, after on: e<>r, after he: y<>t, after Space c: e<>o, after pe: i<>n, after wi: a<>t, after no: e<>w
+     Magic swaps: after d: Magic=s, x=repeat
+     chiral: p<>x
+     Shift: ! on ', : on .
+     cheaper covers -39.72, dearer covers -42.05 | typing check: 0 wrong of 6864303
+     {'usfb': 0.009, 'asfb': 0.18, 'ksfb': 0.039, 'usfs': 0.034, 'asfs': 1.368, 'ksfs': 0.518, 'sks': 2.61, 'tsfb': 0.026, 'lsb': 0.471, 'vsb': 0.693, 'fullscissor': 0.008, 'reach': 18.215, 'offpinky': 2.406, 'redirectnothumbs': 0.53, 'rollnothumbs': 18.814, 'lefthand': 35.914, 'righthand': 38.104, 'afu-LP': 7.304, 'afu-RP': 6.611}
+
+  -41.08  start 2 (found by T9c, with Space rules, mirrored keys and swap families) again a  (stage 3, 77 rules)
+       q l m d w      . y u o -
+     b n r t s g      k h e a i ?
+       p x j v c      ' f z " ,
+     thumbs: left (outer to inner) Enter Space U | right (inner to outer) Shift Magic C
+     mirrored: C, U (whichever hand did not press last)
+     Magic after a letter: i>c, u>e, w>s, h>y, y>,, Space>b, k>n, a>d
+     two-key Magic: ev>e, th>o, li>f, ra>l, ,Space>i, tSpace>t, Space u>p, si>d, sSpace>w, ou>n, ha>v, gi>v
+     adaptive swaps: after i: o<>h, after m: p<>h, after b: o<>h, after l: o<>h, after r: l<>j, after k: e<>t, after e: d<>h, after o: f<>h, after t: o<>a, after p: l<>s, after a: y<>h, after s: r<>p, after f: o<>n, after n: o<>h, after r: o<>h, after d: o<>h, after e: v<>j, after Space: n<>p, after s: o<>a, after g: o<>a, after c: o<>a, after d: t<>,, after t: k<>', after Space: m<>r, after Space: .<>f, after f: u<>s, after g: l<>t, after l: d<>s, after u: l<>h, after y: .<>g, after b: l<>t, after j: u<>a, after b: u<>a, after n: '<>u, after i: f<>w, after e: .<>k, after s: j<>w, after l: q<>r, after n: .<>m, after t: d<>l, after l: n<>p
+     two-key swaps: after yo: u<>t, after an: d<>r, after he: y<>g, after in: g<>r, after ti: m<>a, after on: e<>r, after us: e<>n, after wa: s<>e, after co: n<>e, after Space y: o<>s, after wi: t<>a, after pe: n<>i, after no: e<>w
+     Magic swaps: after z: Magic=e, h=repeat
+     chiral: .<>j, '<>q
+     Shift: ! on ', : on .
+     cheaper covers -39.89, dearer covers -42.22 | typing check: 0 wrong of 6864303
+     {'usfb': 0.003, 'asfb': 0.184, 'ksfb': 0.031, 'usfs': 0.056, 'asfs': 1.357, 'ksfs': 0.579, 'sks': 2.519, 'tsfb': 0.026, 'lsb': 0.536, 'vsb': 0.765, 'fullscissor': 0.007, 'reach': 19.388, 'offpinky': 2.797, 'redirectnothumbs': 0.3, 'rollnothumbs': 18.849, 'lefthand': 36.063, 'righthand': 38.08, 'afu-LP': 7.432, 'afu-RP': 6.544}
+
+  -41.11  start 2 (found by T9c, with Space rules, mirrored keys and swap families) again b  (stage 3, 74 rules)
+       q l m d w      . y u o -
+     b n r t s g      k h e a i ?
+       p x j v c      ' f z " ,
+     thumbs: left (outer to inner) Enter Space U | right (inner to outer) Shift Magic C
+     mirrored: C, U (whichever hand did not press last)
+     Magic after a letter: i>c, u>e, w>s, h>y, y>,, Space>b, a>d
+     two-key Magic: ev>e, th>o, ra>l, ,Space>i, tSpace>t, Space u>p, si>d, sSpace>w, ou>n, ha>v, gi>v
+     adaptive swaps: after i: o<>h, after m: p<>h, after b: o<>h, after l: o<>h, after r: l<>j, after k: e<>t, after e: d<>h, after o: f<>h, after t: o<>a, after p: l<>s, after a: y<>h, after s: r<>p, after f: o<>n, after n: o<>h, after r: o<>h, after d: o<>h, after e: v<>j, after Space: n<>p, after s: o<>a, after g: o<>a, after c: o<>a, after d: t<>,, after t: k<>', after Space: m<>r, after Space: .<>f, after f: u<>s, after g: l<>t, after l: d<>s, after u: l<>h, after y: .<>g, after b: l<>t, after n: '<>u, after i: f<>w, after e: .<>k, after s: j<>w, after l: q<>r, after n: .<>m, after t: d<>l, after l: n<>p, after Space: u<>k, after n: ,<>w
+     two-key swaps: after yo: u<>t, after an: d<>r, after he: y<>g, after in: g<>r, after ti: m<>a, after on: e<>r, after wa: s<>e, after co: n<>e, after Space y: o<>s, after wi: t<>a, after pe: n<>i, after no: e<>w
+     Magic swaps: after z: Magic=e, h=repeat
+     chiral: .<>j, '<>q
+     Shift: ! on ', : on .
+     cheaper covers -39.92, dearer covers -42.25 | typing check: 0 wrong of 6864303
+     {'usfb': 0.003, 'asfb': 0.186, 'ksfb': 0.03, 'usfs': 0.062, 'asfs': 1.35, 'ksfs': 0.593, 'sks': 2.53, 'tsfb': 0.026, 'lsb': 0.531, 'vsb': 0.77, 'fullscissor': 0.007, 'reach': 19.438, 'offpinky': 2.737, 'redirectnothumbs': 0.3, 'rollnothumbs': 18.938, 'lefthand': 36.116, 'righthand': 38.108, 'afu-LP': 7.411, 'afu-RP': 6.483}
+
+  -41.14  start 9 (T8 best 2 (free 3 (from Gallium))) a  (stage 3, 86 rules)
+       q l d c w      f y o u .
+     " n r t s m      k h a e i ?
+       b z x g v      ' p - j ,
+     thumbs: left (outer to inner) Enter Space O | right (inner to outer) Shift Magic M
+     mirrored: M, O (whichever hand did not press last)
+     Magic after a letter: u>e, i>c, h>y, y>e, a>c, q>u, Space>b
+     two-key Magic: wa>s, ev>e, ha>p, ra>l, sSpace>w, tSpace>t, ow>n, ou>g, eSpace>i
+     adaptive swaps: after i: o<>h, after l: y<>h, after i: f<>w, after b: o<>h, after e: d<>h, after t: o<>a, after e: .<>k, after a: k<>h, after o: h<>p, after u: h<>p, after d: o<>h, after j: u<>h, after s: w<>z, after k: e<>t, after s: d<>c, after y: o<>n, after Space: e<>i, after n: m<>., after Space: l<>r, after m: o<>h, after f: o<>s, after l: r<>q, after a: y<>e, after w: s<>p, after a: w<>v, after e: w<>v, after t: ,<>m, after y: ,<>m, after d: ,<>m, after m: y<>t, after n: o<>a, after s: o<>a, after g: o<>a, after h: o<>n, after c: i<>o, after n: '<>u, after b: l<>t, after g: l<>t, after p: l<>s, after m: n<>p, after t: '<>k, after i: l<>r, after l: d<>s, after t: .<>f, after s: f<>., after m: f<>., after d: c<>., after m: k<>b, after u: k<>b
+     two-key swaps: after in: g<>r, after ur: e<>h, after an: d<>r, after us: e<>r, after an: y<>h, after wi: t<>a, after on: e<>r, after he: y<>t, after fr: o<>t, after yo: u<>r, after no: w<>e, after Space o: f<>s, after ou: r<>m, after im: e<>r, after co: e<>u, after wa: i<>s
+     Magic swaps: after r: Magic=l, j=repeat, after x: Magic=t, k=repeat
+     chiral: x<>j, n<>p, '<>q
+     Shift: ! on ?, : on .
+     cheaper covers -39.96, dearer covers -42.28 | typing check: 0 wrong of 6864303
+     {'usfb': 0.005, 'asfb': 0.152, 'ksfb': 0.034, 'usfs': 0.027, 'asfs': 1.354, 'ksfs': 0.42, 'sks': 2.368, 'tsfb': 0.027, 'lsb': 0.395, 'vsb': 0.815, 'fullscissor': 0.006, 'reach': 19.402, 'offpinky': 2.355, 'redirectnothumbs': 0.433, 'rollnothumbs': 19.706, 'lefthand': 36.497, 'righthand': 37.775, 'afu-LP': 7.243, 'afu-RP': 6.287}
+
+  -41.21  start 4 (found in the T10 test)  (stage 2, 74 rules)
+       b l m c d      f y o u j
+     x n r t s w      . h a e i -
+       q z k g v      ' p ? " ,
+     thumbs: left (outer to inner) Enter Space U | right (inner to outer) Shift Magic D
+     mirrored: D, U (whichever hand did not press last)
+     Magic after a letter: i>c, h>y, w>s, y>t, Space>b, a>c, u>l
+     two-key Magic: ev>e, ma>k, wa>s, li>k, ,Space>i, tSpace>t, ta>k, ou>r, mi>l, ti>m, sSpace>w, ci>a, gi>v
+     adaptive swaps: after i: o<>h, after r: l<>x, after l: o<>h, after m: o<>h, after b: o<>h, after i: f<>w, after s: c<>r, after c: k<>n, after n: .<>w, after y: o<>t, after e: d<>h, after t: o<>a, after a: l<>h, after d: o<>h, after Space: n<>p, after o: f<>h, after n: c<>h, after Space: m<>r, after u: h<>p, after r: o<>h, after o: g<>p, after Space: .<>k, after f: o<>s, after y: n<>., after n: o<>a, after s: o<>a, after g: o<>a, after a: w<>v, after e: w<>v, after a: y<>e, after u: o<>e, after n: f<>', after t: f<>', after x: s<>p, after d: ,<>t, after t: ,<>d, after n: k<>m, after d: .<>m, after f: e<>n, after g: l<>t, after b: i<>u, after m: t<>y, after y: ,<>d, after c: i<>o
+     two-key swaps: after in: g<>r, after an: d<>r, after us: e<>n, after yo: u<>r, after he: y<>t, after no: w<>e, after wi: a<>l, after co: e<>n
+     chiral: p<>x, .<>q
+     Shift: ! on ., : on '
+     cheaper covers -40.11, dearer covers -42.32 | typing check: 0 wrong of 6864303
+     {'usfb': 0.004, 'asfb': 0.158, 'ksfb': 0.049, 'usfs': 0.044, 'asfs': 1.368, 'ksfs': 0.538, 'sks': 2.455, 'tsfb': 0.027, 'lsb': 0.279, 'vsb': 0.678, 'fullscissor': 0.008, 'reach': 18.77, 'offpinky': 2.454, 'redirectnothumbs': 0.52, 'rollnothumbs': 18.313, 'lefthand': 35.652, 'righthand': 38.401, 'afu-LP': 7.253, 'afu-RP': 6.833}
+
+  -41.26  start 9 (T8 best 2 (free 3 (from Gallium))) b  (stage 3, 85 rules)
+       q l d c w      f y o u .
+     " n r t s m      k h a e i ?
+       b z x g v      ' p - j ,
+     thumbs: left (outer to inner) Enter Space O | right (inner to outer) Shift Magic M
+     mirrored: M, O (whichever hand did not press last)
+     Magic after a letter: u>e, i>c, h>y, y>e, a>c, q>u, Space>b
+     two-key Magic: wa>s, ev>e, ha>p, ra>l, sSpace>w, tSpace>t, ow>n, ou>g
+     adaptive swaps: after i: o<>h, after l: y<>h, after i: f<>w, after b: o<>h, after e: d<>h, after t: o<>a, after e: .<>k, after a: k<>h, after o: h<>p, after u: h<>p, after d: o<>h, after j: u<>h, after s: w<>z, after k: e<>t, after s: d<>c, after y: o<>n, after Space: e<>i, after n: m<>., after Space: l<>r, after m: o<>h, after f: o<>s, after l: r<>q, after a: y<>e, after w: s<>p, after a: w<>v, after e: w<>v, after t: ,<>m, after y: ,<>m, after d: ,<>m, after m: y<>t, after n: o<>a, after s: o<>a, after g: o<>a, after h: o<>n, after c: i<>o, after n: '<>u, after b: l<>t, after g: l<>t, after p: l<>s, after m: n<>p, after t: '<>k, after i: l<>r, after l: d<>s, after t: .<>f, after s: f<>., after m: f<>., after d: c<>., after m: k<>b, after u: k<>b
+     two-key swaps: after in: g<>r, after ur: e<>h, after an: d<>r, after us: e<>r, after an: y<>h, after wi: t<>a, after on: e<>r, after he: y<>t, after fr: o<>t, after yo: u<>r, after no: w<>e, after Space o: f<>s, after ou: r<>m, after im: e<>r, after co: e<>u, after wa: i<>s
+     Magic swaps: after r: Magic=l, j=repeat, after x: Magic=t, k=repeat
+     chiral: x<>j, n<>p, '<>q
+     Shift: ! on ?, : on .
+     cheaper covers -40.08, dearer covers -42.39 | typing check: 0 wrong of 6864303
+     {'usfb': 0.005, 'asfb': 0.15, 'ksfb': 0.034, 'usfs': 0.027, 'asfs': 1.348, 'ksfs': 0.413, 'sks': 2.525, 'tsfb': 0.027, 'lsb': 0.394, 'vsb': 0.813, 'fullscissor': 0.006, 'reach': 19.281, 'offpinky': 2.235, 'redirectnothumbs': 0.442, 'rollnothumbs': 19.692, 'lefthand': 36.381, 'righthand': 37.947, 'afu-LP': 7.127, 'afu-RP': 6.287}
+
+  -41.29  start 9 (T8 best 2 (free 3 (from Gallium)))  (stage 2, 84 rules)
+       q l d c w      f y o u .
+     " n r t s m      k h a e i ?
+       b z x g v      ' p - j ,
+     thumbs: left (outer to inner) Enter Space O | right (inner to outer) Shift Magic M
+     mirrored: M, O (whichever hand did not press last)
+     Magic after a letter: u>e, i>c, h>y, y>e, a>c, q>u, Space>b
+     two-key Magic: wa>s, ev>e, ha>p, ra>l, sSpace>w, tSpace>t, ow>n, ou>g
+     adaptive swaps: after i: o<>h, after l: y<>h, after i: f<>w, after b: o<>h, after e: d<>h, after t: o<>a, after e: .<>k, after a: k<>h, after o: h<>p, after u: h<>p, after d: o<>h, after j: u<>h, after s: w<>z, after k: e<>t, after s: d<>c, after y: o<>n, after Space: e<>i, after n: m<>., after Space: l<>r, after m: o<>h, after f: o<>s, after l: r<>q, after a: y<>e, after w: s<>p, after a: w<>v, after e: w<>v, after t: ,<>m, after y: ,<>m, after d: ,<>m, after m: y<>t, after n: o<>a, after s: o<>a, after g: o<>a, after h: o<>n, after c: i<>o, after n: '<>u, after b: l<>t, after g: l<>t, after p: l<>s, after m: n<>p, after t: '<>k, after i: l<>r, after l: d<>s, after t: .<>f, after s: f<>., after m: f<>., after d: c<>., after m: k<>b, after u: k<>b
+     two-key swaps: after in: g<>r, after ur: e<>h, after an: d<>r, after us: e<>r, after an: y<>h, after wi: t<>a, after on: e<>r, after he: y<>t, after fr: o<>t, after yo: u<>r, after no: w<>e, after Space o: f<>s, after ou: r<>m, after im: e<>r, after co: e<>u
+     Magic swaps: after r: Magic=l, j=repeat, after x: Magic=t, k=repeat
+     chiral: x<>j, n<>p, '<>q
+     Shift: ! on ?, : on .
+     cheaper covers -40.12, dearer covers -42.42 | typing check: 0 wrong of 6864303
+     {'usfb': 0.005, 'asfb': 0.15, 'ksfb': 0.033, 'usfs': 0.027, 'asfs': 1.348, 'ksfs': 0.404, 'sks': 2.533, 'tsfb': 0.027, 'lsb': 0.395, 'vsb': 0.813, 'fullscissor': 0.006, 'reach': 19.283, 'offpinky': 2.236, 'redirectnothumbs': 0.441, 'rollnothumbs': 19.569, 'lefthand': 36.375, 'righthand': 37.845, 'afu-LP': 7.127, 'afu-RP': 6.186}
+
+  -41.51  start 2 (found by T9c, with Space rules, mirrored keys and swap families) again  (stage 2, 74 rules)
+       q l m d w      . y u o -
+     b n r t s g      k h e a i ?
+       p x j v c      ' f z " ,
+     thumbs: left (outer to inner) Enter Space U | right (inner to outer) Shift Magic C
+     mirrored: C, U (whichever hand did not press last)
+     Magic after a letter: i>c, u>e, w>s, h>y, y>,, Space>b, k>n, a>d
+     two-key Magic: ev>e, th>o, li>f, ra>l, ,Space>i, tSpace>t, Space u>p, si>d, sSpace>w, ou>n, ha>v, gi>v
+     adaptive swaps: after i: o<>h, after m: p<>h, after b: o<>h, after l: o<>h, after r: l<>j, after k: e<>t, after e: d<>h, after o: f<>h, after t: o<>a, after p: l<>s, after a: y<>h, after s: r<>p, after f: o<>n, after n: o<>h, after r: o<>h, after d: o<>h, after e: v<>j, after Space: n<>p, after s: o<>a, after g: o<>a, after c: o<>a, after d: t<>,, after t: k<>', after Space: m<>r, after Space: .<>f, after f: u<>s, after g: l<>t, after l: d<>s, after u: l<>h, after y: .<>g, after b: l<>t, after j: u<>a, after b: u<>a, after n: '<>u, after i: f<>w, after e: .<>k, after s: j<>w, after l: q<>r, after n: .<>m
+     two-key swaps: after yo: u<>t, after an: d<>r, after he: y<>g, after in: g<>r, after ti: m<>a, after on: e<>r, after us: e<>n, after wa: s<>e, after co: n<>e, after Space y: o<>s, after wi: t<>a, after pe: n<>i
+     Magic swaps: after z: Magic=e, h=repeat
+     chiral: .<>j, '<>q
+     Shift: ! on ', : on .
+     cheaper covers -40.32, dearer covers -42.64 | typing check: 0 wrong of 6864303
+     {'usfb': 0.003, 'asfb': 0.184, 'ksfb': 0.031, 'usfs': 0.056, 'asfs': 1.348, 'ksfs': 0.587, 'sks': 2.522, 'tsfb': 0.026, 'lsb': 0.536, 'vsb': 0.777, 'fullscissor': 0.007, 'reach': 19.473, 'offpinky': 2.811, 'redirectnothumbs': 0.316, 'rollnothumbs': 18.804, 'lefthand': 36.145, 'righthand': 37.998, 'afu-LP': 7.431, 'afu-RP': 6.544}
+
+  -41.62  start 2 (found by T9c, with Space rules, mirrored keys and swap families)  (stage 2, 73 rules)
+       q l m d w      . y u o -
+     b n r t s g      k h e a i ?
+       p x j v c      ' f z " ,
+     thumbs: left (outer to inner) Enter Space U | right (inner to outer) Shift Magic C
+     mirrored: C, U (whichever hand did not press last)
+     Magic after a letter: i>c, u>e, w>s, h>y, y>,, Space>b, k>n, a>d
+     two-key Magic: ev>e, th>o, li>f, ra>l, ,Space>i, tSpace>t, Space u>p, si>d, sSpace>w, ou>n, ha>v, gi>v
+     adaptive swaps: after i: o<>h, after m: p<>h, after b: o<>h, after l: o<>h, after r: l<>j, after k: e<>t, after e: d<>h, after o: f<>h, after t: o<>a, after p: l<>s, after a: y<>h, after s: r<>p, after f: o<>n, after n: o<>h, after r: o<>h, after d: o<>h, after e: v<>j, after Space: n<>p, after s: o<>a, after g: o<>a, after c: o<>a, after d: t<>,, after t: k<>', after Space: m<>r, after Space: .<>f, after f: u<>s, after g: l<>t, after l: d<>s, after u: l<>h, after y: .<>g, after b: l<>t, after j: u<>a, after b: u<>a, after n: '<>u, after e: .<>k, after s: j<>w, after l: q<>r
+     two-key swaps: after yo: u<>t, after an: d<>r, after he: y<>g, after in: g<>r, after ti: m<>a, after on: e<>r, after us: e<>n, after wa: s<>e, after co: n<>e, after Space y: o<>s, after wi: t<>a, after pe: n<>i, after no: w<>e
+     Magic swaps: after z: Magic=e, h=repeat
+     chiral: .<>j, '<>q
+     Shift: ! on ', : on .
+     cheaper covers -40.41, dearer covers -42.78 | typing check: 0 wrong of 6864303
+     {'usfb': 0.003, 'asfb': 0.188, 'ksfb': 0.027, 'usfs': 0.054, 'asfs': 1.363, 'ksfs': 0.598, 'sks': 2.512, 'tsfb': 0.026, 'lsb': 0.536, 'vsb': 0.781, 'fullscissor': 0.007, 'reach': 19.398, 'offpinky': 2.811, 'redirectnothumbs': 0.334, 'rollnothumbs': 18.813, 'lefthand': 35.87, 'righthand': 38.278, 'afu-LP': 7.432, 'afu-RP': 6.544}
+
+  -41.75  start 8 (T8 best with borrowed rules)  (stage 2, 79 rules)
+       b l m d g      f y o u ?
+     " n r t s w      . h a e i -
+       x z k v c      ' p q j ,
+     thumbs: left (outer to inner) Enter Space U | right (inner to outer) Shift Magic C
+     mirrored: C, U (whichever hand did not press last)
+     Magic after a letter: i>c, u>e, y>t, w>s, Space>b, h>y, a>d
+     two-key Magic: ev>e, ma>k, li>k, ou>r, ta>k, ,Space>i, tSpace>t, la>r, si>d, ha>p, gi>v
+     adaptive swaps: after i: o<>h, after y: .<>v, after r: l<>x, after l: o<>h, after m: o<>h, after b: o<>h, after i: f<>w, after c: k<>n, after n: .<>w, after y: o<>t, after t: o<>a, after n: o<>h, after d: o<>h, after u: h<>p, after e: d<>h, after h: .<>q, after a: y<>e, after Space: m<>r, after Space: .<>j, after o: h<>p, after s: o<>a, after r: o<>a, after g: o<>a, after c: o<>a, after j: o<>a, after a: w<>v, after e: w<>v, after d: t<>,, after l: d<>s, after Space: x<>q, after p: h<>w, after a: l<>h, after Space: w<>n, after p: .<>n, after t: f<>', after t: d<>,, after y: d<>,, after m: d<>,, after f: o<>n, after d: .<>m, after p: l<>s, after s: p<>r, after n: k<>m, after g: l<>t, after m: t<>y, after b: i<>u, after r: y<>h, after o: g<>v, after n: '<>u
+     two-key swaps: after in: g<>r, after an: d<>r, after us: e<>n, after yo: u<>r, after he: y<>t, after no: w<>e, after Space o: f<>s, after co: n<>e, after ti: m<>r, after wi: a<>l, after Space j: u<>i
+     Magic swaps: after d: Magic=s, x=repeat
+     Shift: ! on ., : on '
+     cheaper covers -40.5, dearer covers -42.99 | typing check: 0 wrong of 6864303
+     {'usfb': 0.01, 'asfb': 0.183, 'ksfb': 0.05, 'usfs': 0.043, 'asfs': 1.464, 'ksfs': 0.491, 'sks': 2.719, 'tsfb': 0.026, 'lsb': 0.317, 'vsb': 0.807, 'fullscissor': 0.011, 'reach': 18.386, 'offpinky': 1.855, 'redirectnothumbs': 0.675, 'rollnothumbs': 18.053, 'lefthand': 35.798, 'righthand': 38.454, 'afu-LP': 7.368, 'afu-RP': 6.546}
+
+  -42.54  start 10 (T8 best 7 (H index, B by L))  (stage 2, 80 rules)
+       b l d m w      f k o u .
+     x n r t s g      y h a e i ?
+       q " j v c      ' p - z ,
+     thumbs: left (outer to inner) Enter Space O | right (inner to outer) Shift Magic C
+     mirrored: C, O (whichever hand did not press last)
+     Magic after a letter: u>e, i>c, a>y, w>s, h>y, q>u, '>m, Space>b, y>p
+     two-key Magic: ev>e, ra>l, ou>r, tSpace>t, sSpace>w
+     adaptive swaps: after k: e<>r, after m: o<>h, after b: o<>h, after l: y<>h, after i: o<>h, after i: f<>w, after t: u<>k, after y: o<>n, after t: o<>a, after a: k<>h, after e: d<>h, after n: o<>h, after o: h<>p, after u: h<>p, after d: o<>h, after p: h<>n, after z: e<>n, after e: .<>k, after s: m<>x, after s: w<>j, after s: .<>y, after Space: e<>i, after Space: m<>n, after Space: l<>r, after Space: k<>g, after a: w<>v, after e: w<>v, after d: m<>., after n: m<>., after m: s<>d, after j: u<>h, after y: w<>,, after n: w<>,, after d: w<>,, after k: w<>,, after m: t<>p, after a: e<>p, after c: i<>o, after o: c<>m, after n: '<>u, after c: k<>n, after l: d<>s, after s: p<>r, after g: l<>t, after t: f<>., after r: f<>., after g: f<>., after m: f<>., after c: f<>., after i: y<>', after u: y<>'
+     two-key swaps: after in: g<>r, after an: d<>r, after us: e<>n, after wi: t<>a, after on: e<>r, after fr: o<>t, after he: y<>t, after yo: u<>r, after no: w<>e, after Space o: f<>s, after wa: s<>i, after Space f: o<>t, after ti: m<>r
+     Magic swaps: after r: Magic=l, j=repeat
+     chiral: '<>q
+     Shift: ! on ', : on .
+     cheaper covers -41.5, dearer covers -43.52 | typing check: 0 wrong of 6864303
+     {'usfb': 0.006, 'asfb': 0.122, 'ksfb': 0.033, 'usfs': 0.055, 'asfs': 1.257, 'ksfs': 0.463, 'sks': 2.666, 'tsfb': 0.027, 'lsb': 0.349, 'vsb': 0.945, 'fullscissor': 0.004, 'reach': 19.647, 'offpinky': 2.181, 'redirectnothumbs': 0.476, 'rollnothumbs': 18.925, 'lefthand': 36.048, 'righthand': 38.22, 'afu-LP': 7.295, 'afu-RP': 6.158}
+
+  -42.68  start 5 (found with heavier skips)  (stage 2, 69 rules)
+       b l m d c      f y o u j
+     x n r t s w      . h a e i ,
+       q z k g v      ' p " - ?
+     thumbs: left (outer to inner) Enter Space U | right (inner to outer) Shift Magic S
+     mirrored: S, U (thumb copy only when it saves a same-finger pair or skip)
+     Magic after a letter: i>c, u>e, h>y, a>y, y>t, Space>b
+     two-key Magic: ev>e, ma>k, li>k, ,Space>i, ou>r, tSpace>t, ta>k, ci>a
+     adaptive swaps: after i: o<>h, after r: l<>x, after l: o<>h, after m: o<>h, after b: o<>h, after i: f<>w, after s: c<>r, after c: k<>n, after a: e<>u, after n: .<>w, after y: o<>t, after e: d<>h, after t: o<>a, after a: l<>h, after d: o<>h, after Space: n<>p, after o: f<>h, after n: c<>h, after Space: m<>r, after u: h<>p, after r: o<>h, after o: g<>p, after Space: .<>k, after f: o<>s, after y: n<>., after n: o<>a, after s: o<>a, after g: o<>a, after a: w<>v, after e: w<>v, after n: d<>s, after l: d<>s, after m: s<>p, after t: f<>', after u: f<>', after a: .<>p, after i: .<>p, after n: u<>', after i: u<>', after c: o<>i, after d: ,<>t, after f: e<>n, after n: k<>m, after t: ,<>d, after n: g<>r, after g: l<>t
+     two-key swaps: after us: e<>n, after ti: m<>r, after yo: u<>r, after he: y<>t, after no: w<>e, after co: e<>n, after wi: a<>t
+     Magic swaps: after d: Magic=s, x=repeat
+     chiral: .<>q
+     Shift: ! on ., : on '
+     cheaper covers -41.4, dearer covers -43.94 | typing check: 0 wrong of 6864303
+     {'usfb': 0.003, 'asfb': 0.194, 'ksfb': 0.031, 'usfs': 0.051, 'asfs': 1.406, 'ksfs': 0.389, 'sks': 2.512, 'tsfb': 0.026, 'lsb': 0.359, 'vsb': 0.825, 'fullscissor': 0.01, 'reach': 20.377, 'offpinky': 2.438, 'redirectnothumbs': 0.612, 'rollnothumbs': 20.279, 'lefthand': 36.209, 'righthand': 38.999, 'afu-LP': 7.221, 'afu-RP': 6.807}
+
+  -42.72  random 2  (stage 2, 75 rules)
+       j l d g w      u , o y '
+     q n r t s m      . e a i h k
+       p z b c v      - f ? " x
+     thumbs: left (outer to inner) Enter Space U | right (inner to outer) Shift Magic M
+     mirrored: M, U (whichever hand did not press last)
+     Magic after a letter: Space>b, i>c, a>y, u>e, w>s, k>i
+     two-key Magic: ev>e, li>k, ou>l, ra>l, Space u>p, sSpace>w, ci>a, gi>v
+     adaptive swaps: after n: r<>g, after n: d<>h, after e: ,<>k, after Space: p<>n, after i: o<>h, after k: e<>r, after r: l<>h, after s: r<>c, after m: b<>h, after Space: l<>r, after Space: g<>c, after y: i<>h, after l: y<>h, after b: l<>n, after e: j<>f, after b: o<>h, after c: o<>i, after m: p<>n, after s: p<>n, after x: p<>n, after i: w<>v, after a: w<>v, after e: w<>v, after e: .<>h, after Space: e<>f, after f: e<>n, after f: u<>s, after s: w<>x, after l: r<>j, after n: '<>m, after t: '<>m, after a: h<>k, after d: h<>o, after c: k<>n, after n: a<>o, after p: l<>s, after g: l<>t, after s: a<>o, after w: ,<>t, after u: h<>c, after o: h<>c, after j: u<>a, after q: u<>a, after b: u<>a
+     two-key swaps: after Space o: f<>e, after yo: u<>t, after Space t: o<>i, after wa: s<>e, after Space y: o<>s, after te: d<>i, after it: y<>j, after Space f: o<>t, after es: .<>j, after wi: l<>a, after fr: o<>t, after pe: n<>i, after ca: n<>e, after no: w<>e, after co: e<>u, after he: t<>y
+     chiral: '<>j
+     Shift: ! on ., : on ,
+     cheaper covers -41.43, dearer covers -43.96 | typing check: 0 wrong of 6864303
+     {'usfb': 0.001, 'asfb': 0.167, 'ksfb': 0.036, 'usfs': 0.029, 'asfs': 1.578, 'ksfs': 0.474, 'sks': 2.672, 'tsfb': 0.027, 'lsb': 0.328, 'vsb': 0.738, 'fullscissor': 0.009, 'reach': 18.934, 'offpinky': 2.369, 'redirectnothumbs': 0.465, 'rollnothumbs': 18.222, 'lefthand': 35.914, 'righthand': 38.337, 'afu-LP': 7.249, 'afu-RP': 7.041}
+
+  -43.03  random 1  (stage 2, 73 rules)
+       q l m d w      f y o u j
+     v t r n s c      . h a e i ,
+       k z x g b      - p ? " '
+     thumbs: left (outer to inner) Enter Space U | right (inner to outer) Shift Magic C
+     mirrored: C, U (whichever hand did not press last)
+     Magic after a letter: Space>b, a>y, w>s, y>p
+     two-key Magic: ev>e, ti>v, nSpace>t, ha>v, ra>l, Space u>p, ta>k, li>k, ou>g, si>d, di>d, fi>r
+     adaptive swaps: after n: d<>r, after Space: t<>n, after o: f<>h, after u: h<>e, after i: o<>h, after r: l<>h, after e: d<>h, after f: o<>s, after Space: m<>r, after n: o<>h, after y: .<>j, after m: o<>h, after i: f<>w, after l: o<>h, after b: o<>h, after d: o<>h, after h: .<>j, after l: d<>n, after s: w<>x, after o: g<>p, after f: e<>n, after Space: e<>i, after Space: w<>c, after i: .<>', after p: h<>n, after l: r<>q, after h: y<>c, after o: m<>c, after r: m<>c, after i: l<>r, after t: n<>', after d: ,<>t, after c: k<>n, after m: t<>y, after d: .<>m, after s: a<>o, after n: .<>w, after a: w<>b, after m: w<>b, after u: w<>b, after l: y<>c, after a: e<>p
+     two-key swaps: after in: g<>s, after Space t: o<>a, after us: e<>r, after Space y: o<>s, after yo: u<>n, after me: n<>i, after no: w<>e, after Space c: e<>o, after om: e<>r, after he: t<>y, after fr: o<>t, after de: i<>r
+     Magic swaps: after b: Magic=s, n=repeat, after g: Magic=s, v=repeat, after d: Magic=s, q=repeat
+     Shift: ! on ', : on .
+     cheaper covers -41.85, dearer covers -44.69 | typing check: 0 wrong of 6864303
+     {'usfb': 0.011, 'asfb': 0.201, 'ksfb': 0.042, 'usfs': 0.063, 'asfs': 1.299, 'ksfs': 0.475, 'sks': 2.707, 'tsfb': 0.026, 'lsb': 0.47, 'vsb': 0.734, 'fullscissor': 0.002, 'reach': 18.579, 'offpinky': 2.717, 'redirectnothumbs': 0.537, 'rollnothumbs': 17.722, 'lefthand': 35.567, 'righthand': 37.952, 'afu-LP': 6.624, 'afu-RP': 6.152}
+
+  -44.25  start 7 (T8 best 3 (free 5 (from chog-v2)))  (stage 2, 75 rules)
+       ' m l c p      f y o u .
+     b n t r d w      k s a e i ,
+       " - j g x      v h q z ?
+     thumbs: left (outer to inner) Enter Space V | right (inner to outer) Shift Magic W
+     mirrored: W, V (whichever hand did not press last)
+     Magic after a letter: u>e, a>y, i>o, y>s, q>u, h>y, Space>b
+     two-key Magic: ha>v, ev>e, gh>t, li>f, ca>u, ou>', ta>k, ea>s, sSpace>f, ma>k
+     adaptive swaps: after t: h<>d, after s: h<>r, after k: e<>t, after f: o<>d, after k: s<>d, after b: l<>d, after s: k<>j, after o: f<>d, after c: s<>h, after t: o<>a, after r: l<>h, after w: s<>h, after z: e<>n, after n: '<>w, after t: m<>g, after a: l<>d, after e: .<>k, after p: l<>s, after d: o<>t, after Space: e<>i, after Space: m<>r, after e: c<>w, after u: c<>w, after s: c<>w, after r: c<>w, after t: f<>., after d: f<>., after r: f<>., after g: f<>., after c: f<>., after l: y<>s, after y: n<>o, after f: i<>w, after n: .<>m, after i: l<>r, after y: ,<>d, after i: c<>w, after m: b<>h, after s: a<>o
+     two-key swaps: after ca: n<>e, after in: g<>r, after us: e<>d, after ti: m<>d, after ur: e<>d, after on: e<>r, after ab: o<>r, after kn: o<>t, after ti: o<>e, after yo: u<>t, after pr: o<>s, after so: m<>w, after an: d<>r, after im: e<>r, after wa: y<>e, after iv: e<>t
+     chiral: v<>x, n<>h, -<>q
+     Shift: ! on ?, : on ,
+     cheaper covers -43.03, dearer covers -45.38 | typing check: 0 wrong of 6864303
+     {'usfb': 0.006, 'asfb': 0.181, 'ksfb': 0.048, 'usfs': 0.017, 'asfs': 1.459, 'ksfs': 0.421, 'sks': 2.87, 'tsfb': 0.026, 'lsb': 0.555, 'vsb': 0.848, 'fullscissor': 0.002, 'reach': 19.607, 'offpinky': 2.514, 'redirectnothumbs': 0.737, 'rollnothumbs': 19.168, 'lefthand': 35.999, 'righthand': 38.481, 'afu-LP': 7.014, 'afu-RP': 5.979}
+
+  -50.03  R on the thumb (from T8)  (stage 1, 70 rules)
+       q m d y w      . f u o j
+     b n l t s g      , h e a i "
+       x z k c v      - p : ? '
+     thumbs: left (outer to inner) Enter Space - | right (inner to outer) Shift R Magic
+     Magic after a letter: h>,, Space>k
+     two-key Magic: ma>k, li>k, ta>k, Space u>p, ti>c, gi>v, sa>y, wi>l
+     adaptive swaps: after n: d<>l, after Space: b<>n, after e: d<>h, after b: o<>h, after a: y<>e, after u: h<>e, after l: d<>n, after i: o<>h, after l: o<>h, after s: c<>x, after Space: g<>c, after m: o<>h, after f: o<>s, after l: y<>s, after h: .<>j, after w: s<>m, after r: o<>h, after l: m<>x, after d: o<>h, after Space: .<>v, after s: w<>z, after o: g<>p, after o: u<>i, after b: u<>i, after q: u<>i, after y: o<>a, after t: o<>a, after s: o<>a, after c: o<>a, after p: o<>a, after i: w<>v, after a: w<>v, after e: w<>v, after i: ,<>', after t: ,<>', after m: y<>t, after Space: m<>l, after n: o<>a, after u: v<>', after s: y<>j, after n: h<>', after n: m<>k, after t: y<>n, after h: y<>n, after c: d<>k, after s: d<>k, after y: ,<>h, after k: ,<>h, after o: ,<>h
+     two-key swaps: after wa: s<>h, after Space o: f<>l, after ev: e<>h, after us: e<>l, after no: w<>e, after Space a: n<>h, after mp: l<>b
+     Magic swaps: after g: Magic=s, f=repeat, after c: Magic=y, b=repeat, after f: Magic=., n=repeat
+     chiral: p<>x
+     Shift: ! on .
+     cheaper covers -48.71, dearer covers -51.3 | typing check: 0 wrong of 6864303
+     {'usfb': 0.005, 'asfb': 0.187, 'ksfb': 0.072, 'usfs': 0.072, 'asfs': 1.532, 'ksfs': 0.687, 'sks': 2.662, 'tsfb': 0.166, 'lsb': 0.546, 'vsb': 0.683, 'fullscissor': 0.001, 'reach': 19.125, 'offpinky': 2.008, 'redirectnothumbs': 0.413, 'rollnothumbs': 17.97, 'lefthand': 34.251, 'righthand': 39.317, 'afu-LP': 6.969, 'afu-RP': 7.221}
+
+FEWER RULES: leader with Space rules
+      76 rules  -40.89
+      40 rules  -45.55
+      30 rules  -47.72
+      20 rules  -50.77
+      10 rules  -55.33
+     what each rule is worth: magic Space 1.93, adapt2 i n g r 1.53, adapt2 a n d r 1.14, adapt Space m r 1.01, adapt o f h 0.99, adapt Space n p 0.87, adapt e d h 0.85, adapt2 h e y t 0.81, adapt p l s 0.69, adapt2 y o u t 0.68, adapt i o h 0.66, adapt f o s 0.57, adapt a y e 0.51, adapt2 Space t o a 0.50, magic u 0.47, adapt a l h 0.47, adapt y . v 0.46, magic2 l i 0.46, magic2 e v 0.42, adapt r l x 0.41, adapt2 Space y o s 0.41, magic2 w a 0.40, adapt n a o 0.39, adapt n ' h 0.38, magic2 t Space 0.37, magic2 s Space 0.35, adapt l o h 0.34, cswap p x 0.31, adapt m o h 0.29, adapt b o h 0.28, magic2 , Space 0.27, adapt2 Space c e o 0.25, adapt Space v g 0.25, adapt i l r 0.24, adapt2 u s e n 0.23, adapt d . m 0.21, magic2 t i 0.20, magic i 0.20, adapt c k n 0.20, adapt Space . k 0.19, adapt d , t 0.19, adapt l d s 0.18, adapt r o h 0.18, magic y 0.18, adapt i f w 0.18, adapt d o h 0.17, mswap d 0.17, adapt2 o n e r 0.17, adapt s a o 0.17, adapt n k m 0.17, adapt h c y 0.17, adapt r c m 0.16, adapt s p r 0.16, adapt2 n o e w 0.15, adapt2 p e i n 0.15, magic w 0.15, magic a 0.14, adapt f e n 0.14, adapt h . q 0.14, adapt b l t 0.14, magic2 t a 0.13, adapt z e n 0.13, magic2 Space u 0.13, magic2 o u 0.13, adapt n . w 0.12, adapt2 w i a t 0.12, magic2 s i 0.11, magic2 m a 0.11, adapt g l t 0.10, adapt u ' h 0.09, magic2 f i 0.09, adapt t ' f 0.09, adapt m t y 0.08, magic2 l a 0.07, adapt m n p 0.06, adapt l n p 0.05
+
+FEWER RULES: start 4 (found in the T10 test) b
+      76 rules  -40.79
+      40 rules  -45.62
+      30 rules  -47.91
+      20 rules  -50.65
+      10 rules  -55.03
+     what each rule is worth: magic Space 1.85, adapt2 i n g r 1.46, adapt Space m r 0.98, adapt o f h 0.94, adapt Space n p 0.84, adapt2 h e y t 0.79, adapt i o h 0.70, adapt c k n 0.68, adapt a l h 0.65, adapt2 y o u r 0.54, adapt y o t 0.50, adapt c i o 0.47, adapt r l x 0.44, adapt f o s 0.44, magic2 l i 0.43, adapt2 a n d r 0.42, adapt a y e 0.42, adapt u o e 0.39, magic2 e v 0.39, adapt n o a 0.37, magic2 w a 0.36, magic2 s Space 0.32, adapt s c r 0.32, adapt t o a 0.31, magic2 o u 0.31, cswap . q 0.31, magic i 0.29, magic2 t Space 0.28, adapt y , d 0.28, adapt o d m 0.28, adapt m o h 0.27, adapt m d p 0.26, adapt l o h 0.26, adapt e d h 0.26, adapt b o h 0.25, adapt u h p 0.22, magic2 t i 0.20, adapt2 u s e n 0.20, magic a 0.19, adapt d , t 0.18, adapt i f w 0.17, magic2 , Space 0.17, adapt t , d 0.17, adapt a w v 0.16, adapt2 c o e n 0.16, adapt r o h 0.16, adapt n c h 0.16, adapt n f ' 0.15, adapt d . m 0.14, adapt f e n 0.14, magic2 m a 0.14, adapt d o h 0.14, adapt2 n o w e 0.13, magic y 0.13, magic h 0.13, adapt s o a 0.13, magic u 0.13, magic w 0.12, adapt Space . k 0.12, adapt g l t 0.12, adapt o g p 0.12, adapt n k m 0.12, adapt e w v 0.11, magic2 t a 0.10, magic2 g i 0.09, adapt2 w i a l 0.09, adapt y n . 0.09, adapt m t y 0.09, magic2 c i 0.08, adapt n . w 0.08, magic2 m i 0.07, adapt x s p 0.07, adapt b i u 0.06, adapt t f ' 0.06, cswap p x 0.06, adapt g o a -0.00
+
+FEWER RULES: start 3 (found in the T11 test with mirrored keys) a
+      79 rules  -40.30
+      40 rules  -44.92
+      30 rules  -47.12
+      20 rules  -50.37
+      10 rules  -54.91
+     what each rule is worth: magic Space 1.83, adapt2 i n g r 1.49, adapt Space m r 1.06, adapt o f h 0.94, adapt c k n 0.84, adapt2 h e t y 0.78, adapt i o h 0.67, adapt2 y o u t 0.63, adapt Space n p 0.63, adapt f o n 0.60, adapt n d t 0.55, adapt a l h 0.53, magic2 l i 0.47, adapt2 Space t o a 0.44, adapt a y e 0.44, adapt2 Space y o s 0.44, adapt r l x 0.41, magic i 0.39, adapt n ' h 0.38, adapt y . v 0.37, adapt n a o 0.37, magic2 e v 0.36, magic u 0.36, adapt s c r 0.35, adapt i f w 0.35, magic2 s Space 0.34, adapt o d m 0.33, adapt e , h 0.30, adapt m o h 0.30, adapt l o h 0.29, adapt2 Space c e o 0.28, adapt b o h 0.28, magic q 0.27, cswap p x 0.23, adapt m s p 0.22, adapt u h p 0.21, magic2 t Space 0.20, adapt d o h 0.20, adapt i l r 0.20, magic a 0.20, magic2 t i 0.19, adapt t , d 0.18, magic w 0.18, adapt2 u s e n 0.18, magic2 , Space 0.18, adapt2 a n y r 0.17, adapt Space . k 0.17, magic2 o u 0.17, adapt2 o n e r 0.17, adapt d , t 0.17, magic h 0.16, magic y 0.16, adapt2 n o e w 0.16, adapt e w v 0.15, adapt n k m 0.14, adapt b l t 0.14, magic2 m a 0.14, adapt n . w 0.14, adapt h . c 0.14, adapt g l t 0.14, adapt z e n 0.13, magic2 t a 0.13, adapt2 t e d i 0.13, adapt2 w i a t 0.12, adapt m t y 0.12, adapt s d k 0.11, adapt2 p e i n 0.10, adapt s a o 0.10, adapt t ' f 0.09, adapt r h k 0.09, magic2 h a 0.09, adapt b u a 0.08, adapt j u a 0.06, adapt x s p 0.06, magic2 l a 0.05, magic2 w a 0.03, adapt a w v 0.03, adapt2 w a i s 0.02, adapt r w v 0.01
+
+FEWER RULES: random 3 b
+      79 rules  -40.12
+      40 rules  -45.64
+      30 rules  -48.26
+      20 rules  -51.57
+      10 rules  -56.32
+     what each rule is worth: adapt2 Space y o s 2.02, magic Space 1.61, adapt2 i n g s 1.11, cswap ' x 1.11, adapt c k n 1.08, adapt f e m 0.92, adapt2 y o u t 0.83, adapt Space n p 0.75, adapt2 Space o f s 0.72, adapt h o n 0.72, adapt n d r 0.65, adapt u e h 0.52, adapt f n o 0.51, adapt n ' h 0.50, magic2 e Space 0.50, adapt r l h 0.48, magic2 l i 0.47, adapt Space u f 0.47, adapt2 Space t o a 0.45, adapt2 w a s e 0.43, magic2 e v 0.41, adapt Space m r 0.41, magic i 0.40, adapt i f h 0.35, adapt i p w 0.35, adapt y , h 0.35, adapt l o h 0.34, magic2 s Space 0.34, adapt s r c 0.34, adapt t n y 0.32, adapt u l d 0.32, adapt m o h 0.31, magic2 t Space 0.30, adapt o m d 0.28, adapt d h o 0.28, adapt2 w i t a 0.27, adapt2 Space c o e 0.27, adapt m d p 0.27, adapt t l d 0.26, magic a 0.26, adapt b h o 0.23, magic2 h a 0.23, adapt z e n 0.22, adapt n a o 0.22, adapt2 t i o e 0.22, adapt e f h 0.22, adapt2 t i m a 0.22, adapt i l r 0.22, adapt s a o 0.21, adapt x n p 0.20, adapt o i p 0.20, adapt y . n 0.20, magic2 t a 0.19, magic2 Space u 0.19, magic u 0.18, adapt2 h e t y 0.17, magic w 0.17, magic2 o u 0.16, adapt e v w 0.16, mswap p 0.15, adapt n k m 0.15, magic2 r a 0.14, adapt g s f 0.14, adapt s j w 0.13, adapt2 d e r i 0.13, adapt l t d 0.13, adapt2 c a e n 0.11, magic2 m a 0.11, adapt2 t e d i 0.10, adapt p o h 0.10, adapt i ' u 0.10, adapt d , t 0.10, adapt j u i 0.10, adapt s d k 0.08, adapt n c w 0.08, adapt Space y , 0.08, adapt a f h 0.08, adapt l r x 0.08, adapt r a o 0.07
+
+FEWER RULES: leader with Space rules a
+      82 rules  -40.20
+      40 rules  -45.59
+      30 rules  -47.76
+      20 rules  -50.86
+     what each rule is worth: magic Space 1.90, adapt2 i n g r 1.54, adapt2 a n d r 1.13, adapt Space m r 1.02, adapt o f h 0.99, adapt e d h 0.88, adapt Space n p 0.87, adapt2 h e y t 0.81, adapt2 y o u t 0.72, adapt i o h 0.69, adapt p l s 0.66, adapt f o s 0.57, adapt2 Space t o a 0.48, adapt a l h 0.48, magic2 l i 0.46, adapt r l x 0.43, adapt a y e 0.43, adapt2 Space y o s 0.42, adapt n a o 0.42, adapt y . v 0.40, adapt2 w a i s 0.40, magic2 e v 0.40, adapt n ' h 0.38, magic u 0.33, cswap p x 0.32, magic2 s Space 0.31, magic2 t Space 0.31, adapt l o h 0.28, adapt m o h 0.27, adapt b o h 0.25, magic2 , Space 0.25, adapt2 Space c e o 0.25, adapt i l r 0.22, adapt2 u s e n 0.20, adapt Space . k 0.20, adapt d o h 0.19, adapt c k n 0.19, adapt l d s 0.19, adapt d . m 0.19, adapt i f w 0.18, magic2 t i 0.18, adapt y , d 0.18, magic i 0.18, mswap d 0.17, adapt2 n o e w 0.17, adapt s a o 0.17, adapt2 o n e r 0.17, adapt d , t 0.17, adapt h c y 0.17, adapt Space v g 0.16, adapt s p r 0.16, magic y 0.15, magic w 0.15, magic a 0.15, adapt r o h 0.14, adapt b l t 0.14, adapt n k m 0.14, adapt f e n 0.14, adapt h . q 0.14, magic2 t a 0.13, magic2 Space u 0.13, adapt z e n 0.13, adapt r c m 0.13, magic2 o u 0.13, adapt2 p e i n 0.12, adapt l c y 0.12, magic2 s i 0.12, adapt2 w i a t 0.11, adapt n . w 0.11, magic2 m a 0.11, adapt t d l 0.11, adapt g l t 0.10, magic2 g i 0.09, magic2 f i 0.09, adapt u ' h 0.09, adapt t ' f 0.09, adapt m t y 0.08, adapt j u a 0.06, adapt b u a 0.05, adapt l n p 0.05, adapt m n p 0.04, adapt q u a 0.02
+
+FEWER RULES: start 6 (T8 best 5 (free 2 (random))) a
+      82 rules  -40.20
+      40 rules  -45.63
+      30 rules  -48.01
+      20 rules  -51.37
+     what each rule is worth: magic Space 1.92, adapt2 i n g r 1.51, adapt2 y o u t 1.09, adapt k e t 0.91, adapt o f h 0.87, adapt2 Space y o s 0.87, adapt2 h e t y 0.84, adapt m p h 0.80, magic i 0.66, adapt i o h 0.60, adapt r l j 0.51, adapt Space . f 0.48, adapt t o a 0.48, magic u 0.47, adapt2 c o n e 0.46, adapt2 w a s e 0.45, adapt2 a n d r 0.45, adapt y . n 0.44, adapt c i o 0.43, adapt Space n p 0.43, adapt s c d 0.42, adapt n ' h 0.41, adapt s r p 0.40, magic2 e v 0.39, adapt a y h 0.38, adapt b o h 0.37, magic2 s Space 0.36, adapt p l s 0.36, adapt Space m d 0.36, magic a 0.35, adapt r o h 0.34, adapt f o n 0.32, magic2 t Space 0.32, adapt o m d 0.32, cswap ' q 0.31, magic y 0.31, adapt e . h 0.30, adapt Space g c 0.30, adapt2 k n o t 0.29, adapt s a o 0.24, magic2 , Space 0.24, magic2 o u 0.24, magic2 c i 0.24, adapt l o h 0.23, adapt2 t i m a 0.23, adapt2 c a n e 0.23, magic h 0.23, adapt2 w i t a 0.20, adapt d o h 0.20, adapt d t , 0.19, adapt2 n o e w 0.19, adapt t d , 0.19, adapt Space l r 0.19, magic2 t h 0.18, magic w 0.17, magic2 Space u 0.17, adapt2 p e n i 0.17, adapt2 o n e r 0.17, adapt a w v 0.16, magic2 g i 0.16, magic k 0.15, adapt2 t e d i 0.14, adapt2 l a r e 0.14, adapt b l t 0.14, magic2 l i 0.14, adapt e w v 0.14, adapt2 u s e n 0.13, mswap z 0.11, adapt g l t 0.11, magic2 r a 0.10, adapt i v w 0.10, adapt s j w 0.10, adapt b i u 0.10, adapt u ' h 0.10, adapt k . c 0.10, adapt t k ' 0.09, adapt l n p 0.09, adapt h . p 0.09, adapt Space y k 0.09, adapt l q r 0.08, adapt h d , 0.07, adapt m d , 0.06
