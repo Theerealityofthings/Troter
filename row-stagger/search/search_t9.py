@@ -35,7 +35,13 @@ def versions():
             except Exception: continue
             now += r if isinstance(r, list) else [r]
     now = sorted((r for r in now if not r.get('x')), key=lambda r: -r['score'])[:5]
-    got = json.load(open(os.path.join(HERE, 'starts.json')))[:1] + now + sorted(got, key=lambda r: -r['score']); V = {}; seen = set()
+    lead = json.load(open(os.path.join(HERE, 'starts.json')))[0]
+    same = [r for r in now if r['rows'] == lead['rows']]
+    if same:      # T9c kept improving the leader's rules: take those, plus the Space rules
+        ru = json.loads(json.dumps(same[0]['rules'])); L = lead['rules']
+        for q in ('magic', 'adapt'): ru.setdefault(q, {}).update({k: v for k, v in L[q].items() if k[0] == ' '})
+        lead = dict(lead, rules=ru)
+    got = [lead] + now + sorted(got, key=lambda r: -r['score']); V = {}; seen = set()
     for r in got:
         k = ' '.join(r['rows'])
         if k in seen or len(V) >= 8: continue

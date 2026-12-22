@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Tetra layout search T10 (22 Dec): 1/2 top, 1/2 bottom, nothing held in place. What changed: CHANGES.txt, "T9".
+# Tetra layout search T10 (22 Dec): 1/2 top, 1/2 bottom, nothing held in place. What changed: CHANGES.txt, "T10".
 #   bash tetra_t10.sh [total minutes]      (default 420 = 7 h). Stop with Ctrl+C.
-# If the T8 search is still going, this waits for it to finish and then starts by itself.
-# Live results: results/t9_<date-time>/summary.txt (updated every half minute)
+# If another search is still going, this waits for it to finish and then starts by itself.
+# Live results: results/t10_<date-time>/summary.txt (updated every half minute)
 H="$(cd "$(dirname "$0")" && pwd)"; cd "$H"
 exec 8>"$H/.final.lock"
 if ! flock -n 8; then echo "T10 is already running or waiting in this folder. Stop it first with Ctrl+C in its terminal."; exit 1; fi
