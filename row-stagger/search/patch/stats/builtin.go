@@ -148,6 +148,21 @@ func init() {
 		IsPercentage: true,
 	}.add()
 
+	// T14: pairs typed by two fingers of one hand, and those one row apart or on the pinky and ring
+	for _, x := range []struct {
+		id, name string
+		f        func(core.Board, core.Bigram) bool
+	}{{"shpair", "Same-hand pair", core.Board.IsHandPair}, {"shrow", "  one row apart", core.Board.IsHandRow}, {"shouter", "  pinky + ring", core.Board.IsOuterPair}} {
+		f := x.f
+		bigramStat{
+			Id:           x.id,
+			GetStat:      func(board *core.Board, ngram core.Bigram) float64 { return boolToF(f(*board, ngram)) * 100 },
+			ViewingName:  x.name,
+			Visible:      false,
+			IsPercentage: true,
+		}.add()
+	}
+
 	bigramStat{
 		Id: "vsb",
 		GetStat: func(board *core.Board, ngram core.Bigram) float64 {

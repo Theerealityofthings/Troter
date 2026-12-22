@@ -29,7 +29,7 @@
 # weight (usfbw first band, 12). Typing time adds up, so they are linear (no steps).
 # Ring/pinky curl: NOT measurable (QWERTY has only x and z there; estimates 0 to 0.5 same-finger pairs).
 # A judgment: with reach and bottom row below, a ring/pinky bottom press costs about 0.4 of a pair.
-pinkyringcurl = [-0.6]   # T9b: the ring only. "Fine, though it takes some dexterity" (22 Dec): one % of presses costs 2.7 on the ring's bottom key, a little more than the middle's 2.0 (before: 5.1, a guess)
+pinkyringcurl = [-1.2]   # T14: the ring bottom key measured 12-14% of a key slower (about 2.8 points in all, as before)
 # T9b (22 Dec): the order the person who will type on it gives for the pinky's moves: down is the most comfortable, then
 # up, then sideways, all close. With reach (0.8 up and sideways, 1.07 down) and offpinky, one % of presses costs 1.3
 # down, 1.6 up and 1.9 sideways. Before, down cost 5.8, sideways and up 1.5 (the -3 above and the bottom row's -1 were
@@ -88,23 +88,23 @@ altsfs = [0]
 altsfsnothumbs = [0]
 
 goodroll = [0] # goodrolls are rolls that do not contain scissors or skip scissors
-goodrollnothumbs = [0.3]
+goodrollnothumbs = [0]   # T14: see shpair
 roll = [0]
 rollnothumbs = [0]
 
-inroll2 = [0.1]
+inroll2 = [0]
 # inward and outward rolls count the same (only total rolls matter)
-inroll2nothumbs = [0.05]
-inroll3 = [0.1]
-inroll3nothumbs = [0.05]
+inroll2nothumbs = [0]
+inroll3 = [0]
+inroll3nothumbs = [-1.9]   # T14 measured: the third key of a one-hand roll is 8% of a key slower than the second
 
-outroll2 = [0.1]
-outroll2nothumbs = [0.05]
-outroll3 = [0.1]
-outroll3nothumbs = [0.05]
+outroll2 = [0]
+outroll2nothumbs = [0]
+outroll3 = [0]
+outroll3nothumbs = [-1.9]
 
 redirect = [0]
-redirectnothumbs = [-3]   # was -2 (same test)
+redirectnothumbs = [-5]   # T14 measured: 21% of a key (was -3); its two same-hand pairs still earn theirs, so a redirect ends up about as fast as alternation
 redirectsfs = [0]
 redirectsfsnothumbs = [0]
 redirectsfsweak = [-20]
@@ -146,7 +146,7 @@ afu-RI = [0, 18, -0.7]
 # Tetra reach: average distance (u x100) of each keystroke from the home key of the finger pressing it.
 # T5 measured: leaving the home row costs 0.08-0.11 of a same-finger pair per key width (top row).
 # (Was -0.5, set so the home row carried ~62% of letters, the range of Gallium, chog-v2, Opal, Eclipse, Cure.)
-reach = [-1.1]
+reach = [-0.5]   # T14: these typists show no cost for distance itself (-2 to +2% of a key per key width); the 136M typists 0.08-0.11 of a pair. Halved: the rest is comfort
 
 # Full scissors (shorter finger up, longer neighbour curled down): AKL-recommended layouts 0.03-0.10%.
 # -5 per % up to 0.08%, then -30 per %; skipgram version lighter.
@@ -183,3 +183,10 @@ thumbreach = [-0.5]
 # T7: centred: +0.4125 inward, -0.4125 outward (the same 0.825 between them), so it no longer pays for same-hand typing
 # T8: off. Both directions feel the same to type; rolls keep their small reward, equal both ways.
 inpair = [0]
+
+# T14 (22 Dec), measured from TypeGG's public typing data (tgg.akl.gg, CC0): 34 typist-layouts (26 not QWERTY), 41 million
+# timed key presses, each person counted equally, the SAME three letters compared across layouts. In % of a normal key
+# press (a same finger pair = about 50% = 12 points, so 1 point = about 4%):
+shpair = [6]        # two fingers of one hand against two hands: 24-27% faster (31 of 34 typists; same at 70-220 wpm; in = out)
+shrow = [-1.9]      # that pair one row apart: 9-11% slower (part of it is in the scissor rating)
+shouter = [-2.5]    # that pair on pinky and ring: 10-13% slower

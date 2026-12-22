@@ -200,3 +200,28 @@ T13 (22 Dec): a phrase may not take over typing that already works. A Magic rule
 typing itself (rolls, skips, same-finger pairs, scissors, stretches, travel, thumbs), without any points for saved presses, is
 at least as good with it as without it. Saved presses now count 2 points per 1% instead of 10: they decide between phrases
 that pass, not whether a phrase is allowed. It also starts from T12's letters and swaps, without T12's phrases.
+
+
+T14 (22 Dec): rolls and travel, measured again. Source: TypeGG's public typing data (tgg.akl.gg, CC0), 34 typist-layouts, 26 of
+them not QWERTY, 41 million timed key presses. Each person counts equally, and the SAME three letters are compared across
+layouts, so common words can't make rolls look good. A normal key press took 73 ms (middle typist); times are % of that.
+  two fingers of one hand instead of two hands   24-27% faster  (31 of 34 typists, the same at 70 and 220 wpm, in = out)
+    that pair one row apart                       9-11% slower
+    that pair on pinky and ring                   10-13% slower
+    the third key of a one-hand roll              7-8% slower
+    a redirect                                    19-21% slower (so in all about as fast as alternation)
+  same finger pair                                43-47% slower; rescued by another finger: 12% slower than alternation
+  same finger with one key between                14% slower
+  distance from the home key by itself            -4 to +2% per key width; ring and pinky bottom keys 12-14%
+Costs (12 points per 1% = a same finger pair, about half a key press, so 1 point = about 4%):
+  shpair +6 (new), shrow -1.9 (new), shouter -2.5 (new), third key of a one-hand roll -1.9, redirect -3 -> -5,
+  reach -1.1 -> -0.5 (half kept for comfort), ring curl -0.6 -> -1.2 (keeps the ring bottom key at about its old price).
+  The old roll reward (goodroll +0.3, inroll/outroll +0.05 to 0.1) is gone. A same finger pair that another finger rescues
+  is not paid as a roll. A Magic press is a thumb press, so a phrase or rule that replaces a roll now loses the roll's points.
+Before this, 136M-keystroke data (QWERTY only) could not separate rolling from alternating, and rolls got almost nothing.
+Limits: speed is not comfort; the typists are fast volunteers on ordinary keyboards, and 8 of the 34 type QWERTY.
+Scores are NOT comparable with T13's. Test (16 minutes, two starts): a RANDOM start won (57.1) against T13's test layout after the same work (50.5; 41.3 before it).
+So the new costs want another kind of layout, and most starts are now random ones: the T11 winner, the best of the T14 and
+T13 tests, T13's best three so far, and eight random ones. That test layout has 28% same-hand pairs (T13's: 16, Opal: 21.5),
+13 rules instead of 94, but more redirects (3.3%, Opal 3.0) and more scissors. If rolls were worth 4.6 points or less instead
+of 6, T13's kind would win again, so the finalists have to be compared at 4, 5 and 6 as well.

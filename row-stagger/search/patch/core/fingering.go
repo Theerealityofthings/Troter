@@ -137,9 +137,13 @@ const (
 	costFullScB    = 500.0 / 12
 	costFullScS    = 100.0 / 12
 	costThumbSF    = 3000.0 / 12 // a same thumb pair: tsfbw -12 x 100 x the thumb's weight 2.5
-	costRedirect   = 300.0 / 12  // redirectnothumbs -3 per %
+	costRedirect   = 500.0 / 12  // redirectnothumbs -5 per %
 	costRedirWeak  = 1000.0 / 12 // redirectweak -10 per %
-	costGoodRoll   = -30.0 / 12  // goodrollnothumbs +0.3 per %
+	// T14 (22 Dec): from the TypeGG typists (34 typist-layouts, 41M key presses). Same hand beats the other hand.
+	costOneHand3 = 190.0 / 12  // inroll3nothumbs / outroll3nothumbs -1.9 per %: the third key of a one-hand roll
+	costSameHand = -600.0 / 12 // shpair +6 per %
+	costHandRow  = 190.0 / 12  // shrow -1.9 per %
+	costOuter    = 250.0 / 12  // shouter -2.5 per %
 )
 
 // T7 (21 Dec review): ONE price for a cover, used by the finger choice, the same finger pair stats
@@ -192,6 +196,31 @@ func InwardPair(a, b BoardKey) float64 {
 	return -1
 }
 
+func b2f(b bool) float64 {
+	if b {
+		return 1
+	}
+	return 0
+}
+
+// T14. IsHandPair: two keys typed by two fingers of one hand (a roll), no thumb. A same finger pair that another
+// finger rescues is not one: those typists type it about as fast as a pair on two hands plus the price of a cover.
+func (board Board) IsHandPair(bg Bigram) bool {
+	a, b := board[bg[0]], board[bg[1]]
+	return !a.IsThumb() && !b.IsThumb() && a.IsLeftHand() == b.IsLeftHand() && a.Finger != b.Finger && a.OwnFinger != b.OwnFinger
+}
+
+// IsHandRow: such a pair with its keys one row apart (two rows apart is a scissor, see ScissorRating)
+func (board Board) IsHandRow(bg Bigram) bool {
+	d := board[bg[0]].BoardCoord.Row - board[bg[1]].BoardCoord.Row
+	return (d == 1 || d == -1) && board.IsHandPair(bg)
+}
+
+// IsOuterPair: such a pair on the pinky and the ring finger
+func (board Board) IsOuterPair(bg Bigram) bool {
+	return board.IsHandPair(bg) && m(board[bg[0]].Finger) < 2 && m(board[bg[1]].Finger) < 2
+}
+
 func (board Board) choices(k KeyIndex, altCost float64) ([]int, []float64) {
 	key := board[k]
 	f := []int{key.Finger}
@@ -238,6 +267,7 @@ func (board Board) bigramCost(a, b KeyIndex) float64 {
 	if fixChoice {
 		cost += costInward * InwardPair(board[bg[0]], board[bg[1]])
 	}
+	cost += costSameHand*b2f(board.IsHandPair(bg)) + costHandRow*b2f(board.IsHandRow(bg)) + costOuter*b2f(board.IsOuterPair(bg))
 	return cost
 }
 
@@ -362,8 +392,8 @@ func (board Board) setBestFingeringOpt(ks []KeyIndex, trigram bool, stackCheck b
 						cost += costRedirWeak
 					}
 				}
-				if board.IsGoodRoll(t) {
-					cost += costGoodRoll
+				if (board.IsInroll3(t) || board.IsOutroll3(t)) && !board[t[0]].IsThumb() && !board[t[1]].IsThumb() && !board[t[2]].IsThumb() {
+					cost += costOneHand3
 				}
 			} else if stackCheck {
 				cost += board.bigramCost(ks[0], ks[1])

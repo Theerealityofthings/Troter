@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Tetra layout search T13: one board (1/2 top, 1/2 bottom, both hands), nothing held in place.
+"""Tetra layout search T14: one board (1/2 top, 1/2 bottom, both hands), nothing held in place.
 
-Starts   the best layouts of the T8 run, new random ones, and three with a letter on the Magic + Shift thumb.
+Starts   the T11 winner, the T14 and T13 tests' best, T13's best three so far, and eight random ones.
 Text     an even mix of web pages, Reddit comments and typing quotes (mix9). Discord and TypeGG are kept out as a test.
 Stage 1  every start in its own process: polish, a wide rule search, then rounds of shaking letters and rules.
 Stage 2  all of them again, each also offered every rule that any other search found.
@@ -29,22 +29,21 @@ def versions():
     import glob
     got = json.load(open(os.path.join(HERE, 'starts.json')))      # T11's best layouts, the winner first
     V = {}
-    now = []      # T12 as far as it got: its letters and swaps, without its phrases (they are chosen again by the new rule)
-    for f in sorted(glob.glob(os.path.join(HERE, '..', 'Tetra_T12', 'results', 't12_*')), key=os.path.getmtime)[-1:]:
+    now = []      # T13 as far as it got
+    for f in sorted(glob.glob(os.path.join(HERE, '..', 'Tetra_T13', 'results', 't13_*')), key=os.path.getmtime)[-1:]:
         for q in glob.glob(os.path.join(f, 'partial', '*.json')) + glob.glob(os.path.join(f, 'phase2.json')):
             try: r = json.load(open(q))
             except Exception: continue
             now += r if isinstance(r, list) else [r]
     seen = set(); k = 0
-    for r in got[:8]: V[r['name']] = (r['rows'], r['rules'], r.get('mir')); seen.add(' '.join(r['rows']))
+    for r in got[:3]: V[r['name']] = (r['rows'], r['rules'], r.get('mir')); seen.add(' '.join(r['rows']))
     for r in sorted(now, key=lambda r: -r['score']):
-        if r.get('x') or ' '.join(r['rows']) in seen or k == 4: continue
+        if r.get('x') or ' '.join(r['rows']) in seen or k == 3: continue
         seen.add(' '.join(r['rows'])); k += 1; u = dict(r['rules'])
-        for q in ('magic', 'magic2'): u[q] = {a: v for a, v in u[q].items() if len(v) == 1}
-        V[f'from T12 {k}'] = (r['rows'], u, r.get('mir'))
-    for r in got[8:]:
-        if len(V) < 12: V[r['name']] = (r['rows'], r['rules'], r.get('mir'))
-    for i in range(2): V[f'random {i + 1}'] = (None, None, None)
+        V[f'from T13 {k}'] = (r['rows'], u, r.get('mir'))
+    for r in got[3:]:
+        if len(V) < 6: V[r['name']] = (r['rows'], r['rules'], r.get('mir'))
+    for i in range(8): V[f'random {i + 1}'] = (None, None, None)
     return V
 
 
@@ -525,7 +524,7 @@ def summary(out, res, status):
             try: live.append(json.load(open(os.path.join(out, 'partial', f))))
             except Exception: pass
     with open(os.path.join(out, 'summary.txt'), 'w') as f:
-        f.write(f'Tetra T13, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: {status}\nHigher is better (above 0 is fine: saved key presses count).\n')
+        f.write(f'Tetra T14, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: {status}\nHigher is better (above 0 is fine: saved key presses count).\n')
         if live:
             f.write('\nRUNNING NOW\n')
             for r in sorted(live, key=lambda r: -r['score']): f.write(f"  {r['score']:8.2f}  {r['name']:30s} {r['stage']} at {r['time']}\n")
