@@ -68,7 +68,7 @@ def stats(rows, rules, tag, thumb_magic=True):
         th = [[('skip' if k == '@' else k) for k in t] for t in th]
         json.dump(d.mk.layout(d.rows_for(rows, rules), th), open(f'{d.M}/data/layouts/{tag}.jsonc', 'w'), indent=1)
     I_ = d.keyinfo(rows)
-    d.set_corpus(d.write_corpus(rules, I_, 0))
+    nm_ = d.write_corpus(rules, I_, 0); d.set_corpus(nm_)
     o = d.run(f'json {tag}')
     J = json.loads(o[o.index('{'):o.rindex('}') + 1])
     out = {}
@@ -78,7 +78,8 @@ def stats(rows, rules, tag, thumb_magic=True):
     # T5: new Shift presses for Shift symbols (a chord, outside the typed text): their share and charge
     sp_ = {s_: b_ for s_, b_ in (rules.get('shiftp') or {}).items() if b_ in I_ and s_ not in I_}
     out['shifthold'] = d.shift_hold_pct(dict(rules, shiftp=sp_), d.RAW_CASE) if (d.T3 and sp_) else 0.0
-    out['score'] = d.score(tag) + d.shift_hold_adj(rules, I_)
+    out['perpress'] = d.score(tag) + d.shift_hold_adj(rules, I_); out['score'] = d.whole_score(out['perpress'], rules, I_, nm_)
+    k_, a_, b_ = d.press_info(rules, I_, nm_) if d.T3 else (1, 0, 0); out['saved'] = 100 * (1 - k_); out['thumbA'] = a_; out['thumbB'] = b_
     # as a conventional analyzer counts it: every key always pressed by its own finger
     out['rawsfb'] = out.get('usfb', 0) + out.get('asfb', 0) + out.get('ksfb', 0)
     import collections
@@ -92,6 +93,9 @@ def stats(rows, rules, tag, thumb_magic=True):
 
 LINES = [  # (label, stat id, better: +1 higher / -1 lower, format)
     ('Score (higher is better)', 'score', 1, '{:.2f}'),
+    ('  score per key press, as in T11', 'perpress', 1, '{:.2f}'),
+    ('  key presses saved', 'saved', 1, '{:.2f}%'),
+    ('  Magic thumb / Space thumb, presses per 100 characters', ('thumbA', 'thumbB'), 0, '{:.1f} / {:.1f}'),
     ('Same-finger pairs left (after alt-fingering)', 'sfb', -1, '{:.2f}%'),
     ('Same-finger pairs avoided by alt-fingering', 'asfb', 0, '{:.2f}%'),
     ('Same-finger pairs, conventional count (no alt-fingering)', 'rawsfb', -1, '{:.2f}%'),

@@ -35,6 +35,8 @@ def simulate(keys, held, ru, I):
         elif act and not h and p1 in ms and k==ms[p1][1]: c=p1; use['mswap']+=1
         elif act and not h and p1 in ms and k==ms[p1][0]: c=ms[p1][1]; use['mswap']+=1
         elif act and (p1,k) in ad and not (h and {k,ad[(p1,k)]}&d.SYMKEYS): c=ad[(p1,k)]; use['adapt']+=1
+        if len(c)>1:      # T12: Magic typed several letters; rules go on from the last two on the screen
+            out.append(c); use['several']+=1; p2,p1,mg=c[-2],c[-1],False; continue
         out.append(c.upper() if h and c.isalpha() else c); p2,p1,mg=p1,c,nm
     return ''.join(out),use
 
@@ -42,7 +44,7 @@ def check(rows, rules, raw=None):
     """(wrong ASCII characters, characters, how often each kind of rule fired, examples)"""
     raw=d.RAW_CASE if raw is None else raw
     I=d.keyinfo(rows); ru=dict(rules, shiftp={s:b for s,b in (rules.get('shiftp') or {}).items() if b in I and s not in I})
-    keys=d.transform_t3(ru,I,raw); _,held=d.t3_emissions(ru,raw); got,use=simulate(keys,held,ru,I)
+    keys=d.transform_t3(ru,I,raw); _,held=d.t3_emissions(ru,raw); got,use=simulate(keys,held,ru,I); got=''.join(got)
     bad=[i for i in range(min(len(got),len(raw))) if got[i]!=raw[i] and ord(raw[i])<128]
     ex=collections.Counter((raw[max(0,i-3):i+1],got[max(0,i-3):i+1]) for i in bad).most_common(5)
     return len(bad)+abs(len(got)-len(raw)),len(raw),dict(use),ex

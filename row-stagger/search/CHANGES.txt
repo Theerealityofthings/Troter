@@ -174,3 +174,15 @@ T11, second part (22 Dec, 03:20, before the first run): swap families. The searc
 letters in one go (O and A trade after S, G, C and J). Tried one at a time, such rules each gained less than the 0.08 cutoff
 and were never kept. A family must earn 0.1 together and 0.03 per letter, and the letters it hurts after are left out. New
 starting layout: T9c's best at 02:30 with the Space rules, mirrored C and U and three families, -45.6.
+
+
+T12 (22 Dec): Magic may type several letters at once ("he " after Space t), with or without the Space after the word.
+Scoring: now per 100 typed characters instead of per 100 key presses, so fewer presses count. 1% fewer presses is worth 10
+points: a press takes about as long as 1.7 to 2.4 same-finger penalties (12 points per 1%, 63 ms), and half of that is
+counted, because choosing the rule in time takes thought. A phrase must earn 0.3, about one press saved in 3,000.
+Thumbs: per 100 characters the Magic thumb (Shift, Magic, its letter) may do 12 presses and both thumbs together 26.5, what
+the T11 winner's thumbs do; each press over that costs 25, more than most phrases save. Shift right after Magic is charged
+as a same-thumb pair, as before. Magic is never pressed twice in a row after a phrase, and rules after a phrase go by the
+last letters on the screen. Without phrases the scores are those of T11 (as long as the thumbs stay within the limits).
+Speed: the text step is now in C (fast.c), checked against the Python code when the search starts.
+Starts: T11's eleven best layouts and three random ones.

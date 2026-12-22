@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Tetra layout search T11: one board (1/2 top, 1/2 bottom, both hands), nothing held in place.
+"""Tetra layout search T12: one board (1/2 top, 1/2 bottom, both hands), nothing held in place.
 
 Starts   the best layouts of the T8 run, new random ones, and three with a letter on the Magic + Shift thumb.
 Text     an even mix of web pages, Reddit comments and typing quotes (mix9). Discord and TypeGG are kept out as a test.
 Stage 1  every start in its own process: polish, a wide rule search, then rounds of shaking letters and rules.
 Stage 2  all of them again, each also offered every rule that any other search found.
 Stage 3  the best seven twice more, from there.
-Trim     the best layouts with 30, 20 and 10 rules, to show what the rest are worth.
+Trim     the best layouts with 80, 60, 40, 30, 20 and 10 rules, to show what the rest are worth.
 """
 import os, sys, json, time, shutil, collections, random, argparse, multiprocessing as mp
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -19,6 +19,7 @@ E = {'magic': {}, 'adapt': {}, 'chiral': False, 'thumb': {}, 'mswap': {}, 'magic
 RAND = ["< x l d m w f y o u - >", "b n r t s g . h a e i ,", "| q j k c v ' p \" z ? &"]      # (shuffled for the random starts)
 THR = float(os.environ.get('T9_THR', '.08'))      # what a rule must earn to be kept
 MTHR = float(os.environ.get('T11_MTHR', '.25'))      # what a mirrored key must earn to be kept
+PTHR = float(os.environ.get('T12_PTHR', '.3'))      # what a Magic rule that types several letters must earn: about one press saved in 3,000
 FTHR = .03      # what each rule of a swap family must earn (the same swap after 3 or more letters)
 TH = lambda x: dict(CFG, **x) if isinstance(x, dict) else dict(CFG, x=x, xa=True, xb=False, xf=False) if x else dict(CFG)      # a letter on the thumb: beside Magic and Shift
 
@@ -26,32 +27,10 @@ TH = lambda x: dict(CFG, **x) if isinstance(x, dict) else dict(CFG, x=x, xa=True
 def versions():
     """name: (start rows or None, rules, thumb letter)"""
     import glob
-    got = []
-    for f in sorted(glob.glob(os.path.join(HERE, '..', 'Tetra_T8', 'results', 't8_*', 'phase2.json')), key=os.path.getmtime)[-1:]:
-        got = json.load(open(f))
-    if len({r['name'] for r in got}) < 8: got += json.load(open(os.path.join(HERE, 'starts.json')))
-    now = []      # T9c as far as it got (the same costs as here)
-    for f in sorted(glob.glob(os.path.join(HERE, '..', 'Tetra_T9c', 'results', 't9c_*')), key=os.path.getmtime)[-1:] + sorted(glob.glob(os.path.join(HERE, '..', 'Tetra_T10', 'results', 't10_*')), key=os.path.getmtime)[-1:]:
-        for q in glob.glob(os.path.join(f, 'partial', '*.json')) + glob.glob(os.path.join(f, 'phase2.json')):
-            try: r = json.load(open(q))
-            except Exception: continue
-            now += r if isinstance(r, list) else [r]
-    now = sorted((r for r in now if not r.get('x')), key=lambda r: -r['score'])[:5]
-    lead = json.load(open(os.path.join(HERE, 'starts.json')))[0]
-    same = [r for r in now if r['rows'] == lead['rows']]
-    if same:      # T9c kept improving the leader's rules: take those, plus the Space rules
-        ru = json.loads(json.dumps(same[0]['rules'])); L = lead['rules']
-        for q in ('magic', 'adapt'): ru.setdefault(q, {}).update({k: v for k, v in L[q].items() if k[0] == ' '})
-        lead = dict(lead, rules=ru)
-    extra = [r for r in json.load(open(os.path.join(HERE, 'starts.json'))) if r['name'].startswith('found ')]   # letters and rules found with skips and rolls counted double and triple; better on the normal costs too
-    got = [lead] + extra + now + sorted(got, key=lambda r: -r['score']); V = {}; seen = set()
-    for r in got:
-        k = ' '.join(r['rows']) + json.dumps(r['rules'], sort_keys=True)
-        if k in seen or len(V) >= 10: continue
-        seen.add(k); V[f"start {len(V) + 1} ({r['name']})" if V else 'leader with Space rules'] = (r['rows'], r['rules'], r.get('mir'))
+    got = json.load(open(os.path.join(HERE, 'starts.json')))      # T11's best layouts, the winner first
+    V = {}
+    for r in got[:11]: V[r['name']] = (r['rows'], r['rules'], r.get('mir'))
     for i in range(3): V[f'random {i + 1}'] = (None, None, None)
-    b = got[1]['rows']
-    V['R on the thumb (from T8)'] = (b, None, 'r')
     return V
 
 
@@ -68,6 +47,10 @@ def winit(q, out):
     n = len(d.RAW_CASE); k = 40; L = 25000
     d.SCREEN_RAW_CASE = ' '.join(d.RAW_CASE[i * n // k:i * n // k + L] for i in range(k)); d.SCREEN_RAW = d.SCREEN_RAW_CASE.lower()
     random.seed(1000 + wid)
+    J = json.load(open(os.path.join(HERE, 'starts.json'))); d.T3 = dict(CFG, **J[0]['mir']); u = S.unclean(J[0]['rules'])
+    ok = d.fast_ok(J[0]['rows'], [u] + [d.apply(u, c) for c in (('magic2', ' ', 't', 'he '), ('magic', 'i', 'ng '))], d.RAW_CASE[:300000])
+    d.T3 = json.loads(json.dumps(CFG))
+    if wid == 0: print('Fast text step: ' + ('on (checked against the slow one)' if ok else 'OFF, this run will be about five times slower'), flush=True)
 
 
 def ev(rows, ru, tag='ev'): return d.eval_rules(rows, 0, ru, tag)
@@ -145,6 +128,59 @@ def both(I, KS, n1=240, n2=170):
     return [c for _, c in o1[:n1]] + [c for _, c in o2[:n2]]
 
 
+def long_(ru, k):
+    """does this rule (as d._removals names it, or a candidate) type several letters?"""
+    return (k[0] == 'magic' and len(k[2] if len(k) > 2 else ru['magic'].get(k[1], '')) > 1) or (k[0] == 'magic2' and len(k[3] if len(k) > 3 else ru['magic2'].get(tuple(k[1:3]), '')) > 1)
+
+
+PHR = None
+def phrase_list():
+    """T12: what Magic could type whole: after one or two characters (Space too), 2 to 5 letters, with or without the Space after
+    the word. In the order of the presses saved, at most four endings for each start."""
+    global PHR
+    if PHR is None:
+        T = d.SCREEN_RAW_CASE; n = len(T); ok = set('abcdefghijklmnopqrstuvwxyz'); got = []
+        for a in (1, 2):
+            for b in (2, 3, 4, 5):
+                c = collections.Counter(T[i:i + a + b] for i in range(n - a - b))
+                for g, v in c.most_common(6000):
+                    x, o = g[:a], g[a:]
+                    if (b - 1) * v / n < 2e-4: break
+                    if set(x) <= ok | {' ', "'", ','} and x != '  ' and set(o[:-1]) <= ok | {"'"} and o[0] in ok and o[-1] in ok | {' '}: got.append(((b - 1) * v / n, ('magic', x, o) if a == 1 else ('magic2', x[0], x[1], o)))
+        got.sort(key=lambda t: -t[0]); m = collections.Counter(); PHR = []
+        for v, c in got:
+            m[c[:-1]] += 1
+            if m[c[:-1]] <= 4: PHR.append(c)
+    return PHR
+
+
+def phrases(rows, ru, base, t_end, keep=lambda *a: None, limit=230):
+    """T12: adds Magic rules that type several letters, a few at a time (each start only once per round). Each must earn PTHR."""
+    C_ = [c for c in phrase_list()]; first = True; seen = {}
+    while time.time() < t_end:
+        c = [x for x in C_ if valid(ru, x) and seen.get(x, 1) > PTHR * .5][:limit]
+        if not c: break
+        sc = screen(rows, [ru] + [d.apply(ru, x) for x in c], t_end)
+        if len(sc) < 2: break
+        g = {x: v - sc[0] for x, v in zip(c, sc[1:])}; seen.update(g); pick = []; used = set()
+        for x in sorted(g, key=lambda x: -g[x]):
+            if g[x] < PTHR or len(pick) == 8: break
+            if x[-2] in used: continue      # one start with this last letter at a time: they change each other's worth
+            used.add(x[-2]); pick.append(x)
+        if not pick: break
+        u = ru; opt = []
+        for i, x in enumerate(pick):
+            u = d.apply(u, x)
+            if i + 1 in (1, 2, 4, 8) or i + 1 == len(pick): opt.append((i + 1, u))
+        full = d.eval_many([(rows, 0, u) for _, u in opt], tag='ph'); s, (k, u) = max(zip(full, opt), key=lambda t: t[0])
+        if s - base < PTHR * .5:
+            for x in pick[:1]: seen[x] = 0
+            if len(pick) == 1: break
+            continue
+        ru = u; base = s; keep(rows, ru, base)
+    return ru, base
+
+
 def spaced(I, KS, n1=130, n2=60):
     """T10: rules at the start of a word. After Space, Magic types a letter, or two keys trade letters; and two-key Magic
     rules with a Space in them (Space + first letter, or last letter + Space)."""
@@ -182,7 +218,7 @@ def grow(rows, ru, base, gains, t_end, keep, maxsteps=90, short=56):
         top = sorted(cand, key=lambda c: -gains[c])[:5]
         full = d.eval_many([(rows, 0, d.apply(ru, c)) for c in top], tag='gf')
         s, c = max(zip(full, top), key=lambda t: t[0])
-        if s - base < THR:
+        if s - base < (PTHR if long_(ru, c) else THR):
             for q in top: gains[q] = 0
             if max((gains[q] for q in cand), default=0) < THR: break
             continue
@@ -196,9 +232,17 @@ def prune(rows, ru, base, t_end):
         R = d._removals(ru)
         if not R: break
         fam = collections.Counter(frozenset((k[1], v)) for k, v in ru['adapt'].items())      # (each swap is stored both ways)
-        thr = [FTHR if q[0] == 'adapt' and fam[frozenset(q[2:4])] >= 6 else THR for q, _ in R]      # T11: a swap used after 3 or more letters is one thing to learn
+        thr = [PTHR if long_(ru, q) else FTHR if q[0] == 'adapt' and fam[frozenset(q[2:4])] >= 6 else THR for q, _ in R]      # T11: a swap used after 3 or more letters is one thing to learn
         sc = screen(rows, [ru] + [q for _, q in R]); i = sorted(range(len(R)), key=lambda k: -sc[k + 1] - thr[k])[:4]
         if sc[0] - sc[i[0] + 1] > 2 * thr[i[0]] + .1: break
+        bad = [k for k in sorted(range(len(R)), key=lambda k: -sc[k + 1] - thr[k]) if sc[0] - sc[k + 1] < .4 * thr[k]][:6]
+        if len(bad) > 2:      # T12: with many rules, the clearly useless ones go together
+            u = ru
+            for k in bad:
+                q = [x for n_, x in d._removals(u) if n_ == R[k][0]]
+                if q: u = q[0]
+            f = d.eval_many([(rows, 0, u)], tag='pg')[0]
+            if base - f < sum(thr[k] for k in bad) * .7: ru = u; base = f; continue
         full = d.eval_many([(rows, 0, R[k][1]) for k in i], tag='pf'); _, s, k = max((f + thr[k], f, k) for f, k in zip(full, i))
         if base - s >= thr[k]: break
         ru = R[k][1]; base = s
@@ -307,6 +351,7 @@ def solve(task):
     assert d.complete(rows, ru), rows
     rows = S.improve(rows, ru, 'im'); s = ev(rows, ru); keep(rows, ru, s, 'polished')
     span = t_end - t0; gains = {}; first = True; n = 0
+    ru, s = phrases(rows, ru, s, t0 + .3 * span, keep)
     def rescan(limit):
         c = wide(rows, ru, extra)
         if os.environ.get('T9_MAXC'): c = random.sample(c, min(len(c), int(os.environ['T9_MAXC'])))      # (short tests)
@@ -334,6 +379,7 @@ def solve(task):
             rows, ru, s = d.best_shiftp(r1, u1, log=lambda *x: None); keep(rows, ru, s, f'round {n}')
             s = mirrors(rows, ru, s); keep(rows, ru, s, f'round {n}')
             if first or n % 3 == 0: ru, s = families(rows, ru, s, t_end - .04 * span); keep(rows, ru, s, f'round {n}')
+            if n % 2 == 0: ru, s = phrases(rows, ru, s, t_end - .04 * span); keep(rows, ru, s, f'round {n}')
             if time.time() < t_end - .25 * span: rescan(420)
         first = False
     s, rows, ru, t3 = best[0]; d.T3 = t3; cfg = cp(); geo.set_board18('flat', HALF, HALF)
@@ -346,7 +392,7 @@ def solve(task):
     if sc[i] > s + 1e-6: d.T3 = orders[i]; geo.set_board18('flat', HALF, HALF); s = sc[i]
     import verify
     bad, total, used, ex = verify.check(rows, ru)
-    st = C.stats(rows, ru, 'fs'); keys = ('usfb', 'asfb', 'ksfb', 'usfs', 'asfs', 'ksfs', 'sks', 'tsfb', 'lsb', 'vsb', 'fullscissor', 'reach', 'offpinky', 'redirectnothumbs', 'rollnothumbs', 'lefthand', 'righthand', 'afu-LP', 'afu-RP')
+    st = C.stats(rows, ru, 'fs'); keys = ('usfb', 'asfb', 'ksfb', 'usfs', 'asfs', 'ksfs', 'sks', 'tsfb', 'lsb', 'vsb', 'fullscissor', 'reach', 'offpinky', 'redirectnothumbs', 'rollnothumbs', 'lefthand', 'righthand', 'afu-LP', 'afu-RP', 'perpress', 'saved', 'thumbA', 'thumbB')
     # is it still good if covering a key costs less or more than assumed?
     cover = {}
     for b in ('0.5', '1.5'):
@@ -367,9 +413,13 @@ def trim(task):
     r, t_end = task; d.T3 = json.loads(r['g'][3]); geo.set_board18('flat', HALF, HALF); rows = r['rows']; ru = S.unclean(r['rules']); out = []; rem = None
     while True:
         n = nrules(ru)
-        if n in (40, 30, 20, 10) or not out: out.append(dict(n=n, score=round(ev(rows, ru, 'tr'), 3), rules=S.clean(ru)))
+        if n in (80, 60, 40, 30, 20, 10) or not out: out.append(dict(n=n, score=round(ev(rows, ru, 'tr'), 3), rules=S.clean(ru)))
         if n <= 10 or time.time() > t_end: break
-        R = d._removals(ru); sc = screen(rows, [q for _, q in R]); i = max(range(len(R)), key=lambda k: sc[k]); ru = R[i][1]
+        R = d._removals(ru); sc = screen(rows, [q for _, q in R]); o = sorted(range(len(R)), key=lambda k: -sc[k])
+        stop = max(q for q in (80, 60, 40, 30, 20, 10, 0) if q < n); m = min(n - stop, 5 if n > 65 else 2 if n > 42 else 1)
+        for i in o[:m]:
+            q = [x for n_, x in d._removals(ru) if n_ == R[i][0]]
+            if q: ru = q[0]
     # what each rule is worth on its own, in the full set
     ru = S.unclean(r['rules']); R = d._removals(ru); sc = screen(rows, [ru] + [q for _, q in R])
     return dict(name=r['name'], trims=out, worth=sorted([(round(sc[0] - s, 3), ' '.join('Space' if q == ' ' else str(q).replace(' ', 'Space+') for q in k)) for (k, _), s in zip(R, sc[1:])], reverse=True))
@@ -383,8 +433,11 @@ def draw(rows):
 def rtext(r):
     o = []
     j = lambda x: x.replace(' ', 'Space ').strip() if ' ' in x else x
-    if r['magic']: o.append('Magic after a letter: ' + ', '.join(f'{j(a)}>{b}' for a, b in r['magic'].items()))
-    if r['magic2']: o.append('two-key Magic: ' + ', '.join(f'{j(a)}>{b}' for a, b in r['magic2'].items()))
+    L = [(a, b) for k in ('magic', 'magic2') for a, b in r[k].items() if len(b) > 1]
+    if L: o.append(f'Magic types several letters ({len(L)}; _ is Space): ' + ', '.join(f"{a}+{b}".replace(' ', '_') for a, b in L))
+    m1 = {a: b for a, b in r['magic'].items() if len(b) == 1}; m2 = {a: b for a, b in r['magic2'].items() if len(b) == 1}
+    if m1: o.append('Magic after a letter: ' + ', '.join(f'{j(a)}>{b}' for a, b in m1.items()))
+    if m2: o.append('two-key Magic: ' + ', '.join(f'{j(a)}>{b}' for a, b in m2.items()))
     for k, t in (('adapt', 'adaptive swaps'), ('adapt2', 'two-key swaps')):
         seen = []; done = set()
         for a, b in r[k].items():
@@ -407,7 +460,7 @@ def summary(out, res, status):
             try: live.append(json.load(open(os.path.join(out, 'partial', f))))
             except Exception: pass
     with open(os.path.join(out, 'summary.txt'), 'w') as f:
-        f.write(f'Tetra T11, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: {status}\nHigher (closer to 0) is better.\n')
+        f.write(f'Tetra T12, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: {status}\nHigher is better (above 0 is fine: saved key presses count).\n')
         if live:
             f.write('\nRUNNING NOW\n')
             for r in sorted(live, key=lambda r: -r['score']): f.write(f"  {r['score']:8.2f}  {r['name']:30s} {r['stage']} at {r['time']}\n")
@@ -420,6 +473,7 @@ def summary(out, res, status):
             A = ' '.join(nA[k] for k in T['A']); B = ' '.join(nB[k] for k in T['B']); L, R = (A, B) if T['aside'] == 0 else (B, A)
             f.write(f"\n{r['score']:8.2f}  {r['name']}  (stage {r['stage']}, {r['n']} rules)\n" + '\n'.join(draw(r['rows'])) + f"\n     thumbs: left (outer to inner) {L} | right (inner to outer) {R}\n")
             if (mA, mB) != ('-', '-'): f.write('     mirrored: ' + ', '.join(q for q in (mA, mB) if q != '-') + (' (thumb copy only when it saves a same-finger pair or skip)' if T.get('mode') == 'own' else ' (whichever hand did not press last)') + '\n')
+            q = r['stats']; f.write(f"     presses saved {q.get('saved', 0):.1f}% | score per key press, as in T11: {q.get('perpress', 0):.2f} | presses per 100 characters: Magic thumb {q.get('thumbA', 0):.1f}, Space thumb {q.get('thumbB', 0):.1f}\n")
             f.write(''.join(f'     {t}\n' for t in rtext(r['rules'])))
             f.write(f"     cheaper covers {r['cover']['0.5']}, dearer covers {r['cover']['1.5']} | typing check: {r['wrong']} wrong of {r['chars']}\n     {r['stats']}\n")
         for t in TRIMS:
@@ -474,7 +528,7 @@ def main():
     try:
         with mp.Pool(W, initializer=winit, initargs=(q, out), maxtasksperchild=None) as pool:
             te = start + .42 * tot - gap; stage(pool, [(n, V[n][0], V[n][1], V[n][2], te, (), '1') for n in names[:W]], out, res, 'stage 1', te)
-            clear(); fd = shared(); te = start + .70 * tot - gap; b = bests(); top = [r for r in b if r['score'] > b[0]['score'] - 4][:W]; top = [(r['name'], r) for r in top] + [(r['name'] + ' again', r) for r in top][:W - len(top)]
+            clear(); fd = shared(); te = start + .70 * tot - gap; b = bests(); top = [r for r in b if r['score'] > b[0]['score'] - 12][:W]; top = [(r['name'], r) for r in top] + [(r['name'] + ' again', r) for r in top][:W - len(top)]
             print(f'Stage 2: {len(top)} layouts, {len(fd)} rules shared between them', flush=True); stage(pool, [(n, r['rows'], r['rules'], r['x'] or r['mir'], te, fd, '2') for n, r in top], out, res, 'stage 2', te)
             clear(); fd = shared(); te = start + .93 * tot - gap; b = bests(); k = max(1, W // 2)
             print(f'Stage 3: the best {min(k, len(b))} again, {len(fd)} rules shared', flush=True)
