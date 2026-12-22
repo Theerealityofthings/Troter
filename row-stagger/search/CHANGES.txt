@@ -169,3 +169,8 @@ hand from its finger key: up to one per thumb. The search tries every letter on 
 earns at least 0.25. Two typing habits are tried: the thumb copy only when it saves a same-finger pair or skip, or whichever
 hand did not press last. Costs and text are those of T9c and T10, so the scores can be compared. It starts from the best
 layouts T9c and T10 had when they were stopped.
+
+T11, second part (22 Dec, 03:20, before the first run): swap families. The search now also adds the same swap after several
+letters in one go (O and A trade after S, G, C and J). Tried one at a time, such rules each gained less than the 0.08 cutoff
+and were never kept. A family must earn 0.1 together and 0.03 per letter, and the letters it hurts after are left out. New
+starting layout: T9c's best at 02:30 with the Space rules, mirrored C and U and three families, -45.6.

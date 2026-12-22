@@ -8,7 +8,7 @@ Stage 2  all of them again, each also offered every rule that any other search f
 Stage 3  the best seven twice more, from there.
 Trim     the best layouts with 30, 20 and 10 rules, to show what the rest are worth.
 """
-import os, sys, json, time, shutil, random, argparse, multiprocessing as mp
+import os, sys, json, time, shutil, collections, random, argparse, multiprocessing as mp
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 CFG = {"A": ["magic", "shift", "x"], "B": ["x", "space", "enter"], "aside": 1, "dup": None, "mode": "opp", "x": None}
@@ -19,6 +19,7 @@ E = {'magic': {}, 'adapt': {}, 'chiral': False, 'thumb': {}, 'mswap': {}, 'magic
 RAND = ["< x l d m w f y o u - >", "b n r t s g . h a e i ,", "| q j k c v ' p \" z ? &"]      # (shuffled for the random starts)
 THR = float(os.environ.get('T9_THR', '.08'))      # what a rule must earn to be kept
 MTHR = float(os.environ.get('T11_MTHR', '.25'))      # what a mirrored key must earn to be kept
+FTHR = .03      # what each rule of a swap family must earn (the same swap after 3 or more letters)
 TH = lambda x: dict(CFG, **x) if isinstance(x, dict) else dict(CFG, x=x, xa=True, xb=False, xf=False) if x else dict(CFG)      # a letter on the thumb: beside Magic and Shift
 
 
@@ -45,10 +46,10 @@ def versions():
     extra = [r for r in json.load(open(os.path.join(HERE, 'starts.json'))) if r['name'].startswith('found ')]   # letters and rules found with skips and rolls counted double and triple; better on the normal costs too
     got = [lead] + extra + now + sorted(got, key=lambda r: -r['score']); V = {}; seen = set()
     for r in got:
-        k = ' '.join(r['rows'])
-        if k in seen or len(V) >= 9: continue
+        k = ' '.join(r['rows']) + json.dumps(r['rules'], sort_keys=True)
+        if k in seen or len(V) >= 10: continue
         seen.add(k); V[f"start {len(V) + 1} ({r['name']})" if V else 'leader with Space rules'] = (r['rows'], r['rules'], r.get('mir'))
-    for i in range(4): V[f'random {i + 1}'] = (None, None, None)
+    for i in range(3): V[f'random {i + 1}'] = (None, None, None)
     b = got[1]['rows']
     V['R on the thumb (from T8)'] = (b, None, 'r')
     return V
@@ -194,11 +195,45 @@ def prune(rows, ru, base, t_end):
     while time.time() < t_end:
         R = d._removals(ru)
         if not R: break
-        sc = screen(rows, [ru] + [q for _, q in R]); i = sorted(range(len(R)), key=lambda k: -sc[k + 1])[:4]
-        if sc[0] - sc[i[0] + 1] > 2 * THR + .1: break
-        full = d.eval_many([(rows, 0, R[k][1]) for k in i], tag='pf'); s, k = max(zip(full, i))
-        if base - s >= THR: break
+        fam = collections.Counter(frozenset((k[1], v)) for k, v in ru['adapt'].items())      # (each swap is stored both ways)
+        thr = [FTHR if q[0] == 'adapt' and fam[frozenset(q[2:4])] >= 6 else THR for q, _ in R]      # T11: a swap used after 3 or more letters is one thing to learn
+        sc = screen(rows, [ru] + [q for _, q in R]); i = sorted(range(len(R)), key=lambda k: -sc[k + 1] - thr[k])[:4]
+        if sc[0] - sc[i[0] + 1] > 2 * thr[i[0]] + .1: break
+        full = d.eval_many([(rows, 0, R[k][1]) for k in i], tag='pf'); _, s, k = max((f + thr[k], f, k) for f, k in zip(full, i))
+        if base - s >= thr[k]: break
         ru = R[k][1]; base = s
+    return ru, base
+
+
+def families(rows, ru, base, t_end):
+    """T11: the same swap after several letters, added in one go (O and A after S, G, C and J). Tried one by one, such rules
+    each gain too little to be kept. The letters it hurts after are left out; the rest must earn FTHR each, .1 together."""
+    I = d.keyinfo(rows); BI = d.BI; N = d.N; KS = [q for q in I if q in d.RULECH and q != ' ']; inner = (rows[1].split()[5], rows[1].split()[6])
+    cost = lambda q: .9 * abs(I[q]['r'] - 1) * (1.4 if I[q]['r'] == 2 and I[q]['f'] not in (0, 9) else 1) + (.5 if I[q]['f'] in (0, 9) else 0) + (.6 if q in inner else 0)
+    low = [a for a in KS + [' '] if a == ' ' or a in d.LETTERS]; F = []; Q = {q: cost(q) for q in KS}
+    used = {(k[0], q) for k, v in ru['adapt'].items() for q in (k[1], v)} | set(ru['magic'].items())
+    for i, p in enumerate(KS):
+        for q in KS[i + 1:]:
+            tr = []
+            for a in low:
+                if a in (p, q) or (a, p) in used or (a, q) in used or (a in I and I[a]['f'] in (I[p]['f'], I[q]['f'])): continue
+                g = (BI[a + p] - BI[a + q]) * (Q[p] - Q[q]) / N * 100
+                if g > .004: tr.append((g, a))
+            if len(tr) > 1: F.append((sum(g for g, _ in tr), p, q, [a for _, a in sorted(tr, reverse=True)]))
+    F = sorted(F, reverse=True)[:110]
+    def add(p, q, tr):
+        u = ru
+        for a in tr: u = d.apply(u, ('adapt', a, p, q))
+        return u
+    while F and time.time() < t_end:
+        us = [add(*f[1:]) for f in F]; ok = [i for i, x in enumerate(us) if d.within_budget(x)]
+        sc = screen(rows, [ru] + [us[i] for i in ok], t_end)
+        if len(sc) < 2: break
+        g = {i: v - sc[0] for i, v in zip(ok, sc[1:])}; o = sorted(g, key=lambda i: -g[i]); _, p, q, tr = F[o[0]]
+        s2 = screen(rows, [add(p, q, x) for x in [tr] + [[a for a in tr if a != b] for b in tr]]); good = [a for a, v in zip(tr, s2[1:]) if s2[0] - v > .01] or tr
+        s, tr = max(zip(d.eval_many([(rows, 0, add(p, q, x)) for x in (tr, good)], tag='ff'), (tr, good)))
+        if s - base < max(.1, FTHR * len(tr)): break
+        ru = add(p, q, tr); base = s; F = [F[j] for j in o[1:45] if g[j] > .03]
     return ru, base
 
 
@@ -298,6 +333,7 @@ def solve(task):
         if s1 > s + 1e-6 or first:
             rows, ru, s = d.best_shiftp(r1, u1, log=lambda *x: None); keep(rows, ru, s, f'round {n}')
             s = mirrors(rows, ru, s); keep(rows, ru, s, f'round {n}')
+            if first or n % 3 == 0: ru, s = families(rows, ru, s, t_end - .04 * span); keep(rows, ru, s, f'round {n}')
             if time.time() < t_end - .25 * span: rescan(420)
         first = False
     s, rows, ru, t3 = best[0]; d.T3 = t3; cfg = cp(); geo.set_board18('flat', HALF, HALF)

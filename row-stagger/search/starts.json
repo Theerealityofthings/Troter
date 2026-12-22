@@ -109,6 +109,152 @@
  {
   "share": 10.7,
   "rows": [
+   "< j l m d w . y u o - >",
+   "q n r t s g k h e a i ?",
+   "| p x v c b ' f z \" , &"
+  ],
+  "rules": {
+   "magic": {
+    "i": "c",
+    "u": "e",
+    "a": "c",
+    "w": "s",
+    "h": "y",
+    "y": ",",
+    " ": "b"
+   },
+   "adapt": {
+    "io": "h",
+    "ih": "o",
+    "mp": "h",
+    "mh": "p",
+    "bo": "h",
+    "bh": "o",
+    "lo": "h",
+    "lh": "o",
+    "rl": "j",
+    "rj": "l",
+    "ke": "t",
+    "kt": "e",
+    "iv": "w",
+    "iw": "v",
+    "ed": "h",
+    "eh": "d",
+    "of": "h",
+    "oh": "f",
+    "to": "a",
+    "ta": "o",
+    "pl": "s",
+    "ps": "l",
+    "ay": "h",
+    "ah": "y",
+    "sr": "p",
+    "sp": "r",
+    "fo": "n",
+    "fn": "o",
+    "no": "h",
+    "nh": "o",
+    "ro": "h",
+    "rh": "o",
+    "do": "h",
+    "dh": "o",
+    "md": "b",
+    "mb": "d",
+    "ev": "j",
+    "ej": "v",
+    "sw": "v",
+    "sv": "w",
+    "bl": "r",
+    "br": "l",
+    " n": "p",
+    " p": "n",
+    "so": "a",
+    "sa": "o",
+    "go": "a",
+    "ga": "o",
+    "co": "a",
+    "ca": "o",
+    "jo": "a",
+    "ja": "o",
+    "dt": ",",
+    "d,": "t",
+    "gt": ",",
+    "g,": "t",
+    "wt": ",",
+    "w,": "t",
+    "tk": "'",
+    "t'": "k",
+    "nk": "'",
+    "n'": "k",
+    "ek": "'",
+    "e'": "k"
+   },
+   "chiral": false,
+   "thumb": {},
+   "mswap": {
+    "b": [
+     "s",
+     "n"
+    ],
+    "d": [
+     "s",
+     "q"
+    ]
+   },
+   "magic2": {
+    "ev": "e",
+    "th": "o",
+    "ha": "v",
+    "li": "f",
+    "ou": "'",
+    "ra": "l"
+   },
+   "adapt2": {
+    "you": "t",
+    "yot": "u",
+    "and": "r",
+    "anr": "d",
+    "hey": "g",
+    "heg": "y",
+    "ing": "r",
+    "inr": "g",
+    "tim": "a",
+    "tia": "m",
+    "one": "r",
+    "onr": "e",
+    "use": "n",
+    "usn": "e",
+    "oul": "h",
+    "ouh": "l",
+    "was": "e",
+    "wae": "s",
+    "con": "e",
+    "coe": "n"
+   },
+   "cswap": {
+    ".": "j"
+   },
+   "shiftp": {
+    "!": ".",
+    ":": "'"
+   }
+  },
+  "score": -45.627517824962524,
+  "pins": "",
+  "x": null,
+  "mir": {
+   "m": [
+    "c",
+    "u"
+   ],
+   "mode": "opp",
+   "aside": 1
+  },
+  "name": "found by T9c, with Space rules, mirrored keys and swap families"
+ },
+ {
+  "share": 10.7,
+  "rows": [
    "< x l m c d f y o u , >",
    "b n r t s w . h a e i -",
    "| \" j k g v ' p q z ? &"
