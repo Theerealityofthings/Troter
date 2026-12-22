@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Tetra layout search T8: one board (1/2 top, 1/2 bottom, both hands), many versions of the layout.
+"""Tetra layout search T9: one board (1/2 top, 1/2 bottom, both hands), nothing held in place.
 
-Stage 1  every version (H on index / on pinky, B in its three places, period and comma on the right pinky, J on the
-         right pinky, and free ones started from other layouts) is searched at the same time, one per process: polish,
-         a WIDE rule search (Magic, two-key Magic, adaptive swaps, two-key swaps, Magic swaps and every chiral pair),
-         then rounds of shaking the letters and the rules, keeping only what scores better.
-Stage 2  the best layouts again, each also offered every rule that any other search found.
-End      thumb key orders, the Shift symbols, and the check that the rules type the text back (verify.py).
+Starts   the best layouts of the T8 run, new random ones, and three with a letter on the Magic + Shift thumb.
+Text     an even mix of web pages, Reddit comments and typing quotes (mix9). Discord and TypeGG are kept out as a test.
+Stage 1  every start in its own process: polish, a wide rule search, then rounds of shaking letters and rules.
+Stage 2  all of them again, each also offered every rule that any other search found.
+Stage 3  the best seven twice more, from there.
+Trim     the best layouts with 30, 20 and 10 rules, to show what the rest are worth.
 """
 import os, sys, json, time, shutil, random, argparse, multiprocessing as mp
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -16,23 +16,27 @@ HALF = (-2,) * 6
 KINDS = ('magic', 'magic2', 'mswap', 'adapt', 'adapt2', 'cswap')
 E = {'magic': {}, 'adapt': {}, 'chiral': False, 'thumb': {}, 'mswap': {}, 'magic2': {}, 'adapt2': {}, 'cswap': {}}
 
-# version: (what it is, start rows, letters that stay on their keys)
-V = {
- 'H index':                     (["< x l d m w f y o u - >", "b n r t s g . h a e i ,", "| q j k c v ' p \" z ? &"], 'h'),
- 'H pinky':                     (["< x l d m w , u o y f >", "b n r t s g . i a e h '", "| q j k c v - p \" ? z &"], 'h'),
- 'H index, . , on pinky':       (["< x l d m w f y o u , >", "b n r t s g k h a e i .", "| q \" j c v ' p - z ? &"], 'h.,'),
- 'H index, . , on pinky, - in': (["< x l d m w p y o u , >", "b n r t s g - h a e i .", "| q j k c v ' f \" z ? &"], 'h.,-'),
- 'H index, J on pinky':         (["< x l d m w f y o u j >", "b n r t s g . h a e i ,", "| q z k c v ' p - \" ? &"], 'hj'),
- 'H index, B by L':             (["< b l d m w f y o u . >", "x n r t s g k h a e i ,", "| q \" j c v ' p - z ? &"], 'hb'),
- 'H index, B by H':             (["< \" l d m w b y o u - >", "p n r t s g . h a e i ,", "| q j k c v ' f x z ? &"], 'hb'),
- 'H pinky, B by L':             (["< b l d m w . u o y f >", "x n r t s g , i a e h j", "| q \" k c v - p ' ? z &"], 'hb'),
- 'H index, P-X':                (["< x l d m w p y o u - >", "b n r t s g . h a e i ,", "| q j k c v ' f \" z ? &"], 'h'),
- 'free 1 (random)':             (None, ''),
- 'free 2 (random)':             (None, ''),
- 'free 3 (from Gallium)':       ('Gallium', ''),
- 'free 4 (from Cure)':          ('Cure', ''),
- 'free 5 (from chog-v2)':       ('chog-v2', ''),
-}
+RAND = ["< x l d m w f y o u - >", "b n r t s g . h a e i ,", "| q j k c v ' p \" z ? &"]      # (shuffled for the random starts)
+THR = float(os.environ.get('T9_THR', '.08'))      # what a rule must earn to be kept
+TH = lambda x: dict(CFG, x=x, xa=True, xb=False, xf=False) if x else dict(CFG)      # a letter on the thumb: beside Magic and Shift
+
+
+def versions():
+    """name: (start rows or None, rules, thumb letter)"""
+    import glob
+    got = []
+    for f in sorted(glob.glob(os.path.join(HERE, '..', 'Tetra_T8', 'results', 't8_*', 'phase2.json')), key=os.path.getmtime)[-1:]:
+        got = json.load(open(f))
+    if len({r['name'] for r in got}) < 8: got += json.load(open(os.path.join(HERE, 'starts.json')))
+    got = [json.load(open(os.path.join(HERE, 'starts.json')))[0]] + sorted(got, key=lambda r: -r['score']); V = {}; seen = set()
+    for r in got:
+        k = ' '.join(r['rows'])
+        if k in seen or len(V) >= 7: continue
+        seen.add(k); V[f"T8 best {len(V) + 1} ({r['name']})" if V else 'T8 best with borrowed rules'] = (r['rows'], r['rules'], None)
+    for i in range(5): V[f'random {i + 1}'] = (None, None, None)
+    b = got[1]['rows']
+    V['E on the thumb (from T8)'] = (b, None, 'e'); V['R on the thumb (from T8)'] = (b, None, 'r')
+    return V
 
 
 def winit(q, out):
@@ -68,7 +72,7 @@ def wide(rows, ru, extra=()):
     cost = lambda k, a: abs(I[k]['r'] - 1) + (1 if fing(k) in (0, 9) else 0) + (0 if (fing(k) <= 4) != (fing(a) <= 4) else .5)
     mags, ads = d.candidates(rows, 0, ru); c += list(extra) + mags + ads
     for a in low:
-        if on(a) and a not in ru['magic'] and a not in ru['mswap']:
+        if on(a):
             c += [('magic', a, z) for z in sorted((k for k in KS if k != a), key=lambda k: -BI[a + k])[:8]]
     n = 0
     for bg, _ in BI.most_common(600):
@@ -86,23 +90,58 @@ def wide(rows, ru, extra=()):
             ks = sorted((k for k in KS if k not in (x, y, z) and T.get(x + y + k, 0) / N < 4e-6 and fing(k) not in (fing(x), fing(y))), key=lambda k: cost(k, y))[:2]
             if T.get(x + y + y, 0) / N < 4e-6 and fing(y) != fing(x) and x != y: ks = [y] + ks
             c += [('adapt2', x, y, z, k) for k in ks]; n += 1
+    c += both(I, KS)
     L = [k for k in KS if fing(k) <= 4]; R = [k for k in KS if fing(k) >= 5]
     c += [('cswap', a, b) for a in L for b in R] + [('cswap', b, a) for a in L for b in R]
     return [k for k in dict.fromkeys(c) if valid(ru, k)]
 
 
+def both(I, KS, n1=240, n2=170):
+    """T9: swaps where BOTH letters are common after the trigger (T8 only offered a key that hardly ever follows it).
+    With F = how often a letter follows and C = how awkward its key is there, trading i and j gains (Fi-Fj)(Ci-Cj)."""
+    BI = d.BI; T = d.tri_all(); N = d.N; o1 = []; o2 = []; x0 = (d.T3 or {}).get('x')
+    def cost(a, k):
+        A, K = I.get(a), I[k]; c = .8 * abs(K['r'] - 1) + (.5 if K['f'] in (0, 9) else 0)
+        if not A or a == k or (A['f'] <= 4) != (K['f'] <= 4): return c
+        if A['f'] == K['f']: return c + d.wsfb(a, k, I)[0] * (2.2 if A['alt'] or K['alt'] else 6)
+        dr = abs(A['r'] - K['r']); st = max((max(abs(A['x'] - K['x']) - .25, 0) / abs(A['f'] - K['f'])) ** 2 - 1, 0)
+        return c + (2.2 if dr == 2 else .5 if dr == 1 else 0) + 1.5 * min(st, 2)
+    trig = [a for a in list(KS) + ([x0] if x0 else [])]
+    C = {a: {k: cost(a, k) for k in KS} for a in trig}
+    for a in trig:
+        for i, p in enumerate(KS):
+            for q in KS[i + 1:]:
+                if a in (p, q): continue
+                g = (BI[a + p] - BI[a + q]) * (C[a][p] - C[a][q])
+                if g > 0: o1.append((g, ('adapt', a, p, q)))
+    ctx = {}
+    for g, n in T.most_common(4000): ctx.setdefault(g[:2], {})[g[2]] = n
+    for (x, y), F in ctx.items():
+        if y not in C: continue
+        X = I.get(x); e = {k: C[y][k] + (3.5 if X and k != x and X['f'] == I[k]['f'] and not (X['alt'] or I[k]['alt']) else 0) for k in KS}
+        for p in F:
+            if p not in e: continue
+            for q in KS:
+                if q == p or y in (p, q): continue
+                g = (F[p] - F.get(q, 0)) * (e[p] - e[q])
+                if g > 0: o2.append((g, ('adapt2', x, y, p, q)))
+    o1.sort(key=lambda t: -t[0]); o2.sort(key=lambda t: -t[0])
+    return [c for _, c in o1[:n1]] + [c for _, c in o2[:n2]]
+
+
+def has(ru, c):
+    k = c[0]
+    return (k in ('magic', 'cswap') and ru[k].get(c[1]) == c[2]) or (k == 'mswap' and list(ru[k].get(c[1], ())) == list(c[2:])) or (k == 'magic2' and ru[k].get(c[1:3]) == c[3]) or \
+        (k == 'adapt' and ru[k].get(c[1:3]) == c[3]) or (k == 'adapt2' and ru[k].get(c[1:4]) == c[4])
+
+
 def valid(ru, c):
-    if c[0] not in KINDS: return False
-    if c[0] == 'magic' and (c[1] in ru['magic'] or c[1] in ru['mswap']): return False
-    if c[0] == 'mswap' and (c[1] in ru['magic'] or c[1] in ru['mswap']): return False
-    if c[0] == 'magic2' and (c[1], c[2]) in ru['magic2']: return False
-    if c[0] == 'adapt' and any((c[1], k) in ru['adapt'] for k in c[2:]): return False
-    if c[0] == 'adapt2' and any((c[1], c[2], k) in ru['adapt2'] for k in c[3:]): return False
+    if c[0] not in KINDS or has(ru, c): return False
     if c[0] == 'cswap' and set(c[1:]) & (set(ru['cswap']) | set(ru['cswap'].values())): return False
     return d.within_budget(d.apply(ru, c))
 
 
-def grow(rows, ru, base, gains, t_end, keep, maxsteps=30, short=48):
+def grow(rows, ru, base, gains, t_end, keep, maxsteps=90, short=56):
     """Add the best rule while it earns its keep. gains: what each candidate gained when last tried; only the most
     promising are tried again at every step (a rule rarely becomes better because another was added)."""
     for _ in range(maxsteps):
@@ -115,11 +154,24 @@ def grow(rows, ru, base, gains, t_end, keep, maxsteps=30, short=48):
         top = sorted(cand, key=lambda c: -gains[c])[:5]
         full = d.eval_many([(rows, 0, d.apply(ru, c)) for c in top], tag='gf')
         s, c = max(zip(full, top), key=lambda t: t[0])
-        if s - base < d.RULE_THR:
+        if s - base < THR:
             for q in top: gains[q] = 0
-            if max((gains[q] for q in cand), default=0) < d.RULE_THR: break
+            if max((gains[q] for q in cand), default=0) < THR: break
             continue
         ru = d.apply(ru, c); base = s; keep(rows, ru, base)
+    return ru, base
+
+
+def prune(rows, ru, base, t_end):
+    """Drop the rules that no longer earn THR, the least useful first."""
+    while time.time() < t_end:
+        R = d._removals(ru)
+        if not R: break
+        sc = screen(rows, [ru] + [q for _, q in R]); i = sorted(range(len(R)), key=lambda k: -sc[k + 1])[:4]
+        if sc[0] - sc[i[0] + 1] > 2 * THR + .1: break
+        full = d.eval_many([(rows, 0, R[k][1]) for k in i], tag='pf'); s, k = max(zip(full, i))
+        if base - s >= THR: break
+        ru = R[k][1]; base = s
     return ru, base
 
 
@@ -135,30 +187,43 @@ def refdef(name):
     base = C.REF[name][0]; return geo.apply_dead(base if len(base[0].split()) == 12 else geo.widen(base))
 
 
+def tidy(rules, empty):
+    """Rules from an earlier run, without any that claim the same key press as another."""
+    r = S.unclean(rules); ru = d._copy(empty); ru['shiftp'] = dict(r.get('shiftp') or ru['shiftp']); L = []
+    L += [('magic', k, v) for k, v in r['magic'].items()] + [('adapt', *k, v) for k, v in r['adapt'].items()] + [('mswap', k, *v) for k, v in r['mswap'].items()]
+    L += [('magic2', *k, v) for k, v in r['magic2'].items()] + [('adapt2', *k, v) for k, v in r['adapt2'].items()] + [('cswap', k, v) for k, v in r['cswap'].items()]
+    for c in L:
+        if has(ru, c): continue
+        n = nrules(ru); q = d.apply(ru, c)
+        if d.within_budget(q) and nrules(q) > n: ru = q
+    return ru
+
+
 def solve(task):
-    name, rows, rules, pins, t_end, extra, stage = task
+    name, rows, rules, x, t_end, extra, stage = task; pins = ''; cfg = TH(x)
+    d.T3 = json.loads(json.dumps(cfg)); geo.set_board18('flat', HALF, HALF)
     t0 = time.time(); d.EXTRA_PINS = pins; tid = ''.join(c if c.isalnum() else '_' for c in name)
     sp = dict(d.DEFAULT_SHIFTP); empty = S.unclean(dict(E, shiftp=sp)); best = [None]
     def keep(r, u, s, note=''):
         if best[0] is None or s > best[0][0]:
             best[0] = (s, r, u)
             json.dump(dict(g=['flat', list(HALF), list(HALF), json.dumps(d.T3)], share=10.7, name=name, stage=f'{stage} {note}', score=s, rows=r,
-                           rules=S.clean(u), pins=pins, time=time.strftime('%H:%M:%S')), open(os.path.join(OUT, 'partial', tid + '.json'), 'w'), indent=1)
+                           rules=S.clean(u), pins=pins, x=x, time=time.strftime('%H:%M:%S')), open(os.path.join(OUT, 'partial', tid + '.json'), 'w'), indent=1)
     if rows is None:      # a free one: random starts, each polished
         c = []
         for _ in range(12):
-            x = geo.apply_dead(V['H index'][0]); x = S.improve(shake(x, '', 40), empty, 'rs'); c.append((ev(x, empty), x))
+            y = geo.apply_dead(RAND); y = S.improve(shake(y, '', 40), empty, 'rs'); c.append((ev(y, empty), y))
             if time.time() - t0 > .06 * (t_end - t0): break
         rows = max(c)[1]
-    elif isinstance(rows, str): rows = refdef(rows)
-    rows = geo.apply_dead(rows); ru = S.unclean(rules) if rules else empty
+    rows = geo.apply_dead(rows); ru = tidy(rules, empty) if rules else empty
+    if x: ru = dict(ru, shiftp=d.stack_for(rows, sp))
     rows, ru, _ = d.best_shiftp(rows, ru, log=lambda *x: None)
     assert d.complete(rows, ru), rows
     rows = S.improve(rows, ru, 'im'); s = ev(rows, ru); keep(rows, ru, s, 'polished')
     span = t_end - t0; gains = {}; first = True; n = 0
     def rescan(limit):
         c = wide(rows, ru, extra)
-        if os.environ.get('T8_MAXC'): c = random.sample(c, min(len(c), int(os.environ['T8_MAXC'])))      # (short tests)
+        if os.environ.get('T9_MAXC'): c = random.sample(c, min(len(c), int(os.environ['T9_MAXC'])))      # (short tests)
         if gains: c = sorted(c, key=lambda k: -gains.get(k, .05))[:limit]
         sc = screen(rows, [ru] + [d.apply(ru, k) for k in c], t_end - .1 * span)
         for k, v in zip(c, sc[1:]): gains[k] = v - sc[0]
@@ -172,20 +237,21 @@ def solve(task):
                 for _ in range(min(3, len(rem))):
                     rem = d._removals(u1)
                     if rem: u1 = random.choice(rem)[1]
-            r1 = S.improve(shake(rows, pins + '@#', random.choice(q) + 1), u1, 'sh'); s1 = ev(r1, u1)
+            r1 = S.improve(shake(rows, pins + '@#', (random.choice(q) + 1) if n % 5 else random.randint(4, 7)), u1, 'sh'); s1 = ev(r1, u1)
             if s1 < s - 1 and n % 2: continue      # letters only: too far behind to be worth new rules
         u1, s1 = grow(r1, u1, s1, gains, t_end - .05 * span, keep if first else (lambda *a: None))
         r2 = S.improve(r1, u1, 'ir'); s2 = ev(r2, u1)
         if s2 > s1: r1, s1 = r2, s2
-        u1, s1 = d.prune(r1, 0, u1, log=lambda *x: None)
+        u1, s1 = prune(r1, u1, ev(r1, u1), t_end - .02 * span)
         if s1 > s + 1e-6 or first:
             rows, ru, s = d.best_shiftp(r1, u1, log=lambda *x: None); keep(rows, ru, s, f'round {n}')
-            if time.time() < t_end - .3 * span: rescan(350)
+            if time.time() < t_end - .25 * span: rescan(420)
         first = False
     s, rows, ru = best[0]
     # the thumb key orders, both ways round
     import itertools
-    orders = [dict(CFG, A=list(a), B=list(b), aside=z) for z in (0, 1) for a in itertools.permutations(['shift', 'magic', 'x']) for b in itertools.permutations(['enter', 'space', 'x'])]
+    orders = [dict(cfg, A=list(a), B=list(b), aside=z) for z in (0, 1) for a in itertools.permutations(['shift', 'magic', 'x']) for b in itertools.permutations(['enter', 'space', 'x'])]
+    if x: orders = [o for o in orders if o['B'][2] == 'x' or o['B'][0] == 'x']
     sc = d.eval_many([(rows, 0, ru)] * len(orders), tag='to', t3s=orders); i = max(range(len(orders)), key=lambda k: sc[k])
     if sc[i] > s + 1e-6: d.T3 = orders[i]; geo.set_board18('flat', HALF, HALF); s = sc[i]
     import verify
@@ -196,10 +262,27 @@ def solve(task):
     for b in ('0.5', '1.5'):
         os.environ['TETRA_COVER_FLOOR'] = b; cover[b] = round(ev(rows, ru, 'cv'), 2)
     os.environ.pop('TETRA_COVER_FLOOR')
-    r = dict(g=['flat', list(HALF), list(HALF), json.dumps(d.T3)], share=10.7, name=name, stage=stage, score=st['score'], rows=rows, rules=S.clean(ru), pins=pins,
+    r = dict(g=['flat', list(HALF), list(HALF), json.dumps(d.T3)], share=10.7, name=name, stage=stage, score=st['score'], rows=rows, rules=S.clean(ru), pins=pins, x=x, n=nrules(ru),
              stats={k: round(st[k], 3) for k in keys if k in st}, wrong=bad, chars=total, used=used, examples=ex, cover=cover, rounds=n, minutes=round((time.time() - t0) / 60))
     d.T3 = json.loads(json.dumps(CFG)); geo.set_board18('flat', HALF, HALF)
     return r
+
+
+def nrules(r):
+    return len(r['magic']) + len(r['magic2']) + len(r['mswap']) + len(r['cswap']) + d.adapt_rule_count(r['adapt']) + d.adapt2_rule_count(r['adapt2'])
+
+
+def trim(task):
+    """The layout with fewer and fewer rules: the least useful one goes each time."""
+    r, t_end = task; d.T3 = json.loads(r['g'][3]); geo.set_board18('flat', HALF, HALF); rows = r['rows']; ru = S.unclean(r['rules']); out = []; rem = None
+    while True:
+        n = nrules(ru)
+        if n in (40, 30, 20, 10) or not out: out.append(dict(n=n, score=round(ev(rows, ru, 'tr'), 3), rules=S.clean(ru)))
+        if n <= 10 or time.time() > t_end: break
+        R = d._removals(ru); sc = screen(rows, [q for _, q in R]); i = max(range(len(R)), key=lambda k: sc[k]); ru = R[i][1]
+    # what each rule is worth on its own, in the full set
+    ru = S.unclean(r['rules']); R = d._removals(ru); sc = screen(rows, [ru] + [q for _, q in R])
+    return dict(name=r['name'], trims=out, worth=sorted([(round(sc[0] - s, 3), ' '.join(map(str, k))) for (k, _), s in zip(R, sc[1:])], reverse=True))
 
 
 def draw(rows):
@@ -224,6 +307,9 @@ def rtext(r):
     return o
 
 
+TRIMS = []
+
+
 def summary(out, res, status):
     live = []
     if status != 'finished':
@@ -231,7 +317,7 @@ def summary(out, res, status):
             try: live.append(json.load(open(os.path.join(out, 'partial', f))))
             except Exception: pass
     with open(os.path.join(out, 'summary.txt'), 'w') as f:
-        f.write(f'Tetra T8, 1/2 top and 1/2 bottom on both hands. STATUS: {status}\nHigher (closer to 0) is better.\n')
+        f.write(f'Tetra T9, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: {status}\nHigher (closer to 0) is better.\n')
         if live:
             f.write('\nRUNNING NOW\n')
             for r in sorted(live, key=lambda r: -r['score']): f.write(f"  {r['score']:8.2f}  {r['name']:30s} {r['stage']} at {r['time']}\n")
@@ -240,11 +326,14 @@ def summary(out, res, status):
             if r['name'] not in b or r['score'] > b[r['name']]['score']: b[r['name']] = r
         if b: f.write('\nBEST OF EACH VERSION\n')
         for r in sorted(b.values(), key=lambda r: -r['score']):
-            T = json.loads(r['g'][3]); nm = {'shift': 'Shift', 'magic': 'Magic', 'enter': 'Enter', 'space': 'Space', 'x': '-'}
-            A, B = [' '.join(nm[k] for k in T[s]) for s in 'AB']; L, R = (A, B) if T['aside'] == 0 else (B, A)
-            f.write(f"\n{r['score']:8.2f}  {r['name']}  (stage {r['stage']})\n" + '\n'.join(draw(r['rows'])) + f"\n     thumbs: left (outer to inner) {L} | right (inner to outer) {R}\n")
+            T = json.loads(r['g'][3]); nm = {'shift': 'Shift', 'magic': 'Magic', 'enter': 'Enter', 'space': 'Space', 'x': '-'}; nA = dict(nm, x=T['x'].upper() if T.get('x') else '-')
+            A = ' '.join(nA[k] for k in T['A']); B = ' '.join(nm[k] for k in T['B']); L, R = (A, B) if T['aside'] == 0 else (B, A)
+            f.write(f"\n{r['score']:8.2f}  {r['name']}  (stage {r['stage']}, {r['n']} rules)\n" + '\n'.join(draw(r['rows'])) + f"\n     thumbs: left (outer to inner) {L} | right (inner to outer) {R}\n")
             f.write(''.join(f'     {t}\n' for t in rtext(r['rules'])))
             f.write(f"     cheaper covers {r['cover']['0.5']}, dearer covers {r['cover']['1.5']} | typing check: {r['wrong']} wrong of {r['chars']}\n     {r['stats']}\n")
+        for t in TRIMS:
+            f.write(f"\nFEWER RULES: {t['name']}\n" + ''.join(f"     {q['n']:3d} rules  {q['score']:.2f}\n" for q in t['trims']))
+            f.write('     what each rule is worth: ' + ', '.join(f'{k} {v:.2f}' for v, k in t['worth']) + '\n')
     json.dump(sorted(res, key=lambda r: -r['score']), open(os.path.join(out, 'phase2.json'), 'w'), indent=1)
 
 
@@ -274,25 +363,33 @@ def main():
         w = os.path.join(out, 'workers', f'w{i}'); os.makedirs(os.path.join(w, 'data', 'layouts')); os.makedirs(os.path.join(w, 'data', 'corpus_raw'))
         for f in ('tetra_mana', 'config.jsonc', 'weights.toml'): shutil.copy(os.path.join(B, f), w)
         shutil.copy(os.path.join(B, 'data', 'corpus_raw', os.environ['TETRA_CORPUS']), os.path.join(w, 'data', 'corpus_raw')); q.put(i)
-    start = time.time(); end = start + 60 * a.minutes; t1 = start + .62 * 60 * a.minutes; res = []
-    names = list(V)[:a.only] if a.only else list(V)
-    print(f"{len(names)} versions, {a.workers} at a time; ends about {time.strftime('%H:%M', time.localtime(end))}", flush=True)
+    start = time.time(); end = start + 60 * a.minutes; tot = end - start; res = []; V = versions()
+    names = list(V)[:a.only] if a.only else list(V); W = a.workers; gap = 60 * min(6, a.minutes / 12)
+    if os.environ.get('T9_PICK'): names = [n for n in V if any(p in n for p in os.environ['T9_PICK'].split(','))]
+    print(f"{len(names)} starts, {W} at a time; ends about {time.strftime('%H:%M', time.localtime(end))}", flush=True)
+    def shared():
+        found = set()
+        for r in res:
+            u = r['rules']
+            found |= {('magic', k, v) for k, v in u['magic'].items()} | {('magic2', k[0], k[1], v) for k, v in u['magic2'].items()} | {('adapt', k[0], k[1], v) for k, v in u['adapt'].items()}
+            found |= {('adapt2', k[0], k[1], k[2], v) for k, v in u['adapt2'].items()} | {('mswap', k, *v) for k, v in u['mswap'].items()} | {('cswap', k, v) for k, v in u['cswap'].items()}
+        return tuple(sorted(found))
+    def bests():
+        b = {}
+        for r in sorted(res, key=lambda r: -r['score']): b.setdefault(' '.join(r['rows']), r)
+        return list(b.values())
+    def clear():
+        for f in os.listdir(os.path.join(out, 'partial')): os.remove(os.path.join(out, 'partial', f))
     try:
-        # as many batches as the workers need (14 workers: one)
-        with mp.Pool(a.workers, initializer=winit, initargs=(q, out), maxtasksperchild=None) as pool:
-            nb = -(-len(names) // a.workers)
-            for b in range(nb):
-                te = start + (b + 1) * (t1 - start) / nb - 60 * min(5, a.minutes / 12)
-                stage(pool, [(n, V[n][0], None, V[n][1], te, (), '1') for n in names[b * a.workers:(b + 1) * a.workers]], out, res, f'stage 1 ({b + 1}/{nb})', te)
-            found = set()
-            for r in res:
-                u = r['rules']
-                found |= {('magic', k, v) for k, v in u['magic'].items()} | {('magic2', k[0], k[1], v) for k, v in u['magic2'].items()} | {('adapt', k[0], k[1], v) for k, v in u['adapt'].items()}
-                found |= {('adapt2', k[0], k[1], k[2], v) for k, v in u['adapt2'].items()} | {('mswap', k, *v) for k, v in u['mswap'].items()} | {('cswap', k, v) for k, v in u['cswap'].items()}
-            for f in os.listdir(os.path.join(out, 'partial')): os.remove(os.path.join(out, 'partial', f))
-            res.sort(key=lambda r: -r['score']); te = end - 60 * min(5, a.minutes / 12)
-            top = [(r['name'], r['rows'], r['rules'], r['pins'], te, tuple(sorted(found)), '2') for r in res][:a.workers]
-            if top and te - time.time() > 60: print(f'Stage 2: {len(top)} layouts, {len(found)} rules shared between them', flush=True); stage(pool, top, out, res, 'stage 2', te)
+        with mp.Pool(W, initializer=winit, initargs=(q, out), maxtasksperchild=None) as pool:
+            te = start + .42 * tot - gap; stage(pool, [(n, V[n][0], V[n][1], V[n][2], te, (), '1') for n in names[:W]], out, res, 'stage 1', te)
+            clear(); fd = shared(); te = start + .70 * tot - gap; b = bests(); top = [r for r in b if r['score'] > b[0]['score'] - 4][:W]; top = [(r['name'], r) for r in top] + [(r['name'] + ' again', r) for r in top][:W - len(top)]
+            print(f'Stage 2: {len(top)} layouts, {len(fd)} rules shared between them', flush=True); stage(pool, [(n, r['rows'], r['rules'], r['x'], te, fd, '2') for n, r in top], out, res, 'stage 2', te)
+            clear(); fd = shared(); te = start + .93 * tot - gap; b = bests(); k = max(1, W // 2)
+            print(f'Stage 3: the best {min(k, len(b))} again, {len(fd)} rules shared', flush=True)
+            stage(pool, [(f"{r['name']} {'ab'[i]}", r['rows'], r['rules'], r['x'], te, fd, '3') for i in range(2) for r in b[:k]][:W], out, res, 'stage 3', te)
+            clear(); summary(out, res, 'trimming the rules'); print('Trimming the rules of the best layouts', flush=True)
+            for t in pool.imap_unordered(trim, [(r, end) for r in bests()[:6]]): TRIMS.append(t); summary(out, res, 'trimming the rules')
         summary(out, res, 'finished'); print(open(os.path.join(out, 'summary.txt')).read()[:6000])
     finally:
         shutil.rmtree(os.path.join(out, 'workers'), ignore_errors=True)

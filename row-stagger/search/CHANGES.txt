@@ -128,3 +128,19 @@ are on different scales: do not compare them with each other.
    pinky, by L, or by H; period and comma or J on the right pinky; and free ones (2 random, Gallium, Cure, chog-v2).
    A version's named letters stay on their keys; everything else moves. Stage 2 offers each one every rule any search found.
 7. Every final layout is also scored with cheaper and dearer covers (0.5 and 1.5 instead of 1), the main judgment call.
+
+
+T9 (22 Dec): nothing held in place, no limit on rules, new text (search_t9.py). T9 and T8 scores can't be compared:
+the text is different.
+1. Text: mix9, equal parts of web pages (iweb), Reddit comments and MonkeyRacer quotes (6.9M characters). Discord and
+   TypeGG are kept out of the search as a test.
+2. Bug fixed: two rules could claim the same key press (after m, the H key as both "repeat" and "p"), and the search
+   got credit for both (about 0.2 points in some T8 versions). swaps_ok() now refuses that, and apply() drops the
+   earlier rule when a new one needs its keys.
+3. Bug fixed: words in capitals came out wrong where a rule could not work while Shift was held. The typing check gave
+   0 wrong for 48 random sets of about 60 rules each, in normal text and all in capitals.
+4. New rule candidates: swaps where both letters are common after the trigger. T8 only offered a key that hardly ever
+   follows it. Ten swaps and Magic rules borrowed from akl.gg layouts had improved the T8 leader by 1.3.
+5. The limits of 8 swaps, 4 two-key swaps, 4 two-key Magic rules and 3 Magic swaps are gone. A rule must earn 0.08.
+6. Starts: the T8 results, the T8 leader with the borrowed rules, five random ones, and E or R on the Magic + Shift thumb.
+7. At the end, the best layouts are trimmed to 40, 30, 20 and 10 rules, with what each rule is worth.

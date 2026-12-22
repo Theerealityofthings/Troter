@@ -9,13 +9,15 @@ def simulate(keys, held, ru, I):
     a2={(x,y,k):z for (x,y,z),k in ru.get('adapt2',{}).items()}
     sym={b:s for s,b in (ru.get('shiftp') or {}).items() if s not in I and b in I}
     aside=d.T3.get('aside',0); hand={k:(0 if v['f']<=4 else 1) for k,v in I.items()}
-    hand.update({d.SHIFT:aside,'@':aside,d.ENTER:1-aside,' ':1-aside})
+    hand.update({d.XA:aside,d.XB:1-aside,d.SHIFT:aside,'@':aside,d.ENTER:1-aside,' ':1-aside})
     pair={}
     for a,b in cs.items():
         if a in hand and b in hand and hand[a]!=hand[b]: pair[a]=(b,hand[a]); pair[b]=(a,hand[a])
     out=[]; p1=p2=''; mg=False; last=None; use=collections.Counter()
+    tx=(d.T3 or {}).get('x')
     for k,h in zip(keys,held):
         kh=hand.get(k)
+        if tx and k in (d.XA,d.XB): k=tx      # the thumb letter's key
         if k==d.SHIFT: last=kh; continue
         if k==d.ENTER: out.append('\n'); p2,p1,mg=p1,'\n',False; last=kh; continue
         if k in pair and last==pair[k][1]: k=pair[k][0]; use['cswap']+=1
@@ -28,10 +30,10 @@ def simulate(keys, held, ru, I):
             elif act and p1 in ms: c=ms[p1][0]; use['mswap']+=1
             elif act and p1 in magic: c=magic[p1]; use['magic']+=1
             else: c=p1; use['repeat']+=1
-        elif act and (p2,p1,k) in a2: c=a2[(p2,p1,k)]; use['adapt2']+=1
-        elif act and p1 in ms and k==ms[p1][1]: c=p1; use['mswap']+=1
-        elif act and p1 in ms and k==ms[p1][0]: c=ms[p1][1]; use['mswap']+=1
-        elif act and (p1,k) in ad: c=ad[(p1,k)]; use['adapt']+=1
+        elif act and (p2,p1,k) in a2 and not (h and {k,a2[(p2,p1,k)]}&d.SYMKEYS): c=a2[(p2,p1,k)]; use['adapt2']+=1
+        elif act and not h and p1 in ms and k==ms[p1][1]: c=p1; use['mswap']+=1
+        elif act and not h and p1 in ms and k==ms[p1][0]: c=ms[p1][1]; use['mswap']+=1
+        elif act and (p1,k) in ad and not (h and {k,ad[(p1,k)]}&d.SYMKEYS): c=ad[(p1,k)]; use['adapt']+=1
         out.append(c.upper() if h and c.isalpha() else c); p2,p1,mg=p1,c,nm
     return ''.join(out),use
 

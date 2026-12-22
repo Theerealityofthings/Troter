@@ -25,7 +25,8 @@ def altd(tok):
     return min(ds)
 for a,b in (("’","'"),("‘","'"),("“",'"'),("”",'"')): RAW=RAW.replace(a,b); RAW_CASE=RAW_CASE.replace(a,b)
 LETTERS=set('abcdefghijklmnopqrstuvwxyz')
-RULECH=LETTERS|set(".,'-")   # characters rules can act on in the Tetra thumb setup (punctuation like letters)
+SYMKEYS=set(".,'-")
+RULECH=LETTERS|SYMKEYS   # characters rules can act on in the Tetra thumb setup (punctuation like letters)
 # T5: Shift-stacked punctuation. Shift does nothing for a punctuation key, so each one also carries a
 # symbol on Shift. rules['shiftp'] = {symbol: base key}: the symbol is typed as Shift + that key, like a
 # capital (Shift pressed once and held through a run). Which key carries which symbol is searched
@@ -213,7 +214,8 @@ def _t3_emissions(rules, raw):
         if prev in RULECH and not lastmagic:
             if prev in mswap:
                 c_, x_ = mswap[prev]
-                if ch==c_: emit='M'
+                if cap and ch in (c_,prev,x_): emit=ch   # T9: while Shift is held a Magic swap is off (its thumb can't press Magic): every key types its own letter
+                elif ch==c_: emit='M'
                 elif ch==prev: emit=x_
                 elif ch==x_: emit=c_
                 elif (prev,ch) in adapt: emit=adapt[(prev,ch)]
@@ -224,9 +226,10 @@ def _t3_emissions(rules, raw):
             elif ch==prev: emit='M'
             if magic2 and (prev2,prev) in magic2:
                 if ch==magic2[(prev2,prev)]: emit='M'
-                elif emit=='M': emit=ch
+                elif emit=='M': emit=adapt.get((prev,ch),ch)   # T9: Magic is taken here; the letter's key may itself be swapped after this letter
+            if emit=='M' and cap: emit=adapt.get((prev,ch),ch)
             if adapt2 and (prev2,prev,ch) in adapt2: emit=adapt2[(prev2,prev,ch)]
-        if emit=='M' and cap: emit=ch
+        if cap and emit in SYMKEYS: emit=ch   # T9: Shift + a punctuation key is its Shift symbol, so a swap with one is off while Shift is held
         if emit=='M':
             out.append('@'); lastmagic=True
         else:
@@ -601,22 +604,40 @@ def tri_counts():
     return TRI
 
 def apply(rules,cand):
-    r={'magic':dict(rules.get('magic',{})),'adapt':dict(rules.get('adapt',{})),'chiral':rules.get('chiral',False),'thumb':dict(rules.get('thumb',{})),'mswap':{k:list(v) for k,v in rules.get('mswap',{}).items()},'magic2':dict(rules.get('magic2',{})),'adapt2':dict(rules.get('adapt2',{})),'cswap':dict(rules.get('cswap',{})),'shiftp':dict(rules.get('shiftp') or {})}
-    if cand[0]=='cswap': r['cswap'][cand[1]]=cand[2]
-    if cand[0]=='magic2': r['magic2'][(cand[1],cand[2])]=cand[3]
-    if cand[0]=='adapt2':
-        x,y,z,k=cand[1:]; r['adapt2'][(x,y,z)]=k; r['adapt2'][(x,y,k)]=z
-    if cand[0]=='mswap': r['mswap'][cand[1]]=[cand[2],cand[3]]
-    if cand[0]=='thumb': r['thumb'][cand[2]]=cand[1]
-    if cand[0]=='magic': r['magic'][cand[1]]=cand[2]
-    elif cand[0]=='adapt': r['adapt'][(cand[1],cand[2])]=cand[3]; r['adapt'][(cand[1],cand[3])]=cand[2]   # T8: a true swap, both ways (one way left the other key's letter untypable there)
-    elif cand[0]=='chiral': r['chiral']=not r['chiral']
+    """The rules with one more. T9: rules that would claim the same key press are dropped, so a better rule can
+    take the place of an earlier one (the score then decides)."""
+    r=_copy(rules); k=cand[0]
+    def drop1(a,keys):
+        for p in [p for p in r['adapt'] if p[0]==a and p[1] in keys]:
+            q=r['adapt'].pop(p,None)
+            if q is not None: r['adapt'].pop((a,q),None)
+    def drop2(y,keys,x=None):
+        for p in [p for p in r['adapt2'] if p[1]==y and p[2] in keys and x in (None,p[0])]:
+            q=r['adapt2'].pop(p,None)
+            if q is not None: r['adapt2'].pop((p[0],y,q),None)
+    if k=='cswap': r['cswap'][cand[1]]=cand[2]
+    elif k=='magic2': r['mswap'].pop(cand[2],None); r['magic2'][(cand[1],cand[2])]=cand[3]
+    elif k=='adapt2':
+        x,y,z,b=cand[1:]; drop2(y,(z,b),x)
+        if y in r['mswap'] and set((z,b))&{y,*r['mswap'][y]}: r['mswap'].pop(y)
+        r['adapt2'][(x,y,z)]=b; r['adapt2'][(x,y,b)]=z
+    elif k=='mswap':
+        a,c,x=cand[1:]; r['magic'].pop(a,None); drop1(a,(a,c,x)); drop2(a,(a,c,x))
+        for p in [p for p in r['magic2'] if p[1]==a]: del r['magic2'][p]
+        r['mswap'][a]=[c,x]
+    elif k=='thumb': r['thumb'][cand[2]]=cand[1]
+    elif k=='magic': r['mswap'].pop(cand[1],None); r['magic'][cand[1]]=cand[2]
+    elif k=='adapt':
+        a,c,b=cand[1:]; drop1(a,(c,b)); drop2(a,(c,b))
+        if a in r['mswap'] and set((c,b))&{a,*r['mswap'][a]}: r['mswap'].pop(a)
+        r['adapt'][(a,c)]=b; r['adapt'][(a,b)]=c
+    elif k=='chiral': r['chiral']=not r['chiral']
     return r
 
 # Rule budget: each rule is something to learn, which the score does not charge for.
 # Adaptive-swap designs use about 4-8 rules; a swap (two entries with the same trigger
 # exchanging two keys) counts as one rule.
-MAX_ADAPT=8; MAX_MAGIC=99; MAX_MSWAP=3; MAX_MAGIC2=4; MAX_ADAPT2=4; MAX_CSWAP=3   # one-key Magic: limited only by the rarely doubled keys
+MAX_ADAPT=MAX_MAGIC=MAX_MSWAP=MAX_MAGIC2=MAX_ADAPT2=MAX_CSWAP=999   # one-key Magic: limited only by the rarely doubled keys
 def adapt_rule_count(adapt):
     seen=set(); n=0
     for (a,c),b in adapt.items():
@@ -629,11 +650,22 @@ def within_budget(rules):
             and len(rules.get('mswap',{}))<=MAX_MSWAP and len(rules.get('magic2',{}))<=MAX_MAGIC2 and adapt2_rule_count(rules.get('adapt2',{}))<=MAX_ADAPT2
             and len(rules.get('cswap',{}))<=MAX_CSWAP and cswap_ok(rules) and swaps_ok(rules))
 def swaps_ok(rules):
-    """T8: after a given letter (or two) the adaptive swaps only trade keys among themselves, so every letter stays typable."""
-    g={}
-    for (a,c),b in rules.get('adapt',{}).items(): g.setdefault((a,),[]).append((c,b))
-    for (x,y,z),k in rules.get('adapt2',{}).items(): g.setdefault((x,y),[]).append((z,k))
-    return all({c for c,_ in v}=={b for _,b in v} and len({b for _,b in v})==len(v) for v in g.values())
+    """After a given letter (or two) the swaps only trade keys among themselves, so every letter stays typable.
+    T9: and no two rules claim the same key press: a Magic swap after y uses Magic, its letter's key and its repeat
+    key, so no swap after y may use those keys and no two-key Magic rule may end in y; a two-key swap after x y may
+    not use a key that a one-key swap after y already moves."""
+    g={}; ad=rules.get('adapt',{}); a2=rules.get('adapt2',{}); ms=rules.get('mswap',{})
+    for (a,c),b in ad.items(): g.setdefault((a,),[]).append((c,b))
+    for (x,y,z),k in a2.items(): g.setdefault((x,y),[]).append((z,k))
+    if not all({c for c,_ in v}=={b for _,b in v} and len({b for _,b in v})==len(v) for v in g.values()): return False
+    if set(ms)&set(rules.get('magic',{})): return False
+    if any(c==x or a in (c,x) for a,(c,x) in ms.items()): return False
+    for a,(c,x) in ms.items():
+        busy={a,c,x}
+        if any(p==a and q in busy for p,q in ad): return False
+        if any(y==a and z in busy for _,y,z in a2): return False
+        if any(y==a for _,y in rules.get('magic2',{})): return False
+    return not any((y,z) in ad for _,y,z in a2)
 def cswap_ok(rules):
     """Chiral swaps: every letter in one pair at most, and never paired with itself."""
     cs=rules.get('cswap',{})
