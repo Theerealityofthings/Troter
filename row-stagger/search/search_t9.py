@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tetra layout search T16: one board (1/2 top, 1/2 bottom, both hands), nothing held in place.
+"""Tetra layout search T17: one board (1/2 top, 1/2 bottom, both hands), nothing held in place.
 
 Starts   the T11 winner, the T14 and T13 tests' best, T13's best three so far, and eight random ones.
 Text     an even mix of web pages, Reddit comments and typing quotes (mix9). Discord and TypeGG are kept out as a test.
@@ -28,25 +28,8 @@ def versions():
     """name: (start rows or None, rules, thumb letter)"""
     import glob
     got = json.load(open(os.path.join(HERE, 'starts.json')))      # T11's best layouts, the winner first
-    V = {}
-    now = []      # T15's results
-    for f in sorted(glob.glob(os.path.join(HERE, '..', 'Tetra_T15', 'results', 't15_*')), key=os.path.getmtime)[-1:]:
-        for q in glob.glob(os.path.join(f, 'partial', '*.json')) + glob.glob(os.path.join(f, 'phase2.json')):
-            try: r = json.load(open(q))
-            except Exception: continue
-            now += r if isinstance(r, list) else [r]
-    seen = set(); k = 0
-    for r in got[1:2]: V[r['name']] = (r['rows'], r['rules'], r.get('mir')); seen.add(' '.join(r['rows']))
-    for n in ('T11 winner', 'T13 test'):      # the kind with fewer redirects: as T15 left them, else as they were
-        for r in sorted((r for r in now if r['name'].startswith(n)), key=lambda r: -r['score'])[:1] or [r for r in got if r['name'] == n]:
-            V[n] = (r['rows'], r['rules'], r.get('mir')); seen.add(' '.join(r['rows']))
-    for r in sorted(now, key=lambda r: -r['score']):
-        if r.get('x') or ' '.join(r['rows']) in seen or k == 5: continue
-        seen.add(' '.join(r['rows'])); k += 1; u = dict(r['rules'])
-        V[f'from T15 {k}'] = (r['rows'], u, r.get('mir'))
-    for r in got[2:]:
-        if len(V) < 8 and r['name'] not in V: V[r['name']] = (r['rows'], r['rules'], r.get('mir'))
-    for i in range(6): V[f'random {i + 1}'] = (None, None, None)
+    V = {r['name']: (r['rows'], r['rules'], r.get('mir')) for r in got}      # T17: chosen by hand: the kinds with few redirects, and T16's test
+    for i in range(5): V[f'random {i + 1}'] = (None, None, None)
     return V
 
 
@@ -554,7 +537,7 @@ def summary(out, res, status):
             try: live.append(json.load(open(os.path.join(out, 'partial', f))))
             except Exception: pass
     with open(os.path.join(out, 'summary.txt'), 'w') as f:
-        f.write(f'Tetra T16, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: {status}\nHigher is better (above 0 is fine: saved key presses count). Every rule costs 0.5 points, the same swap after another letter 0.2.\n')
+        f.write(f'Tetra T17, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: {status}\nHigher is better (above 0 is fine: saved key presses count). Every rule costs 0.5 points, the same swap after another letter 0.2.\n')
         if live:
             f.write('\nRUNNING NOW\n')
             for r in sorted(live, key=lambda r: -r['score']): f.write(f"  {r['score']:8.2f}  {r['name']:30s} {r['stage']} at {r['time']}\n")

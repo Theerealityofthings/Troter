@@ -261,3 +261,12 @@ Starts: T15's best five layouts, its T11 and T13 kinds (fewer redirects), the T1
 Scores are NOT comparable with T15's. On this scale: Gallium -1.3, Cure -3.6, Eclipse -10.8, chog-v2 -17.1, Opal -27.7.
 Test: one of T15's layouts with 133 rules scores 2.5; cut down by this rule price it has 27 rules and scores 31.5 (54 rules at
 half the price). Letters only: rolls 66.3%, redirects 8.2, same finger 0.70, skips 5.6, stretches 1.2, the same key twice 0.21.
+
+
+T17 (22 Dec): redirects near Gallium's level. Redirects cost -9 per 1% of presses, and -30 above 1.1% (what Gallium and Cure have).
+Everything else is as in T16, 0.5 points a rule included. In T16's test layout most redirects came from s, n, r and l sharing a hand with
+the vowels (through, inside, also, years), which rules can't fix, so T17 starts from the layouts with few redirects: the T11 and T13
+kinds, as they were and as T15 left them, T16's test layout, one of T15's random ones and five new random ones.
+Test (14 minutes, letters only): 29 rules, rolls 56.7%, redirects 4.0% (Gallium 3.6), weak ones 0.33 (0.48), same finger 0.91 (0.93),
+skips 3.9 (5.8), stretches 1.3 (1.6), two-row jumps 1.7 (1.2), home row 65% (59). Score 23.5; Gallium -3.5, T16's test layout 10.2.
+Scores are NOT comparable with T16's.

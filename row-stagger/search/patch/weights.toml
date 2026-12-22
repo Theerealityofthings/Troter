@@ -104,7 +104,7 @@ outroll3 = [0]
 outroll3nothumbs = [-1.9]
 
 redirect = [0]
-redirectnothumbs = [-7, 1.2, -14]   # T16: measured -5; more for comfort, and double above 1.2% of presses (Gallium and Cure: 1.2, Opal 3.0)
+redirectnothumbs = [-9, 1.1, -30]   # T17: redirects held near Gallium's level (1.1% of presses, 3.6% of letter triples)
 redirectsfs = [0]
 redirectsfsnothumbs = [0]
 redirectsfsweak = [-20]
