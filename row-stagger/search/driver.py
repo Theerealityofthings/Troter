@@ -6,7 +6,13 @@ import os
 M=os.environ.get('TETRA_MANA_DIR',os.path.join(os.path.dirname(os.path.abspath(__file__)),'build'))
 ANSI=re.compile(r'\x1b\[[0-9;]*m')
 CORPUS=os.environ.get('TETRA_CORPUS','monkeyracer')
-RAW_CASE=open(M+'/data/corpus_raw/'+CORPUS,encoding='utf8',errors='ignore').read().replace('@',' ').replace('#',' ')
+RAW_CASE=open(M+'/data/corpus_raw/'+CORPUS,encoding='utf8',errors='ignore').read()
+# T5: text that isn't typed prose goes before anything is counted: chat emoji codes (<:name:123>),
+# web addresses and smileys (about 31% of the colons and 24% of the slashes in iweb10m)
+for _p in (r'<a?:\w+:\d*>?', r'(?:https?://|www\.)\S+', r'(?<!\w)[:;]-?[()DPp/\\|](?!\w)'):
+    RAW_CASE=re.sub(r' ?(?:'+_p+r') ?',' ',RAW_CASE)
+RAW_CASE=re.sub('[\ue000-\ue0ff]','',RAW_CASE)   # (private-use characters: the stacked-symbol placeholders below)
+RAW_CASE=RAW_CASE.replace('@',' ').replace('#',' ')
 for _c in '<>|&{}[]': RAW_CASE=RAW_CASE.replace(_c,' ')   # dead keys (removed board positions)
 for _c in '^$`_%': RAW_CASE=RAW_CASE.replace(_c,'')        # placeholders: Shift, Enter, thumb letter copies, finger duplicate
 RAW=RAW_CASE.lower()
@@ -20,6 +26,13 @@ def altd(tok):
 for a,b in (("’","'"),("‘","'"),("“",'"'),("”",'"')): RAW=RAW.replace(a,b); RAW_CASE=RAW_CASE.replace(a,b)
 LETTERS=set('abcdefghijklmnopqrstuvwxyz')
 RULECH=LETTERS|set(".,'-")   # characters rules can act on in the Tetra thumb setup (punctuation like letters)
+# T5: Shift-stacked punctuation. Shift does nothing for a punctuation key, so each one also carries a
+# symbol on Shift. rules['shiftp'] = {symbol: base key}: the symbol is typed as Shift + that key, like a
+# capital (Shift pressed once and held through a run). Which key carries which symbol is searched
+# (best_shiftp); a symbol whose base key is not on the board is not typed (left out, as before).
+STACK_SYMS=['.',',',"'",'-','"','?',':','!']   # the symbols that live on the punctuation keys
+DEFAULT_SHIFTP={'"':"'",'?':'.',':':',','!':'-'}   # where a search starts (a symbol with a key of its own leaves it: stack_for)
+PH={s:chr(0xE000+i) for i,s in enumerate(STACK_SYMS)}   # placeholders: one typed text serves every pairing
 N=len(RAW)
 BI=Counter(RAW[i:i+2] for i in range(N-1))
 DBL={c:BI[c+c]/N for c in LETTERS}
@@ -106,35 +119,96 @@ def t3_copies(T):
     return (T.get('xa', True), T.get('xb', True), T.get('xf', False))
 SHIFT,ENTER,XA,XB,DUPK='^','$','`','_','%'
 _EMIT_CACHE={}
+# T5: what a Shift symbol held as a chord costs, per % of key presses, for each one that needs a NEW Shift
+# press (Shift already held for a capital or another Shift symbol, also across spaces, costs nothing more).
+# From the 136M-keystroke data (Dhakal et al. 2018), accurate fast-to-mid touch typists: Shift + key takes
+# 116 ms longer than the key alone, 1.83x a same-finger pair (63 ms), so 1.83 x the same-finger pair weight
+# (usfbw first band, 12) = 22. Measured with the other hand's pinky pressing Shift on QWERTY: an upper
+# bound for Tetra's thumb.
+SHIFT_HOLD_W=float(os.environ.get('TETRA_SHIFT_HOLD_W','-22.0'))
+TYPEABLE=None
+def _emit_entry(rules, raw):
+    """(text with placeholders, held flags, new Shift holds for chords, key presses) for the rules,
+    cached: it depends only on the rules and on WHICH symbols are stacked, not on their keys."""
+    global TYPEABLE
+    sp=rules.get('shiftp') or {}
+    ck=(json.dumps([sorted(rules.get('magic',{}).items()),sorted((''.join(k),v) for k,v in rules.get('adapt',{}).items()),
+                    sorted((''.join(k),v) for k,v in rules.get('magic2',{}).items()),sorted((''.join(k),v) for k,v in rules.get('adapt2',{}).items()),
+                    sorted((k,list(v)) for k,v in rules.get('mswap',{}).items()),sorted(sp)]),len(raw),raw[:64])
+    if ck in _EMIT_CACHE:
+        return _EMIT_CACHE[ck]
+    out,held=_t3_emissions(rules, raw)
+    es=''.join(out)
+    if TYPEABLE is None:
+        TYPEABLE=set(LETTERS)|set(" '.,-\"?")|{SHIFT,ENTER,'@'}|set(PH.values())
+    nhold=held.count(2)
+    ntype=sum(es.count(c) for c in TYPEABLE)+nhold
+    if len(_EMIT_CACHE)>=3: _EMIT_CACHE.pop(next(iter(_EMIT_CACHE)))
+    _EMIT_CACHE[ck]=(es,held,nhold,ntype)
+    return _EMIT_CACHE[ck]
+
 def t3_emissions(rules, raw):
     """What is typed for the text on the Tetra thumbs, before any copy is chosen (as one string):
     capitals become Shift + letter, line breaks Enter, Magic '@' with the rules as in transform().
     A capital that Magic would type is typed with its own key: the thumb holding Shift can't press
     Magic too. It depends only on the rules, so the last few results are kept."""
-    ck=(json.dumps([sorted(rules.get('magic',{}).items()),sorted((''.join(k),v) for k,v in rules.get('adapt',{}).items()),
-                    sorted((''.join(k),v) for k,v in rules.get('magic2',{}).items()),sorted((''.join(k),v) for k,v in rules.get('adapt2',{}).items()),
-                    sorted((k,list(v)) for k,v in rules.get('mswap',{}).items())]),len(raw),raw[:64])
-    if ck in _EMIT_CACHE: return _EMIT_CACHE[ck]
-    out,held=_t3_emissions(rules, raw)
-    res=(''.join(out),held)
-    if len(_EMIT_CACHE)>=3: _EMIT_CACHE.pop(next(iter(_EMIT_CACHE)))
-    _EMIT_CACHE[ck]=res
-    return res
+    sp=rules.get('shiftp') or {}
+    # the cache holds the text with a placeholder for each stacked symbol, so it depends on WHICH
+    # symbols are stacked but not on their keys: every pairing relabels the same text
+    es,held,_,_=_emit_entry(rules, raw)
+    if sp:
+        es=es.translate({ord(PH[s]):b for s,b in sp.items()})
+    return es,held
+
+def shift_hold_pct(rules, raw):
+    """T5: new Shift presses made for Shift symbols (a chord, so not in the typed key sequence), as a %
+    of all key presses."""
+    if not rules.get('shiftp'):
+        return 0.0
+    _,_,nhold,ntype=_emit_entry(rules, raw)
+    return 100.0*nhold/max(ntype,1)
+
+def shift_hold_adj(rules, I, screen=False):
+    """The score's charge for those Shift presses (0 outside the Tetra thumb setup). The stacked symbols are
+    the ones write_corpus types: base key on the board, no key of their own."""
+    if not T3 or not rules.get('shiftp'):
+        return 0.0
+    sp={s:b for s,b in rules['shiftp'].items() if b in I and s not in I}
+    if not sp:
+        return 0.0
+    return SHIFT_HOLD_W*shift_hold_pct(dict(rules,shiftp=sp), SCREEN_RAW_CASE if screen else RAW_CASE)
 
 def _t3_emissions(rules, raw):
     # held[j] = 1 when key j is pressed while Shift is held: Shift is pressed once for a run of
     # capitals (US, THE) and held through it, as a typist does
     magic=rules.get('magic',{}); adapt=rules.get('adapt',{})
     magic2=rules.get('magic2',{}); adapt2=rules.get('adapt2',{}); mswap=rules.get('mswap',{})
-    out=[]; held=bytearray(); prev=''; prev2=''; lastmagic=False; prevcap=False
+    sp=rules.get('shiftp') or {}
+    # down: Shift is being held. It goes down for a capital or a Shift symbol and stays down through
+    # spaces (Shift + Space is still a space), so a capital or Shift symbol after it needs no new Shift
+    # press ("! The": one press); any other key lets it go. held[j] = 2 marks a Shift symbol that needs a
+    # new Shift press (charged by shift_hold_adj; a capital's new press is the Shift key in the text).
+    out=[]; held=bytearray(); prev=''; prev2=''; lastmagic=False; down=False
     for ch0 in raw:
         if ch0=='\n':
-            out.append(ENTER); held.append(0); prev2=prev; prev='\n'; lastmagic=False; prevcap=False; continue
+            out.append(ENTER); held.append(0); prev2=prev; prev='\n'; lastmagic=False; down=False; continue
+        if ch0 in sp:
+            # a Shift-stacked symbol: its punctuation key (a placeholder here, relabelled in
+            # t3_emissions), pressed while the Shift thumb holds Shift. Shift is a chord, not a key in
+            # the finger sequence: the fingers still go straight from the key before to this one, so
+            # no Shift press is put between them (that hid same-finger pairs and scissors and made
+            # stacking a common symbol look cheaper than not stacking it). The Shift thumb's extra
+            # load is in its press share (load_layout.go). No rule acts on it or on the key right
+            # after it, and Magic never types it.
+            out.append(PH[ch0]); held.append(1 if down else 2)
+            prev2=prev; prev='\x01'; lastmagic=False; down=True
+            continue
         ch=ch0.lower()
         cap=ch!=ch0 and ch in LETTERS
-        if cap and not prevcap:
+        if cap and not down:
             out.append(SHIFT); held.append(0)
-        prevcap=cap
+        if cap: down=True
+        elif ch0!=' ': down=False
         emit=ch
         if prev in RULECH and not lastmagic:
             if prev in mswap:
@@ -157,7 +231,7 @@ def _t3_emissions(rules, raw):
             out.append('@'); lastmagic=True
         else:
             out.append(emit); lastmagic=False
-        held.append(1 if cap else 0)
+        held.append(1 if down else 0)
         prev2=prev; prev=ch
     return out,held
 
@@ -279,9 +353,15 @@ def _corpus_cleanup(keep=30):
 SCREEN_RAW=RAW[:2500000]
 SCREEN_RAW_CASE=RAW_CASE[:2500000]
 def write_corpus(rules,I,space_side,screen=False):
+    # T5: a stacked symbol is typed only when its base key is on this board (a reference layout
+    # without that key leaves the symbol out, as before)
+    sp0=rules.get('shiftp') or {}
+    # a symbol with a key of its own (" and ? on the pinky alt keys) is typed with that key, not stacked
+    sp={s:b for s,b in sp0.items() if b in I and s not in I}
+    if sp!=sp0: rules=dict(rules,shiftp=sp)
     # the source text is part of the name: a typed corpus made from one text must never be reused
     # for another in the same folder (e.g. a monkeyracer check after an iweb10m run)
-    key=hashlib.md5(json.dumps([CORPUS,len(RAW_CASE),sorted((k,list(v)) for k,v in rules.get('mswap',{}).items()),sorted(rules.get('magic',{}).items()),sorted(map(list,rules.get('adapt',{}).items())),sorted((''.join(k),v) for k,v in rules.get('magic2',{}).items()),sorted((''.join(k),v) for k,v in rules.get('adapt2',{}).items()),rules.get('chiral',False),sorted(rules.get('cswap',{}).items()),space_side,sorted((k,v['f']) for k,v in I.items()) if rules.get('chiral') else 0]).encode()).hexdigest()[:10]
+    key=hashlib.md5(json.dumps([CORPUS,len(RAW_CASE),sorted(sp.items()),sorted((k,list(v)) for k,v in rules.get('mswap',{}).items()),sorted(rules.get('magic',{}).items()),sorted(map(list,rules.get('adapt',{}).items())),sorted((''.join(k),v) for k,v in rules.get('magic2',{}).items()),sorted((''.join(k),v) for k,v in rules.get('adapt2',{}).items()),rules.get('chiral',False),sorted(rules.get('cswap',{}).items()),space_side,sorted((k,v['f']) for k,v in I.items()) if rules.get('chiral') else 0]).encode()).hexdigest()[:10]
     if T3:
         chir=bool(T3.get('x') or T3.get('dup') or rules.get('cswap'))
         key=hashlib.md5((key+'t3v9'+json.dumps([[T3.get(k) for k in ('x','dup','mode','aside')]+list(t3_copies(T3)),   # the key order on a thumb doesn't change what is typed
@@ -331,6 +411,8 @@ def complete(rows, rules):
     """True when every letter and the four symbols are on the board (finger rows
     or a thumb rule). Guards against layouts that lost keys to the thumbs."""
     have = set(' '.join(rows).split()) | set(rules.get('thumb', {}).values())
+    # T5: a symbol stacked on Shift is on the board when its base key is
+    have |= {s for s, b in (rules.get('shiftp') or {}).items() if b in have}
     if T3 and T3.get('x'):
         if t3_copies(T3)[2]:
             if T3['x'] not in have: return False   # this setup keeps the letter's finger key too
@@ -372,7 +454,7 @@ def eval_many(items, tag='bm', screen=False, t3s=None):
     if not items:
         return []
     _corpus_cleanup()
-    parts = []
+    parts = []; adj = []
     saved = T3
     try:
         for i, (rows, side, rules) in enumerate(items):
@@ -381,6 +463,7 @@ def eval_many(items, tag='bm', screen=False, t3s=None):
             I = keyinfo(rows)
             write_layout(f'{tag}{i}', rows, side, rules)
             parts.append(f'(corpus {write_corpus(rules, I, side, screen)}) (score {tag}{i})')
+            adj.append(shift_hold_adj(rules, I, screen))
     finally:
         T3 = saved
     out = []
@@ -395,7 +478,7 @@ def eval_many(items, tag='bm', screen=False, t3s=None):
         if len(vals) != len(parts[k:k+40]):
             raise RuntimeError('batch score parse failed: ' + o[-500:])
         out += vals
-    return out
+    return [v + a for v, a in zip(out, adj)]
 
 def score(name):
     o=run(f'score {name}')
@@ -419,7 +502,7 @@ def eval_rules(rows,space_side,rules,tag='ev'):
     I=keyinfo(rows)
     write_layout(tag,rows,space_side,rules)
     set_corpus(write_corpus(rules,I,space_side))
-    return score(tag)
+    return score(tag)+shift_hold_adj(rules,I)
 
 def candidates(rows,space_side,rules):
     I=keyinfo(rows)
@@ -517,7 +600,7 @@ def tri_counts():
     return TRI
 
 def apply(rules,cand):
-    r={'magic':dict(rules.get('magic',{})),'adapt':dict(rules.get('adapt',{})),'chiral':rules.get('chiral',False),'thumb':dict(rules.get('thumb',{})),'mswap':{k:list(v) for k,v in rules.get('mswap',{}).items()},'magic2':dict(rules.get('magic2',{})),'adapt2':dict(rules.get('adapt2',{})),'cswap':dict(rules.get('cswap',{}))}
+    r={'magic':dict(rules.get('magic',{})),'adapt':dict(rules.get('adapt',{})),'chiral':rules.get('chiral',False),'thumb':dict(rules.get('thumb',{})),'mswap':{k:list(v) for k,v in rules.get('mswap',{}).items()},'magic2':dict(rules.get('magic2',{})),'adapt2':dict(rules.get('adapt2',{})),'cswap':dict(rules.get('cswap',{})),'shiftp':dict(rules.get('shiftp') or {})}
     if cand[0]=='cswap': r['cswap'][cand[1]]=cand[2]
     if cand[0]=='magic2': r['magic2'][(cand[1],cand[2])]=cand[3]
     if cand[0]=='adapt2':
@@ -554,7 +637,8 @@ RULE_THR=0.15  # a Magic / adaptive / magic-swap rule must improve the score by 
 def _copy(rules):
     return {'magic':dict(rules.get('magic',{})),'adapt':dict(rules.get('adapt',{})),'chiral':rules.get('chiral',False),
             'thumb':dict(rules.get('thumb',{})),'mswap':{k:list(v) for k,v in rules.get('mswap',{}).items()},
-            'magic2':dict(rules.get('magic2',{})),'adapt2':dict(rules.get('adapt2',{})),'cswap':dict(rules.get('cswap',{}))}
+            'magic2':dict(rules.get('magic2',{})),'adapt2':dict(rules.get('adapt2',{})),'cswap':dict(rules.get('cswap',{})),
+            'shiftp':dict(rules.get('shiftp') or {})}
 def _removals(rules):
     """Every single rule, each as a copy of the rules without it (an adaptive swap's two entries go together)."""
     out=[]
@@ -651,3 +735,71 @@ def greedy(rows,space_side,rules,thr,maxsteps=20,log=print,progress=None,stop_at
         rules=apply(rules,best[1]); log(f'  +{best[1]}  {base:.4f} -> {best[0]:.4f}'); base=best[0]
         if progress: progress(rules, base)
     return rules,base
+
+def rule_symbols(rules):
+    """Every character a Magic / adaptive / swap rule mentions (trigger, typed letter or key)."""
+    used=set()
+    for k,v in rules.get('magic',{}).items(): used|={k,v}
+    for (a,c),b in rules.get('adapt',{}).items(): used|={a,c,b}
+    for k,v in rules.get('mswap',{}).items(): used|={k,*v}
+    for (x,y),z in rules.get('magic2',{}).items(): used|={x,y,z}
+    for (x,y,z),k in rules.get('adapt2',{}).items(): used|={x,y,z,k}
+    for a,b in rules.get('cswap',{}).items(): used|={a,b}
+    return used
+
+def stack_for(rows,sp):
+    """T5: the Shift-stacked symbols for these rows. A symbol with a key of its own (" and ? on the
+    pinky alt keys) is typed with that key and leaves the Shift layer; every other symbol of
+    DEFAULT_SHIFTP is stacked, one that had no key yet starting on its default key (or a free one)."""
+    on={t for r in rows for t in r.split()}
+    out={s:b for s,b in sp.items() if s not in on}
+    for s,b in DEFAULT_SHIFTP.items():
+        if s in on or s in out: continue
+        free=[k for k in STACK_SYMS if k in on and k not in out.values()]
+        out[s]=b if (b in on and b not in out.values()) else (free[0] if free else b)
+    return out
+
+def best_shiftp(rows,rules,flips=False,tag='sp',log=print,score_fn=None):
+    """T5: the best keys for the Shift-stacked symbols. Every way to put them on the board's
+    punctuation keys is scored (with the pinky alt keys, : and ! on 6 keys: 30 ways; without them,
+    " ? : ! on 4 keys: 24 ways), each on the same typed text
+    relabelled (t3_emissions), so it costs one typing of the text plus the scoring.
+    flips=True: a punctuation key may also trade its two symbols (base <-> Shift), one key at a time
+    while that pays, each followed by a new pairing search; only when the symbol going to Shift is
+    the rarer one, and keys whose symbols a rule uses keep theirs.
+    score_fn(rows, rules): scores one option instead of eval_many (compare.py, for a layout whose
+    Magic is a finger key). Returns (rows, rules, score)."""
+    import itertools
+    if rules.get('shiftp'):
+        sp=stack_for(rows,rules['shiftp'])
+        if sp!=rules['shiftp']: rules=dict(rules,shiftp=sp)
+    sp=dict(rules.get('shiftp') or {})
+    if not sp:
+        return rows,rules,(score_fn(rows,rules) if score_fn else eval_rules(rows,0,rules,tag=tag+'0'))
+    def best_of(rw,sp_):
+        on={t for r in rw for t in r.split()}
+        keys=[s for s in STACK_SYMS if s in on and s not in sp_]
+        syms=sorted(sp_)
+        opts=[dict(zip(syms,p)) for p in itertools.permutations(keys,len(syms))] if len(keys)>=len(syms) else [sp_]
+        sc=[score_fn(rw,dict(rules,shiftp=o)) for o in opts] if score_fn else eval_many([(rw,0,dict(rules,shiftp=o)) for o in opts],tag=tag)
+        b=max(range(len(opts)),key=lambda i:sc[i])
+        return sc[b],rw,opts[b]
+    best=best_of(rows,sp)
+    if flips:
+        used=rule_symbols(rules)
+        # Shift is not in the typed sequence (a chord), so the score can't see the extra Shift
+        # presses a flip makes: a key only trades its symbols when the one going to Shift is the
+        # rarer of the two (fewer Shift presses, never more)
+        cnt={c:RAW_CASE.count(c) for c in STACK_SYMS}
+        for _ in range(2):
+            tried=[]
+            for s,b in best[2].items():
+                if s in used or b in used or cnt[b]>=cnt[s]: continue
+                rw2=[' '.join(s if t==b else t for t in r.split()) for r in best[1]]
+                sp2={x:(s if y==b else y) for x,y in best[2].items() if x!=s}; sp2[b]=s
+                tried.append(best_of(rw2,sp2))
+            top=max(tried,key=lambda t:t[0]) if tried else None
+            if not top or top[0]<=best[0]+1e-9: break
+            log(f'  flip: {best[0]:.4f} -> {top[0]:.4f}  {top[2]}')
+            best=top
+    return best[1],dict(rules,shiftp=best[2]),best[0]

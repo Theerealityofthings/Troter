@@ -54,14 +54,18 @@ def stats(rows, rules, tag, thumb_magic=True):
         th = d.thumbs_for(0, rules)
         th = [[('skip' if k == '@' else k) for k in t] for t in th]
         json.dump(d.mk.layout(d.rows_for(rows, rules), th), open(f'{d.M}/data/layouts/{tag}.jsonc', 'w'), indent=1)
-    d.set_corpus(d.write_corpus(rules, d.keyinfo(rows), 0))
+    I_ = d.keyinfo(rows)
+    d.set_corpus(d.write_corpus(rules, I_, 0))
     o = d.run(f'json {tag}')
     J = json.loads(o[o.index('{'):o.rindex('}') + 1])
     out = {}
     for k, v in J.items():
         for s in v:
             out[s['Id']] = s['Value']
-    out['score'] = d.score(tag)
+    # T5: new Shift presses for Shift symbols (a chord, outside the typed text): their share and charge
+    sp_ = {s_: b_ for s_, b_ in (rules.get('shiftp') or {}).items() if b_ in I_ and s_ not in I_}
+    out['shifthold'] = d.shift_hold_pct(dict(rules, shiftp=sp_), d.RAW_CASE) if (d.T3 and sp_) else 0.0
+    out['score'] = d.score(tag) + d.shift_hold_adj(rules, I_)
     # as a conventional analyzer counts it: every key always pressed by its own finger
     out['rawsfb'] = out.get('usfb', 0) + out.get('asfb', 0) + out.get('ksfb', 0)
     import collections
@@ -91,6 +95,7 @@ LINES = [  # (label, stat id, better: +1 higher / -1 lower, format)
     ('  weak (no index)', 'redirectweak', -1, '{:.2f}%'),
     ('Pinky off home row', 'offpinky', -1, '{:.2f}%'),
     ('Pinky/ring curl', 'pinkyringcurl', -1, '{:.2f}%'),
+    ('New Shift presses for Shift symbols', 'shifthold', -1, '{:.3f}%'),
     ('Home row share of letters', 'homerow', 1, '{:.1f}%'),
     ('Reach (avg distance from home, u x100)', 'reach', -1, '{:.1f}'),
     ('Left / right hand', ('lefthand', 'righthand'), 0, '{:.1f} / {:.1f}'),
@@ -119,6 +124,10 @@ def main():
     d.T3 = json.loads(g[3]) if len(g) > 3 and g[3] else None
     geo.set_board18(g[0], tuple(g[1]), tuple(g[2]))
     rules = unclean(R['rules'])
+    if geo.KEYS16:
+        # a result from a board without the pinky alt keys: put the symbols this board gives keys to
+        # (" ?) on them, as the T5 starting layouts do (a no-op for a result made on this board)
+        R['rows'] = geo.apply_dead(R['rows'])
     ours = stats(R['rows'], rules, 'cmp_o')
     if d.T3 and (d.T3.get('x') or d.T3.get('dup')):
         # the others get the same thumb keys (Shift, Magic, Enter, Space), without a thumb letter
@@ -130,7 +139,12 @@ def main():
         rw = base if len(base[0].split()) == 12 else geo.widen(base)
         if geo.KEYS16:
             rw = geo.apply_dead(rw)
-        others[name] = (rw, stats(rw, dict(PLAIN, magic=magic, adapt=adapt), 'cmp_' + name[:2].lower(), thumb_magic))
+        # T5: on this board a reference keeps . , ' - as its punctuation keys; it stacks the same
+        # Shift symbols on them, each on the key that suits it best (the search done for ours)
+        ref_rules = unclean(dict(PLAIN, magic=magic, adapt={''.join(k): v for k, v in adapt.items()}))
+        fn = None if thumb_magic else (lambda rw_, r_, t='cmps_' + name[:2].lower(): stats(rw_, r_, t, False)['score'])
+        rw, ref_rules, _ = d.best_shiftp(rw, ref_rules, tag='cmps', log=lambda *x: None, score_fn=fn)
+        others[name] = (rw, stats(rw, ref_rules, 'cmp_' + name[:2].lower(), thumb_magic))
     names = {-2: '1/2 key toward pinky', -1: '1/4 key toward pinky', 0: 'straight',
              1: '1/4 key toward index', 2: '1/2 key toward index'}
     board = f"TOP {names.get(g[1][0], g[1][0])} | BOTTOM {names.get(g[2][0], g[2][0])}"

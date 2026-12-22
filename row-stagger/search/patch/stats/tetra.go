@@ -58,7 +58,7 @@ func bestEscape(board *core.Board, ngram core.Bigram, strict bool) (escape, bool
 		k, other := ngram[side], ngram[1-side]
 		key := (*board)[k]
 		for i, dd := range key.AltDist {
-			e := escape{core.AltReach(dd), key.AltStack[i],
+			e := escape{core.AltReach(dd) * board.AltRowGap(k, other), key.AltStack[i],
 				core.HelperPenalty(key.AltFingers[i], key.Finger) / core.FingerPenalty(key.Finger), 0}
 			if strict && board.SlideOK(k, other) {
 				e.t = 0

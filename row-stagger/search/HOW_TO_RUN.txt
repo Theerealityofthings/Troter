@@ -1,52 +1,118 @@
-Tetra_T4: layout search with the more realistic scoring (20 Dec, evening)
-=========================================================================
+Tetra_T5: layout search with Shift-stacked punctuation, the pinky alt key and measured weights (20-21 Dec)
+==========================================================================================================
 
 START (in a terminal):
-  cd ~/Downloads/Tetra_T4
-  bash tetra_t4.sh            12-hour run (ends within 12 hours)
-  bash tetra_t4.sh 360        the same, time-boxed to 6 hours
-  bash tetra_t4_quick.sh      QUICK CHECK, about 2 hours (same steps, shorter), to see results first
-It will not start while the Tetra_T3 run (or any other Tetra search) is still going.
-To stop it: Ctrl+C in its terminal. Tetra_T3 and Tetra_stagger_search are not touched.
+  cd ~/Downloads/Tetra_T5
+  bash tetra_t5.sh            12-hour run (ends within 12 hours)
+  bash tetra_t5.sh 360        the same, time-boxed to 6 hours
+  bash tetra_t5_quick.sh      QUICK CHECK, about 2 hours (same steps, shorter), to see results first
+It will not start while the Tetra_T4 run (or any other Tetra search) is still going.
+To stop it: Ctrl+C in its terminal. Tetra_T4, Tetra_T3 and Tetra_stagger_search are not touched.
 
-LIVE RESULTS: results/t4_<date-time>_stage2/summary.txt, then ..._stage3/summary.txt
-TIMELINE:     tetra_t4_log.txt
+LIVE RESULTS: results/t5_<date-time>_stage2/summary.txt, then ..._stage3/summary.txt
+TIMELINE:     tetra_t5_log.txt
 
 WHAT IS SEARCHED
-- Boards: the top and the bottom row each 1/4 or 1/2 key toward the pinky (4 boards). The best
-  layouts are then also tried with each hand's rows set separately (16 left/right boards).
+- Boards (new in T5): the top and the bottom row each none, 1/4 or 1/2 key toward the pinky, every
+  mix that has a 1/2: 5 boards (top/bottom 1/2-1/2, 1/2-1/4, 1/4-1/2, 1/2-none, none-1/2). The best
+  layouts are then also tried with each hand on its own one of the 5 (25 left/right boards).
 - Thumbs: no thumb letter. Shift + Magic on one thumb, Enter + Space on the other; every key
   order on the thumbs is tried before the deep search.
 - Rules (Magic, adaptive keys) start from none and are earned by the search, as before.
+- Starting layouts (seeds.json) include the best so far, with C and D swapped and as before.
 
-WHAT CHANGED IN THE SCORING (patch/), compared with Tetra_T3
-1. Scissor weights from finger-independence data (Hager-Ross & Schieber 2000, J Neurosci): each
-   finger pair's weight scales with how much the two fingers drag each other along. Index pairs
-   get lighter (index-middle x0.72, index-pinky x0.65), ring pairs heavier (ring-pinky x1.28,
-   middle-ring x1.35). The direction rule (which finger up is the bad way round) is unchanged.
+NEW IN T5
+8. Shift-stacked punctuation. Shift does nothing for a punctuation key, so a punctuation key also
+   carries a symbol on Shift. With the pinky alt keys (item 11) the punctuation keys are . , ' - " ?
+   and : ! live on Shift (they are the least used: per 10,000 characters " 14.3, ? 7.1, : 6.1, ! 5.3).
+   A stacked symbol is its key pressed while the Shift thumb holds Shift. Shift is a chord, so it is
+   not put between that key and the key before it: the fingers move straight from one to the other and
+   are scored that way. (Put in between, it hid same-finger pairs and scissors, and even made moving a
+   common symbol to Shift look better.) Each NEW Shift press it needs is charged (item 13).
+   Magic and the adaptive keys never act on a stacked symbol or on the key after it.
+   - Which key carries which symbol is searched: all 30 ways (2 symbols on 6 keys), after every rule
+     round (one typed text is relabelled for each way, so it is quick).
+   - At the end of the deep search a key may also trade its two symbols when that scores better, but
+     only if the symbol going to Shift is the rarer one. With these symbols that never happens. Keys
+     whose symbols a rule uses keep theirs.
+   - Results show it as "shiftp": {symbol: the key it is on}.
+   - Reference layouts (compare.py) get the same: " and ? on the pinky alt keys (or wherever they had a
+     spare key), : and ! stacked on the key that suits each best for that layout.
+   - Brackets, / ; and digits stay out of the scoring, as before (another layer).
+9. The text: chat emoji codes like <:name:123>, web addresses and smileys are taken out before
+   anything is counted (they made up about 31% of the colons and 24% of the slashes).
+10. Shift's share of key presses (patch/core/load_layout.go, used to price a thumb that covers a
+   key while it may be needed for Shift) is measured again, with the pinky alt keys and Shift held
+   through spaces: 2.32% of presses (was 2.60%).
+11. THE PINKY ALT KEY (21 Dec) is back on both halves: the home-row key just outside the pinky, 15 mm
+   wide, pressed by the pinky only (its top and bottom neighbours stay off). The board has 32 finger
+   keys + 6 thumb keys. Any letter or symbol may go there; the starting layouts put " and ? on them.
+   It costs what the reach and stretch scores say (15 mm from the pinky's home key).
+   TETRA_PINKY_ALT=0 gives the board without it (tetra_t5.sh sets 1).
+12. WEIGHTS MEASURED FROM TYPING DATA (patch/weights.toml). Source: the 136M-keystroke data (Dhakal,
+   Feit, Kristensson & Oulasvirta, CHI 2018, doi:10.1145/3173574.3174220), read by typing_times.py:
+   QWERTY typists who type with 9-10 fingers and took a typing course, sentences typed with no
+   Backspace (27,915 typists); the weights use those with an error rate of 1% or less and a median
+   interval of 150 ms or less (18,719 typists are that fast, before the error filter). Only
+   keys that touch typists press with the standard finger are used: How We Type's motion capture (Feit
+   et al., CHI 2016, doi:10.1145/2858036.2858233) shows even 10-finger typists often press c, y, i, k,
+   l, m, p and j with another finger, and leaving those keys in changed the scissor cost 3x. Each
+   weight = its extra time / a same-finger pair's extra time (63 ms) x the same-finger weight (usfbw
+   first band, 12); typing time adds up, so they are linear.
+     weight          old                      new     measured
+     reach           -0.5                     -1.1    top-row key over home row: 5 ms, 0.08 of a pair
+     bottomrow (new) -                        -1      bottom row: 9 ms, 0.14 of a pair (more than the top)
+     vsb             -2, then -4 above 1.7    -2.3    12 ms per 100 rating units, 0.19 of a pair
+     vss             -1.5, -3, -6 in steps    -1.2    a skip scissor = 0.51 x a direct one (0.37-0.65)
+     Shift press     -                        -22/%   Shift + key: 116 ms, 1.83 pairs (with the pinky on
+                                                      QWERTY: an upper bound for the thumb)
+     pinkyringcurl   -4, then -12 above 0.5%  -3      NOT measurable (QWERTY has only x and z there; the
+                                                      QWERTZ, AZERTY and Dvorak typists in the data are
+                                                      too few: estimates 0-0.5 of a pair). A judgment:
+                                                      a ring/pinky bottom press costs about 0.4 of a pair.
+     usfsw           unchanged: same-finger skips measured at no extra time, but they are a comfort
+                     matter too, which typing time can't see.
+   The fingering chooser (patch/core/fingering.go) uses the same new scissor rates.
+13. SHIFT HELD THROUGH SPACES: once Shift is down (a capital or a Shift symbol) it stays down through
+   spaces, so a capital or Shift symbol right after needs no new Shift press ("! The": one press). A
+   Shift symbol that needs a new press is charged -22 per % of presses (item 12): 0.10% of presses,
+   about -2.2 points, the same for every layout with the same Shift symbols.
+14. RESCUES ACROSS THE TOP AND BOTTOM ROWS (your observation, a judgment): when the two keys of a
+   same-finger pair are on the top and bottom rows, the helper finger has room to pass over the curled
+   or stretched own finger, so the alt reach counts 75% (patch/core/fingering.go AltRowGapFactor;
+   TETRA_ALT_ROWGAP=1 turns it off). The typing data has no finger information to measure it.
+T5 scores are not comparable with T4's: the pinky alt keys, the stacked symbols and the new weights
+change every score.
+
+THE SCORING FROM T4 (patch/), unchanged
+1. Scissor weights from finger-independence data (Hager-Ross & Schieber 2000, J Neurosci).
    To score with the old weights: run with TETRA_SCISSOR=mana.
-2. Splay: fingertips drift sideways as the fingers reach up or curl down (Tan et al. 2008, not read in
-   full: fingers flexed together: little 19 deg, ring 9 deg, index 11 deg). Per 15 mm row: pinky 5.2 mm, ring
-   2.4 mm, middle none, index 2.9 mm the other way. Reach, stretches and how far a helper finger
-   reaches are measured from where the fingertip naturally lands. tetra_t4.sh turns it on
-   (TETRA_SPLAY=1).
-3. Covers cost the helper finger's own weight (pinky 2.5, ring 1.3, middle and index 1: the
-   weights same-finger pairs already use). A pinky covering for the ring costs about twice what
-   it did; the middle covering for the ring a little less.
-4. A neighbour may also take a key to avoid a stretch or scissor (e.g. p then o, the ring takes
-   o). That cover is charged at the same rate as the others (new stat xcov, weight -6).
-5. Crowding (two fingers in one column) is judged by where the key sits: none when it is
-   staggered at least 1/4 key toward the helper, full when it sits in its own column, linear in
-   between. Splay changes how far the helper reaches, not this.
+2. Splay: fingertips drift sideways as the fingers reach up or curl down (Tan et al. 2008, not
+   read in full). tetra_t5.sh turns it on (TETRA_SPLAY=1).
+3. Covers cost the helper finger's own weight (pinky 2.5, ring 1.3, middle and index 1).
+4. A neighbour may also take a key to avoid a stretch or scissor (stat xcov, weight -6).
+5. Crowding (two fingers in one column) is judged by where the key sits.
 6. The scorer picks each fingering by the same weights the score uses.
-7. A thumb may reach up to a bottom-row key whenever that pays off (to escape a same finger pair,
-   a stretch or a scissor), but it pays for being busy: the chance that it is needed for its own
-   keys right before or after (Space + Enter about 17.6% of key presses, Shift + Magic about 4.3%),
-   charged as a same thumb pair. (Since 21:50: without this the search let the thumb erase full
-   scissors almost for free.)
+7. A thumb may reach up to a bottom-row key whenever that pays off, but it pays for being busy
+   with its own keys.
 
-CHECKED BEFORE HANDING OVER (in Claude's copy)
+CHECKED BEFORE HANDING OVER (in Claude's copy, 21 Dec)
 - It builds from a clean tree with only this patch on top.
-- The overnight leader scores -41.86 (with its rules) and no single swap of two keys improves it,
-  under the new scoring and under both variants (no splay; old scissor weights).
-- Best stagger under the old scoring, the new one and both variants: top 1/2, bottom 1/2.
+- Typing check, pinky alt board: 'He said "OK?" Yes! Note: wow!!' comes out as
+  Shift h e / s a i d / " Shift o k ? " / Shift y e s Shift+- / (Shift held through the space) n o t e
+  Shift+, / w o w Shift+- Shift+- : " and ? on their own keys, ! and : as Shift + their keys, and the
+  capital after "! " needs no new Shift press. 'US Army' and 'I Love' need one Shift press each.
+- Starting layouts and the references get " and ? on the pinky alt keys with no symbol lost or doubled
+  (Gallium, Graphite and a T4 result checked); T4's runner-up family is added as a starting layout.
+- A short run here (2 cores) went through every stage: the full search with the 30-way pairing, the 25
+  left/right boards and thumb orders (Shift charge included), and a deep-search task with flips on.
+  Its layouts already use the pinky alt keys for letters (b and f), with " and ? moved elsewhere.
+- Scores with the new weights (compare.py; T4's layouts with " and ? on the pinky alt keys):
+  T4's best -69.75 (Cure -75.81, Gallium -77.87, Eclipse -82.03, chog-v2 -84.62, Opal -89.53 on its
+  board); T4's runner-up -68.52. With the old T5 weights the same two scored -42.59 and -42.47 against
+  Opal -69.67, Eclipse -72.67, Gallium -73.31, Cure -73.73, chog-v2 -88.30: the lead shrinks from about
+  27 points to about 6. About half of the old lead came from the steep curl and skip-scissor steps, which
+  the data doesn't support, and the references now get keys for " and ? too. The search has not yet
+  optimised for the new weights; T5 does that.
+- The data behind the weights: typing_data_v2/ and typing_data_v3/ (typing_times.py, reads
+  ~/Downloads/Keystrokes.zip) and ~/Downloads/HowWeType_Typing.zip (finger check).

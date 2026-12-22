@@ -1,5 +1,7 @@
 package core
 
+import "os"
+
 // Tetra: shared-key fingering.
 //
 // A key with HasAlt can be pressed by its own finger or by one of its AltFingers. For every
@@ -26,6 +28,31 @@ var keepOriginalFingering = map[string]bool{
 // cost at AltFarMM (one key width). Row stagger shortens these distances.
 const AltNearMM = 4.0
 const AltFarMM = 17.0
+
+// Tetra T5 (21 Dec, the user's observation): rescuing a same finger pair whose two keys are on the TOP
+// and BOTTOM rows is easier than one that involves the home row: with the own finger curled down to the
+// bottom row (or stretched up to the top) the helper's fingertip has room to pass over it. The alt reach
+// of such a rescue counts AltRowGapFactor of its distance cost. A judgment call: typing-time data has no
+// finger information to measure it. TETRA_ALT_ROWGAP=1 turns it off.
+var AltRowGapFactor = func() float64 {
+	if os.Getenv("TETRA_ALT_ROWGAP") == "1" {
+		return 1.0
+	}
+	return 0.75
+}()
+
+// AltRowGap: the factor for an alt press on key k while the key's own finger presses other.
+func (board Board) AltRowGap(k, other KeyIndex) float64 {
+	a, b := board[k], board[other]
+	if a.IsThumb() || b.IsThumb() {
+		return 1.0
+	}
+	ra, rb := a.BoardCoord.Row, b.BoardCoord.Row
+	if (ra == 0 && rb == 2) || (ra == 2 && rb == 0) {
+		return AltRowGapFactor
+	}
+	return 1.0
+}
 
 // AltReach returns 0 for an alt press right over the alt finger, rising to 1 at one key width.
 func AltReach(dist float32) float64 {
@@ -88,8 +115,8 @@ const (
 	costLongBigram = 8.0 / 12 // stacking share of a same finger pair: ksfbw -8 vs usfbw -12
 	costLongSkip   = 3.33 / 12
 	costSfsShare   = 5.0 / 12 // same finger skip: usfsw -5
-	costScissorB   = 2.0 / 12 // vsb -2
-	costScissorS   = 1.5 / 12 // vss -1.5
+	costScissorB   = 2.3 / 12 // vsb -2.3 (T5: measured)
+	costScissorS   = 1.2 / 12 // vss -1.2 (T5: measured, 0.51 x vsb)
 	costStretchB   = 1.5 / 12 // lsb -1.5
 	costStretchS   = 0.4 / 12 // lss -0.4
 	costFullScB    = 500.0 / 12
@@ -206,7 +233,19 @@ func (board Board) setBestFingeringOpt(ks []KeyIndex, trigram bool, stackCheck b
 			cost := 0.0
 			for j, k := range uniq {
 				board[k].Finger = opts[j][pick[j]]
-				cost += optc[j][pick[j]] // cost of using a finger other than the key's own
+			}
+			for j, k := range uniq {
+				c := optc[j][pick[j]] // cost of using a finger other than the key's own
+				if pick[j] > 0 {
+					// a same finger pair's two keys on the top and bottom rows: an easier rescue
+					for _, o := range ks {
+						if o != k && board[o].Finger == orig[j] && board[o].OwnFinger == orig[j] {
+							c *= board.AltRowGap(k, o)
+							break
+						}
+					}
+				}
+				cost += c
 			}
 			// finger stacking: a long alt press crowds the key's own finger when that finger stays
 			// in the key's column (or, for a skipgram, whenever it is longer than AltStackMM)

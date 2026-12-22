@@ -962,7 +962,13 @@ func abs32(x float32) float32 {
 
 // Share of all key presses per key symbol, measured on iweb10m typed with Tetra's thumbs (Shift,
 // Enter, Magic as repeat plus a few rules). Used only to estimate how busy a thumb is.
-var keyPressShare = map[string]float64{"space": 0.1695, "$": 0.0060, "'": 0.0033, ",": 0.0081, "-": 0.0017, ".": 0.0095, "@": 0.0194, "^": 0.0232, "a": 0.0626, "b": 0.0121, "c": 0.0228, "d": 0.0285, "e": 0.0901, "f": 0.0162, "g": 0.0165, "h": 0.0376, "i": 0.0569, "j": 0.0015, "k": 0.0067, "l": 0.0285, "m": 0.0192, "n": 0.0533, "o": 0.0597, "p": 0.0151, "q": 0.0008, "r": 0.0457, "s": 0.0467, "t": 0.0709, "u": 0.0238, "v": 0.0086, "w": 0.0158, "x": 0.0020, "y": 0.0169, "z": 0.0007}
+// T5 (20 Dec): measured again on the cleaned iweb10m text as T5 types it, Shift-stacked " ? : ! included
+// (each one a Shift hold, unless it follows a capital or another stacked symbol); same method as before:
+// presses of each key / all key presses.
+// T5 (21 Dec): measured again with the pinky alt keys (" and ? have keys of their own, only : and ! stay
+// on Shift) and Shift held through spaces (a capital or Shift symbol right after Shift + Space needs no
+// new Shift press).
+var keyPressShare = map[string]float64{"space": 0.1691, "$": 0.0060, "'": 0.0033, ",": 0.0087, "-": 0.0022, ".": 0.0094, "\"": 0.0014, "?": 0.0007, "@": 0.0184, "^": 0.0232, "a": 0.0624, "b": 0.0120, "c": 0.0227, "d": 0.0284, "e": 0.0899, "f": 0.0162, "g": 0.0172, "h": 0.0375, "i": 0.0568, "j": 0.0015, "k": 0.0057, "l": 0.0284, "m": 0.0191, "n": 0.0532, "o": 0.0595, "p": 0.0150, "q": 0.0008, "r": 0.0456, "s": 0.0467, "t": 0.0707, "u": 0.0237, "v": 0.0098, "w": 0.0157, "x": 0.0024, "y": 0.0161, "z": 0.0007}
 
 func thumbKeyShare(tok string) float64 {
 	if tok == "skip" || tok == "" {

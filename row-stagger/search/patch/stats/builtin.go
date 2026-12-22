@@ -24,6 +24,20 @@ func init() {
 		},
 	}.add()
 
+	// Tetra T5 (21 Dec): a bottom-row press costs more than a top-row press for every finger, beyond
+	// its distance (136M-keystroke data, accurate typists, keys pressed by a known finger): the extra
+	// share of presses on the bottom row (thumbs not counted).
+	monogramStat{
+		Id:           "bottomrow",
+		ViewingName:  "Bottom row",
+		Visible:      false,
+		IsPercentage: true,
+		GetStat: func(board *core.Board, ngram core.Monogram) float64 {
+			key := (*board)[ngram[0]]
+			return 100 * boolToF(key.BoardCoord.Row == 2 && !key.IsThumb())
+		},
+	}.add()
+
 	monogramStat{
 		Id:           "pinkyringcurl",
 		ViewingName:  "Pinky/Ring Curl",

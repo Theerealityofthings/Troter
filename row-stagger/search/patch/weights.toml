@@ -21,7 +21,17 @@
 
 [stats]
 # Monogram weights
-pinkyringcurl = [-4, 0.5, -12]
+# T5 (21 Dec): weights below marked "measured" come from the 136M-keystroke data (Dhakal et al. 2018,
+# doi:10.1145/3173574.3174220): QWERTY touch typists with an error rate of 1% or less and a fast or mid
+# speed (median interval up to 150 ms; of 27,915 typists, 18,719 are fast or mid), only keys that How We
+# Type's motion capture (Feit et al. 2016, doi:10.1145/2858036.2858233) shows typists press with the
+# standard finger. Each is its extra time / a same-finger pair's extra time (63 ms) x the same-finger
+# weight (usfbw first band, 12). Typing time adds up, so they are linear (no steps).
+# Ring/pinky curl: NOT measurable (QWERTY has only x and z there; estimates 0 to 0.5 same-finger pairs).
+# A judgment: with reach and bottom row below, a ring/pinky bottom press costs about 0.4 of a pair.
+pinkyringcurl = [-3]
+# measured: a bottom-row press costs 0.06-0.11 of a same-finger pair more than its distance accounts for
+bottomrow = [-1]
 
 # Finger load is scored by afu-* below (counts alt presses on the finger that makes them)
 finger-usage-LP = [0]
@@ -48,8 +58,10 @@ sfsw = [0]
 skb = [-4, 0.5, -13, 1, -26] # skb and sks are given the same weights as sfbw and sfsw
 sks = [-2, 2, -8.2]
 # Scissors
-vsb = [-2, 1.7, -4]
-vss = [-1.5, 3, -3, 3.5, -6]
+# measured: 12 ms per 100 rating units, 0.19 of a same-finger pair (was -2 then -4)
+vsb = [-2.3]
+# measured: a skip scissor costs 0.51 x a direct one of the same rating (was -1.5, -3, -6 in steps)
+vss = [-1.2]
 # for col stag
 # vsb = [-2, 1.5, -3.2]
 # vss = [-1.5, 3, -2.8, 3.8, -5.5]
@@ -121,8 +133,9 @@ afu-LI = [0, 18, -0.7]
 afu-RI = [0, 18, -0.7]
 
 # Tetra reach: average distance (u x100) of each keystroke from the home key of the finger pressing it.
-# Calibrated so the home row carries ~62% of letters, the range of Gallium, chog-v2, Opal, Eclipse and Cure (61-64%).
-reach = [-0.5]
+# T5 measured: leaving the home row costs 0.08-0.11 of a same-finger pair per key width (top row).
+# (Was -0.5, set so the home row carried ~62% of letters, the range of Gallium, chog-v2, Opal, Eclipse, Cure.)
+reach = [-1.1]
 
 # Full scissors (shorter finger up, longer neighbour curled down): AKL-recommended layouts 0.03-0.10%.
 # -5 per % up to 0.08%, then -30 per %; skipgram version lighter.

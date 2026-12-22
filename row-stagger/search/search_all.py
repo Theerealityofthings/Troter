@@ -52,6 +52,9 @@ def unclean(r):
     r.setdefault('magic', {})
     r.setdefault('mswap', {})
     r.setdefault('cswap', {})
+    if 'shiftp' not in r:   # T5: Shift-stacked symbols start from the default pairing
+        import driver as _d
+        r['shiftp'] = dict(_d.DEFAULT_SHIFTP)
     return r
 
 
@@ -187,7 +190,7 @@ BENCH = {
 def bench(rules, keys18):
     """Scores of well-known layouts on the current board: plain (Magic only repeats)
     and with this run's magic/adaptive rules."""
-    plain = {'magic': {}, 'adapt': {}, 'chiral': False, 'thumb': {}, 'mswap': {}}
+    plain = {'magic': {}, 'adapt': {}, 'chiral': False, 'thumb': {}, 'mswap': {}, 'shiftp': dict(d.DEFAULT_SHIFTP)}
     withr = dict(rules, thumb={})
     items = []; names = []
     saved = d.T3
@@ -251,6 +254,7 @@ def rule_search(rows, rules, tid, g, name, rounds, stop_at):
                               progress=lambda rr, ss, rw=rows, rn=rnd: checkpoint(tid, g, f'{name} round {rn + 1}', rw, rr, ss),
                               stop_at=stop_at)
         rules, sc_ = d.prune(rows, 0, rules, log=lambda *x: None)   # drop rules that no longer earn their keep
+        rows, rules, sc_ = d.best_shiftp(rows, rules, log=lambda *x: None)   # T5: the best keys for the Shift symbols
         checkpoint(tid, g, f'{name} round {rnd + 1} done', rows, rules, sc_)
     if sc_ is None:
         sc_ = d.eval_rules(rows, 0, rules, tag='p2c')
@@ -333,6 +337,9 @@ def phase2(task):
     else:
         rows, rules, _ = rule_search(rows, rules, tid, g, 'rules', 2, stop)
         tick(0.28)
+    if os.environ.get('T5_FLIPS') == '1':
+        # T5, deep search only: a punctuation key may trade its base and Shift symbols if that pays
+        rows, rules, _ = d.best_shiftp(rows, rules, flips=True, tag='p2s', log=lambda *x: None)
     sc = d.eval_rules(rows, 0, rules, tag='p2f')
     plain_self = d.eval_rules(rows, 0, dict(rules, magic={}, adapt={}, mswap={}, magic2={}, adapt2={}, cswap={}), tag='p2p')
     bn = bench(rules, gp.get('keys18')) if gp.get('bench') else None
@@ -409,7 +416,8 @@ def label(g):
     shared = 'alt cost scales with reach distance'
     keys = '5 keys per row, 1 thumb key' if GEOPARAMS.get('keys16') else ('18 keys' if len(g[1]) == 6 else '15 keys')
     if len(g) > 3 and g[3]:
-        keys = '5 keys per row, 3 thumb keys: ' + t3_label(g[3])
+        import geo as _g
+        keys = ('5 keys per row + pinky alt key' if _g.PINKY_ALT else '5 keys per row') + ', 3 thumb keys: ' + t3_label(g[3])
     if len(g[1]) == 12:
         L, R = (g[1][:6], g[2][:6]), (g[1][6:], g[2][6:])
         if L == R:
@@ -469,7 +477,7 @@ def main():
     ap.add_argument('--corpus', default='monkeyracer', help='text file name in ~/Downloads/mana2/data/corpus_raw')
     ap.add_argument('--weights', default='', help='weights file to use instead of the default (path)')
     ap.add_argument('--uniform', action='store_true', help='whole-row shifts only: top and bottom each 0, 1/4 or 1/2 key toward pinky or index (25 pairs, flat board); every pair gets the full search')
-    ap.add_argument('--keys16', action='store_true', help='Tetra 15-key board: 5 keys per row (outer pinky column removed), one thumb key per hand, base symbols . , \' -')
+    ap.add_argument('--keys16', action='store_true', help='Tetra board: 5 keys per row (outer pinky column removed, except its home key, the pinky alt key, unless TETRA_PINKY_ALT=0); base symbols . , \' - and, with the pinky alt key, " ?')
     ap.add_argument('--keys15', action='store_true', help='old 15-key board (no extra pinky / alt-column keys)')
     ap.add_argument('--patterns', default='', help='JSON list of [colstag, top, bottom] boards to search (skips the pattern grid)')
     ap.add_argument('--bench', action='store_true', help='also score Graphite, Sturdy, Gallium, Canary and Trot on each finished board')

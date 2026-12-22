@@ -96,13 +96,18 @@ def per_hand():
     # can narrow them, e.g. T4_LEVELS="-1,-2"
     lv = tuple(int(x) for x in os.environ.get('T4_LEVELS', '0,-1,-2').split(','))
     combos = [(tl, bl, tr, br) for tl in lv for bl in lv for tr in lv for br in lv]
+    # T5: or each hand one of a list of top,bottom pairs, every left/right mix of them
+    # (e.g. T5_HAND_PAIRS="-2,-2 -2,-1 -1,-2 -2,0 0,-2 -1,0 0,-1")
+    if os.environ.get('T5_HAND_PAIRS'):
+        hp = [tuple(int(v) for v in p.split(',')) for p in os.environ['T5_HAND_PAIRS'].split()]
+        combos = [(tl, bl, tr, br) for (tl, bl) in hp for (tr, br) in hp]
     t0 = time.time()
     scores = {}   # combo -> (score, layout index)
     for li, c in enumerate(cands):
         rules = S.unclean(c['rules'])
         set_cfg(d, cfg_of(c))
         d._corpus_cleanup()   # (a doubled letter makes a text per board; old ones go before new ones are written)
-        parts, keys = [], []
+        parts, keys, adjs = [], [], []
         for ci, (tl, bl, tr, br) in enumerate(combos):
             if geo.set_board18('flat', (tl,) * 6 + (tr,) * 6, (bl,) * 6 + (br,) * 6) is None:
                 continue
@@ -111,7 +116,9 @@ def per_hand():
                 continue
             tag = f'lr{ci}'
             d.write_layout(tag, rows, 0, rules)
-            parts.append(f'(corpus {d.write_corpus(rules, d.keyinfo(rows), 0)}) (score {tag})')
+            I_ = d.keyinfo(rows)
+            parts.append(f'(corpus {d.write_corpus(rules, I_, 0)}) (score {tag})')
+            adjs.append(d.shift_hold_adj(rules, I_))   # T5: new Shift presses for Shift symbols
             keys.append((tl, bl, tr, br))
         vals = []
         for k in range(0, len(parts), 40):
@@ -125,6 +132,7 @@ def per_hand():
             if len(got) != len(parts[k:k + 40]):
                 raise RuntimeError('score parse failed: ' + o[-300:])
             vals += got
+        vals = [v + a for v, a in zip(vals, adjs)]
         for key, v in zip(keys, vals):
             if key not in scores or v > scores[key][0]:
                 scores[key] = (v, li)

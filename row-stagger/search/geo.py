@@ -476,10 +476,16 @@ DEAD_CH = ['<', '>', '|', '&', '{', '}', '[', ']']
 DEAD_SLOTS = []
 # Tetra 15-key board (per hand, flag KEYS16 for historical reasons): 5 keys per row, the
 # outer pinky column removed (see dead_slots). One thumb key per hand (Space,
-# Magic). Base layer = 26 letters + . , ' + the three most common other symbols below;
-# ? ! / ; and the rest live on a symbol layer.
+# Magic). Base layer = 26 letters + . , ' + as many of the most common other symbols below as
+# there are keys left; the rest live on Shift of the punctuation keys (T5).
 KEYS16 = False
-KEEP_SYMS = ['-', '"', ':']
+# T5 (20 Dec, late): the pinky alt key is back on both halves: the home-row key just outside the
+# pinky, pressed by the pinky only (its top and bottom neighbours stay off). Two more keys, so two
+# more symbols get keys of their own. TETRA_PINKY_ALT=0 takes it off again (the board before).
+PINKY_ALT = _os.environ.get('TETRA_PINKY_ALT', '1') != '0'
+# most common first, counted in the cleaned iweb10m text (per 10,000 characters): - 17.8, " 14.3,
+# ? 7.1, : 6.1, ! 5.3 (was - " : before T5's cleaning took the smileys and chat codes out)
+KEEP_SYMS = ['-', '"', '?', ':', '!']
 def t3_letters():
     """(thumb letter that is OFF the finger keys, duplicated finger letter) of the current Tetra thumb
     setup, or None. A thumb letter that also keeps its finger key counts as no thumb letter here
@@ -496,9 +502,10 @@ def active_syms():
 def dead_slots(top, bot, limit=0.5):
     if KEYS16:
         # 5 keys in every row (pinky, ring, middle, index, index-extra): the outer pinky
-        # column is gone, home row included. Rows only shift toward the pinky (0, 1/4, 1/2);
+        # column is gone, home row included unless the pinky alt key is on (PINKY_ALT: its home
+        # key stays). Rows only shift toward the pinky (0, 1/4, 1/2);
         # if a row were shifted toward the index, its index-extra key would go instead.
-        out = [(1, 0), (1, 11)]
+        out = [] if PINKY_ALT else [(1, 0), (1, 11)]
         for r, o in ((0, top), (2, bot)):
             out += [(r, 5), (r, 6)] if o[5] > 0 else [(r, 0), (r, 11)]
         return out
@@ -523,6 +530,14 @@ def apply_dead(rows):
         x, dup = t3_letters()
         syms = active_syms()
         keep = set(".,'") | set(syms) | {'@', '#'} | ({d.DUPK} if dup else set())
+        # a symbol on two keys (a 10-key-row layout widened with extra symbols on the outer pinky
+        # column, which already had one of them): keep the copy on a key that stays, free the other
+        gone = set(DEAD_SLOTS)
+        for s in keep - {'@', '#'}:
+            at = sorted(((rr, cc) for rr in range(len(g)) for cc in range(len(g[rr])) if g[rr][cc] == s),
+                        key=lambda p: p in gone)
+            for rr, cc in at[1:]:
+                g[rr][cc] = '~'
         have = {t for r in g for t in r}
         # a layout made for another thumb setup may lack a letter (it was the thumb letter there):
         # it takes the place of a key this setup doesn't need
