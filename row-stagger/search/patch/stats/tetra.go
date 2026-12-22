@@ -17,29 +17,64 @@ import (
 // Suggested weights: set sfb and sfbw to 0, weight usfbw harder than the stock
 // sfbw, and give asfb a small penalty for the cost of reaching with the alt finger.
 
-// altClass sorts the ways a same finger pair can be escaped with a neighbouring finger
-// (either key pressed by one of its alt fingers while the own finger presses the other key):
-//   ok:   comfortable escapes, as core.AltReach values (0..1): every key staggered at least
-//         1/4 key toward the alt finger (AltDist <= AltStackMM) and, for same finger BIGRAMS
-//         (strict), a longer reach-over when the own finger's other key is in another column
-//         (the index slide; see core.AltOK)
-//   long: only a long reach-over is possible: for bigrams the two fingers stack in one column,
-//         for SKIPGRAMS the key is a column away (with a key in between the own finger would
-//         normally just move). Possible but awkward, so it is charged most of a same finger
-//         press (the ksfb / ksfs stats).
-func altClass(board *core.Board, ngram core.Bigram, strict bool) (ok []float64, long bool) {
+// Escapes from a same finger pair: each way to press one of its two keys with another finger
+// while the own finger presses the other key.
+//
+//	reach: core.AltReach of the alt press (0 = the alt finger sits right over the key, 1 = a
+//	       full key width away); row stagger shortens it, splay moves the helper's natural spot
+//	t:     its stacking share (BoardKey.AltStack): 0 for keys staggered at least 1/4 key toward
+//	       the helper, rising to 1 for a key in its own column. For same finger BIGRAMS (strict) a slide
+//	       never stacks (the own finger's other key is a full column away, see core.SlideOK).
+//	       Stacking is possible but awkward, so that share is charged as most of a same finger
+//	       press (the ksfb / ksfs stats); the rest as an ordinary alt press (rsfbw / rsfsw).
+//	h:     the helper finger's weight relative to the key's own finger (a pinky covering for
+//	       the ring costs 2.5 / 1.3 = 1.9x; a thumb reaching up counts like the own finger)
+//
+// The escape a typist uses is the cheapest one, at the score's first-band rates (an alt press
+// at full reach = a quarter of a same finger pair, a stacking press = two-thirds).
+//
+//	c:     for a thumb, the chance that it is needed for its own keys (Space, Shift, Magic...)
+//	       right before or after, as a share of the same finger pair's cost (a same thumb pair
+//	       each time: tsfbw). An escape that would cost more than the same finger pair itself is
+//	       not one: the typist just uses the same finger.
+type escape struct{ reach, t, h, c float64 }
+
+func escapeCost(e escape) float64 { return (1-e.t)*0.25*e.reach*e.h + e.t*2.0/3 + e.c }
+
+// first-band weights: same finger pairs / skips (usfbw / usfsw) and alt reach (rsfbw / rsfsw)
+func sfRates(strict bool) (sf, r float64) {
+	if strict {
+		return 12, 6
+	}
+	return 5, 2.4
+}
+
+func bestEscape(board *core.Board, ngram core.Bigram, strict bool) (escape, bool) {
+	var best escape
+	found := false
+	wsfb := board.WeightedSfb(ngram)
+	rateSF, _ := sfRates(strict)
 	for side := 0; side < 2; side++ {
 		k, other := ngram[side], ngram[1-side]
 		key := (*board)[k]
 		for i, dd := range key.AltDist {
-			if dd <= core.AltStackMM || (strict && board.AltOK(k, i, other)) {
-				ok = append(ok, core.AltReach(dd))
-			} else {
-				long = true
+			e := escape{core.AltReach(dd), key.AltStack[i],
+				core.HelperPenalty(key.AltFingers[i], key.Finger) / core.FingerPenalty(key.Finger), 0}
+			if strict && board.SlideOK(k, other) {
+				e.t = 0
+			}
+			if wsfb > 0 {
+				e.c = core.ThumbBusyCost(key, key.AltFingers[i]) * 12 / (rateSF * wsfb)
+			}
+			if !found || escapeCost(e) < escapeCost(best)-1e-12 {
+				best, found = e, true
 			}
 		}
 	}
-	return ok, long
+	if found && escapeCost(best) >= 1 {
+		return best, false
+	}
+	return best, found
 }
 
 // thumb pairs are scored by their own stats (tsfb / tsfs below), not mixed into the finger ones
@@ -51,45 +86,13 @@ func isThumbSfb(board *core.Board, ngram core.Bigram) bool {
 	return board.IsSfb(ngram) && (*board)[ngram[0]].IsThumb()
 }
 
-func isAltableSfb(board *core.Board, ngram core.Bigram, strict bool) bool {
+// a finger same finger pair and its cheapest escape (ok = false: no finger can take either key)
+func fingerSfbEscape(board *core.Board, ngram core.Bigram, strict bool) (isSfb bool, e escape, ok bool) {
 	if !isFingerSfb(board, ngram) {
-		return false
+		return false, escape{}, false
 	}
-	ok, _ := altClass(board, ngram, strict)
-	return len(ok) > 0
-}
-
-// same finger pair that only a long (stacking / column-away) reach-over can escape
-func isLongSfb(board *core.Board, ngram core.Bigram, strict bool) bool {
-	if !isFingerSfb(board, ngram) {
-		return false
-	}
-	ok, long := altClass(board, ngram, strict)
-	return len(ok) == 0 && long
-}
-
-func isUnaltableSfb(board *core.Board, ngram core.Bigram, strict bool) bool {
-	if !isFingerSfb(board, ngram) {
-		return false
-	}
-	ok, long := altClass(board, ngram, strict)
-	return len(ok) == 0 && !long
-}
-
-// How hard the easiest comfortable alt escape from a same finger pair is: 0 = the alt finger
-// sits right over one of the keys, 1 = it has to reach a full key width.
-func altReachOf(board *core.Board, ngram core.Bigram, strict bool) float64 {
-	ok, _ := altClass(board, ngram, strict)
-	best := 2.0
-	for _, r := range ok {
-		if r < best {
-			best = r
-		}
-	}
-	if best > 1 {
-		return 1
-	}
-	return best
+	e, ok = bestEscape(board, ngram, strict)
+	return true, e, ok
 }
 
 // bigram version (strict: no finger stacking) and skipgram version (only keys within 1/4-key stagger reach)
@@ -114,31 +117,45 @@ func addAltStat(id, skipId, name string, sub, pct bool, f func(*core.Board, core
 
 func init() {
 	addAltStat("usfb", "usfs", "Unaltable SF", false, true, func(board *core.Board, ngram core.Bigram, strict bool) float64 {
-		return boolToF(isUnaltableSfb(board, ngram, strict)) * 100
+		sfb, _, ok := fingerSfbEscape(board, ngram, strict)
+		return boolToF(sfb && !ok) * 100
 	})
 	addAltStat("usfbw", "usfsw", "Weighted", true, false, func(board *core.Board, ngram core.Bigram, strict bool) float64 {
-		if !isUnaltableSfb(board, ngram, strict) {
+		sfb, _, ok := fingerSfbEscape(board, ngram, strict)
+		if !sfb || ok {
 			return 0
 		}
 		return board.WeightedSfb(ngram)
 	})
+	// escaped same finger pairs, counted by their non-stacking share
 	addAltStat("asfb", "asfs", "Altable SF", false, true, func(board *core.Board, ngram core.Bigram, strict bool) float64 {
-		return boolToF(isAltableSfb(board, ngram, strict)) * 100
+		sfb, e, ok := fingerSfbEscape(board, ngram, strict)
+		if !sfb || !ok {
+			return 0
+		}
+		return (1 - e.t) * 100
 	})
 	addAltStat("rsfb", "rsfs", "Alt reach SF", false, true, func(board *core.Board, ngram core.Bigram, strict bool) float64 {
-		if !isAltableSfb(board, ngram, strict) {
+		sfb, e, ok := fingerSfbEscape(board, ngram, strict)
+		if !sfb || !ok {
 			return 0
 		}
-		return 100 * altReachOf(board, ngram, strict)
+		return 100 * e.reach
 	})
+	// stacking share of escaped same finger pairs
 	addAltStat("ksfb", "ksfs", "Stacked alt SF", false, true, func(board *core.Board, ngram core.Bigram, strict bool) float64 {
-		return boolToF(isLongSfb(board, ngram, strict)) * 100
+		sfb, e, ok := fingerSfbEscape(board, ngram, strict)
+		if !sfb || !ok {
+			return 0
+		}
+		return e.t * 100
 	})
 	addAltStat("ksfbw", "ksfsw", "Weighted", true, false, func(board *core.Board, ngram core.Bigram, strict bool) float64 {
-		if !isLongSfb(board, ngram, strict) {
+		sfb, e, ok := fingerSfbEscape(board, ngram, strict)
+		if !sfb || !ok {
 			return 0
 		}
-		return board.WeightedSfb(ngram)
+		return e.t * board.WeightedSfb(ngram)
 	})
 	// same THUMB pairs and skips (Tetra thumbs: Shift, Magic, Enter, Space and a thumb letter),
 	// weighted by distance like finger ones (mana2 counts a thumb like a pinky, x2.5), kept apart
@@ -152,14 +169,27 @@ func init() {
 		}
 		return board.WeightedSfb(ngram)
 	})
-	// altable same finger pairs cost up to half an unaltable one, scaled by how far the alt
-	// finger has to reach (row stagger shortens the reach)
+	// escaped same finger pairs cost up to half a same finger pair at full reach, scaled by how
+	// far the helper has to reach (stagger and splay set that) and by the helper finger's weight
 	addAltStat("rsfbw", "rsfsw", "Weighted", true, false, func(board *core.Board, ngram core.Bigram, strict bool) float64 {
-		if !isAltableSfb(board, ngram, strict) {
+		sfb, e, ok := fingerSfbEscape(board, ngram, strict)
+		if !sfb || !ok {
 			return 0
 		}
-		return 0.5 * altReachOf(board, ngram, strict) * board.WeightedSfb(ngram)
+		rateSF, rateR := sfRates(strict)
+		w := board.WeightedSfb(ngram)
+		return (1-e.t)*0.5*e.reach*e.h*w + e.c*w*rateSF/rateR
 	})
+	// alt presses outside same finger pairs (a neighbour taking a key to avoid a stretch or a
+	// scissor, e.g. p then o with the ring taking o), same rate as rsfbw. Computed with the
+	// fingering actually used.
+	bigramStat{
+		Id:           "xcov",
+		GetStat:      func(board *core.Board, ngram core.Bigram) float64 { return board.CoverCost(ngram) },
+		ViewingName:  "Covers (no SF)",
+		Visible:      true,
+		IsPercentage: false,
+	}.add()
 }
 
 // Tetra reach: how far a key is from the resting (home) key of the finger that
@@ -218,7 +248,8 @@ func init() {
 				if !ok {
 					continue
 				}
-				dx := float64(key.PhysicalCoord.X - h.X)
+				// splay: measured from where finger f naturally lands at this key's row
+				dx := float64(key.EffX(f) - h.X)
 				dy := float64(key.PhysicalCoord.Y - h.Y)
 				d := dx*dx + dy*dy
 				if best < 0 || d < best {
@@ -300,54 +331,14 @@ func init() {
 	}
 }
 
-// Tetra: full scissor (AKL definition). Neighbouring fingers on one hand, one key on the
-// top row and one on the bottom row, with the SHORTER finger on the top row and the
-// longer one curled to the bottom (finger length: pinky < ring = index < middle).
-// Recommended AKL layouts sit at about 0.03-0.10% of bigrams.
-func fingerLength(f int) int {
-	if f >= 5 {
-		f = 9 - f
-	}
-	switch f {
-	case 0:
-		return 1
-	case 1, 3:
-		return 2
-	case 2:
-		return 3
-	}
-	return 0
-}
-
-func isFullScissor(board *core.Board, ngram core.Bigram) bool {
-	a := (*board)[ngram[0]]
-	b := (*board)[ngram[1]]
-	if a.Finger == 4 || a.Finger == 5 || b.Finger == 4 || b.Finger == 5 {
-		return false
-	}
-	if (a.Finger <= 4) != (b.Finger <= 4) {
-		return false
-	}
-	d := a.Finger - b.Finger
-	if d != 1 && d != -1 {
-		return false
-	}
-	ra, rb := a.BoardCoord.Row, b.BoardCoord.Row
-	if !((ra == 0 && rb == 2) || (ra == 2 && rb == 0)) {
-		return false
-	}
-	top, bot := a, b
-	if ra == 2 {
-		top, bot = b, a
-	}
-	return fingerLength(top.Finger) < fingerLength(bot.Finger)
-}
-
+// Tetra: full scissor (AKL definition, core.IsFullScissor). Neighbouring fingers on one hand, one
+// key on the top row and one on the bottom row, with the SHORTER finger on the top row and the
+// longer one curled to the bottom. Recommended AKL layouts sit at about 0.03-0.10% of bigrams.
 func init() {
 	bigramStat{
 		Id: "fullscissor",
 		GetStat: func(board *core.Board, ngram core.Bigram) float64 {
-			return boolToF(isFullScissor(board, ngram)) * 100
+			return boolToF(board.IsFullScissor(ngram)) * 100
 		},
 		ViewingName:  "Full scissor",
 		Visible:      true,

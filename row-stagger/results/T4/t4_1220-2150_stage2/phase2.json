@@ -1,0 +1,1040 @@
+[
+ {
+  "g": [
+   "flat",
+   [
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2
+   ],
+   [
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2
+   ],
+   "{\"A\": [\"shift\", \"magic\", \"x\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  ],
+  "share": 10.7,
+  "score": -41.395792,
+  "rows": [
+   "| b l m c k ' f o y . &",
+   "< n r t s w , h a e i >",
+   "{ q - v d g p u x z j }"
+  ],
+  "rules": {
+   "magic": {
+    "u": "p"
+   },
+   "adapt": {
+    "ye": "v",
+    "ks": "x",
+    "gs": "f",
+    "sk": "x",
+    "ph": "w"
+   },
+   "chiral": false,
+   "thumb": {},
+   "mswap": {
+    "c": [
+     "k",
+     "'"
+    ]
+   },
+   "magic2": {
+    "wa": "s"
+   },
+   "adapt2": {
+    "hey": "g",
+    "heg": "y"
+   },
+   "cswap": {}
+  },
+  "stats": {
+   "sfb": [
+    "0.044%",
+    "0.161%"
+   ],
+   "stretch": [
+    "0.425",
+    "2.373"
+   ],
+   "scissor": [
+    "1.308",
+    "3.270"
+   ],
+   "usfb": [
+    "0.006%",
+    "0.063%"
+   ],
+   "asfb": [
+    "0.794%",
+    "2.747%"
+   ],
+   "altreach": [
+    "0.361%",
+    "1.773%"
+   ],
+   "alt": [
+    "36.111%",
+    "18.251%"
+   ],
+   "redirect": [
+    "5.925%",
+    "0.745%"
+   ],
+   "roll": [
+    "57.799%",
+    "20.874%"
+   ]
+  },
+  "rowalt": {
+   "alt_top": 0.199,
+   "alt_bottom": 0.362,
+   "reach_over": 0.265,
+   "unaltable": 0.005
+  },
+  "plain": -44.656412,
+  "bench": {
+   "graphite": [
+    -61.42,
+    -61.28
+   ],
+   "gallium": [
+    -70.27,
+    -70.64
+   ],
+   "sturdy": [
+    -73.47,
+    -70.21
+   ],
+   "canary": [
+    -96.68,
+    -98.71
+   ],
+   "trot": [
+    -78.95,
+    -78.29
+   ]
+  },
+  "joint": {
+   "plain": -41.87,
+   "rule_aware": -41.396,
+   "layouts_with_rules": 0,
+   "layouts_plain": 40
+  },
+  "seconds": 3014
+ },
+ {
+  "g": [
+   "flat",
+   [
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2
+   ],
+   [
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2
+   ],
+   "{\"A\": [\"shift\", \"magic\", \"x\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  ],
+  "share": 10.7,
+  "score": -41.714443,
+  "rows": [
+   "| b l m d v ' f o y . &",
+   "< n r t s w , h a e i >",
+   "{ q - k c g p u x z j }"
+  ],
+  "rules": {
+   "magic": {
+    "y": "e",
+    "u": "p"
+   },
+   "adapt": {
+    "gs": "f",
+    "ph": "w"
+   },
+   "chiral": false,
+   "thumb": {},
+   "mswap": {},
+   "magic2": {
+    "wa": "s",
+    "gi": "v",
+    "ba": "n",
+    "ha": "p"
+   },
+   "adapt2": {
+    "hey": "g",
+    "heg": "y"
+   },
+   "cswap": {}
+  },
+  "stats": {
+   "sfb": [
+    "0.041%",
+    "0.204%"
+   ],
+   "stretch": [
+    "0.406",
+    "2.316"
+   ],
+   "scissor": [
+    "1.338",
+    "3.306"
+   ],
+   "usfb": [
+    "0.004%",
+    "0.077%"
+   ],
+   "asfb": [
+    "0.793%",
+    "2.841%"
+   ],
+   "altreach": [
+    "0.364%",
+    "1.821%"
+   ],
+   "alt": [
+    "35.630%",
+    "18.066%"
+   ],
+   "redirect": [
+    "6.126%",
+    "0.731%"
+   ],
+   "roll": [
+    "58.078%",
+    "20.942%"
+   ]
+  },
+  "rowalt": {
+   "alt_top": 0.231,
+   "alt_bottom": 0.329,
+   "reach_over": 0.267,
+   "unaltable": 0.003
+  },
+  "plain": -44.588427,
+  "bench": {
+   "graphite": [
+    -61.41,
+    -59.63
+   ],
+   "gallium": [
+    -70.27,
+    -68.3
+   ],
+   "sturdy": [
+    -73.47,
+    -73.03
+   ],
+   "canary": [
+    -96.68,
+    -95.92
+   ],
+   "trot": [
+    -78.94,
+    -77.25
+   ]
+  },
+  "joint": {
+   "plain": -42.04,
+   "rule_aware": -41.714,
+   "layouts_with_rules": 0,
+   "layouts_plain": 40
+  },
+  "seconds": 3004
+ },
+ {
+  "g": [
+   "flat",
+   [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   [
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2
+   ],
+   "{\"A\": [\"shift\", \"magic\", \"x\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  ],
+  "share": 10.7,
+  "score": -42.318582,
+  "rows": [
+   "| b l m d v ' f o y . &",
+   "< n r t s w , h a e i >",
+   "{ q - k c g p u x z j }"
+  ],
+  "rules": {
+   "magic": {
+    "y": "e",
+    "u": "p"
+   },
+   "adapt": {
+    "gs": "f",
+    "ph": "w"
+   },
+   "chiral": false,
+   "thumb": {},
+   "mswap": {},
+   "magic2": {
+    "wa": "s",
+    "ti": "m",
+    "la": "r",
+    "gi": "v"
+   },
+   "adapt2": {
+    "hey": "g",
+    "heg": "y"
+   },
+   "cswap": {}
+  },
+  "stats": {
+   "sfb": [
+    "0.041%",
+    "0.205%"
+   ],
+   "stretch": [
+    "0.705",
+    "1.960"
+   ],
+   "scissor": [
+    "1.340",
+    "3.293"
+   ],
+   "usfb": [
+    "0.004%",
+    "0.077%"
+   ],
+   "asfb": [
+    "0.790%",
+    "2.744%"
+   ],
+   "altreach": [
+    "0.462%",
+    "2.334%"
+   ],
+   "alt": [
+    "35.427%",
+    "17.887%"
+   ],
+   "redirect": [
+    "6.178%",
+    "0.757%"
+   ],
+   "roll": [
+    "58.229%",
+    "20.912%"
+   ]
+  },
+  "rowalt": {
+   "alt_top": 0.0,
+   "alt_bottom": 0.416,
+   "reach_over": 0.408,
+   "unaltable": 0.003
+  },
+  "plain": -45.615415,
+  "bench": {
+   "graphite": [
+    -62.28,
+    -60.2
+   ],
+   "gallium": [
+    -71.24,
+    -69.03
+   ],
+   "sturdy": [
+    -74.54,
+    -73.54
+   ],
+   "canary": [
+    -100.72,
+    -99.35
+   ],
+   "trot": [
+    -79.91,
+    -77.87
+   ]
+  },
+  "joint": {
+   "plain": -42.657,
+   "rule_aware": -42.319,
+   "layouts_with_rules": 0,
+   "layouts_plain": 40
+  },
+  "seconds": 3014
+ },
+ {
+  "g": [
+   "flat",
+   [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   [
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2
+   ],
+   "{\"A\": [\"shift\", \"magic\", \"x\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  ],
+  "share": 10.7,
+  "score": -42.318582,
+  "rows": [
+   "| b l m d v ' f o y . &",
+   "< n r t s w , h a e i >",
+   "{ q - k c g p u x z j }"
+  ],
+  "rules": {
+   "magic": {
+    "y": "e",
+    "u": "p"
+   },
+   "adapt": {
+    "gs": "f",
+    "ph": "w"
+   },
+   "chiral": false,
+   "thumb": {},
+   "mswap": {},
+   "magic2": {
+    "wa": "s",
+    "ti": "m",
+    "la": "r",
+    "gi": "v"
+   },
+   "adapt2": {
+    "hey": "g",
+    "heg": "y"
+   },
+   "cswap": {}
+  },
+  "stats": {
+   "sfb": [
+    "0.041%",
+    "0.205%"
+   ],
+   "stretch": [
+    "0.705",
+    "1.960"
+   ],
+   "scissor": [
+    "1.340",
+    "3.293"
+   ],
+   "usfb": [
+    "0.004%",
+    "0.077%"
+   ],
+   "asfb": [
+    "0.790%",
+    "2.744%"
+   ],
+   "altreach": [
+    "0.462%",
+    "2.334%"
+   ],
+   "alt": [
+    "35.427%",
+    "17.887%"
+   ],
+   "redirect": [
+    "6.178%",
+    "0.757%"
+   ],
+   "roll": [
+    "58.229%",
+    "20.912%"
+   ]
+  },
+  "rowalt": {
+   "alt_top": 0.0,
+   "alt_bottom": 0.416,
+   "reach_over": 0.408,
+   "unaltable": 0.003
+  },
+  "plain": -45.617804,
+  "bench": {
+   "graphite": [
+    -62.28,
+    -60.2
+   ],
+   "gallium": [
+    -71.24,
+    -69.03
+   ],
+   "sturdy": [
+    -74.53,
+    -73.54
+   ],
+   "canary": [
+    -100.72,
+    -99.35
+   ],
+   "trot": [
+    -79.92,
+    -77.87
+   ]
+  },
+  "joint": {
+   "plain": -42.657,
+   "rule_aware": -42.319,
+   "layouts_with_rules": 0,
+   "layouts_plain": 40
+  },
+  "seconds": 3082
+ },
+ {
+  "g": [
+   "flat",
+   [
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2
+   ],
+   [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "{\"A\": [\"shift\", \"magic\", \"x\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  ],
+  "share": 10.7,
+  "score": -42.689178,
+  "rows": [
+   "| b l m d v f y o u ' &",
+   "< n r t s w , h e i a >",
+   "{ x q k c g . p - z j }"
+  ],
+  "rules": {
+   "magic": {
+    "u": "i",
+    "i": "z"
+   },
+   "adapt": {
+    "ja": "r"
+   },
+   "chiral": false,
+   "thumb": {},
+   "mswap": {
+    "g": [
+     "s",
+     "f"
+    ]
+   },
+   "magic2": {
+    "wa": "s",
+    "vi": "c",
+    "ov": "e",
+    "gi": "v"
+   },
+   "adapt2": {
+    "one": "h",
+    "onh": "e"
+   },
+   "cswap": {}
+  },
+  "stats": {
+   "sfb": [
+    "0.038%",
+    "0.206%"
+   ],
+   "stretch": [
+    "1.117",
+    "2.340"
+   ],
+   "scissor": [
+    "1.212",
+    "3.218"
+   ],
+   "usfb": [
+    "0.007%",
+    "0.091%"
+   ],
+   "asfb": [
+    "0.792%",
+    "3.276%"
+   ],
+   "altreach": [
+    "0.475%",
+    "2.228%"
+   ],
+   "alt": [
+    "35.743%",
+    "17.795%"
+   ],
+   "redirect": [
+    "5.832%",
+    "0.716%"
+   ],
+   "roll": [
+    "58.259%",
+    "20.957%"
+   ]
+  },
+  "rowalt": {
+   "alt_top": 0.331,
+   "alt_bottom": 0.052,
+   "reach_over": 0.472,
+   "unaltable": 0.006
+  },
+  "plain": -45.603732,
+  "bench": {
+   "graphite": [
+    -62.3,
+    -60.67
+   ],
+   "gallium": [
+    -69.96,
+    -68.21
+   ],
+   "sturdy": [
+    -73.27,
+    -71.87
+   ],
+   "canary": [
+    -93.74,
+    -91.75
+   ],
+   "trot": [
+    -80.96,
+    -79.3
+   ]
+  },
+  "joint": {
+   "plain": -43.112,
+   "rule_aware": -42.689,
+   "layouts_with_rules": 0,
+   "layouts_plain": 40
+  },
+  "seconds": 3020
+ },
+ {
+  "g": [
+   "flat",
+   [
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2
+   ],
+   [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "{\"A\": [\"shift\", \"magic\", \"x\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  ],
+  "share": 10.7,
+  "score": -42.908924,
+  "rows": [
+   "| b l m d v f y o u j &",
+   "< n r t s w . h e a i >",
+   "{ x q k c g , p ' z - }"
+  ],
+  "rules": {
+   "magic": {
+    "a": "u",
+    "u": "a"
+   },
+   "adapt": {},
+   "chiral": false,
+   "thumb": {},
+   "mswap": {
+    "g": [
+     "s",
+     "f"
+    ]
+   },
+   "magic2": {
+    "wa": "s",
+    "vi": "c",
+    "ov": "e",
+    "gi": "v"
+   },
+   "adapt2": {
+    "one": "h",
+    "onh": "e",
+    "ome": "h",
+    "omh": "e"
+   },
+   "cswap": {}
+  },
+  "stats": {
+   "sfb": [
+    "0.040%",
+    "0.202%"
+   ],
+   "stretch": [
+    "1.121",
+    "2.336"
+   ],
+   "scissor": [
+    "1.150",
+    "3.231"
+   ],
+   "usfb": [
+    "0.009%",
+    "0.079%"
+   ],
+   "asfb": [
+    "0.798%",
+    "3.137%"
+   ],
+   "altreach": [
+    "0.477%",
+    "2.149%"
+   ],
+   "alt": [
+    "35.739%",
+    "17.683%"
+   ],
+   "redirect": [
+    "5.871%",
+    "0.678%"
+   ],
+   "roll": [
+    "58.224%",
+    "20.860%"
+   ]
+  },
+  "rowalt": {
+   "alt_top": 0.331,
+   "alt_bottom": 0.069,
+   "reach_over": 0.464,
+   "unaltable": 0.008
+  },
+  "plain": -45.804218,
+  "bench": {
+   "graphite": [
+    -62.3,
+    -60.28
+   ],
+   "gallium": [
+    -69.96,
+    -67.74
+   ],
+   "sturdy": [
+    -73.27,
+    -71.62
+   ],
+   "canary": [
+    -93.74,
+    -92.08
+   ],
+   "trot": [
+    -80.96,
+    -78.88
+   ]
+  },
+  "joint": {
+   "plain": -43.238,
+   "rule_aware": -42.909,
+   "layouts_with_rules": 0,
+   "layouts_plain": 40
+  },
+  "seconds": 3024
+ },
+ {
+  "g": [
+   "flat",
+   [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "{\"A\": [\"shift\", \"magic\", \"x\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  ],
+  "share": 10.7,
+  "score": -43.593417,
+  "rows": [
+   "| b l d w v f y o u j &",
+   "< n r t s m . h a e i >",
+   "{ q x k c g , p ' z - }"
+  ],
+  "rules": {
+   "magic": {},
+   "adapt": {
+    "ue": "j",
+    "rl": "j",
+    "y,": "v"
+   },
+   "chiral": false,
+   "thumb": {},
+   "mswap": {
+    "g": [
+     "s",
+     "f"
+    ]
+   },
+   "magic2": {
+    "wa": "s",
+    "la": "r"
+   },
+   "adapt2": {
+    "use": "r",
+    "usr": "e",
+    "hey": "g",
+    "heg": "y",
+    "ure": "h",
+    "urh": "e",
+    "ted": "h",
+    "teh": "d"
+   },
+   "cswap": {}
+  },
+  "stats": {
+   "sfb": [
+    "0.043%",
+    "0.273%"
+   ],
+   "stretch": [
+    "1.082",
+    "2.439"
+   ],
+   "scissor": [
+    "1.185",
+    "3.323"
+   ],
+   "usfb": [
+    "0.012%",
+    "0.152%"
+   ],
+   "asfb": [
+    "0.568%",
+    "2.562%"
+   ],
+   "altreach": [
+    "0.477%",
+    "2.675%"
+   ],
+   "alt": [
+    "35.543%",
+    "17.880%"
+   ],
+   "redirect": [
+    "5.973%",
+    "0.727%"
+   ],
+   "roll": [
+    "58.318%",
+    "21.253%"
+   ]
+  },
+  "rowalt": {
+   "alt_top": 0.0,
+   "alt_bottom": 0.048,
+   "reach_over": 0.598,
+   "unaltable": 0.007
+  },
+  "plain": -47.109551,
+  "bench": {
+   "graphite": [
+    -61.86,
+    -56.8
+   ],
+   "gallium": [
+    -69.77,
+    -65.26
+   ],
+   "sturdy": [
+    -73.71,
+    -70.73
+   ],
+   "canary": [
+    -98.68,
+    -99.56
+   ],
+   "trot": [
+    -78.38,
+    -72.88
+   ]
+  },
+  "joint": {
+   "plain": -44.124,
+   "rule_aware": -43.595,
+   "layouts_with_rules": 0,
+   "layouts_plain": 40
+  },
+  "seconds": 3040
+ },
+ {
+  "g": [
+   "flat",
+   [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "{\"A\": [\"shift\", \"magic\", \"x\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  ],
+  "share": 10.7,
+  "score": -44.383229,
+  "rows": [
+   "| b l m c v ' f o y k &",
+   "< n r t s p , e a i h >",
+   "{ q z w d g - u . x j }"
+  ],
+  "rules": {
+   "magic": {},
+   "adapt": {
+    "yi": "h",
+    "gs": "f",
+    "fu": "h"
+   },
+   "chiral": false,
+   "thumb": {},
+   "mswap": {
+    "f": [
+     "e",
+     "n"
+    ]
+   },
+   "magic2": {
+    "vi": "d",
+    "wi": "t",
+    "ti": "m",
+    "la": "r"
+   },
+   "adapt2": {
+    "ity": "p",
+    "itp": "y"
+   },
+   "cswap": {}
+  },
+  "stats": {
+   "sfb": [
+    "0.037%",
+    "0.221%"
+   ],
+   "stretch": [
+    "0.822",
+    "1.720"
+   ],
+   "scissor": [
+    "1.273",
+    "3.292"
+   ],
+   "usfb": [
+    "0.006%",
+    "0.075%"
+   ],
+   "asfb": [
+    "0.973%",
+    "3.135%"
+   ],
+   "altreach": [
+    "0.810%",
+    "2.945%"
+   ],
+   "alt": [
+    "34.987%",
+    "17.585%"
+   ],
+   "redirect": [
+    "6.640%",
+    "0.827%"
+   ],
+   "roll": [
+    "58.207%",
+    "20.998%"
+   ]
+  },
+  "rowalt": {
+   "alt_top": 0.0,
+   "alt_bottom": 0.113,
+   "reach_over": 0.939,
+   "unaltable": 0.003
+  },
+  "plain": -47.246517,
+  "bench": {
+   "graphite": [
+    -61.86,
+    -59.98
+   ],
+   "gallium": [
+    -69.77,
+    -68.31
+   ],
+   "sturdy": [
+    -73.71,
+    -73.15
+   ],
+   "canary": [
+    -98.68,
+    -97.92
+   ],
+   "trot": [
+    -78.38,
+    -76.57
+   ]
+  },
+  "joint": {
+   "plain": -44.754,
+   "rule_aware": -44.383,
+   "layouts_with_rules": 0,
+   "layouts_plain": 40
+  },
+  "seconds": 3043
+ }
+]

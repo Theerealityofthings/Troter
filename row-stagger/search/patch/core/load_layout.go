@@ -53,6 +53,10 @@ type LayoutFile struct {
 	AltFingermap  []string        `json:"altFingermap,omitempty"`
 	// scissorRowPitch (u): when > 0 the scissor stat measures rows, not physical y.
 	ScissorRowPitch float32 `json:"scissorRowPitch,omitempty"`
+	// fingerDriftMM: splay, [pinky, ring, middle, index]: how far (mm) each fingertip drifts
+	// toward the pinky side when it reaches one row up (and back the other way one row down).
+	// Negative = toward the thumb (the index). Empty = no splay.
+	FingerDriftMM []float32 `json:"fingerDriftMM,omitempty"`
 
 	Combos []layoutFileCombo `json:"combos,omitempty"`
 
@@ -759,6 +763,88 @@ func LoadLayoutFromJSON(json LayoutFile, layoutName string) (Layout, error) {
 		}
 	}
 
+	// Tetra: stacking share of each alt press, from where the key sits: its sideways offset from
+	// its own column (the home-row key of the same column) toward the helper's column. A thumb
+	// reaching up to a bottom-row key always counts as stacking (unless the own finger slides away).
+	{
+		homeAt := map[int]float32{}   // column -> home-row x
+		homeOf := map[int][]float32{} // finger -> home-row xs
+		for _, k := range layout.Board {
+			if k.BoardCoord.Row == 1 && !k.IsThumb() {
+				homeAt[k.BoardCoord.Column] = k.PhysicalCoord.X
+				homeOf[k.Finger] = append(homeOf[k.Finger], k.PhysicalCoord.X)
+			}
+		}
+		for i := range layout.Board {
+			k := &layout.Board[i]
+			k.AltStack = make([]float64, len(k.AltFingers))
+			own, okOwn := homeAt[k.BoardCoord.Column]
+			for j, f := range k.AltFingers {
+				hs := homeOf[f]
+				if f == 4 || f == 5 || !okOwn || len(hs) == 0 {
+					k.AltStack[j] = 1
+					continue
+				}
+				h := hs[0]
+				for _, x := range hs[1:] {
+					if abs32(x-k.PhysicalCoord.X) < abs32(h-k.PhysicalCoord.X) {
+						h = x
+					}
+				}
+				dir := float32(1)
+				if h < own {
+					dir = -1
+				}
+				off := float64((k.PhysicalCoord.X-own)*dir) * 19.05 // mm toward the helper
+				t := 1 - off/StackClearMM
+				if t < 0 {
+					t = 0
+				}
+				if t > 1 {
+					t = 1
+				}
+				k.AltStack[j] = t
+			}
+		}
+	}
+
+	// Tetra: how often each thumb is busy with its own keys (Space, Enter, Shift, Magic, a thumb
+	// letter), as a share of all key presses
+	{
+		var share [2]float64
+		for hand := 0; hand < 2; hand++ {
+			for _, tok := range strings.Fields(json.Layout.Thumbs[hand]) {
+				share[hand] += thumbKeyShare(tok)
+			}
+		}
+		for i := range layout.Board {
+			layout.Board[i].ThumbShare = share
+		}
+	}
+
+	// Tetra splay: natural sideways drift of every finger at each key's row (u). The left hand's
+	// pinky side is -x, the right hand's +x. Rows 0/1/2 = top/home/bottom; thumbs never drift.
+	if len(json.FingerDriftMM) == 4 {
+		for i := range layout.Board {
+			k := &layout.Board[i]
+			r := k.BoardCoord.Row
+			if r < 0 || r > 2 {
+				continue
+			}
+			up := float32(1 - r) // +1 one row up, -1 one row down
+			for f := 0; f < 10; f++ {
+				if f == 4 || f == 5 {
+					continue
+				}
+				side := float32(-1) // toward the left hand's pinky = -x
+				if f >= 5 {
+					side = 1
+				}
+				k.DriftRow[f] = side * json.FingerDriftMM[m(f)] / 19.05 * up
+			}
+		}
+	}
+
 	return layout, nil
 }
 
@@ -865,4 +951,25 @@ func SwapLayoutFileLetter(layoutName, swapString string) error {
 	}
 
 	return nil
+}
+
+func abs32(x float32) float32 {
+	if x < 0 {
+		return -x
+	}
+	return x
+}
+
+// Share of all key presses per key symbol, measured on iweb10m typed with Tetra's thumbs (Shift,
+// Enter, Magic as repeat plus a few rules). Used only to estimate how busy a thumb is.
+var keyPressShare = map[string]float64{"space": 0.1695, "$": 0.0060, "'": 0.0033, ",": 0.0081, "-": 0.0017, ".": 0.0095, "@": 0.0194, "^": 0.0232, "a": 0.0626, "b": 0.0121, "c": 0.0228, "d": 0.0285, "e": 0.0901, "f": 0.0162, "g": 0.0165, "h": 0.0376, "i": 0.0569, "j": 0.0015, "k": 0.0067, "l": 0.0285, "m": 0.0192, "n": 0.0533, "o": 0.0597, "p": 0.0151, "q": 0.0008, "r": 0.0457, "s": 0.0467, "t": 0.0709, "u": 0.0238, "v": 0.0086, "w": 0.0158, "x": 0.0020, "y": 0.0169, "z": 0.0007}
+
+func thumbKeyShare(tok string) float64 {
+	if tok == "skip" || tok == "" {
+		return 0
+	}
+	if v, ok := keyPressShare[strings.ToLower(tok)]; ok {
+		return v
+	}
+	return 0.03 // a thumb-letter copy or another symbol: a typical letter's share
 }

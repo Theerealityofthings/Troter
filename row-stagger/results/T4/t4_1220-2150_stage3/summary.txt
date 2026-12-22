@@ -1,0 +1,156 @@
+Key: P R M I A = pinky ring middle index alt-index columns; numbers = sideways offset in mm
+(- toward the pinky, + toward the index). Step 0.25 key, shared when within 10.7 mm of a neighbouring finger.
+rowalt = % of all letter pairs that are same-finger pairs rescued by an alt finger within 10.7 mm on a TOP key or a BOTTOM key, by a longer reach (up to one key width), or not rescuable. The score charges alt presses by how far the alt finger reaches.
+STATUS: finished
+Higher score is better.
+
+PHASE 2 (full search; each pattern run more than once, spread = noise)
+  best   -41.45  spread  0.43  LEFT HAND top 1/2 key toward pinky, bottom 1/2 key toward pinky | RIGHT HAND top 1/4 key toward pinky, bottom 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): - Space Enter | R thumb (inner-mid-outer): - Shift Magic, alt cost scales with reach distance
+  best   -41.46  spread  0.64  TOP 1/2 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): - Space Enter | R thumb (inner-mid-outer): - Shift Magic, alt cost scales with reach distance
+  best   -41.97  spread  0.23  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): - Space Enter | R thumb (inner-mid-outer): Magic Shift -, alt cost scales with reach distance
+
+THUMB SETUPS, best quick score on any board (phase 1), then best full score (phase 2):
+    -44.41    -41.45  no thumb letter | L thumb (outer-mid-inner): - Space Enter | R thumb (inner-mid-outer): - Shift Magic
+    -45.43    -41.97  no thumb letter | L thumb (outer-mid-inner): - Space Enter | R thumb (inner-mid-outer): Magic Shift -
+
+PHASE 2 details
+  -41.45  LEFT HAND top 1/2 key toward pinky, bottom 1/2 key toward pinky | RIGHT HAND top 1/4 key toward pinky, bottom 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): - Space Enter | R thumb (inner-mid-outer): - Shift Magic, alt cost scales with reach distance
+          without magic/adaptive: -44.776932   benchmarks [plain, with our rules]: {'graphite': [-61.49, -61.47], 'gallium': [-70.3, -70.78], 'sturdy': [-73.49, -70.52], 'canary': [-99.64, -101.86], 'trot': [-79.03, -78.47]}
+          {'alt_top': 0.104, 'alt_bottom': 0.545, 'reach_over': 0.281, 'unaltable': 0.005}
+          ["| b l m c k ' f o y . &", '< n r t s w , h a e i >', '{ q - v d g p u x z j }']
+          {'sfb': ['0.047%', '0.159%'], 'stretch': ['0.717', '2.178'], 'scissor': ['1.308', '3.282'], 'usfb': ['0.006%', '0.063%'], 'asfb': ['0.895%', '2.733%'], 'altreach': ['0.433%', '1.984%'], 'alt': ['36.109%', '18.231%'], 'redirect': ['5.930%', '0.745%'], 'roll': ['57.796%', '20.879%']}
+          {'magic': {}, 'adapt': {'ye': 'v', 'ks': 'x', 'gs': 'f', 'sk': 'x', 'ph': 'w'}, 'chiral': False, 'thumb': {}, 'mswap': {'c': ['k', "'"]}, 'magic2': {'wa': 's'}, 'adapt2': {'hey': 'g', 'heg': 'y'}, 'cswap': {}}
+          layout + rules together: {'plain': -42.478, 'rule_aware': -41.448, 'layouts_with_rules': 0, 'layouts_plain': 20}
+  -41.45  LEFT HAND top 1/2 key toward pinky, bottom 1/2 key toward pinky | RIGHT HAND top 1/4 key toward pinky, bottom 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): - Space Enter | R thumb (inner-mid-outer): - Shift Magic, alt cost scales with reach distance
+          without magic/adaptive: -44.776932   benchmarks [plain, with our rules]: {'graphite': [-61.49, -61.47], 'gallium': [-70.3, -70.78], 'sturdy': [-73.49, -70.52], 'canary': [-99.64, -101.86], 'trot': [-79.03, -78.47]}
+          {'alt_top': 0.104, 'alt_bottom': 0.545, 'reach_over': 0.281, 'unaltable': 0.005}
+          ["| b l m c k ' f o y . &", '< n r t s w , h a e i >', '{ q - v d g p u x z j }']
+          {'sfb': ['0.047%', '0.159%'], 'stretch': ['0.717', '2.178'], 'scissor': ['1.308', '3.282'], 'usfb': ['0.006%', '0.063%'], 'asfb': ['0.895%', '2.733%'], 'altreach': ['0.433%', '1.984%'], 'alt': ['36.109%', '18.231%'], 'redirect': ['5.930%', '0.745%'], 'roll': ['57.796%', '20.879%']}
+          {'magic': {}, 'adapt': {'ye': 'v', 'ks': 'x', 'gs': 'f', 'sk': 'x', 'ph': 'w'}, 'chiral': False, 'thumb': {}, 'mswap': {'c': ['k', "'"]}, 'magic2': {'wa': 's'}, 'adapt2': {'hey': 'g', 'heg': 'y'}, 'cswap': {}}
+          layout + rules together: {'plain': -42.478, 'rule_aware': -41.448, 'layouts_with_rules': 0, 'layouts_plain': 20}
+  -41.45  LEFT HAND top 1/2 key toward pinky, bottom 1/2 key toward pinky | RIGHT HAND top 1/4 key toward pinky, bottom 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): - Space Enter | R thumb (inner-mid-outer): - Shift Magic, alt cost scales with reach distance
+          without magic/adaptive: -44.776932   benchmarks [plain, with our rules]: {'graphite': [-61.49, -61.47], 'gallium': [-70.3, -70.78], 'sturdy': [-73.49, -70.52], 'canary': [-99.64, -101.86], 'trot': [-79.03, -78.47]}
+          {'alt_top': 0.104, 'alt_bottom': 0.545, 'reach_over': 0.281, 'unaltable': 0.005}
+          ["| b l m c k ' f o y . &", '< n r t s w , h a e i >', '{ q - v d g p u x z j }']
+          {'sfb': ['0.047%', '0.159%'], 'stretch': ['0.717', '2.178'], 'scissor': ['1.308', '3.282'], 'usfb': ['0.006%', '0.063%'], 'asfb': ['0.895%', '2.733%'], 'altreach': ['0.433%', '1.984%'], 'alt': ['36.109%', '18.231%'], 'redirect': ['5.930%', '0.745%'], 'roll': ['57.796%', '20.879%']}
+          {'magic': {}, 'adapt': {'ye': 'v', 'ks': 'x', 'gs': 'f', 'sk': 'x', 'ph': 'w'}, 'chiral': False, 'thumb': {}, 'mswap': {'c': ['k', "'"]}, 'magic2': {'wa': 's'}, 'adapt2': {'hey': 'g', 'heg': 'y'}, 'cswap': {}}
+          layout + rules together: {'plain': -42.478, 'rule_aware': -41.448, 'layouts_with_rules': 0, 'layouts_plain': 20}
+  -41.46  TOP 1/2 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): - Space Enter | R thumb (inner-mid-outer): - Shift Magic, alt cost scales with reach distance
+          without magic/adaptive: -44.416278   benchmarks [plain, with our rules]: {'graphite': [-61.18, -61.14], 'gallium': [-70.03, -70.5], 'sturdy': [-73.23, -70.24], 'canary': [-96.44, -98.69], 'trot': [-78.71, -78.15]}
+          {'alt_top': 0.199, 'alt_bottom': 0.464, 'reach_over': 0.268, 'unaltable': 0.005}
+          ["| b l m c k ' f o y . &", '< n r t s w , h a e i >', '{ q - v d g p u x z j }']
+          {'sfb': ['0.047%', '0.159%'], 'stretch': ['0.426', '2.423'], 'scissor': ['1.308', '3.270'], 'usfb': ['0.006%', '0.063%'], 'asfb': ['0.895%', '2.733%'], 'altreach': ['0.399%', '1.770%'], 'alt': ['36.109%', '18.231%'], 'redirect': ['5.930%', '0.745%'], 'roll': ['57.796%', '20.879%']}
+          {'magic': {}, 'adapt': {'ye': 'v', 'ks': 'x', 'gs': 'f', 'sk': 'x', 'ph': 'w'}, 'chiral': False, 'thumb': {}, 'mswap': {'c': ['k', "'"]}, 'magic2': {'wa': 's'}, 'adapt2': {'hey': 'g', 'heg': 'y'}, 'cswap': {}}
+          layout + rules together: {'plain': -42.502, 'rule_aware': -41.458, 'layouts_with_rules': 0, 'layouts_plain': 20}
+  -41.46  TOP 1/2 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): - Space Enter | R thumb (inner-mid-outer): - Shift Magic, alt cost scales with reach distance
+          without magic/adaptive: -44.416278   benchmarks [plain, with our rules]: {'graphite': [-61.18, -61.14], 'gallium': [-70.03, -70.5], 'sturdy': [-73.23, -70.23], 'canary': [-96.44, -98.69], 'trot': [-78.71, -78.15]}
+          {'alt_top': 0.199, 'alt_bottom': 0.464, 'reach_over': 0.268, 'unaltable': 0.005}
+          ["| b l m c k ' f o y . &", '< n r t s w , h a e i >', '{ q - v d g p u x z j }']
+          {'sfb': ['0.047%', '0.159%'], 'stretch': ['0.426', '2.423'], 'scissor': ['1.308', '3.270'], 'usfb': ['0.006%', '0.063%'], 'asfb': ['0.895%', '2.733%'], 'altreach': ['0.399%', '1.770%'], 'alt': ['36.118%', '18.240%'], 'redirect': ['5.930%', '0.745%'], 'roll': ['57.786%', '20.870%']}
+          {'magic': {}, 'adapt': {'ye': 'v', 'ks': 'x', 'gs': 'f', 'sk': 'x', 'ph': 'w'}, 'chiral': False, 'thumb': {}, 'mswap': {'c': ['k', "'"]}, 'magic2': {'wa': 's'}, 'adapt2': {'hey': 'g', 'heg': 'y'}, 'cswap': {}}
+          layout + rules together: {'plain': -42.502, 'rule_aware': -41.461, 'layouts_with_rules': 0, 'layouts_plain': 20}
+  -41.67  LEFT HAND top 1/2 key toward pinky, bottom 1/2 key toward pinky | RIGHT HAND top 1/4 key toward pinky, bottom 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): - Space Enter | R thumb (inner-mid-outer): - Shift Magic, alt cost scales with reach distance
+          without magic/adaptive: -44.776932   benchmarks [plain, with our rules]: {'graphite': [-61.49, -61.57], 'gallium': [-70.3, -70.52], 'sturdy': [-73.49, -72.4], 'canary': [-99.64, -101.44], 'trot': [-79.03, -78.58]}
+          {'alt_top': 0.229, 'alt_bottom': 0.54, 'reach_over': 0.282, 'unaltable': 0.006}
+          ["| b l m c k ' f o y . &", '< n r t s w , h a e i >', '{ q - v d g p u x z j }']
+          {'sfb': ['0.047%', '0.163%'], 'stretch': ['0.707', '2.167'], 'scissor': ['1.310', '3.311'], 'usfb': ['0.007%', '0.068%'], 'asfb': ['1.014%', '2.721%'], 'altreach': ['0.474%', '1.978%'], 'alt': ['35.923%', '18.238%'], 'redirect': ['5.962%', '0.745%'], 'roll': ['57.950%', '21.014%']}
+          {'magic': {}, 'adapt': {'ye': 'v', 'ks': 'x', 'gs': 'f', 'sk': 'x', 'ph': 'w'}, 'chiral': False, 'thumb': {}, 'mswap': {}, 'magic2': {'wa': 's'}, 'adapt2': {'hey': 'g', 'heg': 'y'}, 'cswap': {}}
+          layout + rules together: {'plain': -42.478, 'rule_aware': -41.668, 'layouts_with_rules': 0, 'layouts_plain': 40}
+  -41.70  TOP 1/2 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): - Space Enter | R thumb (inner-mid-outer): - Shift Magic, alt cost scales with reach distance
+          without magic/adaptive: -44.178159   benchmarks [plain, with our rules]: {'graphite': [-61.18, -60.14], 'gallium': [-70.03, -68.76], 'sturdy': [-73.23, -72.78], 'canary': [-96.44, -95.02], 'trot': [-78.71, -77.79]}
+          {'alt_top': 0.318, 'alt_bottom': 0.165, 'reach_over': 0.297, 'unaltable': 0.005}
+          ["| b l m d v . y o u ' &", '< n r t s w , h e i a >', '{ x q k c g p f - z j }']
+          {'sfb': ['0.046%', '0.212%'], 'stretch': ['0.509', '2.403'], 'scissor': ['1.191', '3.257'], 'usfb': ['0.006%', '0.088%'], 'asfb': ['0.722%', '3.412%'], 'altreach': ['0.375%', '2.142%'], 'alt': ['35.898%', '17.936%'], 'redirect': ['5.802%', '0.715%'], 'roll': ['58.135%', '20.964%']}
+          {'magic': {'u': 'i', 'i': 'z'}, 'adapt': {'ja': 'r', 'ph': 'w', 'p.': 'v'}, 'chiral': False, 'thumb': {}, 'mswap': {'g': ['s', 'f']}, 'magic2': {'wa': 's', 'ov': 'e'}, 'adapt2': {}, 'cswap': {}}
+          layout + rules together: {'plain': -42.659, 'rule_aware': -41.697, 'layouts_with_rules': 0, 'layouts_plain': 20}
+  -41.71  LEFT HAND top 1/2 key toward pinky, bottom 1/2 key toward pinky | RIGHT HAND top 1/4 key toward pinky, bottom 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): - Space Enter | R thumb (inner-mid-outer): - Shift Magic, alt cost scales with reach distance
+          without magic/adaptive: -44.713726   benchmarks [plain, with our rules]: {'graphite': [-61.49, -60.7], 'gallium': [-70.3, -69.32], 'sturdy': [-73.49, -74.72], 'canary': [-99.64, -99.41], 'trot': [-79.03, -77.73]}
+          {'alt_top': 0.137, 'alt_bottom': 0.416, 'reach_over': 0.28, 'unaltable': 0.003}
+          ["| b l m d v ' f o y . &", '< n r t s w , h a e i >', '{ q - k c g p u x z j }']
+          {'sfb': ['0.041%', '0.196%'], 'stretch': ['0.710', '2.079'], 'scissor': ['1.357', '3.326'], 'usfb': ['0.004%', '0.077%'], 'asfb': ['0.798%', '2.841%'], 'altreach': ['0.398%', '2.053%'], 'alt': ['35.778%', '18.165%'], 'redirect': ['6.063%', '0.757%'], 'roll': ['57.994%', '20.973%']}
+          {'magic': {'u': 'p'}, 'adapt': {'ye': 'k', 'gs': 'f', 'ph': 'w'}, 'chiral': False, 'thumb': {}, 'mswap': {}, 'magic2': {'wa': 's', 'gi': 'v', 'ba': 'n'}, 'adapt2': {'hey': 'g', 'heg': 'y'}, 'cswap': {}}
+          layout + rules together: {'plain': -42.472, 'rule_aware': -41.715, 'layouts_with_rules': 0, 'layouts_plain': 20}
+  -41.88  LEFT HAND top 1/2 key toward pinky, bottom 1/2 key toward pinky | RIGHT HAND top 1/4 key toward pinky, bottom 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): - Space Enter | R thumb (inner-mid-outer): - Shift Magic, alt cost scales with reach distance
+          without magic/adaptive: -44.713726   benchmarks [plain, with our rules]: {'graphite': [-61.49, -60.91], 'gallium': [-70.3, -69.53], 'sturdy': [-73.49, -74.82], 'canary': [-99.64, -99.4], 'trot': [-79.03, -77.85]}
+          {'alt_top': 0.137, 'alt_bottom': 0.416, 'reach_over': 0.28, 'unaltable': 0.003}
+          ["| b l m d v ' f o y . &", '< n r t s w , h a e i >', '{ q - k c g p u x z j }']
+          {'sfb': ['0.041%', '0.196%'], 'stretch': ['0.710', '2.079'], 'scissor': ['1.360', '3.341'], 'usfb': ['0.004%', '0.077%'], 'asfb': ['0.798%', '2.841%'], 'altreach': ['0.398%', '2.066%'], 'alt': ['35.779%', '18.169%'], 'redirect': ['6.063%', '0.756%'], 'roll': ['57.993%', '20.994%']}
+          {'magic': {'u': 'p'}, 'adapt': {'ye': 'k', 'gs': 'f', 'ph': 'w'}, 'chiral': False, 'thumb': {}, 'mswap': {}, 'magic2': {'wa': 's', 'gi': 'v'}, 'adapt2': {'hey': 'g', 'heg': 'y'}, 'cswap': {}}
+          layout + rules together: {'plain': -42.472, 'rule_aware': -41.876, 'layouts_with_rules': 0, 'layouts_plain': 20}
+  -41.96  TOP 1/2 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): - Space Enter | R thumb (inner-mid-outer): - Shift Magic, alt cost scales with reach distance
+          without magic/adaptive: -44.395814   benchmarks [plain, with our rules]: {'graphite': [-61.17, -60.89], 'gallium': [-70.03, -69.15], 'sturdy': [-73.23, -69.16], 'canary': [-96.44, -95.82], 'trot': [-78.7, -79.22]}
+          {'alt_top': 0.208, 'alt_bottom': 0.444, 'reach_over': 0.391, 'unaltable': 0.005}
+          ["| b l m c k . f o y ' &", '< n r t s w , h e i a >', '{ q z v d g p u j x - }']
+          {'sfb': ['0.044%', '0.157%'], 'stretch': ['0.497', '2.321'], 'scissor': ['1.300', '3.228'], 'usfb': ['0.007%', '0.060%'], 'asfb': ['0.788%', '3.137%'], 'altreach': ['0.467%', '1.951%'], 'alt': ['35.863%', '17.759%'], 'redirect': ['5.995%', '0.831%'], 'roll': ['57.932%', '21.114%']}
+          {'magic': {}, 'adapt': {'gs': 'f', 'sk': 'j', 'ck': 'b', 'yi': 'h'}, 'chiral': False, 'thumb': {}, 'mswap': {}, 'magic2': {'wa': 's', 'ov': 'e'}, 'adapt2': {'one': 'h', 'onh': 'e'}, 'cswap': {'p': 'k'}}
+          layout + rules together: {'plain': -43.247, 'rule_aware': -41.962, 'layouts_with_rules': 0, 'layouts_plain': 20}
+  -41.97  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): - Space Enter | R thumb (inner-mid-outer): Magic Shift -, alt cost scales with reach distance
+          without magic/adaptive: -45.429395   benchmarks [plain, with our rules]: {'graphite': [-62.04, -61.98], 'gallium': [-71.0, -71.49], 'sturdy': [-74.3, -71.28], 'canary': [-100.48, -102.62], 'trot': [-79.67, -79.04]}
+          {'alt_top': 0.0, 'alt_bottom': 0.552, 'reach_over': 0.379, 'unaltable': 0.005}
+          ["| b l m c k ' f o y . &", '< n r t s w , h a e i >', '{ q - v d g p u x z j }']
+          {'sfb': ['0.047%', '0.159%'], 'stretch': ['0.715', '2.065'], 'scissor': ['1.308', '3.289'], 'usfb': ['0.006%', '0.063%'], 'asfb': ['0.895%', '2.733%'], 'altreach': ['0.489%', '2.260%'], 'alt': ['36.109%', '18.231%'], 'redirect': ['5.930%', '0.745%'], 'roll': ['57.796%', '20.879%']}
+          {'magic': {}, 'adapt': {'ye': 'v', 'gs': 'f', 'sk': 'x', 'ph': 'w', 'ks': 'x'}, 'chiral': False, 'thumb': {}, 'mswap': {'c': ['k', "'"]}, 'magic2': {'wa': 's'}, 'adapt2': {'hey': 'g', 'heg': 'y'}, 'cswap': {}}
+          layout + rules together: {'plain': -43.036, 'rule_aware': -41.969, 'layouts_with_rules': 0, 'layouts_plain': 20}
+  -41.97  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): - Space Enter | R thumb (inner-mid-outer): Magic Shift -, alt cost scales with reach distance
+          without magic/adaptive: -45.429395   benchmarks [plain, with our rules]: {'graphite': [-62.04, -61.98], 'gallium': [-71.0, -71.49], 'sturdy': [-74.3, -71.28], 'canary': [-100.48, -102.62], 'trot': [-79.67, -79.04]}
+          {'alt_top': 0.0, 'alt_bottom': 0.552, 'reach_over': 0.379, 'unaltable': 0.005}
+          ["| b l m c k ' f o y . &", '< n r t s w , h a e i >', '{ q - v d g p u x z j }']
+          {'sfb': ['0.047%', '0.159%'], 'stretch': ['0.715', '2.065'], 'scissor': ['1.308', '3.289'], 'usfb': ['0.006%', '0.063%'], 'asfb': ['0.895%', '2.733%'], 'altreach': ['0.489%', '2.260%'], 'alt': ['36.109%', '18.231%'], 'redirect': ['5.930%', '0.745%'], 'roll': ['57.796%', '20.879%']}
+          {'magic': {}, 'adapt': {'ye': 'v', 'gs': 'f', 'sk': 'x', 'ph': 'w', 'ks': 'x'}, 'chiral': False, 'thumb': {}, 'mswap': {'c': ['k', "'"]}, 'magic2': {'wa': 's'}, 'adapt2': {'hey': 'g', 'heg': 'y'}, 'cswap': {}}
+          layout + rules together: {'plain': -43.036, 'rule_aware': -41.969, 'layouts_with_rules': 0, 'layouts_plain': 20}
+  -41.97  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): - Space Enter | R thumb (inner-mid-outer): Magic Shift -, alt cost scales with reach distance
+          without magic/adaptive: -45.429395   benchmarks [plain, with our rules]: {'graphite': [-62.04, -61.98], 'gallium': [-71.0, -71.49], 'sturdy': [-74.3, -71.28], 'canary': [-100.48, -102.62], 'trot': [-79.67, -79.04]}
+          {'alt_top': 0.0, 'alt_bottom': 0.552, 'reach_over': 0.379, 'unaltable': 0.005}
+          ["| b l m c k ' f o y . &", '< n r t s w , h a e i >', '{ q - v d g p u x z j }']
+          {'sfb': ['0.047%', '0.159%'], 'stretch': ['0.715', '2.065'], 'scissor': ['1.308', '3.289'], 'usfb': ['0.006%', '0.063%'], 'asfb': ['0.895%', '2.733%'], 'altreach': ['0.489%', '2.260%'], 'alt': ['36.109%', '18.231%'], 'redirect': ['5.930%', '0.745%'], 'roll': ['57.796%', '20.879%']}
+          {'magic': {}, 'adapt': {'ye': 'v', 'gs': 'f', 'sk': 'x', 'ph': 'w', 'ks': 'x'}, 'chiral': False, 'thumb': {}, 'mswap': {'c': ['k', "'"]}, 'magic2': {'wa': 's'}, 'adapt2': {'hey': 'g', 'heg': 'y'}, 'cswap': {}}
+          layout + rules together: {'plain': -43.036, 'rule_aware': -41.969, 'layouts_with_rules': 0, 'layouts_plain': 20}
+  -41.97  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): - Space Enter | R thumb (inner-mid-outer): Magic Shift -, alt cost scales with reach distance
+          without magic/adaptive: -45.429395   benchmarks [plain, with our rules]: {'graphite': [-62.04, -61.98], 'gallium': [-71.0, -71.49], 'sturdy': [-74.3, -71.28], 'canary': [-100.48, -102.62], 'trot': [-79.67, -79.04]}
+          {'alt_top': 0.0, 'alt_bottom': 0.552, 'reach_over': 0.379, 'unaltable': 0.005}
+          ["| b l m c k ' f o y . &", '< n r t s w , h a e i >', '{ q - v d g p u x z j }']
+          {'sfb': ['0.047%', '0.159%'], 'stretch': ['0.715', '2.065'], 'scissor': ['1.308', '3.289'], 'usfb': ['0.006%', '0.063%'], 'asfb': ['0.895%', '2.733%'], 'altreach': ['0.489%', '2.260%'], 'alt': ['36.109%', '18.231%'], 'redirect': ['5.930%', '0.745%'], 'roll': ['57.796%', '20.879%']}
+          {'magic': {}, 'adapt': {'ye': 'v', 'gs': 'f', 'sk': 'x', 'ph': 'w', 'ks': 'x'}, 'chiral': False, 'thumb': {}, 'mswap': {'c': ['k', "'"]}, 'magic2': {'wa': 's'}, 'adapt2': {'hey': 'g', 'heg': 'y'}, 'cswap': {}}
+          layout + rules together: {'plain': -43.036, 'rule_aware': -41.969, 'layouts_with_rules': 0, 'layouts_plain': 20}
+  -41.97  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): - Space Enter | R thumb (inner-mid-outer): Magic Shift -, alt cost scales with reach distance
+          without magic/adaptive: -45.429395   benchmarks [plain, with our rules]: {'graphite': [-62.04, -61.98], 'gallium': [-71.0, -71.49], 'sturdy': [-74.3, -71.28], 'canary': [-100.48, -102.62], 'trot': [-79.67, -79.04]}
+          {'alt_top': 0.0, 'alt_bottom': 0.552, 'reach_over': 0.379, 'unaltable': 0.005}
+          ["| b l m c k ' f o y . &", '< n r t s w , h a e i >', '{ q - v d g p u x z j }']
+          {'sfb': ['0.047%', '0.159%'], 'stretch': ['0.715', '2.065'], 'scissor': ['1.308', '3.289'], 'usfb': ['0.006%', '0.063%'], 'asfb': ['0.895%', '2.733%'], 'altreach': ['0.489%', '2.260%'], 'alt': ['36.109%', '18.231%'], 'redirect': ['5.930%', '0.745%'], 'roll': ['57.796%', '20.879%']}
+          {'magic': {}, 'adapt': {'ye': 'v', 'gs': 'f', 'sk': 'x', 'ph': 'w', 'ks': 'x'}, 'chiral': False, 'thumb': {}, 'mswap': {'c': ['k', "'"]}, 'magic2': {'wa': 's'}, 'adapt2': {'hey': 'g', 'heg': 'y'}, 'cswap': {}}
+          layout + rules together: {'plain': -43.036, 'rule_aware': -41.969, 'layouts_with_rules': 0, 'layouts_plain': 20}
+  -42.10  TOP 1/2 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): - Space Enter | R thumb (inner-mid-outer): - Shift Magic, alt cost scales with reach distance
+          without magic/adaptive: -44.313153   benchmarks [plain, with our rules]: {'graphite': [-61.17, -60.03], 'gallium': [-70.03, -68.71], 'sturdy': [-73.23, -72.42], 'canary': [-96.44, -95.49], 'trot': [-78.7, -77.53]}
+          {'alt_top': 0.241, 'alt_bottom': 0.296, 'reach_over': 0.31, 'unaltable': 0.005}
+          ["| b l m d v . f o y ' &", '< n r t s w , h e i a >', '{ x q k c g p u j z - }']
+          {'sfb': ['0.043%', '0.213%'], 'stretch': ['0.488', '2.352'], 'scissor': ['1.250', '3.160'], 'usfb': ['0.006%', '0.088%'], 'asfb': ['0.776%', '3.217%'], 'altreach': ['0.401%', '2.055%'], 'alt': ['35.924%', '17.973%'], 'redirect': ['5.899%', '0.748%'], 'roll': ['58.011%', '20.978%']}
+          {'magic': {'u': 'p', 'i': 'z'}, 'adapt': {'gs': 'f', 'ph': 'w', 'yi': 'h'}, 'chiral': False, 'thumb': {}, 'mswap': {}, 'magic2': {'wa': 's', 'ov': 'e'}, 'adapt2': {'one': 'h', 'onh': 'e'}, 'cswap': {}}
+          layout + rules together: {'plain': -43.091, 'rule_aware': -42.102, 'layouts_with_rules': 0, 'layouts_plain': 20}
+  -42.10  TOP 1/2 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): - Space Enter | R thumb (inner-mid-outer): - Shift Magic, alt cost scales with reach distance
+          without magic/adaptive: -44.313153   benchmarks [plain, with our rules]: {'graphite': [-61.17, -60.03], 'gallium': [-70.03, -68.71], 'sturdy': [-73.23, -72.42], 'canary': [-96.44, -95.49], 'trot': [-78.7, -77.53]}
+          {'alt_top': 0.241, 'alt_bottom': 0.296, 'reach_over': 0.31, 'unaltable': 0.005}
+          ["| b l m d v . f o y ' &", '< n r t s w , h e i a >', '{ x q k c g p u j z - }']
+          {'sfb': ['0.043%', '0.213%'], 'stretch': ['0.488', '2.352'], 'scissor': ['1.250', '3.160'], 'usfb': ['0.006%', '0.088%'], 'asfb': ['0.776%', '3.217%'], 'altreach': ['0.401%', '2.055%'], 'alt': ['35.924%', '17.973%'], 'redirect': ['5.899%', '0.748%'], 'roll': ['58.011%', '20.978%']}
+          {'magic': {'u': 'p', 'i': 'z'}, 'adapt': {'gs': 'f', 'ph': 'w', 'yi': 'h'}, 'chiral': False, 'thumb': {}, 'mswap': {}, 'magic2': {'wa': 's', 'ov': 'e'}, 'adapt2': {'one': 'h', 'onh': 'e'}, 'cswap': {}}
+          layout + rules together: {'plain': -43.091, 'rule_aware': -42.102, 'layouts_with_rules': 0, 'layouts_plain': 20}
+  -42.19  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): - Space Enter | R thumb (inner-mid-outer): Magic Shift -, alt cost scales with reach distance
+          without magic/adaptive: -45.429395   benchmarks [plain, with our rules]: {'graphite': [-62.04, -61.39], 'gallium': [-71.0, -70.88], 'sturdy': [-74.3, -71.82], 'canary': [-100.48, -102.62], 'trot': [-79.67, -78.6]}
+          {'alt_top': 0.0, 'alt_bottom': 0.552, 'reach_over': 0.413, 'unaltable': 0.005}
+          ["| b l m c k ' f o y . &", '< n r t s w , h a e i >', '{ q - v d g p u x z j }']
+          {'sfb': ['0.047%', '0.159%'], 'stretch': ['0.715', '2.064'], 'scissor': ['1.311', '3.274'], 'usfb': ['0.006%', '0.063%'], 'asfb': ['0.895%', '2.724%'], 'altreach': ['0.522%', '2.261%'], 'alt': ['36.062%', '18.224%'], 'redirect': ['5.940%', '0.744%'], 'roll': ['57.795%', '20.863%']}
+          {'magic': {}, 'adapt': {'ye': 'v', 'gs': 'f', 'sk': 'x', 'ph': 'w'}, 'chiral': False, 'thumb': {}, 'mswap': {'c': ['k', "'"]}, 'magic2': {'wa': 's'}, 'adapt2': {'hey': 'g', 'heg': 'y'}, 'cswap': {}}
+          layout + rules together: {'plain': -43.036, 'rule_aware': -42.194, 'layouts_with_rules': 0, 'layouts_plain': 40}
+
+TOP ROW vs BOTTOM ROW (phase 1): best score for each top-row pattern over all bottoms, and vice versa
+  TOP row patterns, best first:
+      -44.41  flat     -8.5  -8.5  -8.5  -8.5  -8.5  -8.5   rescued top/bottom 0.319%/0.451%
+      -44.78  flat     -8.5  -8.5  -8.5  -8.5  -8.5  -8.5  -4.2  -4.2  -4.2  -4.2  -4.2  -4.2   rescued top/bottom 0.229%/0.532%
+      -45.43  flat     -4.2  -4.2  -4.2  -4.2  -4.2  -4.2   rescued top/bottom 0.0%/0.539%
+  BOTTOM row patterns, best first:
+      -44.41  flat     -8.5  -8.5  -8.5  -8.5  -8.5  -8.5   rescued top/bottom 0.319%/0.451%
+      -44.78  flat     -8.5  -8.5  -8.5  -8.5  -8.5  -8.5  -8.5  -8.5  -8.5  -8.5  -8.5  -8.5   rescued top/bottom 0.229%/0.532%
+
+PHASE 1 (all patterns, quick score)
+  -44.41  TOP 1/2 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): - Space Enter | R thumb (inner-mid-outer): - Shift Magic, alt cost scales with reach distance   {'alt_top': 0.319, 'alt_bottom': 0.451, 'reach_over': 0.598, 'unaltable': 0.006}
+  -44.78  LEFT HAND top 1/2 key toward pinky, bottom 1/2 key toward pinky | RIGHT HAND top 1/4 key toward pinky, bottom 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): - Space Enter | R thumb (inner-mid-outer): - Shift Magic, alt cost scales with reach distance   {'alt_top': 0.229, 'alt_bottom': 0.532, 'reach_over': 0.607, 'unaltable': 0.006}
+  -45.43  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): - Space Enter | R thumb (inner-mid-outer): Magic Shift -, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.539, 'reach_over': 0.83, 'unaltable': 0.006}

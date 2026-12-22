@@ -97,6 +97,10 @@ asfs = [-0.2]
 rsfb = [0]
 rsfs = [0]
 rsfbw = [-6]   # same-finger pairs rescued by an alt finger, scaled by reach (0 = key right over the alt finger, 1 = full key width); a full reach-over costs about three lateral stretches (reach-overs on common pairs get tiring)
+# alt presses outside same finger pairs (a neighbour taking a key to avoid a stretch or scissor,
+# e.g. p then o with the ring taking o): same rate as rsfbw (0.5 x reach x 100 x the helper
+# finger's weight per alt press)
+xcov = [-6]
 rsfsw = [-2.4]   # skipgram version
 
 # Hand balance (% of all keystrokes incl. thumbs; 45% is about a 55/45 split of the letters)

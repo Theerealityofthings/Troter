@@ -6,7 +6,7 @@
 Step 1 searched the mirrored boards (both hands share one stagger). This step also tries
 the two halves with their OWN stagger: the best layouts from step 1 are scored on all 81
 left/right combinations (top and bottom row of each hand: straight, 1/4 or 1/2 key toward
-the pinky), the most promising combinations get a short polish, and the best boards, mirrored
+the pinky, or the levels in T4_LEVELS), the most promising combinations get a short polish, and the best boards, mirrored
 or not, go to the deep search. The best step-1 layouts are also added to the starting layouts
 (seeds.json) of the deep search. If anything here fails, it falls back to the mirrored ranking.
 """
@@ -92,7 +92,9 @@ def per_hand():
             break
         if all(r['rows'] != c['rows'] for c in cands):
             cands.append(r)
-    lv = (0, -1, -2)
+    # row-stagger levels tried per hand (0 straight, -1 1/4, -2 1/2 key toward the pinky); a run
+    # can narrow them, e.g. T4_LEVELS="-1,-2"
+    lv = tuple(int(x) for x in os.environ.get('T4_LEVELS', '0,-1,-2').split(','))
     combos = [(tl, bl, tr, br) for tl in lv for bl in lv for tr in lv for br in lv]
     t0 = time.time()
     scores = {}   # combo -> (score, layout index)

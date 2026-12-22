@@ -2,6 +2,7 @@ package core
 
 import (
 	"math"
+	"os"
 )
 
 // ngrams
@@ -88,6 +89,54 @@ func (board Board) WeightedSfb(ngram Bigram) float64 {
 	return 100 * distancePenalty * fingerPenalty
 }
 
+// FingerPenalty: mana2's finger weights (pinky and thumb 2.5, ring 1.3, middle and index 1),
+// the same ones WeightedSfb uses.
+func FingerPenalty(f int) float64 {
+	switch m(f) {
+	case 0, 4:
+		return 2.5
+	case 1:
+		return 1.3
+	}
+	return 1.0
+}
+
+// fingerLength: pinky < ring = index < middle (thumbs 0)
+func fingerLength(f int) int {
+	switch m(f) {
+	case 0:
+		return 1
+	case 1, 3:
+		return 2
+	case 2:
+		return 3
+	}
+	return 0
+}
+
+// IsFullScissor (AKL definition): neighbouring fingers on one hand, one key on the top row and
+// one on the bottom row, the SHORTER finger on the top row and the longer one curled down.
+func (board Board) IsFullScissor(bg Bigram) bool {
+	a := board[bg[0]]
+	b := board[bg[1]]
+	if a.IsThumb() || b.IsThumb() || a.IsLeftHand() != b.IsLeftHand() {
+		return false
+	}
+	d := a.Finger - b.Finger
+	if d != 1 && d != -1 {
+		return false
+	}
+	ra, rb := a.BoardCoord.Row, b.BoardCoord.Row
+	if !((ra == 0 && rb == 2) || (ra == 2 && rb == 0)) {
+		return false
+	}
+	top, bot := a, b
+	if ra == 2 {
+		top, bot = b, a
+	}
+	return fingerLength(top.Finger) < fingerLength(bot.Finger)
+}
+
 func (board Board) IsSkb(bg Bigram) bool {
 	b0 := board[bg[0]]
 	b1 := board[bg[1]]
@@ -104,7 +153,9 @@ func (board Board) StretchRating(bg Bigram) float64 {
 		return 0
 	}
 	if b0.IsLeftHand() == b1.IsLeftHand() && !b0.IsThumb() && !b1.IsThumb() && b0.Finger != b1.Finger {
-		dx := math.Abs(float64(b0.PhysicalCoord.X) - float64(b1.PhysicalCoord.X))
+		// splay: measured from where each fingertip naturally lands at its row, so a spread the
+		// fingers make by themselves as they extend or curl is not counted as a stretch
+		dx := math.Abs(float64(b0.EffX(b0.Finger)) - float64(b1.EffX(b1.Finger)))
 		fx := math.Abs(float64(b0.Finger) - float64(b1.Finger))
 
 		return 80 * math.Max(math.Pow(math.Max(dx-0.25, 0)/fx, 2)-1, 0)
@@ -115,16 +166,47 @@ func (board Board) StretchRating(bg Bigram) float64 {
 
 var scissorPenaltyMap = [4][4][2]float64{}
 
+// Scissor weights per finger pair (outer = nearer the index, inner), as
+// {outer finger lower, outer finger higher}.
+//
+// mana2's rule-of-thumb weights (TETRA_SCISSOR=mana) are kept for their direction (which
+// finger up is the bad way round), but by default each pair is rescaled by how strongly
+// the two fingers drag each other along, measured as finger individuation (Hager-Ross &
+// Schieber 2000, J Neurosci 20:8542, self-paced, right and left hands averaged:
+// index 0.978, middle 0.936, ring 0.9025, little 0.944). Pair weight ~ (1-II_a) + (1-II_b),
+// scaled so the average over the six pairs is unchanged. Index pairs get lighter (the index
+// has its own extensor), ring pairs heavier (the ring is the most tied to its neighbours).
+var scissorPenaltyMana = [4][4][2]float64{}
+
+func init() {
+	scissorPenaltyMana[3][2] = [2]float64{0, 1.5}     // index-middle
+	scissorPenaltyMana[3][1] = [2]float64{0, 1}       // index-ring
+	scissorPenaltyMana[3][0] = [2]float64{0, 1.0}     // index-pinky
+	scissorPenaltyMana[2][1] = [2]float64{0.5, 1}     // middle-ring
+	scissorPenaltyMana[2][0] = [2]float64{1.75, 0.75} // middle-pinky
+	scissorPenaltyMana[1][0] = [2]float64{2.25, 0.5}  // ring-pinky
+	scissorPenaltyMap = scissorPenaltyMana
+	if os.Getenv("TETRA_SCISSOR") == "mana" {
+		return
+	}
+	ii := [4]float64{0.944, 0.9025, 0.936, 0.978} // little, ring, middle, index
+	pairs := [][2]int{{3, 2}, {3, 1}, {3, 0}, {2, 1}, {2, 0}, {1, 0}}
+	coup := map[[2]int]float64{}
+	mean := 0.0
+	for _, p := range pairs {
+		coup[p] = (1 - ii[p[0]]) + (1 - ii[p[1]])
+		mean += coup[p] / float64(len(pairs))
+	}
+	for _, p := range pairs {
+		s := coup[p] / mean
+		scissorPenaltyMap[p[0]][p[1]] = [2]float64{scissorPenaltyMana[p[0]][p[1]][0] * s, scissorPenaltyMana[p[0]][p[1]][1] * s}
+	}
+}
+
+// ScissorWeights returns the pair weights in use (for checks and reports).
+func ScissorWeights() [4][4][2]float64 { return scissorPenaltyMap }
+
 func (board Board) ScissorRating(bg Bigram) float64 {
-	// TODO: remove old slop code for this function
-
-	scissorPenaltyMap[3][2] = [2]float64{0, 1.5}     // index-middle
-	scissorPenaltyMap[3][1] = [2]float64{0, 1}       // index-ring
-	scissorPenaltyMap[3][0] = [2]float64{0, 1.0}     // index-pinky
-	scissorPenaltyMap[2][1] = [2]float64{0.5, 1}     // middle-ring
-	scissorPenaltyMap[2][0] = [2]float64{1.75, 0.75} // middle-pinky
-	scissorPenaltyMap[1][0] = [2]float64{2.25, 0.5}  // ring-pinky
-
 	b0 := board[bg[0]]
 	b1 := board[bg[1]]
 	// Early exit

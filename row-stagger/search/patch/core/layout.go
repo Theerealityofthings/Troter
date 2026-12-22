@@ -32,6 +32,14 @@ type BoardKey struct {
 	// the nearest one. The cost of using an alt finger grows with its distance.
 	AltFingers []int
 	AltDist    []float32
+	// Tetra: for each alt finger, how much its press crowds the key's own finger (0..1): 0 when
+	// the key is staggered at least 1/4 key (StackClearMM) toward that finger, 1 when it sits in
+	// its own column (or leans away), linear between. Set from the board geometry at load time;
+	// splay changes how far the helper reaches (AltDist), not where the key sits.
+	AltStack []float64
+	// Tetra: how often each thumb (left, right) is busy with its own keys (share of all key
+	// presses). Lending a thumb to a bottom-row key risks it being needed right before or after.
+	ThumbShare [2]float64
 	// Tetra: vertical position used by the scissor stat. Equals the physical y,
 	// unless the layout sets scissorRowPitch, in which case it is row * pitch
 	// (finger space: a column stagger that matches finger length is not a scissor).
@@ -43,6 +51,20 @@ type BoardKey struct {
 	// fingerings are tried) and whether the key sits in that finger's home column
 	OwnFinger int
 	OwnCol    bool
+	// Tetra splay: where each finger's tip naturally sits sideways at this key's row, relative
+	// to its home column (u; 0 on the home row and when the layout gives no fingerDriftMM).
+	// Fingers converge as they curl and fan out as they extend, so a finger reaching up or down
+	// a row drifts sideways by itself. Indexed by finger (0-9).
+	DriftRow [10]float32
+}
+
+// EffX: the key's sideways position as seen by finger f, measured from where f's tip
+// naturally lands at this key's row (the splay drift taken out).
+func (key BoardKey) EffX(f int) float32 {
+	if f < 0 || f > 9 {
+		return key.PhysicalCoord.X
+	}
+	return key.PhysicalCoord.X - key.DriftRow[f]
 }
 
 type Board []BoardKey

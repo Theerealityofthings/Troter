@@ -302,6 +302,20 @@ H6 = [6.52, 21.52, 37.52, 54.52, 71.52, 88.52]        # home row: Ph P R M I A
 F_TB = [0, 0, 1, 2, 3, 3]
 F_H = [0, 0, 1, 2, 3, 3]
 REACH_MM = 17.5   # reach-over limit: one key width (17 mm) plus a little
+# Splay: fingertips converge as the fingers curl and fan out as they extend (Tan et al. 2008,
+# J Hand Surg 33:832, not read in full; fingers flexed together: little 19 deg, ring 9 deg, index 11 deg off the
+# middle finger), so a finger reaching one 15 mm row up drifts sideways by 15 x tan(angle):
+# mm toward the pinky side per row up (negative = toward the thumb), and back the other way per
+# row down. None = no splay (the old model). The analyser gets it as fingerDriftMM and measures
+# reach and stretches from where each fingertip naturally lands; alt distances below use it too.
+SPLAY_TAN = {0: 5.165, 1: 2.376, 2: 0.0, 3: -2.916}   # 15 mm x tan(19, 9, 0, -11 deg)
+SPLAY = SPLAY_TAN if _os.environ.get('TETRA_SPLAY') == '1' else None   # a run turns it on with TETRA_SPLAY=1
+def splay_drift(f, r):
+    return (SPLAY or {}).get(f, 0.0) * (1 - r)
+def _splay_json(out):
+    if SPLAY:
+        out["fingerDriftMM"] = [round(SPLAY.get(f, 0.0), 3) for f in range(4)]
+    return out
 FINGER_COLS = {0: [6.52, 21.52], 1: [37.52], 2: [54.52], 3: [71.52, 88.52]}
 WRAP_LIMIT = 0.5   # a top/bottom key more than this many keys past the outermost home key moves to the other end
 def row_columns(o):
@@ -375,7 +389,9 @@ def set_board18(cs, top, bot):
             alts = []
             for f, cols in FINGER_COLS.items():
                 if f == own: continue
-                dist = min(abs(x - cx) for cx in cols)
+                # from where finger f's tip naturally lands at this row (splay; left hand: pinky side = -x)
+                dr = splay_drift(f, r)
+                dist = min(abs(x - (cx - dr)) for cx in cols)
                 if dist <= REACH_MM: alts.append((dist, f))
             # straight thumb row: the thumb (finger 4) can also reach up to a bottom-row key whose
             # centre sits over one of its keys (within half a thumb key sideways); the distance is
@@ -404,10 +420,10 @@ def set_board18(cs, top, bot):
     d.REQUIRED = ((set('abcdefghijklmnopqrstuvwxyz') - {_x}) | set(".,'") | set(active_syms()) | ({d.DUPK} if _dup else set())) if KEYS16 \
         else (set('abcdefghijklmnopqrstuvwxyz') | set(".,';"))
     def layout(rws, thumbs3):
-        return {"layout": {"fingers": rws, "thumbs": [" ".join(t) for t in thumbs3]},
+        return _splay_json({"layout": {"fingers": rws, "thumbs": [" ".join(t) for t in thumbs3]},
                 "fingermap": F, "altFingermap": A,
                 "board": {"isRowStaggered": True, "rowOrColumnStagger": [0, 0, 0]},
-                "physical": phys, "thumbPhysical": tp, "scissorRowPitch": round(15/U, 4)}
+                "physical": phys, "thumbPhysical": tp, "scissorRowPitch": round(15/U, 4)})
     mk.layout = layout
     return A
 def set_board18_lr(cs, left, right):
@@ -438,7 +454,7 @@ def set_board18_lr(cs, left, right):
                "physical": phys, "thumbPhysical": tp}
         if pitch is not None:
             out["scissorRowPitch"] = pitch
-        return out
+        return _splay_json(out)
     mk.layout = layout
     return A
 def monotone6(levels=(-1, 0, 1)):

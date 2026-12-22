@@ -2,12 +2,16 @@ package core
 
 // Tetra: shared-key fingering.
 //
-// A key with HasAlt can be pressed by its own finger or by AltFinger. For every
-// bigram, skipgram and trigram the scorer picks the fingering a typist would
-// use: avoid same-finger presses first, then scissors, stretches and
-// redirects, prefer inward rolls, and use the second finger only when it helps.
-// All finger-based stats are then computed with that fingering. The shared-key
-// stats themselves (usfb/asfb and friends) keep looking at the board as defined.
+// A key with HasAlt can be pressed by its own finger or by one of its AltFingers. For every
+// bigram, skipgram and trigram the scorer picks the fingering a typist would use: the one
+// that costs least by the same weights the score uses (first band of each weight in
+// weights.toml). All finger-based stats are then computed with that fingering. The
+// shared-key stats themselves (usfb/asfb and friends) keep looking at the board as defined.
+//
+// Bigrams may use another finger whenever that is cheaper overall (to escape a same finger
+// pair, or a stretch or scissor: e.g. p then o, with the ring taking o). Covers outside same
+// finger pairs are charged by the xcov stat. Skipgrams and trigrams only switch to escape
+// same finger use, as before.
 
 var keepOriginalFingering = map[string]bool{
 	"usfb": true, "usfbw": true, "asfb": true,
@@ -35,43 +39,85 @@ func AltReach(dist float32) float64 {
 	return f
 }
 
-// Finger stacking: an alt press reaching further than AltStackMM (a key not staggered at
-// least 1/4 key toward the helper finger) is only possible when the key's own finger is busy
-// in another column at that moment (the index on its extra column), so the helper slides
-// into the column the own finger left. If the own finger stays in the key's column, the two
-// fingers would stack in one column, so that alt press is not allowed. The own finger's other
-// key has to be a full column away (16 mm on 17 mm columns): with less, the two fingers crowd
-// one column (e.g. s then k with k only 12.75 mm to the side).
-const AltStackMM = 12.8
+// Finger stacking: an alt press on a key that is staggered less than 1/4 key (StackClearMM)
+// toward the helper crowds the key's own finger when that finger is still in the key's column
+// (pressing the other key of a same finger pair there), and a same finger skip has time to
+// move the own finger instead. Such a press costs a growing share of two-thirds of a same
+// finger press (ksfbw / ksfsw): none at 1/4 key, all of it for a key in its own column
+// (BoardKey.AltStack, set at load time from where the key sits). A slide, where the own
+// finger's other key is a full column away (OtherColumnU), never crowds.
+const StackClearMM = 4.25
+const AltStackMM = 12.8           // (the old all-or-nothing limit on the helper's distance, kept for AltOK)
 const OtherColumnU = 16.0 / 19.05 // own finger's other key at least this far sideways = another column
-const StackCost = 50.0            // extra fingering cost of a stacking / column-away alt press (a same finger press costs 100)
 
-// AltOK reports whether key k may be pressed by its i-th alt finger while its own finger
-// presses key other.
-func (board Board) AltOK(k KeyIndex, i int, other KeyIndex) bool {
-	key := board[k]
-	if key.AltDist[i] <= AltStackMM {
-		return true
-	}
-	dx := board[other].PhysicalCoord.X - key.PhysicalCoord.X
+// SlideOK: key k's own finger presses key other a full column to the side, so an alt finger
+// can take k without the two fingers crowding one column.
+func (board Board) SlideOK(k, other KeyIndex) bool {
+	dx := board[other].PhysicalCoord.X - board[k].PhysicalCoord.X
 	if dx < 0 {
 		dx = -dx
 	}
 	return dx >= float32(OtherColumnU)
 }
 
-// cost of using an alt finger when picking fingerings (a same finger press costs 100)
-func altUseCost(dist float32) float64 { return 1 + 19*AltReach(dist) }
+// AltOK reports whether key k may be pressed by its i-th alt finger while its own finger
+// presses key other with no crowding at all.
+func (board Board) AltOK(k KeyIndex, i int, other KeyIndex) bool {
+	if board[k].AltStack[i] == 0 {
+		return true
+	}
+	return board.SlideOK(k, other)
+}
 
-func (board Board) choices(k KeyIndex) ([]int, []float64) {
+// HelperPenalty: finger weight of the finger making an alt press (pinky 2.5, ring 1.3, middle
+// and index 1, the weights WeightedSfb uses). A thumb reaching up to a bottom-row key keeps the
+// key's own finger weight, as before.
+func HelperPenalty(helper, own int) float64 {
+	if helper == 4 || helper == 5 {
+		return FingerPenalty(own)
+	}
+	return FingerPenalty(helper)
+}
+
+// Score-consistent costs for picking fingerings. Units: score points per unit of frequency
+// divided by 12, so a same finger pair one key apart on the index costs 100 (usfbw first band
+// -12). From the first bands of weights.toml:
+const (
+	costAltBigram  = 25.0     // alt press, bigram: rsfbw -6 x 0.5 x reach x helper weight x 100 / 12
+	costAltSkip    = 10.0     // alt press, skipgram: rsfsw -2.4 x 0.5 x reach x helper weight x 100 / 12
+	costLongBigram = 8.0 / 12 // stacking share of a same finger pair: ksfbw -8 vs usfbw -12
+	costLongSkip   = 3.33 / 12
+	costSfsShare   = 5.0 / 12 // same finger skip: usfsw -5
+	costScissorB   = 2.0 / 12 // vsb -2
+	costScissorS   = 1.5 / 12 // vss -1.5
+	costStretchB   = 1.5 / 12 // lsb -1.5
+	costStretchS   = 0.4 / 12 // lss -0.4
+	costFullScB    = 500.0 / 12
+	costFullScS    = 100.0 / 12
+	costThumbSF    = 3000.0 / 12 // a same thumb pair: tsfbw -12 x 100 x the thumb's weight 2.5
+	costRedirect   = 300.0 / 12  // redirectnothumbs -3 per %
+	costRedirWeak  = 1000.0 / 12 // redirectweak -10 per %
+	costGoodRoll   = -30.0 / 12  // goodrollnothumbs +0.3 per %
+)
+
+func (board Board) choices(k KeyIndex, altCost float64) ([]int, []float64) {
 	key := board[k]
 	f := []int{key.Finger}
 	c := []float64{0}
 	for i, af := range key.AltFingers {
 		f = append(f, af)
-		c = append(c, altUseCost(key.AltDist[i]))
+		c = append(c, altCost*AltReach(key.AltDist[i])*HelperPenalty(af, key.Finger)+ThumbBusyCost(key, af))
 	}
 	return f, c
+}
+
+// ThumbBusyCost: a thumb lent to a bottom-row key may be needed for its own keys (Space, Shift,
+// Magic...) right before or after: that chance times a same thumb pair (cost units). 0 for fingers.
+func ThumbBusyCost(key BoardKey, helper int) float64 {
+	if helper != 4 && helper != 5 {
+		return 0
+	}
+	return key.ThumbShare[helper-4] * costThumbSF
 }
 
 func (board Board) sameFingerUse(ks []KeyIndex, trigram bool) bool {
@@ -85,12 +131,22 @@ func (board Board) sameFingerUse(ks []KeyIndex, trigram bool) bool {
 	return false
 }
 
+// pair costs under the current fingering: a pair typed one after the other, or with a key between
 func (board Board) bigramCost(a, b KeyIndex) float64 {
-	cost := 0.0
-	if a != b && board[a].Finger == board[b].Finger {
-		cost += 100
+	bg := Bigram{a, b}
+	cost := board.WeightedSfb(bg) + board.ScissorRating(bg)*costScissorB + board.StretchRating(bg)*costStretchB
+	if board.IsFullScissor(bg) {
+		cost += costFullScB
 	}
-	cost += board.ScissorRating(Bigram{a, b})/20 + board.StretchRating(Bigram{a, b})/80
+	return cost
+}
+
+func (board Board) skipCost(a, b KeyIndex) float64 {
+	bg := Bigram{a, b}
+	cost := board.WeightedSfb(bg)*costSfsShare + board.ScissorRating(bg)*costScissorS + board.StretchRating(bg)*costStretchS
+	if board.IsFullScissor(bg) {
+		cost += costFullScS
+	}
 	return cost
 }
 
@@ -100,14 +156,14 @@ func (board Board) setBestFingering(ks []KeyIndex, trigram bool) func() {
 	return board.setBestFingeringOpt(ks, trigram, true)
 }
 
-// Same finger skipgrams have a key in between, so the own finger has time to move: a typist
-// only hands a key to the neighbouring finger when it sits within reach (staggered at least
-// 1/4 key toward it, AltDist <= AltStackMM); no long reach-overs for skipgrams.
+// Same finger skipgrams have a key in between, so the own finger has time to move: handing a
+// key to a finger further away than AltStackMM is charged as stacking whatever the own finger does.
 func (board Board) setBestFingeringSkip(ks []KeyIndex) func() {
 	return board.setBestFingeringOpt(ks, false, false)
 }
 
 func (board Board) setBestFingeringOpt(ks []KeyIndex, trigram bool, stackCheck bool) func() {
+	bigram := !trigram && stackCheck
 	uniq := make([]KeyIndex, 0, 3)
 	for _, k := range ks {
 		dup := false
@@ -123,11 +179,14 @@ func (board Board) setBestFingeringOpt(ks []KeyIndex, trigram bool, stackCheck b
 	if len(uniq) == 0 {
 		return func() {}
 	}
-	// A typist only switches a shared key to its other finger to avoid using the same
-	// finger twice (in a row, or around one key in a trigram). With no same-finger
-	// use under the normal fingering, every key keeps its own finger.
-	if !board.sameFingerUse(ks, trigram) {
+	// Skipgrams and trigrams only switch a shared key to another finger to avoid using the same
+	// finger twice; bigrams may also switch to avoid a stretch or scissor (paid for by xcov).
+	if !bigram && !board.sameFingerUse(ks, trigram) {
 		return func() {}
+	}
+	altCost, longShare := costAltBigram, costLongBigram
+	if !stackCheck {
+		altCost, longShare = costAltSkip, costLongSkip
 	}
 	orig := make([]int, len(uniq))
 	for i, k := range uniq {
@@ -136,7 +195,7 @@ func (board Board) setBestFingeringOpt(ks []KeyIndex, trigram bool, stackCheck b
 	opts := make([][]int, len(uniq))
 	optc := make([][]float64, len(uniq))
 	for i, k := range uniq {
-		opts[i], optc[i] = board.choices(k)
+		opts[i], optc[i] = board.choices(k, altCost)
 	}
 	best := -1.0
 	bestPick := make([]int, len(uniq))
@@ -149,46 +208,48 @@ func (board Board) setBestFingeringOpt(ks []KeyIndex, trigram bool, stackCheck b
 				board[k].Finger = opts[j][pick[j]]
 				cost += optc[j][pick[j]] // cost of using a finger other than the key's own
 			}
-			// finger stacking: a long alt press is comfortable only when the key's own finger is in
-			// another column; otherwise (two fingers in one column, or a skipgram handed to a finger
-			// a column away) it is possible but awkward, so it costs most of a same finger press
+			// finger stacking: a long alt press crowds the key's own finger when that finger stays
+			// in the key's column (or, for a skipgram, whenever it is longer than AltStackMM)
 			for j, k := range uniq {
-				if pick[j] == 0 || board[k].AltDist[pick[j]-1] <= AltStackMM {
+				if pick[j] == 0 {
 					continue
 				}
-				if !stackCheck {
-					cost += StackCost
+				t := board[k].AltStack[pick[j]-1]
+				if t == 0 {
 					continue
 				}
 				own := orig[j]
-				for _, m := range ks {
-					if m == k || board[m].Finger != own {
+				share := t * longShare * 100 * FingerPenalty(own)
+				if !stackCheck {
+					cost += share
+					continue
+				}
+				for _, o := range ks {
+					if o == k || board[o].Finger != own {
 						continue
 					}
-					dx := board[m].PhysicalCoord.X - board[k].PhysicalCoord.X
-					if dx < 0 {
-						dx = -dx
-					}
-					if dx < float32(OtherColumnU) {
-						cost += StackCost
+					if !board.SlideOK(k, o) {
+						cost += share
 						break
 					}
 				}
 			}
 			if trigram {
 				t := Trigram{ks[0], ks[1], ks[2]}
-				cost += board.bigramCost(ks[0], ks[1]) + board.bigramCost(ks[1], ks[2])
-				if ks[0] != ks[2] && board[ks[0]].Finger == board[ks[2]].Finger {
-					cost += 10
-				}
+				cost += board.bigramCost(ks[0], ks[1]) + board.bigramCost(ks[1], ks[2]) + board.skipCost(ks[0], ks[2])
 				if board.IsRedirect(t) {
-					cost += 3
+					cost += costRedirect
+					if board.IsRedirectWeak(t) {
+						cost += costRedirWeak
+					}
 				}
-				if board.IsInroll2(t) || board.IsInroll3(t) {
-					cost -= 1
+				if board.IsGoodRoll(t) {
+					cost += costGoodRoll
 				}
-			} else {
+			} else if stackCheck {
 				cost += board.bigramCost(ks[0], ks[1])
+			} else {
+				cost += board.skipCost(ks[0], ks[1])
 			}
 			if best < 0 || cost < best-1e-9 {
 				best = cost
@@ -210,4 +271,47 @@ func (board Board) setBestFingeringOpt(ks []KeyIndex, trigram bool, stackCheck b
 			board[k].Finger = orig[j]
 		}
 	}
+}
+
+// CoverCost: the xcov stat for a bigram under the chosen fingering: alt presses that are not
+// escaping a same finger pair (those are charged by rsfbw / ksfbw), at the rsfbw rate:
+// 0.5 x reach x 100 x the helper finger's weight, per alt press, plus for a thumb the chance that
+// it is needed for its own keys next to the covered key.
+func (board Board) CoverCost(bg Bigram) float64 {
+	a, b := board[bg[0]], board[bg[1]]
+	if bg[0] != bg[1] && a.OwnFinger == b.OwnFinger && !a.PhysicalCoord.Equals(b.PhysicalCoord) &&
+		!(a.OwnFinger == 4 || a.OwnFinger == 5) {
+		return 0
+	}
+	cost := 0.0
+	for i, k := range bg {
+		if i == 1 && bg[1] == bg[0] {
+			break
+		}
+		key := board[k]
+		if key.Finger == key.OwnFinger {
+			continue
+		}
+		for j, af := range key.AltFingers {
+			if af == key.Finger {
+				cost += 0.5 * AltReach(key.AltDist[j]) * 100 * HelperPenalty(af, key.OwnFinger)
+				// a thumb's chance of being needed for its own keys, charged as a same thumb pair
+				// (tsfbw -12) in xcov's units (-6)
+				cost += ThumbBusyCost(key, af) * 12 / 6
+				break
+			}
+		}
+	}
+	return cost
+}
+
+// BestFingering: the fingers the scorer uses for these keys (bigram, or trigram), for checks.
+func (board Board) BestFingering(ks []KeyIndex, trigram bool) []int {
+	restore := board.setBestFingering(ks, trigram)
+	out := make([]int, len(ks))
+	for i, k := range ks {
+		out[i] = board[k].Finger
+	}
+	restore()
+	return out
 }

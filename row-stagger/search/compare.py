@@ -63,7 +63,7 @@ def stats(rows, rules, tag, thumb_magic=True):
             out[s['Id']] = s['Value']
     out['score'] = d.score(tag)
     # as a conventional analyzer counts it: every key always pressed by its own finger
-    out['rawsfb'] = out.get('usfb', 0) + out.get('asfb', 0)
+    out['rawsfb'] = out.get('usfb', 0) + out.get('asfb', 0) + out.get('ksfb', 0)
     import collections
     global _FREQ
     if '_FREQ' not in globals():

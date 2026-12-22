@@ -1,0 +1,366 @@
+{
+ "raw": [
+  {
+   "board": [
+    -2,
+    -2,
+    -1,
+    -2
+   ],
+   "score": -41.38571,
+   "layout": [
+    "| b l m c k ' f o y . &",
+    "< n r t s w , h a e i >",
+    "{ q - v d g p u x z j }"
+   ],
+   "thumbs": "{\"A\": [\"shift\", \"magic\", \"x\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  },
+  {
+   "board": [
+    -2,
+    -2,
+    -2,
+    -2
+   ],
+   "score": -41.395792,
+   "layout": [
+    "| b l m c k ' f o y . &",
+    "< n r t s w , h a e i >",
+    "{ q - v d g p u x z j }"
+   ],
+   "thumbs": "{\"A\": [\"shift\", \"magic\", \"x\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  },
+  {
+   "board": [
+    -1,
+    -2,
+    -1,
+    -2
+   ],
+   "score": -41.90658,
+   "layout": [
+    "| b l m c k ' f o y . &",
+    "< n r t s w , h a e i >",
+    "{ q - v d g p u x z j }"
+   ],
+   "thumbs": "{\"A\": [\"shift\", \"magic\", \"x\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  },
+  {
+   "board": [
+    -1,
+    -2,
+    -2,
+    -2
+   ],
+   "score": -41.916662,
+   "layout": [
+    "| b l m c k ' f o y . &",
+    "< n r t s w , h a e i >",
+    "{ q - v d g p u x z j }"
+   ],
+   "thumbs": "{\"A\": [\"shift\", \"magic\", \"x\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  },
+  {
+   "board": [
+    -2,
+    -2,
+    -2,
+    -1
+   ],
+   "score": -42.011329,
+   "layout": [
+    "| b l m d v f y o u ' &",
+    "< n r t s w , h e i a >",
+    "{ x q k c g . p - z j }"
+   ],
+   "thumbs": "{\"A\": [\"shift\", \"magic\", \"x\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  },
+  {
+   "board": [
+    -2,
+    -1,
+    -1,
+    -2
+   ],
+   "score": -42.215592,
+   "layout": [
+    "| b l m c k ' f o y . &",
+    "< n r t s w , h a e i >",
+    "{ q - v d g p u x z j }"
+   ],
+   "thumbs": "{\"A\": [\"shift\", \"magic\", \"x\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  },
+  {
+   "board": [
+    -2,
+    -1,
+    -2,
+    -2
+   ],
+   "score": -42.225674,
+   "layout": [
+    "| b l m c k ' f o y . &",
+    "< n r t s w , h a e i >",
+    "{ q - v d g p u x z j }"
+   ],
+   "thumbs": "{\"A\": [\"shift\", \"magic\", \"x\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  },
+  {
+   "board": [
+    -2,
+    -2,
+    -1,
+    -1
+   ],
+   "score": -42.581592,
+   "layout": [
+    "| b l d w v f y o u j &",
+    "< n r t s m . h a e i >",
+    "{ q x k c g , p ' z - }"
+   ],
+   "thumbs": "{\"A\": [\"shift\", \"magic\", \"x\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  },
+  {
+   "board": [
+    -1,
+    -2,
+    -2,
+    -1
+   ],
+   "score": -42.672727,
+   "layout": [
+    "| b l m d v f y o u ' &",
+    "< n r t s w , h e i a >",
+    "{ x q k c g . p - z j }"
+   ],
+   "thumbs": "{\"A\": [\"shift\", \"magic\", \"x\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  },
+  {
+   "board": [
+    -2,
+    -1,
+    -2,
+    -1
+   ],
+   "score": -42.68821,
+   "layout": [
+    "| b l m d v f y o u ' &",
+    "< n r t s w , h e i a >",
+    "{ x q k c g . p - z j }"
+   ],
+   "thumbs": "{\"A\": [\"shift\", \"magic\", \"x\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  },
+  {
+   "board": [
+    -1,
+    -1,
+    -1,
+    -2
+   ],
+   "score": -42.788379,
+   "layout": [
+    "| b l m c k ' f o y . &",
+    "< n r t s w , h a e i >",
+    "{ q - v d g p u x z j }"
+   ],
+   "thumbs": "{\"A\": [\"shift\", \"magic\", \"x\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  },
+  {
+   "board": [
+    -1,
+    -1,
+    -2,
+    -2
+   ],
+   "score": -42.798461,
+   "layout": [
+    "| b l m c k ' f o y . &",
+    "< n r t s w , h a e i >",
+    "{ q - v d g p u x z j }"
+   ],
+   "thumbs": "{\"A\": [\"shift\", \"magic\", \"x\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  },
+  {
+   "board": [
+    -1,
+    -2,
+    -1,
+    -1
+   ],
+   "score": -42.893995,
+   "layout": [
+    "| b l d w v f y o u j &",
+    "< n r t s m . h a e i >",
+    "{ q x k c g , p ' z - }"
+   ],
+   "thumbs": "{\"A\": [\"shift\", \"magic\", \"x\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  },
+  {
+   "board": [
+    -2,
+    -1,
+    -1,
+    -1
+   ],
+   "score": -43.341895,
+   "layout": [
+    "| b l d w v f y o u j &",
+    "< n r t s m . h a e i >",
+    "{ q x k c g , p ' z - }"
+   ],
+   "thumbs": "{\"A\": [\"shift\", \"magic\", \"x\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  },
+  {
+   "board": [
+    -1,
+    -1,
+    -2,
+    -1
+   ],
+   "score": -43.42133,
+   "layout": [
+    "| b l m d v f y o u ' &",
+    "< n r t s w , h e i a >",
+    "{ x q k c g . p - z j }"
+   ],
+   "thumbs": "{\"A\": [\"shift\", \"magic\", \"x\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  },
+  {
+   "board": [
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "score": -43.593417,
+   "layout": [
+    "| b l d w v f y o u j &",
+    "< n r t s m . h a e i >",
+    "{ q x k c g , p ' z - }"
+   ],
+   "thumbs": "{\"A\": [\"shift\", \"magic\", \"x\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  }
+ ],
+ "polished": [
+  {
+   "board": [
+    -2,
+    -2,
+    -1,
+    -2
+   ],
+   "score": -41.251468,
+   "rows": [
+    "| b l m c k ' f o y . &",
+    "< n r t s w , h a e i >",
+    "{ q - v d g p u x z j }"
+   ],
+   "thumbs": "{\"A\": [\"x\", \"shift\", \"magic\"], \"B\": [\"x\", \"space\", \"enter\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  },
+  {
+   "board": [
+    -2,
+    -2,
+    -2,
+    -2
+   ],
+   "score": -41.26155,
+   "rows": [
+    "| b l m c k ' f o y . &",
+    "< n r t s w , h a e i >",
+    "{ q - v d g p u x z j }"
+   ],
+   "thumbs": "{\"A\": [\"x\", \"shift\", \"magic\"], \"B\": [\"x\", \"space\", \"enter\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  },
+  {
+   "board": [
+    -1,
+    -2,
+    -1,
+    -2
+   ],
+   "score": -41.772337,
+   "rows": [
+    "| b l m c k ' f o y . &",
+    "< n r t s w , h a e i >",
+    "{ q - v d g p u x z j }"
+   ],
+   "thumbs": "{\"A\": [\"magic\", \"shift\", \"x\"], \"B\": [\"x\", \"space\", \"enter\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  },
+  {
+   "board": [
+    -1,
+    -2,
+    -2,
+    -2
+   ],
+   "score": -41.782419,
+   "rows": [
+    "| b l m c k ' f o y . &",
+    "< n r t s w , h a e i >",
+    "{ q - v d g p u x z j }"
+   ],
+   "thumbs": "{\"A\": [\"magic\", \"shift\", \"x\"], \"B\": [\"x\", \"space\", \"enter\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  },
+  {
+   "board": [
+    -2,
+    -2,
+    -2,
+    -1
+   ],
+   "score": -41.904798,
+   "rows": [
+    "| b l m d v f y o u ' &",
+    "< n r t s w . h e i a >",
+    "{ x q k c g , p - z j }"
+   ],
+   "thumbs": "{\"A\": [\"x\", \"shift\", \"magic\"], \"B\": [\"x\", \"space\", \"enter\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  },
+  {
+   "board": [
+    -2,
+    -2,
+    -1,
+    -1
+   ],
+   "score": -41.980204,
+   "rows": [
+    "| b l m d v f y o u j &",
+    "< n r t s w . h a e i >",
+    "{ x q k c g , p ' z - }"
+   ],
+   "thumbs": "{\"A\": [\"x\", \"shift\", \"magic\"], \"B\": [\"x\", \"space\", \"enter\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  },
+  {
+   "board": [
+    -2,
+    -1,
+    -1,
+    -2
+   ],
+   "score": -42.08135,
+   "rows": [
+    "| b l m c k ' f o y . &",
+    "< n r t s w , h a e i >",
+    "{ q - v d g p u x z j }"
+   ],
+   "thumbs": "{\"A\": [\"x\", \"shift\", \"magic\"], \"B\": [\"x\", \"space\", \"enter\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  },
+  {
+   "board": [
+    -2,
+    -1,
+    -2,
+    -2
+   ],
+   "score": -42.091432,
+   "rows": [
+    "| b l m c k ' f o y . &",
+    "< n r t s w , h a e i >",
+    "{ q - v d g p u x z j }"
+   ],
+   "thumbs": "{\"A\": [\"magic\", \"shift\", \"x\"], \"B\": [\"x\", \"space\", \"enter\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  }
+ ]
+}
