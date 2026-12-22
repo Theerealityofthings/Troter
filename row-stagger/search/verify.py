@@ -14,13 +14,14 @@ def simulate(keys, held, ru, I):
     for a,b in cs.items():
         if a in hand and b in hand and hand[a]!=hand[b]: pair[a]=(b,hand[a]); pair[b]=(a,hand[a])
     out=[]; p1=p2=''; mg=False; last=None; use=collections.Counter()
-    tx=(d.T3 or {}).get('x')
+    tx=(d.T3 or {}).get('x'); mir=dict(zip((d.XA,d.XB),d.mirrored(d.T3)))
     for k,h in zip(keys,held):
-        kh=hand.get(k)
-        if tx and k in (d.XA,d.XB): k=tx      # the thumb letter's key
+        kh=hand.get(k); mk=bool(mir.get(k))
+        if mk: k=mir[k]      # a mirrored key is its letter's key once more
+        elif tx and k in (d.XA,d.XB): k=tx      # the thumb letter's key
         if k==d.SHIFT: last=kh; continue
         if k==d.ENTER: out.append('\n'); p2,p1,mg=p1,'\n',False; last=kh; continue
-        if k in pair and last==pair[k][1]: k=pair[k][0]; use['cswap']+=1
+        if not mk and k in pair and last==pair[k][1]: k=pair[k][0]; use['cswap']+=1
         if kh is not None: last=kh
         if h and k in sym: out.append(sym[k]); p2,p1,mg=p1,'\x01',False; continue   # Shift + a punctuation key is always its Shift symbol
         act=p1 in d.RULECH and not mg; c=k; nm=False

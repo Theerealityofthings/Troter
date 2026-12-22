@@ -84,7 +84,7 @@ def improve(rows, rules, tag):
     mana2 scores depends on the layout (which copy the typist presses depends on the keys around
     it), so mana2 climbs with the text of the starting layout: the result is checked with its own
     text and kept only if it really is better, and the climb is repeated from there (up to 3x)."""
-    if not (d.T3 and (d.T3.get('x') or d.T3.get('dup') or rules.get('cswap'))):   # T7: chiral swaps too
+    if not (d.T3 and (d.T3.get('x') or any(d.mirrored(d.T3)) or d.T3.get('dup') or rules.get('cswap'))):   # T7: chiral swaps too
         return _improve_once(rows, rules, tag)
     cur = rows
     cur_sc = d.eval_many([(cur, 0, rules)], tag=tag + 'c')[0]

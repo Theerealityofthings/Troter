@@ -107,6 +107,209 @@
   "time": "01:22:31"
  },
  {
+  "share": 10.7,
+  "rows": [
+   "< x l m c d f y o u , >",
+   "b n r t s w . h a e i -",
+   "| \" j k g v ' p q z ? &"
+  ],
+  "rules": {
+   "magic": {
+    "i": "c",
+    "u": "e",
+    "h": "y",
+    "w": "s",
+    "a": "y",
+    "x": "p",
+    "q": "u",
+    "y": "e",
+    "k": "n",
+    " ": "b"
+   },
+   "adapt": {
+    "io": "h",
+    "ih": "o",
+    "y.": "v",
+    "yv": ".",
+    "rl": "x",
+    "rx": "l",
+    "lo": "h",
+    "lh": "o",
+    "mo": "h",
+    "mh": "o",
+    "bo": "h",
+    "bh": "o",
+    "if": "w",
+    "iw": "f",
+    "sc": "r",
+    "sr": "c",
+    "rh": "k",
+    "rk": "h",
+    "ck": "n",
+    "cn": "k",
+    "ae": "u",
+    "au": "e",
+    "n.": "w",
+    "nw": ".",
+    "u'": "h",
+    "uh": "'",
+    " n": "p",
+    " p": "n"
+   },
+   "chiral": false,
+   "thumb": {},
+   "mswap": {
+    "d": [
+     "s",
+     "x"
+    ]
+   },
+   "magic2": {
+    "ev": "e",
+    "ma": "k",
+    "wa": "s",
+    "li": "k"
+   },
+   "adapt2": {
+    "ing": "r",
+    "inr": "g",
+    "and": "r",
+    "anr": "d",
+    "hey": "b",
+    "heb": "y",
+    " of": "s",
+    " os": "f"
+   },
+   "cswap": {
+    "p": "x"
+   },
+   "shiftp": {
+    "!": ".",
+    ":": "'"
+   }
+  },
+  "score": -50.41943782496252,
+  "pins": "",
+  "x": null,
+  "mir": {
+   "m": [
+    "d",
+    "u"
+   ],
+   "mode": "opp",
+   "aside": 1
+  },
+  "name": "found in the T11 test with mirrored keys"
+ },
+ {
+  "share": 10.7,
+  "rows": [
+   "< b l m d c y f o u j >",
+   "x n r t s w . h a e i ,",
+   "| q z k g v ' p \" - ? &"
+  ],
+  "rules": {
+   "magic": {
+    "i": "c",
+    "u": "e",
+    "h": "y",
+    "w": "s",
+    "a": "y",
+    "x": "p",
+    "q": "u",
+    "y": "e",
+    "k": "n",
+    " ": "b"
+   },
+   "adapt": {
+    "io": "h",
+    "ih": "o",
+    "y.": "v",
+    "yv": ".",
+    "rl": "x",
+    "rx": "l",
+    "lo": "h",
+    "lh": "o",
+    "mo": "h",
+    "mh": "o",
+    "bo": "h",
+    "bh": "o",
+    "if": "w",
+    "iw": "f",
+    "sc": "r",
+    "sr": "c",
+    "rh": "k",
+    "rk": "h",
+    "ck": "n",
+    "cn": "k",
+    "ae": "u",
+    "au": "e",
+    "n.": "w",
+    "nw": ".",
+    "u'": "h",
+    "uh": "'",
+    "yo": "t",
+    "yt": "o",
+    "ed": "h",
+    "eh": "d",
+    "to": "a",
+    "ta": "o",
+    "al": "h",
+    "ah": "l",
+    "no": "h",
+    "nh": "o",
+    "do": "h",
+    "dh": "o",
+    " n": "p",
+    " p": "n",
+    "of": "h",
+    "oh": "f"
+   },
+   "chiral": false,
+   "thumb": {},
+   "mswap": {
+    "d": [
+     "s",
+     "x"
+    ]
+   },
+   "magic2": {
+    "ev": "e",
+    "ma": "k",
+    "wa": "s",
+    "li": "k",
+    "ha": "v"
+   },
+   "adapt2": {
+    "ing": "r",
+    "inr": "g",
+    "and": "r",
+    "anr": "d",
+    "hey": "b",
+    "heb": "y",
+    "use": "n",
+    "usn": "e",
+    "tim": "r",
+    "tir": "m",
+    "ure": "w",
+    "urw": "e",
+    "you": "r",
+    "yor": "u"
+   },
+   "cswap": {
+    "p": "x"
+   },
+   "shiftp": {
+    "!": ".",
+    ":": "?"
+   }
+  },
+  "score": -51.712078824962525,
+  "pins": "",
+  "x": null,
+  "name": "found in the T10 test"
+ },
+ {
   "g": [
    "flat",
    [

@@ -143,10 +143,10 @@ def main():
         # (" ?) on them, as the T5 starting layouts do (a no-op for a result made on this board)
         R['rows'] = geo.apply_dead(R['rows'])
     ours = stats(R['rows'], rules, 'cmp_o')
-    if d.T3 and (d.T3.get('x') or d.T3.get('dup')):
+    if d.T3 and (d.T3.get('x') or any(d.mirrored(d.T3)) or d.T3.get('dup')):
         # the others get the same thumb keys (Shift, Magic, Enter, Space), without a thumb letter
         # or a second letter key
-        d.T3 = dict(d.T3, x=None, dup=None)
+        d.T3 = dict(d.T3, x=None, dup=None, m=None, mode='opp')
         geo.set_board18(g[0], tuple(g[1]), tuple(g[2]))
     others = {}
     T3_plain = d.T3

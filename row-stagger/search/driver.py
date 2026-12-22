@@ -119,6 +119,11 @@ def t3_copies(T):
     if not T or not T.get('x'): return (False, False, False)
     return (T.get('xa', True), T.get('xb', True), T.get('xf', False))
 SHIFT,ENTER,XA,XB,DUPK='^','$','`','_','%'
+def mirrored(T):
+    """T11: mirrored keys: (letter copied to thumb A's spare key, letter copied to thumb B's), '' = none. The letter keeps
+    its finger key, which must be on the other hand."""
+    m=(T or {}).get('m') or ('','')
+    return (m[0] or '', m[1] or '')
 _EMIT_CACHE={}
 # T5: what a Shift symbol held as a chord costs, per % of key presses, for each one that needs a NEW Shift
 # press (Shift already held for a capital or another Shift symbol, also across spaces, costs nothing more).
@@ -258,6 +263,9 @@ def transform_t3(rules, I, raw):
     if x:
         cps[x]=([(x,fing_of[x],hand_of[x])] if (xf and x in fing_of) else [])+([(XA,TA,aside)] if xa else [])+([(XB,TB,1-aside)] if xb else [])
         if not cps[x]: del cps[x]
+    mA,mB=mirrored(T)
+    if mA in fing_of: cps[mA]=[(mA,fing_of[mA],hand_of[mA]),(XA,TA,aside)]
+    if mB in fing_of: cps[mB]=[(mB,fing_of[mB],hand_of[mB]),(XB,TB,1-aside)]
     if dupok: cps[dup]=[(dup,fing_of[dup],hand_of[dup]),(DUPK,fing_of[DUPK],hand_of[DUPK])]
     handk=dict(hand_of); handk.update(side)
     def chiral_pass(seq):
@@ -309,13 +317,14 @@ def transform_t3(rules, I, raw):
         return hand_of.get(k)
     for i in [m.start() for m in re.finditer('['+re.escape(''.join(cps))+']', es)]:
         c=cps[out[i]]
-        if held[i] and x and out[i]==x:
+        if held[i]:
             c=[q for q in c if q[1]!=TA] or c   # the Shift thumb is busy holding Shift (if it is the only copy: one-shot Shift, then the letter)
         if len(c)==1: out[i]=c[0][0]; continue
         n1,a1,n2,a2=fid(i-1),fid(i+1),fid(i-2),fid(i+2)
         hard=[q for q in c if q[1]!=n1 and q[1]!=a1] or c
         soft=[q for q in hard if q[1]!=n2 and q[1]!=a2] or hard
         if len(soft)==1: out[i]=soft[0][0]; continue
+        if mode=='own': out[i]=soft[0][0]; continue      # T11: the finger key, unless the thumb copy saves a same-finger pair or skip
         # then the copy that makes no lateral stretch (or the smallest) with the key before and after
         # (a copy not chosen yet next to it counts as unknown)
         pk=out[i-1] if i>0 else None
@@ -366,11 +375,11 @@ def write_corpus(rules,I,space_side,screen=False):
     # for another in the same folder (e.g. a monkeyracer check after an iweb10m run)
     key=hashlib.md5(json.dumps([CORPUS,len(RAW_CASE),sorted(sp.items()),sorted((k,list(v)) for k,v in rules.get('mswap',{}).items()),sorted(rules.get('magic',{}).items()),sorted(map(list,rules.get('adapt',{}).items())),sorted((''.join(k),v) for k,v in rules.get('magic2',{}).items()),sorted((''.join(k),v) for k,v in rules.get('adapt2',{}).items()),rules.get('chiral',False),sorted(rules.get('cswap',{}).items()),space_side,sorted((k,v['f']) for k,v in I.items()) if rules.get('chiral') else 0]).encode()).hexdigest()[:10]
     if T3:
-        chir=bool(T3.get('x') or T3.get('dup') or rules.get('cswap'))
-        key=hashlib.md5((key+'t3v9'+json.dumps([[T3.get(k) for k in ('x','dup','mode','aside')]+list(t3_copies(T3)),   # the key order on a thumb doesn't change what is typed
+        chir=bool(T3.get('x') or any(mirrored(T3)) or T3.get('dup') or rules.get('cswap'))
+        key=hashlib.md5((key+'t3v9'+json.dumps([[T3.get(k) for k in ('x','dup','mode','aside')]+list(t3_copies(T3))+list(mirrored(T3)),   # the key order on a thumb doesn't change what is typed
               # a chiral copy is picked by the hand of the keys around it, and a second finger
               # key also by their fingers and sideways positions (stretches)
-              sorted((k,v['f'],round(v['x'],4)) for k,v in I.items()) if (T3.get('dup') or t3_copies(T3)[2]) else sorted((k,v['f']<=4) for k,v in I.items()) if chir else 0],default=str)).encode()).hexdigest()[:10]
+              sorted((k,v['f'],round(v['x'],4)) for k,v in I.items()) if (T3.get('dup') or t3_copies(T3)[2] or any(mirrored(T3))) else sorted((k,v['f']<=4) for k,v in I.items()) if chir else 0],default=str)).encode()).hexdigest()[:10]
     name=('ts_' if screen else 'tc_')+key; p=M+'/data/corpus_raw/'+name
     if not os.path.exists(p):
         if T3:
@@ -385,7 +394,7 @@ SYMS=['.',',',"'",'-','?','"','!',';',':','/']
 def thumbs_for(space_side,rules):
     if T3:
         a=T3.get('aside',0); x=T3.get('x'); xa,xb,xf=t3_copies(T3)
-        ma={'shift':SHIFT,'magic':'@','x':XA if (x and xa) else 'skip'}; mb={'enter':ENTER,'space':'space','x':XB if (x and xb) else 'skip'}
+        mA,mB=mirrored(T3); ma={'shift':SHIFT,'magic':'@','x':XA if (x and xa) or mA else 'skip'}; mb={'enter':ENTER,'space':'space','x':XB if (x and xb) or mB else 'skip'}
         t=[['skip']*3,['skip']*3]
         t[a]=[ma[k] for k in T3['A']]; t[1-a]=[mb[k] for k in T3['B']]
         return t
@@ -437,6 +446,10 @@ def chiral_ok(rows, T=None):
     must have that finger key on the other hand from its thumb copy (the second finger key of a
     doubled letter is checked in complete())."""
     T = T3 if T is None else T
+    if any(mirrored(T)):
+        a = T.get('aside', 0); mA, mB = mirrored(T); right = {t: c >= len(r.split()) // 2 for r in rows for c, t in enumerate(r.split())}
+        if (mA and (mA not in right or right[mA] == (a == 1))) or (mB and (mB not in right or right[mB] == (a == 0))) or mA == mB:
+            return False
     if not T or not T.get('x'):
         return True
     xa, xb, xf = t3_copies(T)

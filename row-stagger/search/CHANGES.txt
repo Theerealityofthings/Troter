@@ -162,3 +162,10 @@ compared. It also starts from the best layouts T9c had when it was stopped.
 
 T10 (22 Dec, 02:10, before the first run): one more starting layout, found in a 9 minute test with skips counted double and
 rolls about triple. It scores better on the normal costs too. No rule is held in place: any rule can be dropped.
+
+
+T11 (22 Dec, 02:30): T10 plus mirrored keys. A letter may have a second copy on the spare key of a thumb, always on the other
+hand from its finger key: up to one per thumb. The search tries every letter on each thumb, and none; a copy stays only if it
+earns at least 0.25. Two typing habits are tried: the thumb copy only when it saves a same-finger pair or skip, or whichever
+hand did not press last. Costs and text are those of T9c and T10, so the scores can be compared. It starts from the best
+layouts T9c and T10 had when they were stopped.
