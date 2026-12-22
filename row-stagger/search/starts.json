@@ -174,32 +174,20 @@
   "x": null
  },
  {
-  "name": "T12 test",
+  "name": "T13 test",
   "rows": [
-   "< \" l m c w f y o u - >",
-   "x n r t s d . h a e i ,",
+   "< \" l m c w f y o u , >",
+   "x n r t s d . h a e i -",
    "| b j k g v ' p q z ? &"
   ],
   "rules": {
    "magic": {
-    "i": "ng ",
     "u": "e",
-    "h": "e ",
     "w": "s",
     "q": "u",
-    "y": "ou ",
-    " ": "the ",
-    "a": "nd ",
-    "n": "t ",
-    "r": "e ",
-    "j": "ust ",
-    "m": "e ",
     "d": "on't ",
-    "'": "s ",
-    "g": "ht ",
-    "k": "now",
-    "v": "e ",
-    "e": "d "
+    " ": "f",
+    "i": "c"
    },
    "adapt": {
     "ih": "o",
@@ -254,8 +242,6 @@
     "xs": "p",
     "n'": "h",
     "nh": "'",
-    "na": "o",
-    "no": "a",
     "il": "r",
     "ir": "l",
     "t,": "d",
@@ -298,8 +284,6 @@
     "pd": ",",
     "uc": "d",
     "ud": "c",
-    "ac": "d",
-    "ad": "c",
     " b": "n",
     " n": "b",
     " d": "w",
@@ -309,10 +293,10 @@
     " e": "o",
     " o": "i",
     " i": "e",
-    "fd": "e",
-    "fe": "d",
-    "be": "h",
-    "bh": "e"
+    "bh": "o",
+    "bo": "h",
+    "no": "r",
+    "nr": "o"
    },
    "chiral": false,
    "thumb": {},
@@ -321,33 +305,21 @@
     "ev": "e",
     "ma": "k",
     "ou": "ld ",
-    " t": "hat ",
-    " w": "ith ",
-    " f": "or ",
-    " i": "s ",
     " p": "eople",
-    " n": "ot ",
-    " l": "ike ",
-    " o": "f ",
     "al": "ly ",
-    " s": "ome",
-    "be": "cause",
-    "yo": "ur ",
     " e": "very",
     " c": "an ",
-    " b": "ut ",
-    "ab": "out ",
-    "ot": "her ",
     "he": "ir ",
-    "wh": "at ",
-    "wi": "ll ",
-    "n'": "t ",
     "fr": "om ",
-    "hi": "s ",
     " h": "ave ",
     " m": "ore ",
-    "at": "ion",
-    "in": "g "
+    "t ": "t",
+    "li": "k",
+    " a": "bout ",
+    "d ": "the ",
+    " w": "ould ",
+    "e ": "i",
+    "tu": "r"
    },
    "adapt2": {
     "ing": "r",
@@ -378,27 +350,29 @@
     "tei": "d",
     "tid": "m",
     "tim": "d",
-    "cou": ".",
-    "co.": "u"
+    "ure": "x",
+    "urx": "e",
+    "ome": "r",
+    "omr": "e"
    },
    "cswap": {
     "p": "x",
     ",": "j"
    },
    "shiftp": {
-    "!": ",",
+    "!": "?",
     ":": "."
    }
   },
   "mir": {
    "m": [
     "d",
-    "e"
+    "u"
    ],
    "mode": "opp",
    "aside": 1
   },
-  "score": 66.93561824484925,
+  "score": -36.222510955862,
   "x": null
  },
  {

@@ -194,3 +194,9 @@ T12, second part (22 Dec, before the first run):
 - A swap after two letters may use keys that a swap after the last letter moves too; there the two-letter one wins.
 - Already counted, as before: a thumb pressing two different keys in a row (12 per 1%, more with distance), with one key
   between (5 per 1%), and Magic, key, Magic (2 per 1%). Magic right after Magic never happens.
+
+
+T13 (22 Dec): a phrase may not take over typing that already works. A Magic rule that types several letters is kept only if the
+typing itself (rolls, skips, same-finger pairs, scissors, stretches, travel, thumbs), without any points for saved presses, is
+at least as good with it as without it. Saved presses now count 2 points per 1% instead of 10: they decide between phrases
+that pass, not whether a phrase is allowed. It also starts from T12's letters and swaps, without T12's phrases.

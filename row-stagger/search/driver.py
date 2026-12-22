@@ -138,8 +138,9 @@ TYPEABLE=None
 # pair and 12 points per 1%; a whole press takes about 110-150 ms, so 21-28 points by time. Half of that is counted, because
 # choosing the rule in time takes thought. Thumbs: per 100 typed characters the Magic thumb (Shift, Magic, its letter) may do
 # THUMB_A presses and both thumbs THUMB_AB, about what the T11 winner's thumbs do; each press over that costs THUMB_W.
-SAVE_W=float(os.environ.get('T12_SAVE','10')); THUMB_A=float(os.environ.get('T12_THUMB_A','12')); THUMB_AB=float(os.environ.get('T12_THUMB_AB','26.5')); THUMB_W=float(os.environ.get('T12_THUMB_W','25'))
+SAVE_W=float(os.environ.get('T12_SAVE','2')); THUMB_A=float(os.environ.get('T12_THUMB_A','12')); THUMB_AB=float(os.environ.get('T12_THUMB_AB','26.5')); THUMB_W=float(os.environ.get('T12_THUMB_W','25'))
 _CNT={}
+LASTQ=[]      # T13: the scores of the last eval_many without the points for saved presses: how good the typing itself is
 def press_info(rules, I, name, screen=False):
     """(presses per character, Magic thumb and Space thumb presses per 100 characters) of a typed text"""
     raw=SCREEN_RAW_CASE if screen else RAW_CASE
@@ -579,7 +580,9 @@ def eval_many(items, tag='bm', screen=False, t3s=None):
         if len(vals) != len(parts[k:k+40]):
             raise RuntimeError('batch score parse failed: ' + o[-500:])
         out += vals
-    return [(v + a) * k + w for v, a, (w, k) in zip(out, adj, info)]
+    global LASTQ
+    tot = [(v + a) * k + w for v, a, (w, k) in zip(out, adj, info)]; LASTQ = [t - SAVE_W * 100 * (1 - k) for t, (_, k) in zip(tot, info)]
+    return tot
 
 def score(name):
     o=run(f'score {name}')

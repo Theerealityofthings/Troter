@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tetra layout search T12: one board (1/2 top, 1/2 bottom, both hands), nothing held in place.
+"""Tetra layout search T13: one board (1/2 top, 1/2 bottom, both hands), nothing held in place.
 
 Starts   the best layouts of the T8 run, new random ones, and three with a letter on the Magic + Shift thumb.
 Text     an even mix of web pages, Reddit comments and typing quotes (mix9). Discord and TypeGG are kept out as a test.
@@ -19,7 +19,7 @@ E = {'magic': {}, 'adapt': {}, 'chiral': False, 'thumb': {}, 'mswap': {}, 'magic
 RAND = ["< x l d m w f y o u - >", "b n r t s g . h a e i ,", "| q j k c v ' p \" z ? &"]      # (shuffled for the random starts)
 THR = float(os.environ.get('T9_THR', '.08'))      # what a rule must earn to be kept
 MTHR = float(os.environ.get('T11_MTHR', '.25'))      # what a mirrored key must earn to be kept
-PTHR = float(os.environ.get('T12_PTHR', '.3'))      # what a Magic rule that types several letters must earn: about one press saved in 3,000
+PTHR = float(os.environ.get('T12_PTHR', '.1'))      # what a Magic rule that types several letters must earn: about one press saved in 3,000
 FTHR = .03      # what each rule of a swap family must earn (the same swap after 3 or more letters)
 TH = lambda x: dict(CFG, **x) if isinstance(x, dict) else dict(CFG, x=x, xa=True, xb=False, xf=False) if x else dict(CFG)      # a letter on the thumb: beside Magic and Shift
 
@@ -29,8 +29,22 @@ def versions():
     import glob
     got = json.load(open(os.path.join(HERE, 'starts.json')))      # T11's best layouts, the winner first
     V = {}
-    for r in got[:11]: V[r['name']] = (r['rows'], r['rules'], r.get('mir'))
-    for i in range(3): V[f'random {i + 1}'] = (None, None, None)
+    now = []      # T12 as far as it got: its letters and swaps, without its phrases (they are chosen again by the new rule)
+    for f in sorted(glob.glob(os.path.join(HERE, '..', 'Tetra_T12', 'results', 't12_*')), key=os.path.getmtime)[-1:]:
+        for q in glob.glob(os.path.join(f, 'partial', '*.json')) + glob.glob(os.path.join(f, 'phase2.json')):
+            try: r = json.load(open(q))
+            except Exception: continue
+            now += r if isinstance(r, list) else [r]
+    seen = set(); k = 0
+    for r in got[:8]: V[r['name']] = (r['rows'], r['rules'], r.get('mir')); seen.add(' '.join(r['rows']))
+    for r in sorted(now, key=lambda r: -r['score']):
+        if r.get('x') or ' '.join(r['rows']) in seen or k == 4: continue
+        seen.add(' '.join(r['rows'])); k += 1; u = dict(r['rules'])
+        for q in ('magic', 'magic2'): u[q] = {a: v for a, v in u[q].items() if len(v) == 1}
+        V[f'from T12 {k}'] = (r['rows'], u, r.get('mir'))
+    for r in got[8:]:
+        if len(V) < 12: V[r['name']] = (r['rows'], r['rules'], r.get('mir'))
+    for i in range(2): V[f'random {i + 1}'] = (None, None, None)
     return V
 
 
@@ -56,11 +70,13 @@ def winit(q, out):
 def ev(rows, ru, tag='ev'): return d.eval_rules(rows, 0, ru, tag)
 
 
+QTOL = .02
 def screen(rows, sets, t_end=None):
-    out = []
+    """quick scores; screen.q: the same without the points for saved presses"""
+    out = []; screen.q = []
     for i in range(0, len(sets), 24):
         if t_end and time.time() > t_end: break
-        out += d.eval_many([(rows, 0, r) for r in sets[i:i + 24]], tag='sq', screen=True)
+        out += d.eval_many([(rows, 0, r) for r in sets[i:i + 24]], tag='sq', screen=True); screen.q += d.LASTQ
     return out
 
 
@@ -162,7 +178,8 @@ def phrases(rows, ru, base, t_end, keep=lambda *a: None, limit=230):
         if not c: break
         sc = screen(rows, [ru] + [d.apply(ru, x) for x in c], t_end)
         if len(sc) < 2: break
-        g = {x: v - sc[0] for x, v in zip(c, sc[1:])}; seen.update(g); pick = []; used = set()
+        Q = screen.q; g = {x: (v - sc[0] if q >= Q[0] - QTOL else -1) for x, v, q in zip(c, sc[1:], Q[1:])}      # T13: a phrase may not make the typing itself worse: it must fix something, not take over a good roll
+        seen.update(g); pick = []; used = set()
         for x in sorted(g, key=lambda x: -g[x]):
             if g[x] < PTHR or len(pick) == 8: break
             if x[-2] in used: continue      # one start with this last letter at a time: they change each other's worth
@@ -172,7 +189,7 @@ def phrases(rows, ru, base, t_end, keep=lambda *a: None, limit=230):
         for i, x in enumerate(pick):
             u = d.apply(u, x)
             if i + 1 in (1, 2, 4, 8) or i + 1 == len(pick): opt.append((i + 1, u))
-        full = d.eval_many([(rows, 0, u) for _, u in opt], tag='ph'); s, (k, u) = max(zip(full, opt), key=lambda t: t[0])
+        full = d.eval_many([(rows, 0, u) for _, u in opt], tag='ph'); q0 = d.LASTQ; b0 = d.eval_many([(rows, 0, ru)], tag='pi') and d.LASTQ[0]; full = [f if q >= b0 - QTOL * o[0] else -1e9 for f, q, o in zip(full, q0, opt)]; s, (k, u) = max(zip(full, opt), key=lambda t: t[0])
         if s - base < PTHR * .5:
             for x in pick[:1]: seen[x] = 0
             if len(pick) == 1: break
@@ -240,7 +257,7 @@ def grow(rows, ru, base, gains, t_end, keep, maxsteps=90, short=56):
         if not cand: break
         sc = screen(rows, [ru] + [d.apply(ru, c) for c in cand])
         if len(sc) < len(cand) + 1: break
-        for c, s in zip(cand, sc[1:]): gains[c] = s - sc[0]
+        for c, s, q in zip(cand, sc[1:], screen.q[1:]): gains[c] = s - sc[0] if q >= screen.q[0] - QTOL or not long_(ru, c) else -1
         top = sorted(cand, key=lambda c: -gains[c])[:5]
         full = d.eval_many([(rows, 0, d.apply(ru, c)) for c in top], tag='gf')
         s, c = max(zip(full, top), key=lambda t: t[0])
@@ -252,6 +269,23 @@ def grow(rows, ru, base, gains, t_end, keep, maxsteps=90, short=56):
     return ru, base
 
 
+def gate(rows, ru, base):
+    """T13: takes out the phrases that take over typing that was fine without them (the typing itself, saved presses not
+    counted, is better without the phrase), the worst first."""
+    changed = False
+    while True:
+        R = [(k, q) for k, q in d._removals(ru) if long_(ru, k)]
+        if not R: break
+        screen(rows, [ru] + [q for _, q in R]); Q = screen.q
+        worse = sorted((k for k in range(len(R)) if Q[k + 1] > Q[0] + 2 * QTOL), key=lambda k: -Q[k + 1])[:3]
+        if not worse: break
+        changed = True
+        for k in worse:
+            q = [x for n_, x in d._removals(ru) if n_ == R[k][0]]
+            if q: ru = q[0]
+    return ru, (ev(rows, ru) if changed else base)
+
+
 def prune(rows, ru, base, t_end):
     """Drop the rules that no longer earn THR, the least useful first."""
     while time.time() < t_end:
@@ -259,7 +293,9 @@ def prune(rows, ru, base, t_end):
         if not R: break
         fam = collections.Counter(frozenset((k[1], v)) for k, v in ru['adapt'].items())      # (each swap is stored both ways)
         thr = [PTHR if long_(ru, q) else FTHR if q[0] == 'adapt' and fam[frozenset(q[2:4])] >= 6 else THR for q, _ in R]      # T11: a swap used after 3 or more letters is one thing to learn
-        sc = screen(rows, [ru] + [q for _, q in R]); i = sorted(range(len(R)), key=lambda k: -sc[k + 1] - thr[k])[:4]
+        sc = screen(rows, [ru] + [q for _, q in R]); Q = screen.q
+        if any(long_(ru, R[k][0]) and Q[k + 1] > Q[0] + 2 * QTOL for k in range(len(R))): ru, base = gate(rows, ru, base); continue
+        i = sorted(range(len(R)), key=lambda k: -sc[k + 1] - thr[k])[:4]
         if sc[0] - sc[i[0] + 1] > 2 * thr[i[0]] + .1: break
         bad = [k for k in sorted(range(len(R)), key=lambda k: -sc[k + 1] - thr[k]) if sc[0] - sc[k + 1] < .4 * thr[k]][:6]
         if len(bad) > 2:      # T12: with many rules, the clearly useless ones go together
@@ -375,7 +411,7 @@ def solve(task):
     if x: ru = dict(ru, shiftp=d.stack_for(rows, sp))
     rows, ru, _ = d.best_shiftp(rows, ru, log=lambda *x: None)
     assert d.complete(rows, ru), rows
-    rows = S.improve(rows, ru, 'im'); s = ev(rows, ru); keep(rows, ru, s, 'polished')
+    rows = S.improve(rows, ru, 'im'); s = ev(rows, ru); ru, s = gate(rows, ru, s); keep(rows, ru, s, 'polished')
     span = t_end - t0; gains = {}; first = True; n = 0
     ru, s = phrases(rows, ru, s, t0 + .3 * span, keep)
     def rescan(limit):
@@ -408,7 +444,7 @@ def solve(task):
             if n % 2 == 0: ru, s = phrases(rows, ru, s, t_end - .04 * span); keep(rows, ru, s, f'round {n}')
             if time.time() < t_end - .25 * span: rescan(420)
         first = False
-    s, rows, ru, t3 = best[0]; d.T3 = t3; cfg = cp(); geo.set_board18('flat', HALF, HALF)
+    s, rows, ru, t3 = best[0]; d.T3 = t3; cfg = cp(); geo.set_board18('flat', HALF, HALF); ru, s = gate(rows, ru, s)
     # the thumb key orders, both ways round
     import itertools
     orders = [dict(cfg, A=list(a), B=list(b), aside=z) for z in (0, 1) for a in itertools.permutations(['shift', 'magic', 'x']) for b in itertools.permutations(['enter', 'space', 'x'])]
@@ -489,7 +525,7 @@ def summary(out, res, status):
             try: live.append(json.load(open(os.path.join(out, 'partial', f))))
             except Exception: pass
     with open(os.path.join(out, 'summary.txt'), 'w') as f:
-        f.write(f'Tetra T12, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: {status}\nHigher is better (above 0 is fine: saved key presses count).\n')
+        f.write(f'Tetra T13, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: {status}\nHigher is better (above 0 is fine: saved key presses count).\n')
         if live:
             f.write('\nRUNNING NOW\n')
             for r in sorted(live, key=lambda r: -r['score']): f.write(f"  {r['score']:8.2f}  {r['name']:30s} {r['stage']} at {r['time']}\n")
@@ -557,7 +593,7 @@ def main():
     try:
         with mp.Pool(W, initializer=winit, initargs=(q, out), maxtasksperchild=None) as pool:
             te = start + .42 * tot - gap; stage(pool, [(n, V[n][0], V[n][1], V[n][2], te, (), '1') for n in names[:W]], out, res, 'stage 1', te)
-            clear(); fd = shared(); te = start + .70 * tot - gap; b = bests(); top = [r for r in b if r['score'] > b[0]['score'] - 12][:W]; top = [(r['name'], r) for r in top] + [(r['name'] + ' again', r) for r in top][:W - len(top)]
+            clear(); fd = shared(); te = start + .70 * tot - gap; b = bests(); top = [r for r in b if r['score'] > b[0]['score'] - 6][:W]; top = [(r['name'], r) for r in top] + [(r['name'] + ' again', r) for r in top][:W - len(top)]
             print(f'Stage 2: {len(top)} layouts, {len(fd)} rules shared between them', flush=True); stage(pool, [(n, r['rows'], r['rules'], r['x'] or r['mir'], te, fd, '2') for n, r in top], out, res, 'stage 2', te)
             clear(); fd = shared(); te = start + .93 * tot - gap; b = bests(); k = max(1, W // 2)
             print(f'Stage 3: the best {min(k, len(b))} again, {len(fd)} rules shared', flush=True)
