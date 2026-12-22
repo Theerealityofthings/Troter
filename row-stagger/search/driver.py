@@ -156,6 +156,35 @@ def whole_score(per_press, rules, I, name, screen=False):
     if not T3: return per_press
     k,a,b=press_info(rules,I,name,screen)
     return per_press*k+SAVE_W*100*(1-k)-THUMB_W*(max(0.0,a-THUMB_A)+max(0.0,a+b-THUMB_AB))
+HOLD=os.environ.get('T12_HOLD','1')=='1'      # T12: Magic still held down after a phrase that ends in Space makes the next letter a capital
+def cycles(m, n):
+    """The swaps of a rule table {(last letters..., typed): key}, as (last letters, (a, b)) or (last letters, (a, b, c)): a is
+    typed with b's key, b with c's and c with a's."""
+    out=[]; seen=set()
+    for k in m:
+        if k in seen: continue
+        cx=k[:n]; c=[k[n]]; seen.add(k)
+        while True:
+            t=m.get(cx+(c[-1],))
+            if t is None or t==c[0] or t in c: break
+            c.append(t); seen.add(cx+(t,))
+        i=c.index(min(c)); out.append((cx,tuple(c[i:]+c[:i])))
+    return out
+def a2_full(rules):
+    """T12: a swap after two letters may use keys that a swap after the last letter moves too: there, that whole one-letter
+    swap is off, and the keys it leaves over type their own letters."""
+    a2=dict(rules.get('adapt2') or {}); ad=rules.get('adapt') or {}
+    if not a2 or not ad: return a2
+    by={}
+    for (y,),c in cycles(ad,1): by.setdefault(y,[]).append(c)
+    ctx={}
+    for x,y,z in a2: ctx.setdefault((x,y),set()).add(z)
+    for (x,y),ks in ctx.items():
+        for c in by.get(y,()):
+            if ks&set(c):
+                for t in c:
+                    if t not in ks: a2[(x,y,t)]=t
+    return a2
 def _emit_entry(rules, raw):
     """(text with placeholders, held flags, new Shift holds for chords, key presses) for the rules,
     cached: it depends only on the rules and on WHICH symbols are stacked, not on their keys."""
@@ -163,7 +192,7 @@ def _emit_entry(rules, raw):
     sp=rules.get('shiftp') or {}
     ck=(json.dumps([sorted(rules.get('magic',{}).items()),sorted((''.join(k),v) for k,v in rules.get('adapt',{}).items()),
                     sorted((''.join(k),v) for k,v in rules.get('magic2',{}).items()),sorted((''.join(k),v) for k,v in rules.get('adapt2',{}).items()),
-                    sorted((k,list(v)) for k,v in rules.get('mswap',{}).items()),sorted(sp)]),len(raw),raw[:64])
+                    sorted((k,list(v)) for k,v in rules.get('mswap',{}).items()),sorted(sp),HOLD]),len(raw),raw[:64])
     if ck in _EMIT_CACHE:
         return _EMIT_CACHE[ck]
     out,held,saved=_t3_emissions(rules, raw)
@@ -228,7 +257,7 @@ def _t3_emissions(rules, raw):
     # held[j] = 1 when key j is pressed while Shift is held: Shift is pressed once for a run of
     # capitals (US, THE) and held through it, as a typist does
     magic=rules.get('magic',{}); adapt=rules.get('adapt',{})
-    magic2=rules.get('magic2',{}); adapt2=rules.get('adapt2',{}); mswap=rules.get('mswap',{})
+    magic2=rules.get('magic2',{}); adapt2=a2_full(rules); mswap=rules.get('mswap',{})
     sp=rules.get('shiftp') or {}
     # down: Shift is being held. It goes down for a capital or a Shift symbol and stays down through
     # spaces (Shift + Space is still a space), so a capital or Shift symbol after it needs no new Shift
@@ -250,13 +279,15 @@ def _t3_emissions(rules, raw):
             # stacking a common symbol look cheaper than not stacking it). The Shift thumb's extra
             # load is in its press share (load_layout.go). No rule acts on it or on the key right
             # after it, and Magic never types it.
+            if HOLD and many and prev==' ' and not down: down=True; saved+=1      # T12: Magic is still held
             out.append(PH[ch0]); held.append(1 if down else 2)
             prev2=prev; prev='\x01'; lastmagic=many=False; down=True
             continue
         ch=ch0.lower()
         cap=ch!=ch0 and ch in LETTERS
         if cap and not down:
-            out.append(SHIFT); held.append(0)
+            if HOLD and many and prev==' ': saved+=1      # T12: Magic is still held after its Space: no Shift press
+            else: out.append(SHIFT); held.append(0)
         if cap: down=True
         elif ch0!=' ': down=False
         emit=ch
@@ -282,7 +313,9 @@ def _t3_emissions(rules, raw):
                 if ch==magic2[(prev2,prev)]: emit='M'
                 elif emit=='M': emit=adapt.get((prev,ch),ch)   # T9: Magic is taken here; the letter's key may itself be swapped after this letter
             if emit=='M' and (cap or (many and prev not in mswap)): emit=adapt.get((prev,ch),ch)   # T12: never Magic twice in a row
-            if adapt2 and (prev2,prev,ch) in adapt2: emit=adapt2[(prev2,prev,ch)]
+            if adapt2 and (prev2,prev,ch) in adapt2:
+                t_=adapt2[(prev2,prev,ch)]
+                if t_!=ch or emit!='M': emit=t_
         if cap and emit in SYMKEYS: emit=ch   # T9: Shift + a punctuation key is its Shift symbol, so a swap with one is off while Shift is held
         if emit=='M':
             out.append('@'); lastmagic=True
@@ -427,7 +460,7 @@ def write_corpus(rules,I,space_side,screen=False):
     key=hashlib.md5(json.dumps([CORPUS,len(RAW_CASE),sorted(sp.items()),sorted((k,list(v)) for k,v in rules.get('mswap',{}).items()),sorted(rules.get('magic',{}).items()),sorted(map(list,rules.get('adapt',{}).items())),sorted((''.join(k),v) for k,v in rules.get('magic2',{}).items()),sorted((''.join(k),v) for k,v in rules.get('adapt2',{}).items()),rules.get('chiral',False),sorted(rules.get('cswap',{}).items()),space_side,sorted((k,v['f']) for k,v in I.items()) if rules.get('chiral') else 0]).encode()).hexdigest()[:10]
     if T3:
         chir=bool(T3.get('x') or any(mirrored(T3)) or T3.get('dup') or rules.get('cswap'))
-        key=hashlib.md5((key+'t3v9'+json.dumps([[T3.get(k) for k in ('x','dup','mode','aside')]+list(t3_copies(T3))+list(mirrored(T3)),   # the key order on a thumb doesn't change what is typed
+        key=hashlib.md5((key+('t3v10' if HOLD else 't3v10n')+json.dumps([[T3.get(k) for k in ('x','dup','mode','aside')]+list(t3_copies(T3))+list(mirrored(T3)),   # the key order on a thumb doesn't change what is typed
               # a chiral copy is picked by the hand of the keys around it, and a second finger
               # key also by their fingers and sideways positions (stretches)
               sorted((k,v['f'],round(v['x'],4)) for k,v in I.items()) if (T3.get('dup') or t3_copies(T3)[2] or any(mirrored(T3))) else sorted((k,v['f']<=4) for k,v in I.items()) if chir else 0],default=str)).encode()).hexdigest()[:10]
@@ -672,9 +705,9 @@ def apply(rules,cand):
     take the place of an earlier one (the score then decides)."""
     r=_copy(rules); k=cand[0]
     def drop1(a,keys):
-        for p in [p for p in r['adapt'] if p[0]==a and p[1] in keys]:
-            q=r['adapt'].pop(p,None)
-            if q is not None: r['adapt'].pop((a,q),None)
+        for (y,),c in cycles(r['adapt'],1):
+            if y==a and set(c)&set(keys):
+                for t in c: r['adapt'].pop((a,t),None)
     def drop2(y,keys,x=None):
         for p in [p for p in r['adapt2'] if p[1]==y and p[2] in keys and x in (None,p[0])]:
             q=r['adapt2'].pop(p,None)
@@ -692,9 +725,13 @@ def apply(rules,cand):
     elif k=='thumb': r['thumb'][cand[2]]=cand[1]
     elif k=='magic': r['mswap'].pop(cand[1],None); r['magic'][cand[1]]=cand[2]
     elif k=='adapt':
-        a,c,b=cand[1:]; drop1(a,(c,b)); drop2(a,(c,b))
+        a,c,b=cand[1:]; drop1(a,(c,b))
         if a in r['mswap'] and set((c,b))&{a,*r['mswap'][a]}: r['mswap'].pop(a)
         r['adapt'][(a,c)]=b; r['adapt'][(a,b)]=c
+    elif k=='rot':      # T12: three keys after one letter: p is typed with q's key, q with r's, r with p's
+        a,*c=cand[1:]; drop1(a,c)
+        if a in r['mswap'] and set(c)&{a,*r['mswap'][a]}: r['mswap'].pop(a)
+        for i,t in enumerate(c): r['adapt'][(a,t)]=c[(i+1)%3]
     elif k=='chiral': r['chiral']=not r['chiral']
     return r
 
@@ -703,12 +740,7 @@ def apply(rules,cand):
 # exchanging two keys) counts as one rule.
 MAX_ADAPT=MAX_MAGIC=MAX_MSWAP=MAX_MAGIC2=MAX_ADAPT2=MAX_CSWAP=999   # one-key Magic: limited only by the rarely doubled keys
 def adapt_rule_count(adapt):
-    seen=set(); n=0
-    for (a,c),b in adapt.items():
-        key=(a,frozenset((c,b)))
-        if key in seen: continue
-        seen.add(key); n+=1
-    return n
+    return len(cycles(adapt,1))
 def within_budget(rules):
     return (adapt_rule_count(rules.get('adapt',{}))<=MAX_ADAPT and len(rules.get('magic',{}))<=MAX_MAGIC
             and len(rules.get('mswap',{}))<=MAX_MSWAP and len(rules.get('magic2',{}))<=MAX_MAGIC2 and adapt2_rule_count(rules.get('adapt2',{}))<=MAX_ADAPT2
@@ -729,7 +761,7 @@ def swaps_ok(rules):
         if any(p==a and q in busy for p,q in ad): return False
         if any(y==a and z in busy for _,y,z in a2): return False
         if any(y==a for _,y in rules.get('magic2',{})): return False
-    return not any((y,z) in ad for _,y,z in a2)
+    return True      # (T12: a two-letter swap wins over a one-letter one, see a2_full)
 def cswap_ok(rules):
     """Chiral swaps: every letter in one pair at most, and never paired with itself."""
     cs=rules.get('cswap',{})
@@ -759,14 +791,10 @@ def _removals(rules):
         r['adapt2'].pop((x,y,z),None)
         if r['adapt2'].get((x,y,k))==z: r['adapt2'].pop((x,y,k),None)
         out.append((('adapt2',x,y,z,k),r))
-    seen=set()
-    for (a,c),b in rules.get('adapt',{}).items():
-        key=(a,frozenset((c,b)))
-        if key in seen: continue
-        seen.add(key); r=_copy(rules)
-        r['adapt'].pop((a,c),None)
-        if r['adapt'].get((a,b))==c: r['adapt'].pop((a,b),None)
-        out.append((('adapt',a,c,b),r))
+    for (a,),c in cycles(rules.get('adapt',{}),1):
+        r=_copy(rules)
+        for t in c: r['adapt'].pop((a,t),None)
+        out.append((('adapt' if len(c)==2 else 'rot',a,*c),r))
     if rules.get('chiral'):
         r=_copy(rules); r['chiral']=False; out.append((('chiral',),r))
     for a,b in rules.get('cswap',{}).items():

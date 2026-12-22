@@ -12,14 +12,14 @@ typedef struct {
 } R;
 #define A(c) ((c)<128?(int)(c):0)
 /* raw: text, low: the same in lower case; out, held: room for 2n. Returns the number of keys. */
-long emit(const R*r,const U*raw,const U*low,long n,U*out,B*held,U SHIFT,U ENTER,long*saved){
+long emit(int HOLD,const R*r,const U*raw,const U*low,long n,U*out,B*held,U SHIFT,U ENTER,long*saved){
     long o=0,sv=0; U prev=0,prev2=0; int lm=0,down=0,many=0;
     for(long i=0;i<n;i++){
         U c0=raw[i];
         if(c0=='\n'){ out[o]=ENTER; held[o++]=0; prev2=prev; prev='\n'; lm=many=0; down=0; continue; }
-        if(c0<128&&r->ph[c0]){ out[o]=r->ph[c0]; held[o++]=down?1:2; prev2=prev; prev=1; lm=many=0; down=1; continue; }
+        if(c0<128&&r->ph[c0]){ if(HOLD&&many&&prev==' '&&!down){ down=1; sv++; } out[o]=r->ph[c0]; held[o++]=down?1:2; prev2=prev; prev=1; lm=many=0; down=1; continue; }
         U ch=low[i]; int cap=ch!=c0&&ch<128&&r->let[ch];
-        if(cap&&!down){ out[o]=SHIFT; held[o++]=0; }
+        if(cap&&!down){ if(HOLD&&many&&prev==' ') sv++; else { out[o]=SHIFT; held[o++]=0; } }
         if(cap) down=1; else if(c0!=' ') down=0;
         U e=ch; int M=0,p=A(prev),q=A(prev2),h=A(ch),act=prev<128&&r->rule[p]&&!lm,ms=act&&r->ms[p][0];
         if(act&&!cap&&!many&&!ms){
@@ -36,7 +36,7 @@ long emit(const R*r,const U*raw,const U*low,long n,U*out,B*held,U SHIFT,U ENTER,
             const B*w=r->m2[q][p];
             if(w[0]){ if(!w[1]&&w[0]==ch) M=1; else if(M){ M=0; e=a?a:ch; } }
             if(M&&(cap||(many&&!ms))){ M=0; e=a?a:ch; }
-            if(r->a2[q][p][h]){ M=0; e=r->a2[q][p][h]; }
+            if(r->a2[q][p][h]&&(r->a2[q][p][h]!=h||!M)){ M=0; e=r->a2[q][p][h]; }
         } 
         if(cap&&!M&&e<128&&r->sym[e]) e=ch;
         out[o]=M?'@':e; lm=M; many=0; held[o++]=down?1:0; prev2=prev; prev=ch;

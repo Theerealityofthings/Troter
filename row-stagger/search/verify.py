@@ -6,7 +6,7 @@ import driver as d
 def simulate(keys, held, ru, I):
     magic=ru.get('magic',{}); ms=ru.get('mswap',{}); m2=ru.get('magic2',{}); cs=ru.get('cswap') or {}
     ad={(p,k):c for (p,c),k in ru.get('adapt',{}).items()}
-    a2={(x,y,k):z for (x,y,z),k in ru.get('adapt2',{}).items()}
+    a2={(x,y,k):z for (x,y,z),k in d.a2_full(ru).items()}
     sym={b:s for s,b in (ru.get('shiftp') or {}).items() if s not in I and b in I}
     aside=d.T3.get('aside',0); hand={k:(0 if v['f']<=4 else 1) for k,v in I.items()}
     hand.update({d.XA:aside,d.XB:1-aside,d.SHIFT:aside,'@':aside,d.ENTER:1-aside,' ':1-aside})
@@ -31,7 +31,8 @@ def simulate(keys, held, ru, I):
             elif act and p1 in ms: c=ms[p1][0]; use['mswap']+=1
             elif act and p1 in magic: c=magic[p1]; use['magic']+=1
             else: c=p1; use['repeat']+=1
-        elif act and (p2,p1,k) in a2 and not (h and {k,a2[(p2,p1,k)]}&d.SYMKEYS): c=a2[(p2,p1,k)]; use['adapt2']+=1
+        elif act and (p2,p1,k) in a2:      # (with Shift held, a swap with a punctuation key is off: the key types its own letter)
+            if not (h and {k,a2[(p2,p1,k)]}&d.SYMKEYS): c=a2[(p2,p1,k)]; use['adapt2']+=1
         elif act and not h and p1 in ms and k==ms[p1][1]: c=p1; use['mswap']+=1
         elif act and not h and p1 in ms and k==ms[p1][0]: c=ms[p1][1]; use['mswap']+=1
         elif act and (p1,k) in ad and not (h and {k,ad[(p1,k)]}&d.SYMKEYS): c=ad[(p1,k)]; use['adapt']+=1

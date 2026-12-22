@@ -7,7 +7,7 @@ class K(C.Structure): _fields_ = [('f', C.c_int * 128), ('hand', C.c_int * 128),
 def load():
     try:
         L = C.CDLL(os.path.join(H, 'libfast.so')); L.emit.restype = C.c_long
-        L.emit.argtypes = [C.c_void_p, C.c_char_p, C.c_char_p, C.c_long, C.c_void_p, C.c_void_p, U, U, C.POINTER(C.c_long)]
+        L.emit.argtypes = [C.c_int, C.c_void_p, C.c_char_p, C.c_char_p, C.c_long, C.c_void_p, C.c_void_p, U, U, C.POINTER(C.c_long)]
         L.copies.argtypes = [C.c_void_p, C.c_void_p, C.c_char_p, C.c_long]; L.copies.restype = None
         return L
     except (OSError, AttributeError): return None
@@ -28,10 +28,10 @@ def emissions(d, rules, raw):
     for a, w in rules.get('magic', {}).items(): r.m1[o(a)][:len(w)] = list(w.encode())
     for (a, b), w in rules.get('magic2', {}).items(): r.m2[o(a)][o(b)][:len(w)] = list(w.encode())
     for (a, c), b in rules.get('adapt', {}).items(): r.ad[o(a)][o(c)] = o(b)
-    for (x, y, z), b in rules.get('adapt2', {}).items(): r.a2[o(x)][o(y)][o(z)] = o(b)
+    for (x, y, z), b in d.a2_full(rules).items(): r.a2[o(x)][o(y)][o(z)] = o(b)
     for a, (c, x) in rules.get('mswap', {}).items(): r.ms[o(a)][0] = o(c); r.ms[o(a)][1] = o(x)
     A, L = text(raw); n = len(raw); out = (U * (2 * n + 2))(); held = (B * (2 * n + 2))(); sv = C.c_long()
-    m = LIB.emit(C.byref(r), A, L, n, out, held, o(d.SHIFT), o(d.ENTER), C.byref(sv))
+    m = LIB.emit(int(d.HOLD), C.byref(r), A, L, n, out, held, o(d.SHIFT), o(d.ENTER), C.byref(sv))
     return C.string_at(out, 4 * m).decode('utf-32-le'), bytearray(C.string_at(held, m)), sv.value
 def copies(d, es, held, I, T, cswap):
     k = K(); o = ord; aside = T.get('aside', 0)

@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 CFG = {"A": ["magic", "shift", "x"], "B": ["x", "space", "enter"], "aside": 1, "dup": None, "mode": "opp", "x": None}
 HALF = (-2,) * 6
-KINDS = ('magic', 'magic2', 'mswap', 'adapt', 'adapt2', 'cswap')
+KINDS = ('magic', 'magic2', 'mswap', 'adapt', 'adapt2', 'cswap', 'rot')
 E = {'magic': {}, 'adapt': {}, 'chiral': False, 'thumb': {}, 'mswap': {}, 'magic2': {}, 'adapt2': {}, 'cswap': {}}
 
 RAND = ["< x l d m w f y o u - >", "b n r t s g . h a e i ,", "| q j k c v ' p \" z ? &"]      # (shuffled for the random starts)
@@ -89,7 +89,7 @@ def wide(rows, ru, extra=()):
             ks = sorted((k for k in KS if k not in (x, y, z) and T.get(x + y + k, 0) / N < 4e-6 and fing(k) not in (fing(x), fing(y))), key=lambda k: cost(k, y))[:2]
             if T.get(x + y + y, 0) / N < 4e-6 and fing(y) != fing(x) and x != y: ks = [y] + ks
             c += [('adapt2', x, y, z, k) for k in ks]; n += 1
-    c += both(I, KS) + spaced(I, KS)
+    c += both(I, KS) + spaced(I, KS) + rots(I, KS, ru)
     L = [k for k in KS if fing(k) <= 4]; R = [k for k in KS if fing(k) >= 5]
     c += [('cswap', a, b) for a in L for b in R] + [('cswap', b, a) for a in L for b in R]
     return [k for k in dict.fromkeys(c) if valid(ru, k)]
@@ -181,6 +181,32 @@ def phrases(rows, ru, base, t_end, keep=lambda *a: None, limit=230):
     return ru, base
 
 
+def rots(I, KS, ru, n1=170):
+    """T12: three keys changing places after one letter (letters only). Offered where that should beat what is there now."""
+    BI = d.BI; L = [k for k in KS if k in d.LETTERS]; o = []; now = {}
+    for (a,), c in d.cycles(ru['adapt'], 1): now.setdefault(a, []).append(c)
+    for a in L + [' ']:
+        F = {k: BI[a + k] for k in L}; A = I.get(a)
+        def cost(k):
+            K = I[k]; c = .8 * abs(K['r'] - 1) * (1.4 if K['r'] == 2 and K['f'] not in (0, 9) else 1) + (.5 if K['f'] in (0, 9) else 0)
+            if not A or (A['f'] <= 4) != (K['f'] <= 4): return c
+            if A['f'] == K['f']: return c + d.wsfb(a, k, I)[0] * (2.2 if A['alt'] or K['alt'] else 6)
+            st = max((max(abs(A['x'] - K['x']) - .25, 0) / abs(A['f'] - K['f'])) ** 2 - 1, 0); return c + (2.2 if abs(A['r'] - K['r']) == 2 else .5 if A['r'] != K['r'] else 0) + 1.5 * min(st, 2)
+        Q = {k: cost(k) for k in L if k != a}; g = lambda c: sum(F.get(t, 0) * (Q[t] - Q[c[(i + 1) % len(c)]]) for i, t in enumerate(c)) if all(t in Q for t in c) else 0
+        top = sorted(Q, key=lambda k: -F[k] * (Q[k] + .1))[:9]; low = sorted(Q, key=lambda k: Q[k] * 1e4 + F[k])[:14]; U = list(dict.fromkeys(top + low))
+        for i, p in enumerate(U):
+            for q in U:
+                for r in U[i + 1:]:
+                    if len({p, q, r}) < 3 or q in U[:i]: continue
+                    c = (p, q, r); w = g(c) - sum(max(g(x), 0) for x in now.get(a, ()) if set(x) & set(c))
+                    if w > 0: o.append((w, ('rot', a, *c)))
+    o.sort(key=lambda t: -t[0]); m = collections.Counter(); R = []
+    for _, c in o:
+        m[c[1]] += 1
+        if m[c[1]] <= 14: R.append(c)
+    return R[:n1]
+
+
 def spaced(I, KS, n1=130, n2=60):
     """T10: rules at the start of a word. After Space, Magic types a letter, or two keys trade letters; and two-key Magic
     rules with a Space in them (Space + first letter, or last letter + Space)."""
@@ -196,7 +222,7 @@ def spaced(I, KS, n1=130, n2=60):
 def has(ru, c):
     k = c[0]
     return (k in ('magic', 'cswap') and ru[k].get(c[1]) == c[2]) or (k == 'mswap' and list(ru[k].get(c[1], ())) == list(c[2:])) or (k == 'magic2' and ru[k].get(c[1:3]) == c[3]) or \
-        (k == 'adapt' and ru[k].get(c[1:3]) == c[3]) or (k == 'adapt2' and ru[k].get(c[1:4]) == c[4])
+        (k == 'rot' and all(ru['adapt'].get((c[1], t)) == c[2 + (i + 1) % 3] for i, t in enumerate(c[2:]))) or (k == 'adapt' and ru[k].get(c[1:3]) == c[3] and ru[k].get((c[1], c[3])) == c[2]) or (k == 'adapt2' and ru[k].get(c[1:4]) == c[4])
 
 
 def valid(ru, c):
@@ -318,7 +344,7 @@ def refdef(name):
 def tidy(rules, empty):
     """Rules from an earlier run, without any that claim the same key press as another."""
     r = S.unclean(rules); ru = d._copy(empty); ru['shiftp'] = dict(r.get('shiftp') or ru['shiftp']); L = []
-    L += [('magic', k, v) for k, v in r['magic'].items()] + [('adapt', *k, v) for k, v in r['adapt'].items()] + [('mswap', k, *v) for k, v in r['mswap'].items()]
+    L += [('magic', k, v) for k, v in r['magic'].items()] + [('adapt' if len(c) == 2 else 'rot', *k, *c) for k, c in d.cycles(r['adapt'], 1)] + [('mswap', k, *v) for k, v in r['mswap'].items()]
     L += [('magic2', *k, v) for k, v in r['magic2'].items()] + [('adapt2', *k, v) for k, v in r['adapt2'].items()] + [('cswap', k, v) for k, v in r['cswap'].items()]
     for c in L:
         if has(ru, c): continue
@@ -404,6 +430,11 @@ def solve(task):
     return r
 
 
+def cyc(m):
+    import driver
+    return driver.cycles(m, 1)
+
+
 def nrules(r):
     return len(r['magic']) + len(r['magic2']) + len(r['mswap']) + len(r['cswap']) + d.adapt_rule_count(r['adapt']) + d.adapt2_rule_count(r['adapt2'])
 
@@ -440,9 +471,7 @@ def rtext(r):
     if m2: o.append('two-key Magic: ' + ', '.join(f'{j(a)}>{b}' for a, b in m2.items()))
     for k, t in (('adapt', 'adaptive swaps'), ('adapt2', 'two-key swaps')):
         seen = []; done = set()
-        for a, b in r[k].items():
-            key = (a[:-1], frozenset((a[-1], b)))
-            if key not in done: done.add(key); seen.append(f'after {j(a[:-1])}: {a[-1]}<>{b}')
+        for cx, c in cyc({(a[:-1], a[-1]): b for a, b in r[k].items()}): seen.append(f'after {j(cx[0])}: ' + ('<>'.join(c) if len(c) == 2 else ' on '.join(c + c[:1])))
         if seen: o.append(f'{t}: ' + ', '.join(seen))
     if r['mswap']: o.append('Magic swaps: ' + ', '.join(f'after {a}: Magic={b[0]}, {b[1]}=repeat' for a, b in r['mswap'].items()))
     if r['cswap']: o.append('chiral: ' + ', '.join(f'{a}<>{b}' for a, b in r['cswap'].items()))
@@ -516,7 +545,7 @@ def main():
         found = set()
         for r in res:
             u = r['rules']
-            found |= {('magic', k, v) for k, v in u['magic'].items()} | {('magic2', k[0], k[1], v) for k, v in u['magic2'].items()} | {('adapt', k[0], k[1], v) for k, v in u['adapt'].items()}
+            found |= {('magic', k, v) for k, v in u['magic'].items()} | {('magic2', k[0], k[1], v) for k, v in u['magic2'].items()} | {('adapt' if len(c) == 2 else 'rot', k[0], *c) for k, c in cyc({(k[0], k[1]): v for k, v in u['adapt'].items()})}
             found |= {('adapt2', k[0], k[1], k[2], v) for k, v in u['adapt2'].items()} | {('mswap', k, *v) for k, v in u['mswap'].items()} | {('cswap', k, v) for k, v in u['cswap'].items()}
         return tuple(sorted(found))
     def bests():

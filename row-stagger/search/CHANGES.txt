@@ -186,3 +186,11 @@ as a same-thumb pair, as before. Magic is never pressed twice in a row after a p
 last letters on the screen. Without phrases the scores are those of T11 (as long as the thumbs stay within the limits).
 Speed: the text step is now in C (fast.c), checked against the Python code when the search starts.
 Starts: T11's eleven best layouts and three random ones.
+
+T12, second part (22 Dec, before the first run):
+- Hold Magic for a capital: when a phrase ends in a Space and Magic is kept down into the next key, that key is a capital, so
+  "the City" needs no Shift press. Before, Magic then Shift was the same thumb twice in a row (0.34% of presses).
+- Three keys may trade places after one letter (after Space: e with o's key, o with i's, i with e's), not only two.
+- A swap after two letters may use keys that a swap after the last letter moves too; there the two-letter one wins.
+- Already counted, as before: a thumb pressing two different keys in a row (12 per 1%, more with distance), with one key
+  between (5 per 1%), and Magic, key, Magic (2 per 1%). Magic right after Magic never happens.
