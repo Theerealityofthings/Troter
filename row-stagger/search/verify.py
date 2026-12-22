@@ -15,7 +15,13 @@ def simulate(keys, held, ru, I):
         if a in hand and b in hand and hand[a]!=hand[b]: pair[a]=(b,hand[a]); pair[b]=(a,hand[a])
     out=[]; p1=p2=''; mg=False; last=None; use=collections.Counter()
     tx=(d.T3 or {}).get('x'); mir=dict(zip((d.XA,d.XB),d.mirrored(d.T3)))
+    wp={(w[0],b):w[1:]+' ' for w,b in (ru.get('wpair') or {}).items()}
     for k,h in zip(keys,held):
+        if '\ue100'<=k<'\ue180':      # T15: a second key held together with the first: a word pair
+            b=chr(ord(k)-d.WP); w=wp.get((p1,b)) if p2 in (' ','\n') else None
+            if w: out.append(w); use['wpair']+=1; p2,p1=(w[-2] if len(w)>1 else p1),' '
+            else: out.append('?!')
+            mg=False; last=hand.get(b,last); continue
         kh=hand.get(k); mk=bool(mir.get(k))
         if mk: k=mir[k]      # a mirrored key is its letter's key once more
         elif tx and k in (d.XA,d.XB): k=tx      # the thumb letter's key

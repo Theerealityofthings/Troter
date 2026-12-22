@@ -225,3 +225,25 @@ So the new costs want another kind of layout, and most starts are now random one
 T13 tests, T13's best three so far, and eight random ones. That test layout has 28% same-hand pairs (T13's: 16, Opal: 21.5),
 13 rules instead of 94, but more redirects (3.3%, Opal 3.0) and more scissors. If rolls were worth about 5.3 points or less
 instead of 6 (4.6 against T13's layout before its extra work), T13's kind would win again. The measured range reaches that low, so the finalists have to be compared at 4, 5 and 6 as well.
+
+
+T15 (22 Dec): word pairs, three missing costs, and an optional second Magic key. Every technique so far is offered to the
+search in one layout: Magic (one or several letters, after one or two letters), adaptive swaps (two or three keys, after one or
+two letters), chiral keys, mirrored letters, alt-fingering, hold Magic for a capital. Each is used only if it earns its place.
+1. Word pairs. At the start of a word, its first letter and a second key, held together, type the whole word and its Space:
+   b + c = "because ". The first letter is on the screen at once and is already right, so nothing waits and nothing is erased.
+   Only pairs that start fewer than 1 in 20,000 English words are allowed, also under the layout's own swaps. Works after Space
+   or Enter, with or without a capital first letter, when a Space follows the word. Never two keys of one finger.
+   Like a phrase, a pair must not make the typing left over worse, press for press, and must earn 0.1.
+   Typing the two letters one after the other types them as usual; how long "together" is, is for the firmware.
+2. New costs from TypeGG's typists (points per 1% of presses): same finger with two keys between -1.7, the 4th step of a
+   one-hand run -1 and later ones -2, a roll right after a same-finger pair -3.
+3. A second Magic key may take the Space thumb's spare key instead of a mirrored letter.
+4. Scores are now the average over the presses that are left, plus 2 per 1% of presses saved. T14 multiplied the average by the
+   presses per character, which punished saving presses once the average was above zero.
+Starts: the T11 winner, the T14 test's best, T14's best seven different layouts so far, the T13 test's best and four random ones.
+Scores are NOT comparable with T14's: known layouts score T14 test 49.4 (T14 scale 57.1), T13 test 36.2, T11 winner 34.1,
+Gallium 3.5, Cure 3.4, Opal 2.3, chog-v2 -2.4, Eclipse -3.1.
+Checked: 120 random rule sets with 28 to 38 word pairs each typed 14 million characters back without a mistake.
+Test (16 minutes, from the T14 test's layout): 49.4 -> 54.3 with 18 rules, three of them word pairs (h+c = have, t+c = they,
+p+t = people). T14's leaders after half an hour score 74 on this scale, with about 100 rules, so the full run starts from there.

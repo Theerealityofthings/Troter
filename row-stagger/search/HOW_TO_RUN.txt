@@ -1,6 +1,6 @@
-T14: START WITH   cd ~/Downloads/Tetra_T14 && bash tetra_t14.sh        (7 hours; stop with Ctrl+C)
-If another Tetra search is still going, T14 waits for it and then starts by itself. Leave the window open and the PC awake.
-Results: results/t14_<date-time>/summary.txt (updated every half minute). What changed: CHANGES.txt, "T14".
+T15: START WITH   cd ~/Downloads/Tetra_T15 && bash tetra_t15.sh        (7 hours; stop with Ctrl+C)
+If another Tetra search is still going, T15 waits for it and then starts by itself. Leave the window open and the PC awake.
+Results: results/t15_<date-time>/summary.txt (updated every half minute). What changed: CHANGES.txt, "T15".
 
 T8: START WITH   cd ~/Downloads/Tetra_T8 && bash tetra_t8.sh        (3 hours; stop with Ctrl+C)
       bash tetra_t8.sh 300   = 5 hours

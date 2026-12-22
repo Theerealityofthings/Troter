@@ -79,6 +79,7 @@ def stats(rows, rules, tag, thumb_magic=True):
     sp_ = {s_: b_ for s_, b_ in (rules.get('shiftp') or {}).items() if b_ in I_ and s_ not in I_}
     out['shifthold'] = d.shift_hold_pct(dict(rules, shiftp=sp_), d.RAW_CASE) if (d.T3 and sp_) else 0.0
     out['perpress'] = d.score(tag) + d.shift_hold_adj(rules, I_); out['score'] = d.whole_score(out['perpress'], rules, I_, nm_)
+    out['far2'], out['run4'], out['run5'], out['rollsf'] = d.flow(I_, nm_)
     k_, a_, b_ = d.press_info(rules, I_, nm_) if d.T3 else (1, 0, 0); out['saved'] = 100 * (1 - k_); out['thumbA'] = a_; out['thumbB'] = b_
     # as a conventional analyzer counts it: every key always pressed by its own finger
     out['rawsfb'] = out.get('usfb', 0) + out.get('asfb', 0) + out.get('ksfb', 0)

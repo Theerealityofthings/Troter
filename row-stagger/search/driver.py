@@ -141,6 +141,55 @@ TYPEABLE=None
 SAVE_W=float(os.environ.get('T12_SAVE','2')); THUMB_A=float(os.environ.get('T12_THUMB_A','12')); THUMB_AB=float(os.environ.get('T12_THUMB_AB','26.5')); THUMB_W=float(os.environ.get('T12_THUMB_W','25'))
 _CNT={}
 LASTQ=[]      # T13: the scores of the last eval_many without the points for saved presses: how good the typing itself is
+# T15: word pairs. At the start of a word, its first letter and then a second key type the whole word and the Space after it:
+# b + c = "because ". rules['wpair'] = {word: second key}. Only pairs that hardly ever start an English word are allowed
+# (wpair_ok), and the keyboard acts only when both keys are held together, so nothing has to wait. In the typed text the
+# second key is a placeholder (chr(WP + key)) until the text is written for the analyser.
+WP=0xE100
+START=None
+def starts():
+    global START
+    if START is None:
+        START=Counter()
+        for w,c in Counter(re.findall(r"(?<![a-z'])[a-z][a-z']*",RAW)).items():
+            START['']+=c
+            if len(w)>1: START[w[:2]]+=c
+    return START
+def wpair_drop(rules):
+    """The word pairs that would clash: two words on one pair, a pair that does start words (as the rules now type it), or one with a key that a Magic swap moves."""
+    wp=rules.get('wpair')
+    if not wp: return {}
+    S=starts(); lim=S['']/20000; a2=a2_full(rules); ad=rules.get('adapt') or {}; ms=rules.get('mswap') or {}; bad={}; seen=set()
+    for w,b in wp.items():
+        a=w[0]; L=[t for t in LETTERS|SYMKEYS if a2.get((' ',a,t),ad.get((a,t),t))==b]
+        if b==a or (a,b) in seen or S[a+b]>lim or any(S[a+t]>lim for t in L) or (a in ms and b in (a,*ms[a])): bad[w]=b
+        else: seen.add((a,b))
+    return bad
+# T15: costs that need the whole typed text (they span 3 or 4 presses), measured from TypeGG's typists, points per 1% of
+# presses (12 = a same-finger pair = half a key press): the same finger with two keys between (7% of a key), the 4th step
+# of a one-hand run (rolls gain less by then) and later ones, and a roll right after a same-finger pair (it loses half its gain).
+FLOW_W=[float(x) for x in os.environ.get('T15_FLOW','-1.7,-1,-2,-3').split(',')]
+_TXT={}
+def _keep(name,t=None):
+    if name not in _TXT:
+        if t is None: t=open(M+'/data/corpus_raw/'+name).read()
+        while _TXT and sum(map(len,_TXT.values()))>4e7: _TXT.pop(next(iter(_TXT)))
+        _TXT[name]=t.encode('latin-1','replace')
+    return _TXT[name]
+def flow(I, name):
+    """(same finger 2 between, 4th step, 5th+ step, roll after a same-finger pair), % of presses"""
+    t=_keep(name); f=[-1]*256
+    for k,v in I.items():
+        if len(k)==1 and ord(k)<256: f[ord(k)]=v['f']
+    if FAST: return fast.flow(t,f)
+    n=len(t); c=[0]*4; F=[f[x] for x in t]; r=0
+    for i in range(1,n):
+        a,b=F[i-1],F[i]; r=r+1 if a>=0 and b>=0 and a!=b and (a<=4)==(b<=4) else 0
+        if r==4: c[1]+=1
+        elif r>4: c[2]+=1
+        if r and i>1 and F[i-2]==a and t[i-2]!=t[i-1]: c[3]+=1
+        if i>2 and b>=0 and F[i-3]==b and t[i-3]!=t[i] and a!=b and F[i-2]!=b: c[0]+=1
+    return [100.0*x/max(n,1) for x in c]
 def press_info(rules, I, name, screen=False):
     """(presses per character, Magic thumb and Space thumb presses per 100 characters) of a typed text"""
     raw=SCREEN_RAW_CASE if screen else RAW_CASE
@@ -149,14 +198,18 @@ def press_info(rules, I, name, screen=False):
     if name not in _CNT:
         t=open(M+'/data/corpus_raw/'+name).read()
         if len(_CNT)>4000: _CNT.clear()
+        _keep(name,t)
         _CNT[name]=(t.count(SHIFT)+t.count('@')+t.count(XA), t.count(' ')+t.count(ENTER)+t.count(XB))
     a,b=_CNT[name]; n=max(ntype+saved,1)
     return ntype/n, 100.0*(a+nhold)/n, 100.0*b/n
 def whole_score(per_press, rules, I, name, screen=False):
     """T12: the analyser's score per 100 presses turned into one per 100 typed characters, plus the presses saved, less thumb overwork"""
     if not T3: return per_press
+    # T15: the average over the presses that are left (before: times the presses per character, which punished saving presses
+    # once the average is above 0), the text-wide costs, and 2 points for each word pair on one finger (it can't be held together)
     k,a,b=press_info(rules,I,name,screen)
-    return per_press*k+SAVE_W*100*(1-k)-THUMB_W*(max(0.0,a-THUMB_A)+max(0.0,a+b-THUMB_AB))
+    bad=sum(1 for w,q in (rules.get('wpair') or {}).items() if q in I and w[0] in I and I[q]['f']==I[w[0]]['f'])
+    return per_press+sum(w*x for w,x in zip(FLOW_W,flow(I,name)))+SAVE_W*100*(1-k)-THUMB_W*(max(0.0,a-THUMB_A)+max(0.0,a+b-THUMB_AB))-2.0*bad
 HOLD=os.environ.get('T12_HOLD','1')=='1'      # T12: Magic still held down after a phrase that ends in Space makes the next letter a capital
 def cycles(m, n):
     """The swaps of a rule table {(last letters..., typed): key}, as (last letters, (a, b)) or (last letters, (a, b, c)): a is
@@ -193,7 +246,7 @@ def _emit_entry(rules, raw):
     sp=rules.get('shiftp') or {}
     ck=(json.dumps([sorted(rules.get('magic',{}).items()),sorted((''.join(k),v) for k,v in rules.get('adapt',{}).items()),
                     sorted((''.join(k),v) for k,v in rules.get('magic2',{}).items()),sorted((''.join(k),v) for k,v in rules.get('adapt2',{}).items()),
-                    sorted((k,list(v)) for k,v in rules.get('mswap',{}).items()),sorted(sp),HOLD]),len(raw),raw[:64])
+                    sorted((k,list(v)) for k,v in rules.get('mswap',{}).items()),sorted(sp),HOLD,sorted((rules.get('wpair') or {}).items())]),len(raw),raw[:64])
     if ck in _EMIT_CACHE:
         return _EMIT_CACHE[ck]
     out,held,saved=_t3_emissions(rules, raw)
@@ -201,7 +254,7 @@ def _emit_entry(rules, raw):
     if TYPEABLE is None:
         TYPEABLE=set(LETTERS)|set(" '.,-\"?")|{SHIFT,ENTER,'@'}|set(PH.values())
     nhold=held.count(2)
-    ntype=sum(es.count(c) for c in TYPEABLE)+nhold
+    ntype=sum(es.count(c) for c in TYPEABLE)+nhold+sum(es.count(chr(WP+ord(b))) for b in set((rules.get('wpair') or {}).values()))
     if len(_EMIT_CACHE)>=3: _EMIT_CACHE.pop(next(iter(_EMIT_CACHE)))
     _EMIT_CACHE[ck]=(es,held,nhold,ntype,saved)
     return _EMIT_CACHE[ck]
@@ -260,6 +313,8 @@ def _t3_emissions(rules, raw):
     magic=rules.get('magic',{}); adapt=rules.get('adapt',{})
     magic2=rules.get('magic2',{}); adapt2=a2_full(rules); mswap=rules.get('mswap',{})
     sp=rules.get('shiftp') or {}
+    wp={}
+    for w,b in (rules.get('wpair') or {}).items(): wp.setdefault(w[0],[]).append((w[1:]+' ',b))
     # down: Shift is being held. It goes down for a capital or a Shift symbol and stays down through
     # spaces (Shift + Space is still a space), so a capital or Shift symbol after it needs no new Shift
     # press ("! The": one press); any other key lets it go. held[j] = 2 marks a Shift symbol that needs a
@@ -270,6 +325,11 @@ def _t3_emissions(rules, raw):
     multi=any(len(v)>1 for v in magic.values()) or any(len(v)>1 for v in magic2.values())
     for i0,ch0 in enumerate(raw):
         if skip: skip-=1; continue
+        if wp and prev in wp and prev2 in (' ','\n'):      # T15: the second key of a word pair
+            w,b=next(((w,b) for w,b in wp[prev] if raw.startswith(w,i0)),(None,None))
+            if w:
+                out.append(chr(WP+ord(b))); held.append(0); saved+=len(w)-1; skip=len(w)-1
+                prev2,prev=w[-2] if len(w)>1 else prev,' '; lastmagic=many=False; down=False; continue
         if ch0=='\n':
             out.append(ENTER); held.append(0); prev2=prev; prev='\n'; lastmagic=many=False; down=False; continue
         if ch0 in sp:
@@ -350,7 +410,8 @@ def transform_t3(rules, I, raw):
         if not cps[x]: del cps[x]
     mA,mB=mirrored(T)
     if mA in fing_of: cps[mA]=[(mA,fing_of[mA],hand_of[mA]),(XA,TA,aside)]
-    if mB in fing_of: cps[mB]=[(mB,fing_of[mB],hand_of[mB]),(XB,TB,1-aside)]
+    if mB=='@': cps['@']=[('@',TA,aside),(XB,TB,1-aside)]      # T15: a second Magic key on the Space thumb
+    elif mB in fing_of: cps[mB]=[(mB,fing_of[mB],hand_of[mB]),(XB,TB,1-aside)]
     if dupok: cps[dup]=[(dup,fing_of[dup],hand_of[dup]),(DUPK,fing_of[DUPK],hand_of[DUPK])]
     handk=dict(hand_of); handk.update(side)
     def chiral_pass(seq):
@@ -372,6 +433,7 @@ def transform_t3(rules, I, raw):
         if not pairs: return seq if isinstance(seq,str) else ''.join(seq)
         o=[]; last=None
         for k in seq:
+            if '\ue100'<=k<'\ue180': o.append(k); last=handk.get(chr(ord(k)-WP),last); continue
             if k in pairs:
                 p,hs=pairs[k]
                 if last==hs: k=p
@@ -385,19 +447,21 @@ def transform_t3(rules, I, raw):
     def fid(j):
         if j<0 or j>=n: return None
         k=out[j]
+        if '\ue100'<=k<'\ue180': return fing_of.get(chr(ord(k)-WP))
         if k in cps: return None          # a copy not chosen yet
         if k in where: return where[k]
         return fing_of.get(k)
     pos={k:(v['x'],v['f']) for k,v in I.items()}
     def stretch(a,b):
         # the analyzer's lateral stretch (core/stats.go StretchRating) between two finger keys of one hand
-        A=pos.get(a); B=pos.get(b)
+        A,B=[pos.get(chr(ord(q)-WP) if q and '\ue100'<=q<'\ue180' else q) for q in (a,b)]
         if not A or not B or A[1]==B[1] or (A[1]<=4)!=(B[1]<=4) or A[1] in (4,5) or B[1] in (4,5): return 0.0
         dx=max(abs(A[0]-B[0])-0.25,0.0); fx=abs(A[1]-B[1])
         return 80*max((dx/fx)**2-1,0.0)
     def hnd(j):
         if j<0: return None
         k=out[j]
+        if '\ue100'<=k<'\ue180': k=chr(ord(k)-WP)
         if k in side: return side[k]
         return hand_of.get(k)
     for i in [m.start() for m in re.finditer('['+re.escape(''.join(cps))+']', es)]:
@@ -458,10 +522,10 @@ def write_corpus(rules,I,space_side,screen=False):
     if sp!=sp0: rules=dict(rules,shiftp=sp)
     # the source text is part of the name: a typed corpus made from one text must never be reused
     # for another in the same folder (e.g. a monkeyracer check after an iweb10m run)
-    key=hashlib.md5(json.dumps([CORPUS,len(RAW_CASE),sorted(sp.items()),sorted((k,list(v)) for k,v in rules.get('mswap',{}).items()),sorted(rules.get('magic',{}).items()),sorted(map(list,rules.get('adapt',{}).items())),sorted((''.join(k),v) for k,v in rules.get('magic2',{}).items()),sorted((''.join(k),v) for k,v in rules.get('adapt2',{}).items()),rules.get('chiral',False),sorted(rules.get('cswap',{}).items()),space_side,sorted((k,v['f']) for k,v in I.items()) if rules.get('chiral') else 0]).encode()).hexdigest()[:10]
+    key=hashlib.md5(json.dumps([CORPUS,len(RAW_CASE),sorted(sp.items()),sorted((k,list(v)) for k,v in rules.get('mswap',{}).items()),sorted(rules.get('magic',{}).items()),sorted(map(list,rules.get('adapt',{}).items())),sorted((''.join(k),v) for k,v in rules.get('magic2',{}).items()),sorted((''.join(k),v) for k,v in rules.get('adapt2',{}).items()),sorted((rules.get('wpair') or {}).items()),rules.get('chiral',False),sorted(rules.get('cswap',{}).items()),space_side,sorted((k,v['f']) for k,v in I.items()) if rules.get('chiral') else 0]).encode()).hexdigest()[:10]
     if T3:
         chir=bool(T3.get('x') or any(mirrored(T3)) or T3.get('dup') or rules.get('cswap'))
-        key=hashlib.md5((key+('t3v10' if HOLD else 't3v10n')+json.dumps([[T3.get(k) for k in ('x','dup','mode','aside')]+list(t3_copies(T3))+list(mirrored(T3)),   # the key order on a thumb doesn't change what is typed
+        key=hashlib.md5((key+('t3v11' if HOLD else 't3v11n')+json.dumps([[T3.get(k) for k in ('x','dup','mode','aside')]+list(t3_copies(T3))+list(mirrored(T3)),   # the key order on a thumb doesn't change what is typed
               # a chiral copy is picked by the hand of the keys around it, and a second finger
               # key also by their fingers and sideways positions (stretches)
               sorted((k,v['f'],round(v['x'],4)) for k,v in I.items()) if (T3.get('dup') or t3_copies(T3)[2] or any(mirrored(T3))) else sorted((k,v['f']<=4) for k,v in I.items()) if chir else 0],default=str)).encode()).hexdigest()[:10]
@@ -469,6 +533,7 @@ def write_corpus(rules,I,space_side,screen=False):
     if not os.path.exists(p):
         if T3:
             txt=transform_t3(rules,I,SCREEN_RAW_CASE if screen else RAW_CASE)
+            if rules.get('wpair'): txt=txt.translate({WP+ord(b):b for b in rules['wpair'].values()})
         else:
             txt=transform(rules,I,space_side,SCREEN_RAW if screen else None)
         open(p,'w').write(txt)
@@ -532,8 +597,8 @@ def chiral_ok(rows, T=None):
     doubled letter is checked in complete())."""
     T = T3 if T is None else T
     if any(mirrored(T)):
-        a = T.get('aside', 0); mA, mB = mirrored(T); right = {t: c >= len(r.split()) // 2 for r in rows for c, t in enumerate(r.split())}
-        if (mA and (mA not in right or right[mA] == (a == 1))) or (mB and (mB not in right or right[mB] == (a == 0))) or mA == mB:
+        a = T.get('aside', 0); mA, mB = mirrored(T); mB = '' if mB == '@' else mB; right = {t: c >= len(r.split()) // 2 for r in rows for c, t in enumerate(r.split())}
+        if (mA and (mA not in right or right[mA] == (a == 1))) or (mB and (mB not in right or right[mB] == (a == 0))) or (mA and mA == mB):
             return False
     if not T or not T.get('x'):
         return True
@@ -581,7 +646,7 @@ def eval_many(items, tag='bm', screen=False, t3s=None):
             raise RuntimeError('batch score parse failed: ' + o[-500:])
         out += vals
     global LASTQ
-    tot = [(v + a) * k + w for v, a, (w, k) in zip(out, adj, info)]; LASTQ = [t - SAVE_W * 100 * (1 - k) for t, (_, k) in zip(tot, info)]
+    tot = [v + a + w for v, a, (w, k) in zip(out, adj, info)]; LASTQ = [t - SAVE_W * 100 * (1 - k) for t, (_, k) in zip(tot, info)]
     return tot
 
 def score(name):
@@ -736,6 +801,10 @@ def apply(rules,cand):
         if a in r['mswap'] and set(c)&{a,*r['mswap'][a]}: r['mswap'].pop(a)
         for i,t in enumerate(c): r['adapt'][(a,t)]=c[(i+1)%3]
     elif k=='chiral': r['chiral']=not r['chiral']
+    elif k=='wpair':
+        for w in [w for w,b in r['wpair'].items() if w[0]==cand[1][0] and b==cand[2]]: del r['wpair'][w]
+        r['wpair'][cand[1]]=cand[2]
+    for w in wpair_drop(r): r['wpair'].pop(w,None)
     return r
 
 # Rule budget: each rule is something to learn, which the score does not charge for.
@@ -776,7 +845,7 @@ def _copy(rules):
     return {'magic':dict(rules.get('magic',{})),'adapt':dict(rules.get('adapt',{})),'chiral':rules.get('chiral',False),
             'thumb':dict(rules.get('thumb',{})),'mswap':{k:list(v) for k,v in rules.get('mswap',{}).items()},
             'magic2':dict(rules.get('magic2',{})),'adapt2':dict(rules.get('adapt2',{})),'cswap':dict(rules.get('cswap',{})),
-            'shiftp':dict(rules.get('shiftp') or {})}
+            'shiftp':dict(rules.get('shiftp') or {}),'wpair':dict(rules.get('wpair') or {})}
 def _removals(rules):
     """Every single rule, each as a copy of the rules without it (an adaptive swap's two entries go together)."""
     out=[]
@@ -802,6 +871,8 @@ def _removals(rules):
         r=_copy(rules); r['chiral']=False; out.append((('chiral',),r))
     for a,b in rules.get('cswap',{}).items():
         r=_copy(rules); r['cswap'].pop(a,None); out.append((('cswap',a,b),r))
+    for w,b in (rules.get('wpair') or {}).items():
+        r=_copy(rules); del r['wpair'][w]; out.append((('wpair',w,b),r))
     return out
 def prune(rows,space_side,rules,thr=RULE_THR,log=print):
     """Drop rules that no longer earn their keep (later rules can make earlier ones redundant):
