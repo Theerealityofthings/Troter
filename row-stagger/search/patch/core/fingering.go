@@ -1,6 +1,7 @@
 package core
 
 import (
+	"math"
 	"os"
 	"strconv"
 )
@@ -87,6 +88,7 @@ var StackClearMM = func() float64 {
 	}
 	return 8.5
 }()
+
 const AltStackMM = 12.8           // (the old all-or-nothing limit on the helper's distance, kept for AltOK)
 const OtherColumnU = 16.0 / 19.05 // own finger's other key at least this far sideways = another column
 
@@ -130,7 +132,7 @@ const (
 	costSfsShare   = 5.0 / 12 // same finger skip: usfsw -5
 	costScissorB   = 2.3 / 12 // vsb -2.3 (T5: measured)
 	costScissorS   = 1.2 / 12 // vss -1.2 (T5: measured, 0.51 x vsb)
-	costStretchB   = 1.5 / 12 // lsb -1.5
+	costStretchB   = 1.6 / 12 // lsb -1.6 (T7: follows the weight)
 	costStretchS   = 0.4 / 12 // lss -0.4
 	costFullScB    = 500.0 / 12
 	costFullScS    = 100.0 / 12
@@ -140,13 +142,68 @@ const (
 	costGoodRoll   = -30.0 / 12  // goodrollnothumbs +0.3 per %
 )
 
+// T7 (21 Dec review): ONE price for a cover, used by the finger choice, the same finger pair stats
+// (stats/tetra.go) and the covers outside same finger pairs (CoverCost). r = reach x helper weight / the
+// key's own finger weight; 1.0 = a quarter of a same finger pair for the finger choice and escapes.
+//
+//	max  (T6): the larger of r and the floor. At floor 2 nothing ever exceeds it, so reach, stagger and
+//	     the top/bottom-row discount no longer mattered.
+//	add  (T7): a base price for any cover, plus the reach.
+var CoverMode = func() string {
+	if v := os.Getenv("TETRA_COVER_MODE"); v != "" {
+		return v
+	}
+	return "add"
+}()
+var CoverBase = envFloat("TETRA_COVER_FLOOR", 1.0)
+
+func envFloat(name string, def float64) float64 {
+	if v, err := strconv.ParseFloat(os.Getenv(name), 64); err == nil {
+		return v
+	}
+	return def
+}
+
+func CoverPrice(r float64) float64 {
+	if CoverMode == "add" {
+		return CoverBase + r
+	}
+	if r > CoverBase {
+		return r
+	}
+	return CoverBase
+}
+
+// review switches (T7): 1 = the fix, 0 = the T6 behaviour
+var fixChoice = envFloat("TETRA_FIX_CHOICE", 1) == 1
+var fixDodge = envFloat("TETRA_FIX_DODGE", 1) == 1
+
+const costInward = -41.25 / 12 // inpair 0.4125 per %, + inward, - outward
+
+// InwardPair: +1 a same-hand pair on two fingers that moves toward the index, -1 one that moves
+// toward the pinky, 0 anything else (another hand, the same finger, a thumb).
+func InwardPair(a, b BoardKey) float64 {
+	if a.IsThumb() || b.IsThumb() || a.Finger == b.Finger || (a.Finger <= 4) != (b.Finger <= 4) {
+		return 0
+	}
+	if (b.Finger > a.Finger) == (a.Finger <= 4) {
+		return 1
+	}
+	return -1
+}
+
 func (board Board) choices(k KeyIndex, altCost float64) ([]int, []float64) {
 	key := board[k]
 	f := []int{key.Finger}
 	c := []float64{0}
 	for i, af := range key.AltFingers {
 		f = append(f, af)
-		c = append(c, altCost*AltReach(key.AltDist[i])*HelperPenalty(af, key.Finger)+ThumbBusyCost(key, af))
+		own := FingerPenalty(key.Finger)
+		r := AltReach(key.AltDist[i]) * HelperPenalty(af, key.Finger) / own
+		if fixChoice {
+			r = CoverPrice(r)
+		}
+		c = append(c, altCost*r*own+ThumbBusyCost(key, af))
 	}
 	return f, c
 }
@@ -177,6 +234,9 @@ func (board Board) bigramCost(a, b KeyIndex) float64 {
 	cost := board.WeightedSfb(bg) + board.ScissorRating(bg)*costScissorB + board.StretchRating(bg)*costStretchB
 	if board.IsFullScissor(bg) {
 		cost += costFullScB
+	}
+	if fixChoice {
+		cost += costInward * InwardPair(board[bg[0]], board[bg[1]])
 	}
 	return cost
 }
@@ -237,7 +297,7 @@ func (board Board) setBestFingeringOpt(ks []KeyIndex, trigram bool, stackCheck b
 	for i, k := range uniq {
 		opts[i], optc[i] = board.choices(k, altCost)
 	}
-	best := -1.0
+	best := math.Inf(1)
 	bestPick := make([]int, len(uniq))
 	pick := make([]int, len(uniq))
 	var walk func(i int)
@@ -253,7 +313,14 @@ func (board Board) setBestFingeringOpt(ks []KeyIndex, trigram bool, stackCheck b
 					// a same finger pair's two keys on the top and bottom rows: an easier rescue
 					for _, o := range ks {
 						if o != k && board[o].Finger == orig[j] && board[o].OwnFinger == orig[j] {
-							c *= board.AltRowGap(k, o)
+							if g := board.AltRowGap(k, o); g != 1 {
+								// only the reach part gets easier, not the base price
+								base := 0.0
+								if fixChoice && CoverMode == "add" {
+									base = altCost * CoverBase * FingerPenalty(orig[j])
+								}
+								c = base + (c-base)*g
+							}
 							break
 						}
 					}
@@ -303,7 +370,7 @@ func (board Board) setBestFingeringOpt(ks []KeyIndex, trigram bool, stackCheck b
 			} else {
 				cost += board.skipCost(ks[0], ks[1])
 			}
-			if best < 0 || cost < best-1e-9 {
+			if cost < best-1e-9 {
 				best = cost
 				copy(bestPick, pick)
 			}
@@ -346,7 +413,12 @@ func (board Board) CoverCost(bg Bigram) float64 {
 		}
 		for j, af := range key.AltFingers {
 			if af == key.Finger {
-				cost += 0.5 * AltReach(key.AltDist[j]) * 100 * HelperPenalty(af, key.OwnFinger)
+				own := FingerPenalty(key.OwnFinger)
+				r := AltReach(key.AltDist[j]) * HelperPenalty(af, key.OwnFinger) / own
+				if fixDodge {
+					r = CoverPrice(r)
+				}
+				cost += 0.5 * r * own * 100
 				// a thumb's chance of being needed for its own keys, charged as a same thumb pair
 				// (tsfbw -12) in xcov's units (-6)
 				cost += ThumbBusyCost(key, af) * 12 / 6

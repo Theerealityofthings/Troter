@@ -84,7 +84,7 @@ def improve(rows, rules, tag):
     mana2 scores depends on the layout (which copy the typist presses depends on the keys around
     it), so mana2 climbs with the text of the starting layout: the result is checked with its own
     text and kept only if it really is better, and the climb is repeated from there (up to 3x)."""
-    if not (d.T3 and (d.T3.get('x') or d.T3.get('dup'))):
+    if not (d.T3 and (d.T3.get('x') or d.T3.get('dup') or rules.get('cswap'))):   # T7: chiral swaps too
         return _improve_once(rows, rules, tag)
     cur = rows
     cur_sc = d.eval_many([(cur, 0, rules)], tag=tag + 'c')[0]
@@ -159,6 +159,8 @@ def phase1(task):
     rules = unclean(rules)
     setgeom(g)
     seeds = [geo.apply_dead(s) for s in seeds] if GEOPARAMS.get('keys18') else seeds
+    seeds = [s for s in seeds if d.complete(s, rules)]   # T7: a layout missing a letter or symbol scores too well (it never types it)
+    if not seeds: raise RuntimeError('no complete starting layout for this board')
     best = None
     starts = list(seeds)
     if ngen:
@@ -172,7 +174,7 @@ def phase1(task):
         imp.append(improve(s, rules, 'p1'))
         tick(0.6 / len(starts))
     scs = d.eval_many([(rw, 0, rules) for rw in imp], tag='p1s')
-    best = max(zip(scs, imp))
+    best = max((sc_, rw) for sc_, rw in zip(scs, imp) if d.complete(rw, rules))
     out = dict(g=list(g), score=best[0], rows=best[1], rowalt=row_alt(best[1], rules))
     tick(0.1)
     return out
@@ -268,6 +270,8 @@ def phase2(task):
     rules = unclean(rules)
     setgeom(g)
     seeds = [geo.apply_dead(s) for s in seeds] if GEOPARAMS.get('keys18') else seeds
+    seeds = [s for s in seeds if d.complete(s, rules)]   # T7: a layout missing a letter or symbol scores too well (it never types it)
+    if not seeds: raise RuntimeError('no complete starting layout for this board')
     t = time.time()
     cands = []
     for s in seeds[:4]:
@@ -340,6 +344,8 @@ def phase2(task):
     if os.environ.get('T5_FLIPS') == '1':
         # T5, deep search only: a punctuation key may trade its base and Shift symbols if that pays
         rows, rules, _ = d.best_shiftp(rows, rules, flips=True, tag='p2s', log=lambda *x: None)
+    if not d.complete(rows, rules):   # T7: never report a layout with a missing key
+        raise RuntimeError(f'incomplete layout: {rows}')
     sc = d.eval_rules(rows, 0, rules, tag='p2f')
     plain_self = d.eval_rules(rows, 0, dict(rules, magic={}, adapt={}, mswap={}, magic2={}, adapt2={}, cswap={}), tag='p2p')
     bn = bench(rules, gp.get('keys18')) if gp.get('bench') else None
@@ -534,7 +540,7 @@ def main():
     else:
         # a seed made for another thumb setup may lack a letter or have an extra one: the board
         # set-up for each task fills / clears it (geo.apply_dead)
-        seeds = [s for s in seeds if len(s) == 3 and all(len(r.split()) == 10 for r in s)]
+        seeds = [s for s in seeds if len(s) == 3 and all(len(r.split()) in (10, 12) for r in s)]   # T7: 12 = with the pinky alt keys
     # well-known layouts as extra starting points
     for name in ('graphite', 'gallium', 'sturdy', 'canary'):
         rw = [' '.join(t if (t.isalpha() or t in ".,';") else '~' for t in r.split()) for r in BENCH[name]]
@@ -544,7 +550,7 @@ def main():
         if d0.complete(rw, {'thumb': {}}):
             seeds.append(rw)
     if gp['keys18']:
-        seeds = [g0.widen(s) for s in seeds]
+        seeds = [s if len(s[0].split()) == 12 else g0.widen(s) for s in seeds]
     print(f'{len(seeds)} valid seed layouts; magic rules kept: {rules["magic"]}', flush=True)
     GEOPARAMS.update(gp)
     g0.STEP = a.step; g0.SHARE_MM = a.share_mm

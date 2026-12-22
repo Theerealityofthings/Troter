@@ -100,14 +100,9 @@ func init() {
 	bigramStat{
 		Id: "inpair",
 		GetStat: func(board *core.Board, ngram core.Bigram) float64 {
-			a, b := (*board)[ngram[0]], (*board)[ngram[1]]
-			if a.IsThumb() || b.IsThumb() || a.Finger == b.Finger || (a.Finger <= 4) != (b.Finger <= 4) {
-				return 0
-			}
-			if a.Finger <= 4 {
-				return 100 * boolToF(b.Finger > a.Finger)
-			}
-			return 100 * boolToF(b.Finger < a.Finger)
+			// T7: centred (+ inward, - outward). The data measured inward AGAINST outward, so a bonus for
+			// inward alone also paid for using one hand instead of two, which was never measured.
+			return 100 * core.InwardPair((*board)[ngram[0]], (*board)[ngram[1]])
 		},
 		ViewingName:  "Inward pair",
 		Visible:      false,

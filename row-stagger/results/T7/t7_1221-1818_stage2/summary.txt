@@ -1,0 +1,27 @@
+Key: P R M I A = pinky ring middle index alt-index columns; numbers = sideways offset in mm
+(- toward the pinky, + toward the index). Step 0.25 key, shared when within 10.7 mm of a neighbouring finger.
+rowalt = % of all letter pairs that are same-finger pairs rescued by an alt finger within 10.7 mm on a TOP key or a BOTTOM key, by a longer reach (up to one key width), or not rescuable. The score charges alt presses by how far the alt finger reaches.
+STATUS: phase 2 running, 0/8 full searches done
+Higher score is better.
+
+PHASE 2 (full search; each pattern run more than once, spread = noise)
+
+THUMB SETUPS, best quick score on any board (phase 1), then best full score (phase 2):
+    -73.73         -  no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -
+
+PHASE 2 details
+
+TOP ROW vs BOTTOM ROW (phase 1): best score for each top-row pattern over all bottoms, and vice versa
+  TOP row patterns, best first:
+      -73.73  flat     -8.5  -8.5  -8.5  -8.5  -8.5  -8.5   rescued top/bottom 0.345%/0.297%
+      -76.21  flat     -4.2  -4.2  -4.2  -4.2  -4.2  -4.2   rescued top/bottom 0.0%/0.454%
+  BOTTOM row patterns, best first:
+      -73.73  flat     -8.5  -8.5  -8.5  -8.5  -8.5  -8.5   rescued top/bottom 0.345%/0.297%
+      -74.71  flat     -4.2  -4.2  -4.2  -4.2  -4.2  -4.2   rescued top/bottom 0.345%/0.036%
+      -75.00  flat     +0.0  +0.0  +0.0  +0.0  +0.0  +0.0   rescued top/bottom 0.386%/0.0%
+
+PHASE 1 (all patterns, quick score)
+  -73.73  TOP 1/2 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row + pinky alt key, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance   {'alt_top': 0.345, 'alt_bottom': 0.297, 'reach_over': 0.44, 'unaltable': 0.006}
+  -74.71  TOP 1/2 key toward pinky | BOTTOM 1/4 key toward pinky | flat home row, 5 keys per row + pinky alt key, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance   {'alt_top': 0.345, 'alt_bottom': 0.036, 'reach_over': 0.701, 'unaltable': 0.006}
+  -75.00  TOP 1/2 key toward pinky | BOTTOM straight | flat home row, 5 keys per row + pinky alt key, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance   {'alt_top': 0.386, 'alt_bottom': 0.0, 'reach_over': 0.749, 'unaltable': 0.006}
+  -76.21  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row + pinky alt key, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.454, 'reach_over': 0.564, 'unaltable': 0.007}

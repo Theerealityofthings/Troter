@@ -3,26 +3,15 @@ package stats
 import (
 	"math"
 	"os"
-	"strconv"
 
 	"codeberg.org/zakkkk/mana2/core"
 )
 
-// T6 (21 Dec): every cover that rescues a same finger pair costs at least this much reach x helper
-// weight (1.0 = a full key width with an index or middle finger = a quarter of a same finger pair;
-// the default 2.0 = half a same finger pair, the top of the filmed typists' range),
-// however short the reach. Without it the search stacked common letters in one column (u i m on
-// the right index: 1.16% same finger pairs before covers) and leaned on covers to rescue them.
-// Filmed typists' own covers cost 0.08 of a same finger pair (up to 0.45), but they cover only
-// where it is easy. TETRA_COVER_FLOOR overrides (0 = no floor, the T5 behaviour).
-var coverFloor = func() float64 {
-	if v, err := strconv.ParseFloat(os.Getenv("TETRA_COVER_FLOOR"), 64); err == nil {
-		return v
-	}
-	return 2.0
-}()
+// the price of a cover: core.CoverPrice (one rule for the whole scorer, T7)
+func coverReach(e escape) float64 { return core.CoverPrice(e.reach * e.h) }
 
-func coverReach(e escape) float64 { return math.Max(e.reach*e.h, coverFloor) }
+// T7 review switch: reach is measured for the key's own finger (0 = the closest finger allowed, T6)
+var fixReach = os.Getenv("TETRA_FIX_REACH") != "0"
 
 // Tetra alt-fingering stats.
 //
@@ -259,7 +248,10 @@ func init() {
 			if key.Finger == 4 || key.Finger == 5 {
 				return 0 // thumbs: see thumbreach
 			}
-			fingers := append([]int{key.Finger}, key.AltFingers...)
+			fingers := []int{key.Finger}
+			if !fixReach {
+				fingers = append(fingers, key.AltFingers...)
+			}
 			best := -1.0
 			for _, f := range fingers {
 				h, ok := homeKeyOf(board, f)

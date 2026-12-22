@@ -11,6 +11,8 @@ import os, sys, json, glob
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 os.environ.setdefault('TETRA_CORPUS', 'iweb10m')
+os.environ.setdefault('TETRA_SPLAY', '1')       # T7: the same board model as the search (it ran without splay)
+os.environ.setdefault('TETRA_PINKY_ALT', '1')
 import driver as d, geo
 from search_all import unclean
 
@@ -106,7 +108,7 @@ LINES = [  # (label, stat id, better: +1 higher / -1 lower, format)
     ('  weak (no index)', 'redirectweak', -1, '{:.2f}%'),
     ('Pinky off home row', 'offpinky', -1, '{:.2f}%'),
     ('Pinky/ring curl', 'pinkyringcurl', -1, '{:.2f}%'),
-    ('Inward same-hand pairs', 'inpair', 1, '{:.2f}%'),
+    ('Inward minus outward pairs', 'inpair', 1, '{:.2f}%'),
     ('New Shift presses for Shift symbols', 'shifthold', -1, '{:.3f}%'),
     ('Home row share of letters', 'homerow', 1, '{:.1f}%'),
     ('Reach (avg distance from home, u x100)', 'reach', -1, '{:.1f}'),

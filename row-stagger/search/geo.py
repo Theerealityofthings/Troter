@@ -542,7 +542,7 @@ def apply_dead(rows):
         # a layout made for another thumb setup may lack a letter (it was the thumb letter there):
         # it takes the place of a key this setup doesn't need
         lost = [c for c in 'etaoinsrhldcumwfgypbvkjxqz' if c != x and c not in have]
-        missing = lost + ([d.DUPK] if dup and d.DUPK not in have else []) + [c for c in syms if c not in have]
+        missing = lost + ([d.DUPK] if dup and d.DUPK not in have else []) + [c for c in list(".,'") + [q for q in syms if q not in ".,'"] if c not in have]   # T7: . , ' are restored too
         isletter = lambda t: t.isalpha() and t != x
         for r in g:
             for i, t in enumerate(r):

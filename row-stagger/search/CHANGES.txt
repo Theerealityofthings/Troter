@@ -84,3 +84,31 @@ TEST (re-scoring T5's best and the references under the new weights, before any 
       1/4 / straight       -64.71 / -68.80   -70.39 / -79.95
 14. Boards: 1/2-1/2, 1/2-1/4, 1/2-straight, 1/4-1/2 (16 left/right mixes); default run 360 min (6 h).
     Start:  cd ~/Downloads/Tetra_T6 && bash tetra_t6.sh
+
+T7 (21 Dec, evening): full review of the code. Folder ~/Downloads/Tetra_T7; Tetra_T6 is left as it was.
+With every fix switched off, T7 gives exactly T6's scores (T5's best on 5 boards). T7 and T6 scores are on different
+scales: do not compare them with each other.
+1. Cover price (CoverPrice in patch/core/fingering.go). T6's floor of 2 was above every reach, so all same finger pair
+   covers cost the same and stagger, helper finger and the top/bottom discount had no effect. Now: base 1 + reach (about
+   a quarter of a same finger pair plus the reach). A JUDGMENT, not measured. TETRA_COVER_MODE=max TETRA_COVER_FLOOR=2
+   gives the old rule.
+2. The finger choice uses the same prices as the score (stretch, cover, inward pair); it still used older ones.
+3. Covers that only dodge a stretch or scissor pay the same cover price (they skipped the floor).
+4. Reach is measured for the key's own finger, not the closest finger allowed.
+5. Stretch weight -2.9 -> -1.6 (steps -3.2, -6.4): 7.1 ms per 100 rating units, 0.13 of a same finger pair. T6 applied
+   the cost of a whole stretch to 100 rating units; a typical measured stretch rates 237.
+6. Inward pairs centred: +0.4125 inward, -0.4125 outward (was +0.825 inward only, which also paid for same-hand typing).
+7. Rule candidates rank covered pairs at about 0.36 of a full one (was a flat low number).
+8. compare.py uses finger splay like the search (it did not: about 0.4 points off).
+9. A swap on a double letter (Amber's "e e/u") comes before Magic's repeat; it was never applied.
+10. The polish checks its result with its own text when a layout has chiral swaps.
+Same letters on each board (top/bottom), after a short re-polish under T7:
+                      1/2-1/2  1/2-1/4  1/2-straight  1/4-1/2
+  T5's best           -69.28   -70.14   -70.18        -71.26
+  T6 quick leader 1   -70.19   -71.50   -71.65        -71.93
+  T6 quick leader 3   -69.76   -70.68   -70.89        -71.59
+  T6 quick leader 9   -69.64   -70.71   -70.75        -70.31
+References on 1/2-1/2: Cure -85.74, Gallium -87.29, chog-v2 -87.90, Eclipse -96.83, Opal -98.57, Amber -103.74
+11. A key could be lost between stage 2 and the deep search: the layouts handed over had their two outer pinky keys
+    cut off, and a . , or ' that sat there was not put back (the layout then scored better, never typing it). Now all 12
+    keys are handed over, missing symbols are restored, and incomplete layouts are refused. No saved T5/T6 result had it.

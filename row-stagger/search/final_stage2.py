@@ -190,7 +190,7 @@ def per_hand():
         sf = os.path.join(HERE, 'seeds.json'); sd = json.load(open(sf))
         new = []
         for s_, k, rw, _, _cf in polished[:4]:
-            ten = [' '.join(r.split()[1:11]) for r in rw]
+            ten = list(rw)   # T7: all 12 keys. Cutting the outer pinky keys lost whatever sat there (a symbol for good)
             if ten not in new and ten not in sd['seeds']:
                 new.append(ten)
         sd['seeds'] = new + sd['seeds']

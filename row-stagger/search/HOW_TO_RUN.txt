@@ -1,3 +1,7 @@
+T7: START WITH   cd ~/Downloads/Tetra_T7 && bash tetra_t7.sh        (6 hours; stop with Ctrl+C)
+Results: results/t7_<date-time>_stage2/summary.txt, then ..._stage3 ; timeline: tetra_t7_log.txt
+What changed since the notes below (written for T5): CHANGES.txt.
+
 Tetra_T5: layout search with Shift-stacked punctuation, the pinky alt key and measured weights (20-21 Dec)
 ==========================================================================================================
 

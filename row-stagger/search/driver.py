@@ -93,8 +93,8 @@ def transform(rules, I, space_side, raw=None):
             elif prev in magic:
                 if magic[prev]==ch: emit='M'
                 elif (prev,ch) in adapt: emit=adapt[(prev,ch)]
+            elif (prev,ch) in adapt: emit=adapt[(prev,ch)]   # T7: a swap on a double letter (Amber's e e/u) comes before Magic's repeat
             elif ch==prev: emit='M'
-            elif (prev,ch) in adapt: emit=adapt[(prev,ch)]
             if magic2 and (prev2,prev) in magic2:
                 # after this two-letter context Magic types the rule's letter; anything else
                 # Magic would have typed here (a repeat, a one-letter Magic rule) uses its own key
@@ -220,8 +220,8 @@ def _t3_emissions(rules, raw):
             elif prev in magic:
                 if magic[prev]==ch: emit='M'
                 elif (prev,ch) in adapt: emit=adapt[(prev,ch)]
+            elif (prev,ch) in adapt: emit=adapt[(prev,ch)]   # T7: a swap on a double letter (Amber's e e/u) comes before Magic's repeat
             elif ch==prev: emit='M'
-            elif (prev,ch) in adapt: emit=adapt[(prev,ch)]
             if magic2 and (prev2,prev) in magic2:
                 if ch==magic2[(prev2,prev)]: emit='M'
                 elif emit=='M': emit=ch
@@ -511,7 +511,7 @@ def candidates(rows,space_side,rules):
         a,c=bg[0],bg[1]
         w,altable=wsfb(a,c,I)
         if w==0: continue
-        pen=(6*w) if not altable else 1.5
+        pen=(6*w) if not altable else 2.2*w   # T7: a covered pair costs about 0.36 of a full one
         bad.append((n*pen,a,c))
     bad.sort(reverse=True)
     mags=[]; ads=[]; sws=[]
@@ -548,9 +548,9 @@ def candidates(rows,space_side,rules):
             x,y,z=g
             if z==y or (x,y) in have or x not in I or y not in I or z not in I: continue
             pen=0.0
-            if x!=z and I[x]['f']==I[z]['f']: pen+=3.0 if not (I[x]['alt'] or I[z]['alt']) else 0.5
+            if x!=z and I[x]['f']==I[z]['f']: pen+=3.0 if not (I[x]['alt'] or I[z]['alt']) else 1.1
             w,altable=wsfb(y,z,I)
-            if w: pen+=(6*w) if not altable else 1.5
+            if w: pen+=(6*w) if not altable else 2.2*w
             if pen: m2.append((n*pen,('magic2',x,y,z)))
         m2.sort(reverse=True)
     # two-letter adaptive swaps: after x then y, a key K types z (and z's key types K's letter),
@@ -564,9 +564,9 @@ def candidates(rows,space_side,rules):
             x,y,z=g
             if z==y or (x,y,z) in have2 or x not in I or y not in I or z not in I: continue
             pen=0.0
-            if x!=z and I[x]['f']==I[z]['f']: pen+=3.0 if not (I[x]['alt'] or I[z]['alt']) else 0.5
+            if x!=z and I[x]['f']==I[z]['f']: pen+=3.0 if not (I[x]['alt'] or I[z]['alt']) else 1.1
             w,altable=wsfb(y,z,I)
-            if w: pen+=(6*w) if not altable else 1.5
+            if w: pen+=(6*w) if not altable else 2.2*w
             if not pen: continue
             opts=[]
             for K in I:

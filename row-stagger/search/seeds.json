@@ -1,6 +1,31 @@
 {
  "seeds": [
   [
+   "< b l m d w . u o y f >",
+   "x n r t s g , i a e h j",
+   "| q \" k c v - p ' ? z &"
+  ],
+  [
+   "< x l m d w , u o y j >",
+   "b n r t s g . i a e h f",
+   "| q \" k c v - p ' ? z &"
+  ],
+  [
+   "< x l d m c . u o y f >",
+   "b n r s t w , i a e h j",
+   "| q \" k g v - p ' ? z &"
+  ],
+  [
+   "< x l d m w . u o y f >",
+   "b n r t s g , i a e h j",
+   "| q \" k c v - p ' ? z &"
+  ],
+  [
+   "< x l d c p . u o y j >",
+   "b n r s t w , i a e h f",
+   "| q \" k g v ' m - ? z &"
+  ],
+  [
    "x l m d w , u o y j",
    "n r t s g . i a e h",
    "q \" k c v - p ' ? z"
