@@ -29,7 +29,7 @@
 # weight (usfbw first band, 12). Typing time adds up, so they are linear (no steps).
 # Ring/pinky curl: NOT measurable (QWERTY has only x and z there; estimates 0 to 0.5 same-finger pairs).
 # A judgment: with reach and bottom row below, a ring/pinky bottom press costs about 0.4 of a pair.
-pinkyringcurl = [-3]   # T9b: the ring only
+pinkyringcurl = [-0.6]   # T9b: the ring only. "Fine, though it takes some dexterity" (22 Dec): one % of presses costs 2.7 on the ring's bottom key, a little more than the middle's 2.0 (before: 5.1, a guess)
 # T9b (22 Dec): the order the person who will type on it gives for the pinky's moves: down is the most comfortable, then
 # up, then sideways, all close. With reach (0.8 up and sideways, 1.07 down) and offpinky, one % of presses costs 1.3
 # down, 1.6 up and 1.9 sideways. Before, down cost 5.8, sideways and up 1.5 (the -3 above and the bottom row's -1 were

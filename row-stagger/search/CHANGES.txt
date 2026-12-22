@@ -149,3 +149,7 @@ the text is different.
 T9b (22 Dec, 01:20): T9 with the pinky's moves priced the way they feel. Curling the pinky down is the most comfortable,
 then up, then sideways, all close; before, down cost almost four times as much as the others (a guess). The ring finger's
 curl keeps its charge. T9b and T9 scores can't be compared.
+
+
+T9c (22 Dec, 01:20): T9b with the ring finger's curl priced the way it feels: fine, though it takes some dexterity. One %
+of presses on the ring's bottom key costs 2.7 (was 5.1, a guess); the middle's costs 2.0. T9c and T9b scores can't be compared.
