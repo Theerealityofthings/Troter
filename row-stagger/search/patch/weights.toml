@@ -1,0 +1,149 @@
+# The new weights work in the same way that a progressive tax system might.
+#
+# For example, stats will face a lower penalty multiplier if it reaches below a certain point. This
+# is done to promote balance amongst stats, and prevent a layout from gaming the score by honing in
+# on one stat at the great expense of another.
+#
+# The weights work in the following manner:
+#   [m1, b1, m2, b2, m3, ...]
+# Where m1 (multiplier 1) will be used between the values of 0-b1 (boundary 1), and after b1 has been
+# passed, m2 will be used, up until b2, and after b2, m3 will be used for all following values.
+#
+# Example weights:
+# "-10 multplier always"
+#   [-10]
+#
+# "-10 multplier, until the stat has reached 0.4, then a 0 multiplier"
+#   [0, 0.4, -10]
+#
+# "40 multiplier, until the stat reaches 60, then a 5 multiplier"
+#   [40, 60, 5]
+
+[stats]
+# Monogram weights
+pinkyringcurl = [-4, 0.5, -12]
+
+# Finger load is scored by afu-* below (counts alt presses on the finger that makes them)
+finger-usage-LP = [0]
+finger-usage-LR = [0]
+finger-usage-LM = [0]
+finger-usage-LI = [0]
+finger-usage-LT = [0]
+finger-usage-RT = [0]
+finger-usage-RI = [0]
+finger-usage-RM = [0]
+finger-usage-RR = [0]
+finger-usage-RP = [0]
+
+offpinky = [-0.6]
+
+# Bigram weights
+# Same finger usage
+sfb = [0]
+sfbw = [0]
+# for col stag
+# sfbw = [-4, 0.4, -16, 0.9, -28]
+sfs = [0]
+sfsw = [0]
+skb = [-4, 0.5, -13, 1, -26] # skb and sks are given the same weights as sfbw and sfsw
+sks = [-2, 2, -8.2]
+# Scissors
+vsb = [-2, 1.7, -4]
+vss = [-1.5, 3, -3, 3.5, -6]
+# for col stag
+# vsb = [-2, 1.5, -3.2]
+# vss = [-1.5, 3, -2.8, 3.8, -5.5]
+
+# Stretches
+lsb = [-1.5, 1.5, -3, 3.5, -6]   # x1.5 (tested 2026-12-20: fewer stretches and redirects, and a better layout even by the old weights)
+lss = [-0.4, 3.4, -1.2, 3.8, -2.5]
+
+# Trigram weights
+alt = [0]
+altnothumbs = [-0.1]
+altsfs = [0]
+altsfsnothumbs = [0]
+
+goodroll = [0] # goodrolls are rolls that do not contain scissors or skip scissors
+goodrollnothumbs = [0.3]
+roll = [0]
+rollnothumbs = [0]
+
+inroll2 = [0.1]
+# inward and outward rolls count the same (only total rolls matter)
+inroll2nothumbs = [0.05]
+inroll3 = [0.1]
+inroll3nothumbs = [0.05]
+
+outroll2 = [0.1]
+outroll2nothumbs = [0.05]
+outroll3 = [0.1]
+outroll3nothumbs = [0.05]
+
+redirect = [0]
+redirectnothumbs = [-3]   # was -2 (same test)
+redirectsfs = [0]
+redirectsfsnothumbs = [0]
+redirectsfsweak = [-20]
+redirectsfsweaknothumbs = [0]
+redirectweak = [-10, 0.3, -20]
+redirectweaknothumbs = [0]
+
+# Tetra alt-fingering: punish SFBs that can't be alted harder than stock sfbw/sfsw
+usfbw = [-12, 0.5, -40, 1, -78]
+usfsw = [-5, 2, -12.5]   # same finger skips that no finger within 1/4-key reach can take: about 0.4x the same finger pair weight (usfbw), inside the range experts use; tested as the lowest-skip setting that keeps the home row
+asfb = [-1]
+asfs = [-0.2]
+rsfb = [0]
+rsfs = [0]
+rsfbw = [-6]   # same-finger pairs rescued by an alt finger, scaled by reach (0 = key right over the alt finger, 1 = full key width); a full reach-over costs about three lateral stretches (reach-overs on common pairs get tiring)
+rsfsw = [-2.4]   # skipgram version
+
+# Hand balance (% of all keystrokes incl. thumbs; 45% is about a 55/45 split of the letters)
+lefthand = [0, 45, -0.5]
+righthand = [0, 45, -0.5]
+
+# Finger load, graded by finger strength, set to the range proven layouts use (Gallium, Opal etc.:
+# pinky 6.9-7.7%, ring up to 12.8%) (percent of all keystrokes incl. thumbs, free up to
+# the allowance, then penalised per extra percent). Experts load the pinky least and the
+# middle/index most; Tetra's index also covers the alt column.
+afu-LP = [0, 7.5, -1]
+afu-RP = [0, 7.5, -1]
+afu-LR = [0, 11.5, -0.8]
+afu-RR = [0, 11.5, -0.8]
+afu-LM = [0, 15, -0.7]
+afu-RM = [0, 15, -0.7]
+afu-LI = [0, 18, -0.7]
+afu-RI = [0, 18, -0.7]
+
+# Tetra reach: average distance (u x100) of each keystroke from the home key of the finger pressing it.
+# Calibrated so the home row carries ~62% of letters, the range of Gallium, chog-v2, Opal, Eclipse and Cure (61-64%).
+reach = [-0.5]
+
+# Full scissors (shorter finger up, longer neighbour curled down): AKL-recommended layouts 0.03-0.10%.
+# -5 per % up to 0.08%, then -30 per %; skipgram version lighter.
+fullscissor = [-5, 0.08, -30]
+fullscissors = [-1, 0.3, -5]
+
+# same finger pairs / skips that only a LONG reach-over can escape: for pairs the two fingers
+# stack in one column, for skips the key is a column away from the helper. Possible but awkward:
+# about 2/3 of a true same finger press (usfbw / usfsw).
+ksfb = [0]
+ksfs = [0]
+ksfbw = [-8, 0.5, -26.7, 1, -52]
+ksfsw = [-3.33, 2, -8.3]
+
+# same THUMB pairs and skips (Shift, Magic, Enter, Space and a thumb letter share two thumbs),
+# kept apart from the finger stats (no progressive steps). mana2 counts a thumb like a pinky
+# (x2.5) and by distance (the two outer thumb keys are twice as far apart as neighbours).
+# Back-to-back presses on one thumb are slow: the finger base rate (usfbw first band) x2.5.
+# A thumb skip (the same thumb with one key between, e.g. Space > Shift > R) is charged like a
+# pinky skip, 2.5x an index/middle skip: -5 x 2.5 = 2.5 x -5 (was -3, 1.5x; raised 2026-12-20:
+# Space > Shift > R on one thumb judged terrible, and mana2 already counts a thumb like a pinky).
+tsfb = [0]
+tsfs = [0]
+tsfbw = [-12]
+tsfsw = [-5]
+
+# thumb reach: distance of each thumb press from the middle thumb key (same rate as finger reach)
+thumbreach = [-0.5]

@@ -1,0 +1,14 @@
+{
+  "corpus": "monkeyracer",
+  "engine": "standard",
+  "disableSuggestions": false,
+  "parseOptions": {
+    "includeSpacegrams": true,
+    "keepCapitalisation": false,
+    "trigramsMax": 2000
+  },
+  "hideUpdateMessage": false,
+  "generationSettings": {
+    "pins": " "
+  }
+}

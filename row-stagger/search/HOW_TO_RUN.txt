@@ -1,0 +1,48 @@
+Tetra layout search, 3 keys per thumb (Tetra_T3)
+
+Quick check first (about 2 h 50 min, ends on its own):
+    bash ~/Downloads/Tetra_T3/tetra_t3_quick.sh
+
+Full run (12 hours, ends on its own):
+    bash ~/Downloads/Tetra_T3/tetra_t3.sh
+
+Watch it:
+    tetra_t3_log.txt                       the timeline (which stage, when)
+    results/t3_<date>_stage1/summary.txt   thumb setups screen (thumb letters, second keys, copy rules)
+    results/t3_<date>_stage2/summary.txt   the full search on the best boards + setups (live)
+    results/t3_<date>_stage3/summary.txt   the deep search (live)
+
+Stop it: Ctrl+C in its terminal (then: pkill -f search_all.py; pkill -f tetra_mana)
+
+Thumbs: one thumb has Shift and Magic, the other Enter and Space, and each has one more key. The
+middle thumb key is the resting key. ONE KEY PER LETTER (since 20 Dec, 17:15): the search picks no
+thumb letter, or one letter that moves from its finger key to one thumb (the Shift thumb or the Space
+thumb), and the key order on both thumbs. No letter gets a second key. (The two-key options come back
+with: T3_ARRANGEMENTS=both,A,B,fA,fB T3_DUP_LETTERS=e,t,a,o,i,n,s,h,r,l,d,c,u,y T3_MODES=opp,same)
+Rules step (full and deep searches): Magic (repeat unless a rule says otherwise), Magic rules,
+adaptive swaps, Magic swaps, and (since 20 Dec, 17:50) chiral swaps: two keys on different hands
+trade letters by the hand that pressed last. In a pair (a, b), after a press by a's hand, a is typed
+with b's key and b with a's key, so a is always typed by the other hand and b by the same hand
+(thumb presses count for their hand). It tries the thumb letter and the letters that meet their own
+hand worst, each with the least used keys on the other hand; up to 3 pairs, kept only if they help.
+
+Thumb row (option A, since 20 Dec evening): 3 keys per hand (15 x 15 mm units, 14.75 mm caps) in a
+straight row one row under the bottom row, the middle key under the index finger. The thumb may also
+press a bottom-row key whose centre sits over one of its keys (with the bottom row 1/2 key toward the
+pinky: the index and inner-index bottom keys), charged like a full reach-over by a finger. For the
+older angled thumb arc instead, start with:  TETRA_THUMBS=splay bash ~/Downloads/Tetra_T3/tetra_t3.sh
+A same-thumb skip (e.g. Space > Shift > R) now costs like a pinky skip (2.5x an index skip).
+Only with the two-key options: when a letter has two keys, the typist
+picks the copy that doesn't use the same finger or thumb as the key before or after, then one that
+avoids a skip, then one that makes no lateral stretch with the keys around it, then the copy rule
+(other hand / same hand). A letter never has two keys on one hand (chiral only): a second finger key
+goes on the other hand, and a thumb letter that keeps its finger key has that key on the other hand
+from its thumb copy.
+
+Stretches and slides (since 20 Dec, 19:00):
+- Two keys each pressed by its own finger in that finger's home column are never a sideways stretch,
+  whatever the row stagger (e.g. h then o, a then y, l then t). Stretches come only from leaving the
+  column: the index on its inner column (o then p still counts), or a finger covering for another.
+- The slide escape (the middle takes an index-column key while the index is on its inner column) now
+  needs the index's other key a full column away (16 mm, was 12 mm). So s then k with k only 12.75 mm
+  to the side no longer counts as escaped.

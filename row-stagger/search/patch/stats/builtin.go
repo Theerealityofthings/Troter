@@ -1,0 +1,270 @@
+package stats
+
+import "codeberg.org/zakkkk/mana2/core"
+
+func init() {
+	// Monogram stats
+	monogramStat{
+		Id: "finger-usage",
+		GetStat: func(board *core.Board, ngram core.Monogram) float64 {
+			return 100
+		},
+		Visible:      false,
+		IsPercentage: true,
+	}.getForEachFinger().addAll()
+
+	monogramStat{
+		Id:           "offpinky",
+		ViewingName:  "Off pinky",
+		Visible:      false,
+		IsPercentage: true,
+		GetStat: func(board *core.Board, ngram core.Monogram) float64 {
+			key := (*board)[ngram[0]]
+			return 100 * boolToF(key.BoardCoord.Row != 1 && (key.Finger == 0 || key.Finger == 9))
+		},
+	}.add()
+
+	monogramStat{
+		Id:           "pinkyringcurl",
+		ViewingName:  "Pinky/Ring Curl",
+		Visible:      false,
+		IsPercentage: true,
+		GetStat: func(board *core.Board, ngram core.Monogram) float64 {
+			key := (*board)[ngram[0]]
+			return 100 * boolToF(
+				key.BoardCoord.Row == 2 && // This will probably not work for column stagger boards because the the physical y coordinate might be different.
+					(key.Finger == 0 || key.Finger == 9 || key.Finger == 1 || key.Finger == 8))
+		},
+	}.add()
+
+	// Bigram/Skipgram stats
+	bigramStat{
+		Id: "sfb",
+		GetStat: func(board *core.Board, ngram core.Bigram) float64 {
+			return boolToF(board.IsSfb(ngram)) * 100
+		},
+		ViewingName:  "Same Finger",
+		Visible:      true,
+		IsPercentage: true,
+	}.add().getSkipgramStatWithName("sfs").add()
+
+	bigramStat{
+		Id: "sfbw",
+		GetStat: func(board *core.Board, ngram core.Bigram) float64 {
+			return board.WeightedSfb(ngram)
+		},
+		ViewingName: "Weighted",
+		IsSubStat:   true,
+		Visible:     true,
+	}.add().getSkipgramStatWithName("sfsw").add()
+
+	bigramStat{
+		Id: "skb",
+		GetStat: func(board *core.Board, ngram core.Bigram) float64 {
+			return boolToF(board.IsSkb(ngram)) * 100
+		},
+		ViewingName:  "Same Key",
+		Visible:      true,
+		IsPercentage: true,
+	}.add().getSkipgramStatWithName("sks").add()
+
+	bigramStat{
+		Id: "lsb",
+		GetStat: func(board *core.Board, ngram core.Bigram) float64 {
+			return board.StretchRating(ngram)
+		},
+		ViewingName:  "Stretch",
+		Visible:      true,
+		IsPercentage: false,
+	}.add().getSkipgramStatWithName("lss").add()
+
+	bigramStat{
+		Id: "vsb",
+		GetStat: func(board *core.Board, ngram core.Bigram) float64 {
+			return board.ScissorRating(ngram)
+		},
+		ViewingName:  "Scissor",
+		Visible:      true,
+		IsPercentage: false,
+	}.add().getSkipgramStatWithName("vss").add()
+
+	// Trigram Stats
+
+	trigramStat{
+		Id: "alt",
+		GetStat: func(board *core.Board, ngram core.Trigram) float64 {
+			return boolToF(board.IsAlternation(ngram)) * 100
+		},
+		ViewingName:  "Alternation",
+		Visible:      true,
+		IsPercentage: true,
+		IsThumbStat:  true,
+	}.add().getNoThumbsStat().add()
+
+	trigramStat{
+		Id: "altsfs",
+		GetStat: func(board *core.Board, ngram core.Trigram) float64 {
+			return boolToF(board.IsAlternationSfs(ngram)) * 100
+		},
+		ViewingName:  "Alt & SFS",
+		Visible:      true,
+		IsPercentage: true,
+		IsThumbStat:  true,
+		IsSubStat:    true,
+	}.add().getNoThumbsStat().add()
+
+	trigramStat{
+		Id: "redirect",
+		GetStat: func(board *core.Board, ngram core.Trigram) float64 {
+			return boolToF(board.IsRedirect(ngram)) * 100
+		},
+		ViewingName:  "Redirect Total",
+		Visible:      true,
+		IsPercentage: true,
+		IsThumbStat:  true,
+	}.add().getNoThumbsStat().add()
+
+	trigramStat{
+		Id: "redirectindexless",
+		GetStat: func(board *core.Board, ngram core.Trigram) float64 {
+			return boolToF(board.IsRedirectIndexless(ngram)) * 100
+		},
+		ViewingName:  "Indexless",
+		Visible:      true,
+		IsPercentage: true,
+		IsThumbStat:  true,
+		IsSubStat:    true,
+	}.add().getNoThumbsStat().add()
+
+	trigramStat{
+		Id: "redirectpinky",
+		GetStat: func(board *core.Board, ngram core.Trigram) float64 {
+			return boolToF(board.IsRedirectPinky(ngram)) * 100
+		},
+		ViewingName:  "Pinky",
+		Visible:      true,
+		IsPercentage: true,
+		IsThumbStat:  true,
+		IsSubStat:    true,
+	}.add().getNoThumbsStat().add()
+
+	trigramStat{
+		Id: "redirectsfs",
+		GetStat: func(board *core.Board, ngram core.Trigram) float64 {
+			return boolToF(board.IsRedirectSfs(ngram)) * 100
+		},
+		ViewingName:  "Red & SFS",
+		Visible:      true,
+		IsPercentage: true,
+		IsThumbStat:  true,
+		IsSubStat:    true,
+	}.add().getNoThumbsStat().add()
+
+	trigramStat{
+		Id: "redirectpinkysfs",
+		GetStat: func(board *core.Board, ngram core.Trigram) float64 {
+			return boolToF(board.IsRedirectPinkySfs(ngram)) * 100
+		},
+		ViewingName:  "Pinky & SFS",
+		Visible:      true,
+		IsPercentage: true,
+		IsThumbStat:  true,
+		IsSubStat:    true,
+	}.add().getNoThumbsStat().add()
+
+	trigramStat{
+		Id: "redirectweak",
+		GetStat: func(board *core.Board, ngram core.Trigram) float64 {
+			return boolToF(board.IsRedirectWeak(ngram)) * 100
+		},
+		ViewingName:  "Weak",
+		Visible:      false,
+		IsPercentage: true,
+		IsThumbStat:  true,
+		// IsSubStat:    true,
+	}.add().getNoThumbsStat().add()
+
+	trigramStat{
+		Id: "redirectsfsweak",
+		GetStat: func(board *core.Board, ngram core.Trigram) float64 {
+			return boolToF(board.IsRedirectSfsWeak(ngram)) * 100
+		},
+		ViewingName:  "Weak & SFS",
+		Visible:      false,
+		IsPercentage: true,
+		IsThumbStat:  true,
+		// IsSubStat:    true,
+	}.add().getNoThumbsStat().add()
+
+	trigramStat{
+		Id: "roll",
+		GetStat: func(board *core.Board, ngram core.Trigram) float64 {
+			if board.IsInroll2(ngram) || board.IsInroll3(ngram) || board.IsOutroll2(ngram) || board.IsOutroll3(ngram) {
+				return 100
+			} else {
+				return 0
+			}
+		},
+		ViewingName:  "Roll Total",
+		Visible:      true,
+		IsPercentage: true,
+		IsThumbStat:  true,
+	}.add().getNoThumbsStat().add()
+
+	trigramStat{
+		Id: "inroll2",
+		GetStat: func(board *core.Board, ngram core.Trigram) float64 {
+			return boolToF(board.IsInroll2(ngram)) * 100
+		},
+		ViewingName:  "Inroll2",
+		Visible:      true,
+		IsPercentage: true,
+		IsThumbStat:  true,
+		IsSubStat:    true,
+	}.add().getNoThumbsStat().add()
+
+	trigramStat{
+		Id: "outroll2",
+		GetStat: func(board *core.Board, ngram core.Trigram) float64 {
+			return boolToF(board.IsOutroll2(ngram)) * 100
+		},
+		ViewingName:  "Outroll2",
+		Visible:      true,
+		IsPercentage: true,
+		IsThumbStat:  true,
+		IsSubStat:    true,
+	}.add().getNoThumbsStat().add()
+
+	trigramStat{
+		Id: "inroll3",
+		GetStat: func(board *core.Board, ngram core.Trigram) float64 {
+			return boolToF(board.IsInroll3(ngram)) * 100
+		},
+		ViewingName:  "Inroll3",
+		Visible:      true,
+		IsPercentage: true,
+		IsThumbStat:  true,
+		IsSubStat:    true,
+	}.add().getNoThumbsStat().add()
+
+	trigramStat{
+		Id: "outroll3",
+		GetStat: func(board *core.Board, ngram core.Trigram) float64 {
+			return boolToF(board.IsOutroll3(ngram)) * 100
+		},
+		ViewingName:  "Outroll3",
+		Visible:      true,
+		IsPercentage: true,
+		IsThumbStat:  true,
+		IsSubStat:    true,
+	}.add().getNoThumbsStat().add()
+
+	trigramStat{
+		Id: "goodroll",
+		GetStat: func(board *core.Board, ngram core.Trigram) float64 {
+			return boolToF(board.IsGoodRoll(ngram)) * 100
+		},
+		IsPercentage: true,
+		IsThumbStat:  true,
+	}.add().getNoThumbsStat().add()
+}

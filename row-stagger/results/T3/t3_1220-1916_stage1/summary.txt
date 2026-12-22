@@ -1,0 +1,57 @@
+Key: P R M I A = pinky ring middle index alt-index columns; numbers = sideways offset in mm
+(- toward the pinky, + toward the index). Step 0.25 key, shared when within 10.7 mm of a neighbouring finger.
+rowalt = % of all letter pairs that are same-finger pairs rescued by an alt finger within 10.7 mm on a TOP key or a BOTTOM key, by a longer reach (up to one key width), or not rescuable. The score charges alt presses by how far the alt finger reaches.
+STATUS: finished (quick screen only)
+Higher score is better.
+
+PHASE 2 (full search; each pattern run more than once, spread = noise)
+
+THUMB SETUPS, best quick score on any board (phase 1), then best full score (phase 2):
+    -42.50         -  no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -
+    -46.28         -  thumb letter r on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift r Magic
+    -47.19         -  thumb letter h on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift h Magic
+    -47.28         -  thumb letter n on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift n Magic
+    -51.37         -  thumb letter s on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift s Magic
+    -51.96         -  thumb letter t on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift t Magic
+    -54.08         -  thumb letter a on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift a Magic
+    -54.89         -  thumb letter o on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift o Magic
+    -60.60         -  thumb letter i on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift i Magic
+    -64.48         -  thumb letter e on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift e Magic
+    -99.21         -  thumb letter r on the Space thumb only | L thumb (outer-mid-inner): Enter Space r | R thumb (inner-mid-outer): Shift Magic -
+   -110.28         -  thumb letter h on the Space thumb only | L thumb (outer-mid-inner): Enter Space h | R thumb (inner-mid-outer): Shift Magic -
+   -110.90         -  thumb letter i on the Space thumb only | L thumb (outer-mid-inner): Enter Space i | R thumb (inner-mid-outer): Shift Magic -
+   -123.45         -  thumb letter n on the Space thumb only | L thumb (outer-mid-inner): Enter Space n | R thumb (inner-mid-outer): Shift Magic -
+   -138.37         -  thumb letter s on the Space thumb only | L thumb (outer-mid-inner): Enter Space s | R thumb (inner-mid-outer): Shift Magic -
+   -144.98         -  thumb letter o on the Space thumb only | L thumb (outer-mid-inner): Enter Space o | R thumb (inner-mid-outer): Shift Magic -
+   -145.93         -  thumb letter a on the Space thumb only | L thumb (outer-mid-inner): Enter Space a | R thumb (inner-mid-outer): Shift Magic -
+   -183.41         -  thumb letter t on the Space thumb only | L thumb (outer-mid-inner): Enter Space t | R thumb (inner-mid-outer): Shift Magic -
+   -184.16         -  thumb letter e on the Space thumb only | L thumb (outer-mid-inner): Enter Space e | R thumb (inner-mid-outer): Shift Magic -
+
+PHASE 2 details
+
+TOP ROW vs BOTTOM ROW (phase 1): best score for each top-row pattern over all bottoms, and vice versa
+  TOP row patterns, best first:
+      -42.50  flat     -4.2  -4.2  -4.2  -4.2  -4.2  -4.2   rescued top/bottom 0.0%/0.605%
+  BOTTOM row patterns, best first:
+      -42.50  flat     -8.5  -8.5  -8.5  -8.5  -8.5  -8.5   rescued top/bottom 0.0%/0.605%
+
+PHASE 1 (all patterns, quick score)
+  -42.50  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.605, 'reach_over': 0.727, 'unaltable': 0.005}
+  -46.28  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter r on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift r Magic, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.426, 'reach_over': 0.373, 'unaltable': 0.005}
+  -47.19  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter h on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift h Magic, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.306, 'reach_over': 0.597, 'unaltable': 0.002}
+  -47.28  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter n on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift n Magic, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.322, 'reach_over': 0.447, 'unaltable': 0.003}
+  -51.37  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter s on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift s Magic, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.401, 'reach_over': 0.321, 'unaltable': 0.005}
+  -51.96  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter t on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift t Magic, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.292, 'reach_over': 0.439, 'unaltable': 0.005}
+  -54.08  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter a on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift a Magic, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.528, 'reach_over': 0.584, 'unaltable': 0.003}
+  -54.89  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter o on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift o Magic, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.282, 'reach_over': 0.444, 'unaltable': 0.017}
+  -60.60  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter i on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift i Magic, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.322, 'reach_over': 0.413, 'unaltable': 0.002}
+  -64.48  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter e on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift e Magic, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.316, 'reach_over': 0.471, 'unaltable': 0.002}
+  -99.21  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter r on the Space thumb only | L thumb (outer-mid-inner): Enter Space r | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.462, 'reach_over': 0.394, 'unaltable': 0.003}
+ -110.28  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter h on the Space thumb only | L thumb (outer-mid-inner): Enter Space h | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.358, 'reach_over': 0.583, 'unaltable': 0.005}
+ -110.90  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter i on the Space thumb only | L thumb (outer-mid-inner): Enter Space i | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.322, 'reach_over': 0.413, 'unaltable': 0.002}
+ -123.45  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter n on the Space thumb only | L thumb (outer-mid-inner): Enter Space n | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.322, 'reach_over': 0.447, 'unaltable': 0.003}
+ -138.37  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter s on the Space thumb only | L thumb (outer-mid-inner): Enter Space s | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.401, 'reach_over': 0.321, 'unaltable': 0.005}
+ -144.98  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter o on the Space thumb only | L thumb (outer-mid-inner): Enter Space o | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.4, 'reach_over': 0.412, 'unaltable': 0.002}
+ -145.93  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter a on the Space thumb only | L thumb (outer-mid-inner): Enter Space a | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.528, 'reach_over': 0.584, 'unaltable': 0.003}
+ -183.41  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter t on the Space thumb only | L thumb (outer-mid-inner): Enter Space t | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.292, 'reach_over': 0.439, 'unaltable': 0.005}
+ -184.16  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter e on the Space thumb only | L thumb (outer-mid-inner): Enter Space e | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.316, 'reach_over': 0.471, 'unaltable': 0.002}

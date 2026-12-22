@@ -1,0 +1,6 @@
+[
+"{\"A\": [\"shift\", \"magic\", \"x\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}",
+"{\"A\": [\"shift\", \"x\", \"magic\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": \"r\", \"xa\": true, \"xb\": false, \"xf\": false}",
+"{\"A\": [\"shift\", \"x\", \"magic\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": \"h\", \"xa\": true, \"xb\": false, \"xf\": false}",
+"{\"A\": [\"shift\", \"x\", \"magic\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": \"n\", \"xa\": true, \"xb\": false, \"xf\": false}"
+]

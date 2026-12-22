@@ -1,0 +1,204 @@
+Key: P R M I A = pinky ring middle index alt-index columns; numbers = sideways offset in mm
+(- toward the pinky, + toward the index). Step 0.25 key, shared when within 10.7 mm of a neighbouring finger.
+rowalt = % of all letter pairs that are same-finger pairs rescued by an alt finger within 10.7 mm on a TOP key or a BOTTOM key, by a longer reach (up to one key width), or not rescuable. The score charges alt presses by how far the alt finger reaches.
+STATUS: finished
+Higher score is better.
+
+PHASE 2 (full search; each pattern run more than once, spread = noise)
+  best   -39.70  spread  0.30  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance
+  best   -40.46  spread  0.18  TOP 1/2 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance
+  best   -40.74  spread  0.73  TOP 1/4 key toward pinky | BOTTOM 1/4 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance
+  best   -41.84  spread  0.20  TOP 1/2 key toward pinky | BOTTOM 1/4 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance
+  best   -41.90  spread  2.21  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter r on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift r Magic, alt cost scales with reach distance
+  best   -43.69  spread  0.03  TOP 1/2 key toward pinky | BOTTOM 1/4 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter r on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift r Magic, alt cost scales with reach distance
+  best   -43.75  spread  0.30  TOP 1/2 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter r on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift r Magic, alt cost scales with reach distance
+  best   -44.48  spread  0.17  TOP 1/4 key toward pinky | BOTTOM straight | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance
+  best   -44.89  spread  0.16  TOP 1/2 key toward pinky | BOTTOM straight | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance
+
+TOP row (down) x BOTTOM row (across), best score of each pair:
+               straight  1/4 pinky  1/2 pinky
+   straight           -          -          -
+  1/4 pinky      -44.48     -40.74     -39.70
+  1/2 pinky      -44.89     -41.84     -40.46
+
+THUMB SETUPS, best quick score on any board (phase 1), then best full score (phase 2):
+    -42.22    -39.70  no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -
+    -46.42    -41.90  thumb letter r on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift r Magic
+    -46.84         -  thumb letter h on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift h Magic
+    -47.28         -  thumb letter n on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift n Magic
+
+PHASE 2 details
+  -39.70  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance
+          without magic/adaptive: -42.20884   benchmarks [plain, with our rules]: {'graphite': [-57.83, -58.44], 'gallium': [-68.62, -70.06], 'sturdy': [-71.98, -68.92], 'canary': [-96.65, -98.03], 'trot': [-75.85, -75.92]}
+          {'alt_top': 0.0, 'alt_bottom': 0.518, 'reach_over': 0.354, 'unaltable': 0.004}
+          ["| b l m w k ' f o y . &", '< n r t s g , h a e i >', '{ q - v c d p u x z j }']
+          {'sfb': ['0.035%', '0.059%'], 'stretch': ['0.747', '2.000'], 'scissor': ['1.149', '2.941'], 'usfb': ['0.003%', '0.008%'], 'asfb': ['0.814%', '2.652%'], 'altreach': ['0.388%', '1.412%'], 'alt': ['35.959%', '18.308%'], 'redirect': ['6.083%', '0.745%'], 'roll': ['57.792%', '20.957%']}
+          {'magic': {'y': 'e'}, 'adapt': {'ck': 'v', 'ph': 'w', 'gs': 'f', 'ks': 'x'}, 'chiral': False, 'thumb': {}, 'mswap': {'d': ['s', 'x']}, 'magic2': {}, 'adapt2': {'hey': 'g', 'heg': 'y'}, 'cswap': {}}
+          layout + rules together: {'plain': -40.52, 'rule_aware': -39.703, 'layouts_with_rules': 0, 'layouts_plain': 40}
+  -40.00  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance
+          without magic/adaptive: -42.221998   benchmarks [plain, with our rules]: {'graphite': [-57.83, -56.82], 'gallium': [-68.62, -67.41], 'sturdy': [-71.98, -69.09], 'canary': [-96.66, -95.83], 'trot': [-75.85, -75.69]}
+          {'alt_top': 0.0, 'alt_bottom': 0.538, 'reach_over': 0.451, 'unaltable': 0.005}
+          ["| b l m c k ' f o y . &", '< n r t s w , h a e i >', '{ q - v d g p u x z j }']
+          {'sfb': ['0.036%', '0.068%'], 'stretch': ['0.563', '1.829'], 'scissor': ['1.298', '3.107'], 'usfb': ['0.005%', '0.017%'], 'asfb': ['0.954%', '2.699%'], 'altreach': ['0.502%', '1.398%'], 'alt': ['35.696%', '18.128%'], 'redirect': ['6.155%', '0.767%'], 'roll': ['57.984%', '20.964%']}
+          {'magic': {'y': 'e'}, 'adapt': {'ck': 'b', 'gs': 'f', 'ph': 'w'}, 'chiral': False, 'thumb': {}, 'mswap': {}, 'magic2': {'wa': 's'}, 'adapt2': {'hey': 'g', 'heg': 'y'}, 'cswap': {}}
+          layout + rules together: {'plain': -40.547, 'rule_aware': -40.0, 'layouts_with_rules': 0, 'layouts_plain': 40}
+  -40.46  TOP 1/2 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance
+          without magic/adaptive: -42.579539   benchmarks [plain, with our rules]: {'graphite': [-58.89, -58.87], 'gallium': [-69.57, -69.27], 'sturdy': [-72.81, -70.89], 'canary': [-100.76, -100.36], 'trot': [-77.03, -76.13]}
+          {'alt_top': 0.592, 'alt_bottom': 0.427, 'reach_over': 0.102, 'unaltable': 0.006}
+          ["| b l m c k ' f o y . &", '< n r t s w , h a e i >', '{ q - v d g p u x z j }']
+          {'sfb': ['0.037%', '0.071%'], 'stretch': ['0.876', '2.325'], 'scissor': ['1.303', '3.124'], 'usfb': ['0.005%', '0.019%'], 'asfb': ['1.084%', '2.697%'], 'altreach': ['0.402%', '0.898%'], 'alt': ['35.796%', '18.127%'], 'redirect': ['5.986%', '0.754%'], 'roll': ['58.053%', '20.936%']}
+          {'magic': {'y': 'e', 'k': 's'}, 'adapt': {'gs': 'f', 'sk': 'x', 'ph': 'w'}, 'chiral': False, 'thumb': {}, 'mswap': {}, 'magic2': {'wa': 's'}, 'adapt2': {}, 'cswap': {}}
+          layout + rules together: {'plain': -41.012, 'rule_aware': -40.462, 'layouts_with_rules': 0, 'layouts_plain': 40}
+  -40.64  TOP 1/2 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance
+          without magic/adaptive: -42.473989   benchmarks [plain, with our rules]: {'graphite': [-58.89, -57.55], 'gallium': [-69.57, -67.91], 'sturdy': [-72.81, -72.82], 'canary': [-100.76, -100.16], 'trot': [-77.03, -75.62]}
+          {'alt_top': 0.425, 'alt_bottom': 0.302, 'reach_over': 0.1, 'unaltable': 0.003}
+          ["| b l m d v ' f o y . &", '< n r t s w , h a e i >', '{ q - k c g p u x z j }']
+          {'sfb': ['0.034%', '0.071%'], 'stretch': ['0.893', '2.244'], 'scissor': ['1.337', '3.196'], 'usfb': ['0.003%', '0.018%'], 'asfb': ['0.793%', '2.841%'], 'altreach': ['0.307%', '0.949%'], 'alt': ['35.710%', '18.145%'], 'redirect': ['6.102%', '0.756%'], 'roll': ['58.022%', '20.956%']}
+          {'magic': {'y': 'e', 'u': 'p'}, 'adapt': {'gs': 'f', 'ph': 'w'}, 'chiral': False, 'thumb': {}, 'mswap': {}, 'magic2': {'wa': 's'}, 'adapt2': {'hey': 'g', 'heg': 'y'}, 'cswap': {}}
+          layout + rules together: {'plain': -41.068, 'rule_aware': -40.643, 'layouts_with_rules': 0, 'layouts_plain': 40}
+  -40.74  TOP 1/4 key toward pinky | BOTTOM 1/4 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance
+          without magic/adaptive: -43.542449   benchmarks [plain, with our rules]: {'graphite': [-58.58, -59.21], 'gallium': [-69.25, -70.72], 'sturdy': [-73.31, -72.01], 'canary': [-100.09, -100.96], 'trot': [-76.43, -76.46]}
+          {'alt_top': 0.0, 'alt_bottom': 0.0, 'reach_over': 0.825, 'unaltable': 0.005}
+          ['| b l m w k . f o y - &', '< n r t s g , h a e i >', "{ q x v c d p u ' z j }"]
+          {'sfb': ['0.036%', '0.059%'], 'stretch': ['1.179', '2.655'], 'scissor': ['1.040', '3.055'], 'usfb': ['0.005%', '0.006%'], 'asfb': ['0.768%', '2.667%'], 'altreach': ['0.569%', '1.761%'], 'alt': ['35.973%', '18.296%'], 'redirect': ['6.183%', '0.702%'], 'roll': ['57.677%', '20.938%']}
+          {'magic': {'y': 'e', 'u': 'p'}, 'adapt': {'ck': 'v', 'fu': 'c'}, 'chiral': False, 'thumb': {}, 'mswap': {'g': ['s', 'f']}, 'magic2': {}, 'adapt2': {'hou': '-', 'ho-': 'u', 'hey': 'g', 'heg': 'y'}, 'cswap': {}}
+          layout + rules together: {'plain': -41.549, 'rule_aware': -40.742, 'layouts_with_rules': 0, 'layouts_plain': 40}
+  -41.47  TOP 1/4 key toward pinky | BOTTOM 1/4 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance
+          without magic/adaptive: -43.576163   benchmarks [plain, with our rules]: {'graphite': [-58.58, -57.66], 'gallium': [-69.25, -68.95], 'sturdy': [-73.31, -68.93], 'canary': [-100.09, -101.76], 'trot': [-76.43, -74.89]}
+          {'alt_top': 0.0, 'alt_bottom': 0.0, 'reach_over': 0.775, 'unaltable': 0.004}
+          ["| b l m w k ' y o u . &", '< n r t s g , h a e i >', '{ q - v c d p f x z j }']
+          {'sfb': ['0.035%', '0.052%'], 'stretch': ['1.196', '2.640'], 'scissor': ['1.091', '2.932'], 'usfb': ['0.003%', '0.008%'], 'asfb': ['0.725%', '2.599%'], 'altreach': ['0.523%', '1.709%'], 'alt': ['35.538%', '18.073%'], 'redirect': ['6.229%', '0.811%'], 'roll': ['58.067%', '21.116%']}
+          {'magic': {'u': 'e'}, 'adapt': {'ck': 'v', 'ks': 'x'}, 'chiral': False, 'thumb': {}, 'mswap': {'g': ['s', 'f']}, 'magic2': {}, 'adapt2': {'hey': 'g', 'heg': 'y', 'use': 'r', 'usr': 'e'}, 'cswap': {}}
+          layout + rules together: {'plain': -41.955, 'rule_aware': -41.473, 'layouts_with_rules': 0, 'layouts_plain': 40}
+  -41.84  TOP 1/2 key toward pinky | BOTTOM 1/4 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance
+          without magic/adaptive: -43.345384   benchmarks [plain, with our rules]: {'graphite': [-59.45, -58.4], 'gallium': [-70.06, -68.82], 'sturdy': [-74.06, -73.2], 'canary': [-105.1, -104.21], 'trot': [-77.41, -76.38]}
+          {'alt_top': 0.528, 'alt_bottom': 0.0, 'reach_over': 0.339, 'unaltable': 0.003}
+          ["| b l m d v ' y o u . &", '< n r t s w , h e a i >', '{ q x k c g p f - z j }']
+          {'sfb': ['0.034%', '0.069%'], 'stretch': ['1.364', '2.927'], 'scissor': ['1.231', '3.095'], 'usfb': ['0.003%', '0.018%'], 'asfb': ['0.831%', '3.304%'], 'altreach': ['0.414%', '1.293%'], 'alt': ['35.752%', '17.808%'], 'redirect': ['5.951%', '0.721%'], 'roll': ['58.131%', '20.949%']}
+          {'magic': {'a': 'u'}, 'adapt': {}, 'chiral': False, 'thumb': {}, 'mswap': {}, 'magic2': {'wa': 's', 'vi': 'c', 'ov': 'e', 'ba': 'n'}, 'adapt2': {}, 'cswap': {}}
+          layout + rules together: {'plain': -41.997, 'rule_aware': -41.839, 'layouts_with_rules': 0, 'layouts_plain': 40}
+  -41.90  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter r on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift r Magic, alt cost scales with reach distance
+          without magic/adaptive: -49.368991   benchmarks [plain, with our rules]: {'graphite': [-58.66, -57.83], 'gallium': [-69.44, -68.62], 'sturdy': [-72.8, -73.71], 'canary': [-97.48, -99.96], 'trot': [-76.67, -75.74]}
+          {'alt_top': 0.0, 'alt_bottom': 0.426, 'reach_over': 0.479, 'unaltable': 0.011}
+          ["| b l m p - ' f o y . &", '< n v t s c , h a e i >', '{ q " w d g k u x z j }']
+          {'sfb': ['0.044%', '0.049%'], 'stretch': ['0.690', '2.001'], 'scissor': ['1.013', '3.016'], 'usfb': ['0.011%', '0.014%'], 'asfb': ['0.940%', '3.034%'], 'altreach': ['0.525%', '1.529%'], 'alt': ['34.753%', '16.580%'], 'redirect': ['6.263%', '0.783%'], 'roll': ['58.792%', '20.114%']}
+          {'magic': {}, 'adapt': {'ye': 'v', 'gs': 'f'}, 'chiral': False, 'thumb': {}, 'mswap': {'l': ['v', 'h']}, 'magic2': {}, 'adapt2': {'hey': 'g', 'heg': 'y'}, 'cswap': {'r': 'v'}}
+          layout + rules together: {'plain': -44.377, 'rule_aware': -41.9, 'layouts_with_rules': 0, 'layouts_plain': 40}
+  -42.04  TOP 1/2 key toward pinky | BOTTOM 1/4 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance
+          without magic/adaptive: -43.532466   benchmarks [plain, with our rules]: {'graphite': [-59.45, -58.07], 'gallium': [-70.06, -69.19], 'sturdy': [-74.06, -73.86], 'canary': [-105.1, -105.0], 'trot': [-77.41, -76.04]}
+          {'alt_top': 0.527, 'alt_bottom': 0.0, 'reach_over': 0.469, 'unaltable': 0.003}
+          ["| b l m c v ' u o y . &", '< n r t s g , h a e i >', '{ q - w p d k f x z j }']
+          {'sfb': ['0.034%', '0.090%'], 'stretch': ['0.902', '2.923'], 'scissor': ['1.340', '3.155'], 'usfb': ['0.003%', '0.038%'], 'asfb': ['0.924%', '2.659%'], 'altreach': ['0.458%', '1.062%'], 'alt': ['35.035%', '17.754%'], 'redirect': ['6.558%', '0.776%'], 'roll': ['58.241%', '20.867%']}
+          {'magic': {'y': 'e'}, 'adapt': {}, 'chiral': False, 'thumb': {}, 'mswap': {'g': ['s', 'f']}, 'magic2': {'wi': 't', 'di': 's', 'vi': 'd', 'ba': 'n'}, 'adapt2': {}, 'cswap': {}}
+          layout + rules together: {'plain': -42.362, 'rule_aware': -42.041, 'layouts_with_rules': 0, 'layouts_plain': 40}
+  -43.69  TOP 1/2 key toward pinky | BOTTOM 1/4 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter r on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift r Magic, alt cost scales with reach distance
+          without magic/adaptive: -46.442843   benchmarks [plain, with our rules]: {'graphite': [-60.27, -59.41], 'gallium': [-70.88, -70.47], 'sturdy': [-74.88, -74.87], 'canary': [-105.93, -112.32], 'trot': [-78.23, -77.16]}
+          {'alt_top': 0.358, 'alt_bottom': 0.0, 'reach_over': 0.216, 'unaltable': 0.005}
+          ["| b m l p k ' u o y j &", '< n t s d w . h a e i >', '{ q z v c g , f x - " }']
+          {'sfb': ['0.038%', '0.052%'], 'stretch': ['0.786', '2.501'], 'scissor': ['0.890', '3.058'], 'usfb': ['0.005%', '0.019%'], 'asfb': ['0.594%', '2.648%'], 'altreach': ['0.288%', '1.024%'], 'alt': ['34.976%', '16.950%'], 'redirect': ['6.443%', '0.695%'], 'roll': ['58.390%', '20.330%']}
+          {'magic': {}, 'adapt': {'ck': 'v', 'ye': 'v', 'fu': 'd'}, 'chiral': False, 'thumb': {}, 'mswap': {'f': [',', 'n'], 'l': ['v', 'h'], 't': ['m', 'k']}, 'magic2': {'ba': 'n'}, 'adapt2': {'hey': 'g', 'heg': 'y'}, 'cswap': {}}
+          layout + rules together: {'plain': -44.529, 'rule_aware': -43.692, 'layouts_with_rules': 0, 'layouts_plain': 20}
+  -43.72  TOP 1/2 key toward pinky | BOTTOM 1/4 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter r on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift r Magic, alt cost scales with reach distance
+          without magic/adaptive: -46.562374   benchmarks [plain, with our rules]: {'graphite': [-60.27, -60.53], 'gallium': [-70.88, -71.67], 'sturdy': [-74.88, -78.04], 'canary': [-105.92, -101.65], 'trot': [-78.23, -78.42]}
+          {'alt_top': 0.379, 'alt_bottom': 0.0, 'reach_over': 0.368, 'unaltable': 0.003}
+          ["| b m l p v ' u o y j &", '< n t d s w . h a e i >', '{ q z k c g , f x - " }']
+          {'sfb': ['0.037%', '0.063%'], 'stretch': ['0.684', '2.349'], 'scissor': ['0.838', '3.030'], 'usfb': ['0.003%', '0.020%'], 'asfb': ['0.782%', '2.618%'], 'altreach': ['0.429%', '1.033%'], 'alt': ['35.426%', '17.058%'], 'redirect': ['5.969%', '0.584%'], 'roll': ['58.415%', '20.010%']}
+          {'magic': {}, 'adapt': {'ye': 'k', 'ld': 'h', 'fu': 'c'}, 'chiral': False, 'thumb': {}, 'mswap': {'f': ['.', 'd'], 'p': ['s', "'"], 'l': ['k', 'h']}, 'magic2': {'wa': 's', 'vi': 'c'}, 'adapt2': {'hey': 'g', 'heg': 'y'}, 'cswap': {}}
+          layout + rules together: {'plain': -44.852, 'rule_aware': -43.724, 'layouts_with_rules': 0, 'layouts_plain': 20}
+  -43.75  TOP 1/2 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter r on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift r Magic, alt cost scales with reach distance
+          without magic/adaptive: -45.970094   benchmarks [plain, with our rules]: {'graphite': [-59.71, -59.81], 'gallium': [-70.39, -71.78], 'sturdy': [-73.64, -73.9], 'canary': [-101.59, -108.24], 'trot': [-77.86, -78.96]}
+          {'alt_top': 0.504, 'alt_bottom': 0.091, 'reach_over': 0.118, 'unaltable': 0.005}
+          ["| b m l p k ' u o y j &", '< n t s d w . h a e i >', '{ q z v c g , f x - " }']
+          {'sfb': ['0.038%', '0.057%'], 'stretch': ['0.674', '2.142'], 'scissor': ['0.922', '3.079'], 'usfb': ['0.005%', '0.019%'], 'asfb': ['0.692%', '2.547%'], 'altreach': ['0.253%', '0.832%'], 'alt': ['34.954%', '16.948%'], 'redirect': ['6.301%', '0.620%'], 'roll': ['58.553%', '20.413%']}
+          {'magic': {}, 'adapt': {'ye': 'v', 'ck': 'v'}, 'chiral': False, 'thumb': {}, 'mswap': {'l': ['v', 'h'], 'f': ['.', 'n'], 't': ['m', 'k']}, 'magic2': {}, 'adapt2': {'hou': 'j', 'hoj': 'u'}, 'cswap': {}}
+          layout + rules together: {'plain': -44.359, 'rule_aware': -43.752, 'layouts_with_rules': 0, 'layouts_plain': 40}
+  -44.05  TOP 1/2 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter r on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift r Magic, alt cost scales with reach distance
+          without magic/adaptive: -45.97248   benchmarks [plain, with our rules]: {'graphite': [-59.71, -59.8], 'gallium': [-70.39, -70.81], 'sturdy': [-73.64, -73.89], 'canary': [-101.59, -107.21], 'trot': [-77.86, -77.99]}
+          {'alt_top': 0.504, 'alt_bottom': 0.091, 'reach_over': 0.118, 'unaltable': 0.005}
+          ["| b m l p k ' u o y j &", '< n t s d w . h a e i >', '{ q z v c g , f x - " }']
+          {'sfb': ['0.038%', '0.057%'], 'stretch': ['0.674', '2.141'], 'scissor': ['0.922', '3.074'], 'usfb': ['0.005%', '0.019%'], 'asfb': ['0.692%', '2.654%'], 'altreach': ['0.253%', '0.869%'], 'alt': ['34.983%', '16.991%'], 'redirect': ['6.395%', '0.718%'], 'roll': ['58.431%', '20.321%']}
+          {'magic': {}, 'adapt': {'ye': 'v', 'ck': 'v'}, 'chiral': False, 'thumb': {}, 'mswap': {'l': ['v', 'h'], 'f': ['.', 'n'], 't': ['m', 'k']}, 'magic2': {}, 'adapt2': {}, 'cswap': {}}
+          layout + rules together: {'plain': -44.359, 'rule_aware': -44.052, 'layouts_with_rules': 0, 'layouts_plain': 40}
+  -44.11  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter r on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift r Magic, alt cost scales with reach distance
+          without magic/adaptive: -46.217259   benchmarks [plain, with our rules]: {'graphite': [-58.66, -59.39], 'gallium': [-69.44, -71.26], 'sturdy': [-72.8, -71.69], 'canary': [-97.48, -102.85], 'trot': [-76.67, -77.28]}
+          {'alt_top': 0.0, 'alt_bottom': 0.143, 'reach_over': 0.515, 'unaltable': 0.005}
+          ["| b m l p k ' u o y j &", '< n t s d w . h a e i >', '{ q z v c g , f x - " }']
+          {'sfb': ['0.039%', '0.056%'], 'stretch': ['0.496', '1.768'], 'scissor': ['0.925', '3.125'], 'usfb': ['0.006%', '0.020%'], 'asfb': ['0.636%', '2.649%'], 'altreach': ['0.379%', '1.478%'], 'alt': ['35.139%', '17.064%'], 'redirect': ['6.374%', '0.694%'], 'roll': ['58.295%', '20.074%']}
+          {'magic': {}, 'adapt': {'ye': 'v', 'ck': 'v'}, 'chiral': False, 'thumb': {}, 'mswap': {'l': ['v', 'h'], 'f': ['u', 'n'], 'p': ['d', "'"]}, 'magic2': {}, 'adapt2': {}, 'cswap': {}}
+          layout + rules together: {'plain': -44.447, 'rule_aware': -44.111, 'layouts_with_rules': 0, 'layouts_plain': 40}
+  -44.48  TOP 1/4 key toward pinky | BOTTOM straight | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance
+          without magic/adaptive: -46.830657   benchmarks [plain, with our rules]: {'graphite': [-61.26, -63.26], 'gallium': [-70.75, -73.14], 'sturdy': [-75.33, -76.03], 'canary': [-119.14, -118.08], 'trot': [-78.39, -80.59]}
+          {'alt_top': 0.0, 'alt_bottom': 0.0, 'reach_over': 0.766, 'unaltable': 0.004}
+          ["| b l m c p ' u o y . &", '< n r t s w k h a e i >', '{ z q v d g , f x j - }']
+          {'sfb': ['0.035%', '0.092%'], 'stretch': ['1.049', '2.712'], 'scissor': ['1.318', '3.070'], 'usfb': ['0.003%', '0.030%'], 'asfb': ['0.682%', '2.076%'], 'altreach': ['0.535%', '1.365%'], 'alt': ['35.727%', '18.123%'], 'redirect': ['6.398%', '0.767%'], 'roll': ['57.692%', '20.929%']}
+          {'magic': {'y': 'e'}, 'adapt': {'ds': 'x', 'je': 'h', 'fu': 'n'}, 'chiral': False, 'thumb': {}, 'mswap': {}, 'magic2': {'wa': 's'}, 'adapt2': {'hey': 'g', 'heg': 'y'}, 'cswap': {}}
+          layout + rules together: {'plain': -45.074, 'rule_aware': -44.478, 'layouts_with_rules': 0, 'layouts_plain': 40}
+  -44.65  TOP 1/4 key toward pinky | BOTTOM straight | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance
+          without magic/adaptive: -46.777326   benchmarks [plain, with our rules]: {'graphite': [-61.26, -59.7], 'gallium': [-70.75, -69.11], 'sturdy': [-75.33, -74.18], 'canary': [-119.15, -118.32], 'trot': [-78.39, -76.33]}
+          {'alt_top': 0.0, 'alt_bottom': 0.0, 'reach_over': 0.856, 'unaltable': 0.001}
+          ["| b l m d v ' u o y . &", '< n r t s w p h a e i >', '{ z q k c g , f x j - }']
+          {'sfb': ['0.032%', '0.077%'], 'stretch': ['1.507', '2.997'], 'scissor': ['1.220', '2.919'], 'usfb': ['0.001%', '0.014%'], 'asfb': ['0.698%', '2.223%'], 'altreach': ['0.505%', '1.464%'], 'alt': ['35.587%', '18.032%'], 'redirect': ['6.225%', '0.756%'], 'roll': ['58.023%', '20.991%']}
+          {'magic': {'y': 'e', 'u': 'p'}, 'adapt': {'je': 'h'}, 'chiral': False, 'thumb': {}, 'mswap': {}, 'magic2': {'ma': 'k'}, 'adapt2': {'was': 'e', 'wae': 's', 'hey': 'g', 'heg': 'y'}, 'cswap': {}}
+          layout + rules together: {'plain': -45.158, 'rule_aware': -44.651, 'layouts_with_rules': 0, 'layouts_plain': 40}
+  -44.89  TOP 1/2 key toward pinky | BOTTOM straight | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance
+          without magic/adaptive: -46.43742   benchmarks [plain, with our rules]: {'graphite': [-62.44, -61.09], 'gallium': [-71.78, -70.18], 'sturdy': [-76.38, -76.43], 'canary': [-125.67, -124.81], 'trot': [-80.62, -79.12]}
+          {'alt_top': 0.523, 'alt_bottom': 0.0, 'reach_over': 0.296, 'unaltable': 0.009}
+          ['| b l m d v p y o u . &', '< n r t s w , h e a i >', "{ x q k c g ' f - z j }"]
+          {'sfb': ['0.041%', '0.094%'], 'stretch': ['1.275', '3.051'], 'scissor': ['1.475', '3.113'], 'usfb': ['0.009%', '0.037%'], 'asfb': ['0.645%', '2.734%'], 'altreach': ['0.287%', '0.919%'], 'alt': ['35.787%', '17.842%'], 'redirect': ['6.005%', '0.741%'], 'roll': ['58.032%', '20.861%']}
+          {'magic': {'a': 'u'}, 'adapt': {'ph': 'w'}, 'chiral': False, 'thumb': {}, 'mswap': {}, 'magic2': {'wa': 's', 'ov': 'e', 'ba': 'n'}, 'adapt2': {'ces': 'h', 'ceh': 's'}, 'cswap': {}}
+          layout + rules together: {'plain': -45.214, 'rule_aware': -44.894, 'layouts_with_rules': 0, 'layouts_plain': 40}
+  -45.05  TOP 1/2 key toward pinky | BOTTOM straight | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance
+          without magic/adaptive: -46.435031   benchmarks [plain, with our rules]: {'graphite': [-62.44, -61.28], 'gallium': [-71.77, -70.37], 'sturdy': [-76.38, -76.53], 'canary': [-125.67, -124.81], 'trot': [-80.61, -79.28]}
+          {'alt_top': 0.523, 'alt_bottom': 0.0, 'reach_over': 0.296, 'unaltable': 0.009}
+          ['| b l m d v p y o u . &', '< n r t s w , h e a i >', "{ x q k c g ' f - z j }"]
+          {'sfb': ['0.041%', '0.094%'], 'stretch': ['1.275', '3.051'], 'scissor': ['1.479', '3.124'], 'usfb': ['0.009%', '0.037%'], 'asfb': ['0.645%', '2.734%'], 'altreach': ['0.287%', '0.919%'], 'alt': ['35.798%', '17.857%'], 'redirect': ['6.005%', '0.741%'], 'roll': ['58.021%', '20.884%']}
+          {'magic': {'a': 'u'}, 'adapt': {'ph': 'w'}, 'chiral': False, 'thumb': {}, 'mswap': {}, 'magic2': {'wa': 's', 'ov': 'e'}, 'adapt2': {'ces': 'h', 'ceh': 's'}, 'cswap': {}}
+          layout + rules together: {'plain': -45.214, 'rule_aware': -45.051, 'layouts_with_rules': 0, 'layouts_plain': 40}
+
+TOP ROW vs BOTTOM ROW (phase 1): best score for each top-row pattern over all bottoms, and vice versa
+  TOP row patterns, best first:
+      -42.22  flat     -4.2  -4.2  -4.2  -4.2  -4.2  -4.2   rescued top/bottom 0.0%/0.539%
+      -42.58  flat     -8.5  -8.5  -8.5  -8.5  -8.5  -8.5   rescued top/bottom 0.675%/0.427%
+      -52.35  flat     +0.0  +0.0  +0.0  +0.0  +0.0  +0.0   rescued top/bottom 0.0%/0.537%
+  BOTTOM row patterns, best first:
+      -42.22  flat     -8.5  -8.5  -8.5  -8.5  -8.5  -8.5   rescued top/bottom 0.0%/0.539%
+      -43.58  flat     -4.2  -4.2  -4.2  -4.2  -4.2  -4.2   rescued top/bottom 0.0%/0.0%
+      -46.44  flat     +0.0  +0.0  +0.0  +0.0  +0.0  +0.0   rescued top/bottom 0.612%/0.0%
+
+PHASE 1 (all patterns, quick score)
+  -42.22  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.539, 'reach_over': 0.83, 'unaltable': 0.006}
+  -42.58  TOP 1/2 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance   {'alt_top': 0.675, 'alt_bottom': 0.427, 'reach_over': 0.267, 'unaltable': 0.006}
+  -43.58  TOP 1/4 key toward pinky | BOTTOM 1/4 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.0, 'reach_over': 1.074, 'unaltable': 0.005}
+  -43.65  TOP 1/2 key toward pinky | BOTTOM 1/4 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance   {'alt_top': 0.515, 'alt_bottom': 0.0, 'reach_over': 0.383, 'unaltable': 0.003}
+  -46.42  TOP 1/2 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter r on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift r Magic, alt cost scales with reach distance   {'alt_top': 0.519, 'alt_bottom': 0.253, 'reach_over': 0.097, 'unaltable': 0.005}
+  -46.44  TOP 1/2 key toward pinky | BOTTOM straight | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance   {'alt_top': 0.612, 'alt_bottom': 0.0, 'reach_over': 0.334, 'unaltable': 0.009}
+  -46.55  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter r on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift r Magic, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.459, 'reach_over': 0.503, 'unaltable': 0.007}
+  -46.56  TOP 1/2 key toward pinky | BOTTOM 1/4 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter r on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift r Magic, alt cost scales with reach distance   {'alt_top': 0.84, 'alt_bottom': 0.0, 'reach_over': 0.324, 'unaltable': 0.003}
+  -46.79  TOP 1/4 key toward pinky | BOTTOM straight | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.0, 'reach_over': 1.109, 'unaltable': 0.003}
+  -46.84  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter h on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift h Magic, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.313, 'reach_over': 0.592, 'unaltable': 0.002}
+  -46.93  TOP 1/2 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter h on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift h Magic, alt cost scales with reach distance   {'alt_top': 0.567, 'alt_bottom': 0.204, 'reach_over': 0.191, 'unaltable': 0.004}
+  -47.28  TOP 1/2 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter n on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift n Magic, alt cost scales with reach distance   {'alt_top': 0.392, 'alt_bottom': 0.269, 'reach_over': 0.109, 'unaltable': 0.003}
+  -47.30  TOP 1/4 key toward pinky | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter n on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift n Magic, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.322, 'reach_over': 0.447, 'unaltable': 0.003}
+  -47.42  TOP 1/2 key toward pinky | BOTTOM 1/4 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter h on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift h Magic, alt cost scales with reach distance   {'alt_top': 0.567, 'alt_bottom': 0.0, 'reach_over': 0.395, 'unaltable': 0.004}
+  -47.44  TOP 1/4 key toward pinky | BOTTOM 1/4 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter r on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift r Magic, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.0, 'reach_over': 0.869, 'unaltable': 0.005}
+  -47.55  TOP 1/4 key toward pinky | BOTTOM 1/4 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter h on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift h Magic, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.0, 'reach_over': 0.961, 'unaltable': 0.004}
+  -48.10  TOP 1/2 key toward pinky | BOTTOM 1/4 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter n on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift n Magic, alt cost scales with reach distance   {'alt_top': 0.369, 'alt_bottom': 0.0, 'reach_over': 0.4, 'unaltable': 0.003}
+  -48.38  TOP 1/4 key toward pinky | BOTTOM 1/4 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter n on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift n Magic, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.0, 'reach_over': 1.09, 'unaltable': 0.006}
+  -49.17  TOP 1/4 key toward pinky | BOTTOM straight | flat home row, 5 keys per row, 3 thumb keys: thumb letter r on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift r Magic, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.0, 'reach_over': 0.87, 'unaltable': 0.005}
+  -49.22  TOP 1/2 key toward pinky | BOTTOM straight | flat home row, 5 keys per row, 3 thumb keys: thumb letter r on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift r Magic, alt cost scales with reach distance   {'alt_top': 0.711, 'alt_bottom': 0.0, 'reach_over': 0.159, 'unaltable': 0.005}
+  -50.14  TOP 1/2 key toward pinky | BOTTOM straight | flat home row, 5 keys per row, 3 thumb keys: thumb letter h on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift h Magic, alt cost scales with reach distance   {'alt_top': 0.537, 'alt_bottom': 0.0, 'reach_over': 0.365, 'unaltable': 0.004}
+  -50.15  TOP 1/4 key toward pinky | BOTTOM straight | flat home row, 5 keys per row, 3 thumb keys: thumb letter h on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift h Magic, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.0, 'reach_over': 0.931, 'unaltable': 0.003}
+  -50.57  TOP 1/2 key toward pinky | BOTTOM straight | flat home row, 5 keys per row, 3 thumb keys: thumb letter n on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift n Magic, alt cost scales with reach distance   {'alt_top': 0.723, 'alt_bottom': 0.0, 'reach_over': 0.264, 'unaltable': 0.002}
+  -50.71  TOP 1/4 key toward pinky | BOTTOM straight | flat home row, 5 keys per row, 3 thumb keys: thumb letter n on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift n Magic, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.0, 'reach_over': 1.059, 'unaltable': 0.004}
+  -52.35  TOP straight | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.537, 'reach_over': 0.509, 'unaltable': 0.003}
+  -52.77  TOP straight | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter r on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift r Magic, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.502, 'reach_over': 0.289, 'unaltable': 0.001}
+  -53.68  TOP straight | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter n on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift n Magic, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.289, 'reach_over': 0.476, 'unaltable': 0.002}
+  -53.72  TOP straight | BOTTOM 1/4 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.0, 'reach_over': 1.045, 'unaltable': 0.003}
+  -54.29  TOP straight | BOTTOM 1/4 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter r on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift r Magic, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.0, 'reach_over': 0.921, 'unaltable': 0.004}
+  -54.48  TOP straight | BOTTOM 1/4 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter n on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift n Magic, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.0, 'reach_over': 0.903, 'unaltable': 0.004}
+  -54.96  TOP straight | BOTTOM 1/2 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter h on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift h Magic, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.252, 'reach_over': 0.519, 'unaltable': 0.003}
+  -55.70  TOP straight | BOTTOM 1/4 key toward pinky | flat home row, 5 keys per row, 3 thumb keys: thumb letter h on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift h Magic, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.0, 'reach_over': 0.788, 'unaltable': 0.003}
+  -62.66  TOP straight | BOTTOM straight | flat home row, 5 keys per row, 3 thumb keys: thumb letter r on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift r Magic, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.0, 'reach_over': 0.764, 'unaltable': 0.004}
+  -63.18  TOP straight | BOTTOM straight | flat home row, 5 keys per row, 3 thumb keys: thumb letter n on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift n Magic, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.0, 'reach_over': 0.652, 'unaltable': 0.014}
+  -64.62  TOP straight | BOTTOM straight | flat home row, 5 keys per row, 3 thumb keys: no thumb letter | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift Magic -, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.0, 'reach_over': 1.015, 'unaltable': 0.011}
+  -65.09  TOP straight | BOTTOM straight | flat home row, 5 keys per row, 3 thumb keys: thumb letter h on the Shift thumb only | L thumb (outer-mid-inner): Enter Space - | R thumb (inner-mid-outer): Shift h Magic, alt cost scales with reach distance   {'alt_top': 0.0, 'alt_bottom': 0.0, 'reach_over': 0.714, 'unaltable': 0.011}
