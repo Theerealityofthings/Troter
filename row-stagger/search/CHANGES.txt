@@ -159,3 +159,6 @@ T10 (22 Dec, 01:50): T9c plus rules that Space triggers. Until now no rule could
 Space is 17.5% of all key presses and Magic did nothing useful after it. On the T9c leader, two such rules (Magic after
 Space types b; n and p trade keys after Space) gained 2.4. The costs and the text are T9c's, so T10 and T9c scores can be
 compared. It also starts from the best layouts T9c had when it was stopped.
+
+T10 (22 Dec, 02:10, before the first run): one more starting layout, found in a 9 minute test with skips counted double and
+rolls about triple. It scores better on the normal costs too. No rule is held in place: any rule can be dropped.

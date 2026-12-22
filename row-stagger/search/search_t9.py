@@ -41,7 +41,8 @@ def versions():
         ru = json.loads(json.dumps(same[0]['rules'])); L = lead['rules']
         for q in ('magic', 'adapt'): ru.setdefault(q, {}).update({k: v for k, v in L[q].items() if k[0] == ' '})
         lead = dict(lead, rules=ru)
-    got = [lead] + now + sorted(got, key=lambda r: -r['score']); V = {}; seen = set()
+    extra = [r for r in json.load(open(os.path.join(HERE, 'starts.json'))) if r['name'] == 'found with heavier skips']   # letters and rules found with skips and rolls counted double and triple; better on the normal costs too
+    got = [lead] + extra + now + sorted(got, key=lambda r: -r['score']); V = {}; seen = set()
     for r in got:
         k = ' '.join(r['rows'])
         if k in seen or len(V) >= 8: continue

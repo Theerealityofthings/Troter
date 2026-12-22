@@ -125,6 +125,175 @@
     -2,
     -2
    ],
+   "{\"A\": [\"shift\", \"magic\", \"x\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 0, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+  ],
+  "share": 10.7,
+  "name": "found with heavier skips",
+  "stage": "3",
+  "score": -52.77507782496252,
+  "rows": [
+   "< b l m d w f y o u j >",
+   "x n r t s g . h a e i ,",
+   "| q z k c v ' p \" - ? &"
+  ],
+  "rules": {
+   "magic": {
+    "i": "c",
+    "u": "e",
+    "h": "y",
+    "w": "s",
+    "a": "y",
+    "x": "p",
+    "q": "u",
+    "y": "e",
+    "k": "n",
+    " ": "b"
+   },
+   "adapt": {
+    "io": "h",
+    "ih": "o",
+    "y.": "v",
+    "yv": ".",
+    "rl": "x",
+    "rx": "l",
+    "lo": "h",
+    "lh": "o",
+    "mo": "h",
+    "mh": "o",
+    "bo": "h",
+    "bh": "o",
+    "if": "w",
+    "iw": "f",
+    "sc": "r",
+    "sr": "c",
+    "rh": "k",
+    "rk": "h",
+    "ck": "n",
+    "cn": "k",
+    "ae": "u",
+    "au": "e",
+    "n.": "w",
+    "nw": ".",
+    "u'": "h",
+    "uh": "'",
+    "yo": "t",
+    "yt": "o",
+    "ed": "h",
+    "eh": "d",
+    "to": "a",
+    "ta": "o",
+    "al": "h",
+    "ah": "l",
+    "no": "h",
+    "nh": "o",
+    "do": "h",
+    "dh": "o",
+    " n": "p",
+    " p": "n",
+    "of": "h",
+    "oh": "f"
+   },
+   "chiral": false,
+   "thumb": {},
+   "mswap": {
+    "d": [
+     "s",
+     "x"
+    ]
+   },
+   "magic2": {
+    "ev": "e",
+    "ma": "k",
+    "wa": "s",
+    "li": "k",
+    "ha": "v"
+   },
+   "adapt2": {
+    "ing": "r",
+    "inr": "g",
+    "and": "r",
+    "anr": "d",
+    "hey": "b",
+    "heb": "y",
+    "use": "n",
+    "usn": "e",
+    "tim": "r",
+    "tir": "m",
+    "ure": "w",
+    "urw": "e",
+    "you": "r",
+    "yor": "u"
+   },
+   "cswap": {
+    "p": "x"
+   },
+   "shiftp": {
+    "!": ".",
+    ":": "'"
+   }
+  },
+  "pins": "",
+  "x": null,
+  "n": 45,
+  "stats": {
+   "usfb": 0.011,
+   "asfb": 0.285,
+   "ksfb": 0.059,
+   "usfs": 0.04,
+   "asfs": 1.882,
+   "ksfs": 0.778,
+   "sks": 2.628,
+   "tsfb": 0.026,
+   "lsb": 0.653,
+   "vsb": 0.755,
+   "fullscissor": 0.011,
+   "reach": 22.146,
+   "offpinky": 2.684,
+   "redirectnothumbs": 0.613,
+   "rollnothumbs": 20.257,
+   "lefthand": 37.097,
+   "righthand": 39.162,
+   "afu-LP": 7.194,
+   "afu-RP": 6.738
+  },
+  "wrong": 0,
+  "chars": 6864303,
+  "used": {
+   "cswap": 67581,
+   "repeat": 116088,
+   "magic": 100959,
+   "adapt": 420984,
+   "magic2": 36690,
+   "adapt2": 135724,
+   "mswap": 7767
+  },
+  "examples": [],
+  "cover": {
+   "0.5": -45.0,
+   "1.5": -50.87
+  },
+  "rounds": 0,
+  "minutes": 1
+ },
+ {
+  "g": [
+   "flat",
+   [
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2
+   ],
+   [
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2
+   ],
    "{\"A\": [\"magic\", \"shift\", \"x\"], \"B\": [\"x\", \"space\", \"enter\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
   ],
   "share": 10.7,
