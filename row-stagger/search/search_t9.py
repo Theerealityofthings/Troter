@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tetra layout search T9: one board (1/2 top, 1/2 bottom, both hands), nothing held in place.
+"""Tetra layout search T10: one board (1/2 top, 1/2 bottom, both hands), nothing held in place.
 
 Starts   the best layouts of the T8 run, new random ones, and three with a letter on the Magic + Shift thumb.
 Text     an even mix of web pages, Reddit comments and typing quotes (mix9). Discord and TypeGG are kept out as a test.
@@ -28,14 +28,21 @@ def versions():
     for f in sorted(glob.glob(os.path.join(HERE, '..', 'Tetra_T8', 'results', 't8_*', 'phase2.json')), key=os.path.getmtime)[-1:]:
         got = json.load(open(f))
     if len({r['name'] for r in got}) < 8: got += json.load(open(os.path.join(HERE, 'starts.json')))
-    got = [json.load(open(os.path.join(HERE, 'starts.json')))[0]] + sorted(got, key=lambda r: -r['score']); V = {}; seen = set()
+    now = []      # T9c as far as it got (the same costs as here)
+    for f in sorted(glob.glob(os.path.join(HERE, '..', 'Tetra_T9c', 'results', 't9c_*')), key=os.path.getmtime)[-1:]:
+        for q in glob.glob(os.path.join(f, 'partial', '*.json')) + glob.glob(os.path.join(f, 'phase2.json')):
+            try: r = json.load(open(q))
+            except Exception: continue
+            now += r if isinstance(r, list) else [r]
+    now = sorted((r for r in now if not r.get('x')), key=lambda r: -r['score'])[:5]
+    got = json.load(open(os.path.join(HERE, 'starts.json')))[:1] + now + sorted(got, key=lambda r: -r['score']); V = {}; seen = set()
     for r in got:
         k = ' '.join(r['rows'])
-        if k in seen or len(V) >= 7: continue
-        seen.add(k); V[f"T8 best {len(V) + 1} ({r['name']})" if V else 'T8 best with borrowed rules'] = (r['rows'], r['rules'], None)
+        if k in seen or len(V) >= 8: continue
+        seen.add(k); V[f"start {len(V) + 1} ({r['name']})" if V else 'leader with Space rules'] = (r['rows'], r['rules'], None)
     for i in range(5): V[f'random {i + 1}'] = (None, None, None)
     b = got[1]['rows']
-    V['E on the thumb (from T8)'] = (b, None, 'e'); V['R on the thumb (from T8)'] = (b, None, 'r')
+    V['R on the thumb (from T8)'] = (b, None, 'r')
     return V
 
 
@@ -82,7 +89,7 @@ def wide(rows, ru, extra=()):
         c += [('adapt', a, z, k) for k in ks]; n += 1
         if n >= 130: break
     n = m = 0
-    for g, _ in T.most_common(2500):
+    for g, _ in T.most_common(4500):
         x, y, z = g
         if z == y or not (on(x) and on(y) and on(z)): continue
         if y in low and m < 160: c.append(('magic2', x, y, z)); m += 1
@@ -90,7 +97,7 @@ def wide(rows, ru, extra=()):
             ks = sorted((k for k in KS if k not in (x, y, z) and T.get(x + y + k, 0) / N < 4e-6 and fing(k) not in (fing(x), fing(y))), key=lambda k: cost(k, y))[:2]
             if T.get(x + y + y, 0) / N < 4e-6 and fing(y) != fing(x) and x != y: ks = [y] + ks
             c += [('adapt2', x, y, z, k) for k in ks]; n += 1
-    c += both(I, KS)
+    c += both(I, KS) + spaced(I, KS)
     L = [k for k in KS if fing(k) <= 4]; R = [k for k in KS if fing(k) >= 5]
     c += [('cswap', a, b) for a in L for b in R] + [('cswap', b, a) for a in L for b in R]
     return [k for k in dict.fromkeys(c) if valid(ru, k)]
@@ -115,7 +122,7 @@ def both(I, KS, n1=240, n2=170):
                 g = (BI[a + p] - BI[a + q]) * (C[a][p] - C[a][q])
                 if g > 0: o1.append((g, ('adapt', a, p, q)))
     ctx = {}
-    for g, n in T.most_common(4000): ctx.setdefault(g[:2], {})[g[2]] = n
+    for g, n in T.most_common(6000): ctx.setdefault(g[:2], {})[g[2]] = n
     for (x, y), F in ctx.items():
         if y not in C: continue
         X = I.get(x); e = {k: C[y][k] + (3.5 if X and k != x and X['f'] == I[k]['f'] and not (X['alt'] or I[k]['alt']) else 0) for k in KS}
@@ -127,6 +134,18 @@ def both(I, KS, n1=240, n2=170):
                 if g > 0: o2.append((g, ('adapt2', x, y, p, q)))
     o1.sort(key=lambda t: -t[0]); o2.sort(key=lambda t: -t[0])
     return [c for _, c in o1[:n1]] + [c for _, c in o2[:n2]]
+
+
+def spaced(I, KS, n1=130, n2=60):
+    """T10: rules at the start of a word. After Space, Magic types a letter, or two keys trade letters; and two-key Magic
+    rules with a Space in them (Space + first letter, or last letter + Space)."""
+    BI = d.BI; T = d.tri_all(); F = {q: BI[' ' + q] for q in KS}; low = set(d.LOWDBL)
+    cost = lambda q: abs(I[q]['r'] - 1) * (1.4 if I[q]['r'] == 2 and I[q]['f'] not in (0, 9) else 1) + (.5 if I[q]['f'] in (0, 9) else 0) + (.4 if I[q]['r'] == 1 and abs(I[q]['x']) < 1 else 0)
+    c = [('magic', ' ', q) for q in sorted(KS, key=lambda q: -F[q])[:24]]
+    p = sorted(((abs((F[a] - F[b]) * (cost(a) - cost(b))), ('adapt', ' ', a, b)) for i, a in enumerate(KS) for b in KS[i + 1:] if (F[a] - F[b]) * (cost(a) - cost(b)) > 0), reverse=True)
+    c += [x for _, x in p[:n1]]
+    m = sorted(((n * (cost(g[2]) + .3), ('magic2', *g)) for g, n in T.items() if g[2] in I and g[1] != g[2] and ((g[0] == ' ' and g[1] in low and g[1] in I) or (g[1] == ' ' and g[0] in I))), reverse=True)
+    return c + [x for _, x in m[:n2]]
 
 
 def has(ru, c):
@@ -282,7 +301,7 @@ def trim(task):
         R = d._removals(ru); sc = screen(rows, [q for _, q in R]); i = max(range(len(R)), key=lambda k: sc[k]); ru = R[i][1]
     # what each rule is worth on its own, in the full set
     ru = S.unclean(r['rules']); R = d._removals(ru); sc = screen(rows, [ru] + [q for _, q in R])
-    return dict(name=r['name'], trims=out, worth=sorted([(round(sc[0] - s, 3), ' '.join(map(str, k))) for (k, _), s in zip(R, sc[1:])], reverse=True))
+    return dict(name=r['name'], trims=out, worth=sorted([(round(sc[0] - s, 3), ' '.join('Space' if q == ' ' else str(q).replace(' ', 'Space+') for q in k)) for (k, _), s in zip(R, sc[1:])], reverse=True))
 
 
 def draw(rows):
@@ -292,14 +311,14 @@ def draw(rows):
 
 def rtext(r):
     o = []
-    j = lambda x: x if x.strip() else 'space'
-    if r['magic']: o.append('Magic after a letter: ' + ', '.join(f'{a}>{b}' for a, b in r['magic'].items()))
-    if r['magic2']: o.append('two-key Magic: ' + ', '.join(f'{a}>{b}' for a, b in r['magic2'].items()))
+    j = lambda x: x.replace(' ', 'Space ').strip() if ' ' in x else x
+    if r['magic']: o.append('Magic after a letter: ' + ', '.join(f'{j(a)}>{b}' for a, b in r['magic'].items()))
+    if r['magic2']: o.append('two-key Magic: ' + ', '.join(f'{j(a)}>{b}' for a, b in r['magic2'].items()))
     for k, t in (('adapt', 'adaptive swaps'), ('adapt2', 'two-key swaps')):
         seen = []; done = set()
         for a, b in r[k].items():
             key = (a[:-1], frozenset((a[-1], b)))
-            if key not in done: done.add(key); seen.append(f'after {a[:-1]}: {a[-1]}<>{b}')
+            if key not in done: done.add(key); seen.append(f'after {j(a[:-1])}: {a[-1]}<>{b}')
         if seen: o.append(f'{t}: ' + ', '.join(seen))
     if r['mswap']: o.append('Magic swaps: ' + ', '.join(f'after {a}: Magic={b[0]}, {b[1]}=repeat' for a, b in r['mswap'].items()))
     if r['cswap']: o.append('chiral: ' + ', '.join(f'{a}<>{b}' for a, b in r['cswap'].items()))
@@ -317,7 +336,7 @@ def summary(out, res, status):
             try: live.append(json.load(open(os.path.join(out, 'partial', f))))
             except Exception: pass
     with open(os.path.join(out, 'summary.txt'), 'w') as f:
-        f.write(f'Tetra T9, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: {status}\nHigher (closer to 0) is better.\n')
+        f.write(f'Tetra T10, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: {status}\nHigher (closer to 0) is better.\n')
         if live:
             f.write('\nRUNNING NOW\n')
             for r in sorted(live, key=lambda r: -r['score']): f.write(f"  {r['score']:8.2f}  {r['name']:30s} {r['stage']} at {r['time']}\n")

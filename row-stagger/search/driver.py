@@ -26,7 +26,7 @@ def altd(tok):
 for a,b in (("’","'"),("‘","'"),("“",'"'),("”",'"')): RAW=RAW.replace(a,b); RAW_CASE=RAW_CASE.replace(a,b)
 LETTERS=set('abcdefghijklmnopqrstuvwxyz')
 SYMKEYS=set(".,'-")
-RULECH=LETTERS|SYMKEYS   # characters rules can act on in the Tetra thumb setup (punctuation like letters)
+RULECH=LETTERS|SYMKEYS|{' '}   # T10: Space can trigger a rule too (the first letter of a word)   # characters rules can act on in the Tetra thumb setup (punctuation like letters)
 # T5: Shift-stacked punctuation. Shift does nothing for a punctuation key, so each one also carries a
 # symbol on Shift. rules['shiftp'] = {symbol: base key}: the symbol is typed as Shift + that key, like a
 # capital (Shift pressed once and held through a run). Which key carries which symbol is searched

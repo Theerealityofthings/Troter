@@ -153,3 +153,9 @@ curl keeps its charge. T9b and T9 scores can't be compared.
 
 T9c (22 Dec, 01:20): T9b with the ring finger's curl priced the way it feels: fine, though it takes some dexterity. One %
 of presses on the ring's bottom key costs 2.7 (was 5.1, a guess); the middle's costs 2.0. T9c and T9b scores can't be compared.
+
+
+T10 (22 Dec, 01:50): T9c plus rules that Space triggers. Until now no rule could act on the first letter of a word, though
+Space is 17.5% of all key presses and Magic did nothing useful after it. On the T9c leader, two such rules (Magic after
+Space types b; n and p trade keys after Space) gained 2.4. The costs and the text are T9c's, so T10 and T9c scores can be
+compared. It also starts from the best layouts T9c had when it was stopped.
