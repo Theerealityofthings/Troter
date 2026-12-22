@@ -36,7 +36,8 @@ func init() {
 		IsPercentage: true,
 		GetStat: func(board *core.Board, ngram core.Monogram) float64 {
 			key := (*board)[ngram[0]]
-			return 100 * boolToF(key.BoardCoord.Row == 2 && !key.IsThumb())
+			// T9b: not the pinky (see pinkyside)
+			return 100 * boolToF(key.BoardCoord.Row == 2 && !key.IsThumb() && key.Finger != 0 && key.Finger != 9)
 		},
 	}.add()
 
@@ -49,7 +50,45 @@ func init() {
 			key := (*board)[ngram[0]]
 			return 100 * boolToF(
 				key.BoardCoord.Row == 2 && // This will probably not work for column stagger boards because the the physical y coordinate might be different.
-					(key.Finger == 0 || key.Finger == 9 || key.Finger == 1 || key.Finger == 8))
+					(key.Finger == 1 || key.Finger == 8)) // T9b: the ring only; curling the pinky down is its easiest move
+		},
+	}.add()
+
+	// Tetra T9b (22 Dec): the pinky's sideways move (home row, outer column). The person who will type on this board:
+	// curling the pinky down is the most comfortable move, up is next, sideways last, and they are close.
+	monogramStat{
+		Id:           "pinkyside",
+		ViewingName:  "Pinky sideways",
+		Visible:      false,
+		IsPercentage: true,
+		GetStat: func(board *core.Board, ngram core.Monogram) float64 {
+			key := (*board)[ngram[0]]
+			outer := key.BoardCoord.Row == 1 && (key.BoardCoord.Column == 0 || key.BoardCoord.Column == 11)
+			return 100 * boolToF(outer && (key.Finger == 0 || key.Finger == 9))
+		},
+	}.add()
+
+	// Tetra T9b: the pinky curled down, its easiest move
+	monogramStat{
+		Id:           "pinkydown",
+		ViewingName:  "Pinky down",
+		Visible:      false,
+		IsPercentage: true,
+		GetStat: func(board *core.Board, ngram core.Monogram) float64 {
+			key := (*board)[ngram[0]]
+			return 100 * boolToF(key.BoardCoord.Row == 2 && (key.Finger == 0 || key.Finger == 9))
+		},
+	}.add()
+
+	// Tetra T9b: the pinky's upward move
+	monogramStat{
+		Id:           "pinkyup",
+		ViewingName:  "Pinky up",
+		Visible:      false,
+		IsPercentage: true,
+		GetStat: func(board *core.Board, ngram core.Monogram) float64 {
+			key := (*board)[ngram[0]]
+			return 100 * boolToF(key.BoardCoord.Row == 0 && (key.Finger == 0 || key.Finger == 9))
 		},
 	}.add()
 

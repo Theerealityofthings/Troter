@@ -144,3 +144,8 @@ the text is different.
 5. The limits of 8 swaps, 4 two-key swaps, 4 two-key Magic rules and 3 Magic swaps are gone. A rule must earn 0.08.
 6. Starts: the T8 results, the T8 leader with the borrowed rules, five random ones, and E or R on the Magic + Shift thumb.
 7. At the end, the best layouts are trimmed to 40, 30, 20 and 10 rules, with what each rule is worth.
+
+
+T9b (22 Dec, 01:20): T9 with the pinky's moves priced the way they feel. Curling the pinky down is the most comfortable,
+then up, then sideways, all close; before, down cost almost four times as much as the others (a guess). The ring finger's
+curl keeps its charge. T9b and T9 scores can't be compared.

@@ -1,6 +1,6 @@
-T9: START WITH   cd ~/Downloads/Tetra_T9 && bash tetra_t9.sh        (7 hours; stop with Ctrl+C)
+T9b: START WITH   cd ~/Downloads/Tetra_T9b && bash tetra_t9.sh        (7 hours; stop with Ctrl+C)
 If T8 is still going, T9 waits for it and then starts by itself. Leave the window open and the PC awake.
-Results: results/t9_<date-time>/summary.txt (updated every half minute). What changed: CHANGES.txt, "T9".
+Results: results/t9b_<date-time>/summary.txt (updated every half minute). What changed: CHANGES.txt, "T9".
 
 T8: START WITH   cd ~/Downloads/Tetra_T8 && bash tetra_t8.sh        (3 hours; stop with Ctrl+C)
       bash tetra_t8.sh 300   = 5 hours
