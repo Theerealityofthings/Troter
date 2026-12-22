@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tetra layout search T15: one board (1/2 top, 1/2 bottom, both hands), nothing held in place.
+"""Tetra layout search T16: one board (1/2 top, 1/2 bottom, both hands), nothing held in place.
 
 Starts   the T11 winner, the T14 and T13 tests' best, T13's best three so far, and eight random ones.
 Text     an even mix of web pages, Reddit comments and typing quotes (mix9). Discord and TypeGG are kept out as a test.
@@ -17,9 +17,9 @@ KINDS = ('magic', 'magic2', 'mswap', 'adapt', 'adapt2', 'cswap', 'rot', 'wpair')
 E = {'magic': {}, 'adapt': {}, 'chiral': False, 'thumb': {}, 'mswap': {}, 'magic2': {}, 'adapt2': {}, 'cswap': {}, 'wpair': {}}
 
 RAND = ["< x l d m w f y o u - >", "b n r t s g . h a e i ,", "| q j k c v ' p \" z ? &"]      # (shuffled for the random starts)
-THR = float(os.environ.get('T9_THR', '.08'))      # what a rule must earn to be kept
-MTHR = float(os.environ.get('T11_MTHR', '.25'))      # what a mirrored key must earn to be kept
-PTHR = float(os.environ.get('T12_PTHR', '.1'))      # what a Magic rule that types several letters must earn: about one press saved in 3,000
+THR = float(os.environ.get('T9_THR', '.05'))      # what a rule must earn to be kept
+MTHR = float(os.environ.get('T11_MTHR', '.5'))      # what a mirrored key must earn to be kept
+PTHR = float(os.environ.get('T12_PTHR', '.05'))      # what a Magic rule that types several letters must earn: about one press saved in 3,000
 FTHR = .03      # what each rule of a swap family must earn (the same swap after 3 or more letters)
 TH = lambda x: dict(CFG, **x) if isinstance(x, dict) else dict(CFG, x=x, xa=True, xb=False, xf=False) if x else dict(CFG)      # a letter on the thumb: beside Magic and Shift
 
@@ -29,21 +29,24 @@ def versions():
     import glob
     got = json.load(open(os.path.join(HERE, 'starts.json')))      # T11's best layouts, the winner first
     V = {}
-    now = []      # T14's results
-    for f in sorted(glob.glob(os.path.join(HERE, '..', 'Tetra_T14', 'results', 't14_*')), key=os.path.getmtime)[-1:]:
+    now = []      # T15's results
+    for f in sorted(glob.glob(os.path.join(HERE, '..', 'Tetra_T15', 'results', 't15_*')), key=os.path.getmtime)[-1:]:
         for q in glob.glob(os.path.join(f, 'partial', '*.json')) + glob.glob(os.path.join(f, 'phase2.json')):
             try: r = json.load(open(q))
             except Exception: continue
             now += r if isinstance(r, list) else [r]
     seen = set(); k = 0
-    for r in got[:2]: V[r['name']] = (r['rows'], r['rules'], r.get('mir')); seen.add(' '.join(r['rows']))
+    for r in got[1:2]: V[r['name']] = (r['rows'], r['rules'], r.get('mir')); seen.add(' '.join(r['rows']))
+    for n in ('T11 winner', 'T13 test'):      # the kind with fewer redirects: as T15 left them, else as they were
+        for r in sorted((r for r in now if r['name'].startswith(n)), key=lambda r: -r['score'])[:1] or [r for r in got if r['name'] == n]:
+            V[n] = (r['rows'], r['rules'], r.get('mir')); seen.add(' '.join(r['rows']))
     for r in sorted(now, key=lambda r: -r['score']):
-        if r.get('x') or ' '.join(r['rows']) in seen or k == 7: continue
+        if r.get('x') or ' '.join(r['rows']) in seen or k == 5: continue
         seen.add(' '.join(r['rows'])); k += 1; u = dict(r['rules'])
-        V[f'from T14 {k}'] = (r['rows'], u, r.get('mir'))
+        V[f'from T15 {k}'] = (r['rows'], u, r.get('mir'))
     for r in got[2:]:
-        if len(V) < 10: V[r['name']] = (r['rows'], r['rules'], r.get('mir'))
-    for i in range(4): V[f'random {i + 1}'] = (None, None, None)
+        if len(V) < 8 and r['name'] not in V: V[r['name']] = (r['rows'], r['rules'], r.get('mir'))
+    for i in range(6): V[f'random {i + 1}'] = (None, None, None)
     return V
 
 
@@ -322,7 +325,7 @@ def prune(rows, ru, base, t_end):
         if any(long_(ru, R[k][0]) and Q[k + 1] > Q[0] + 2 * QTOL for k in range(len(R))): ru, base = gate(rows, ru, base); continue
         i = sorted(range(len(R)), key=lambda k: -sc[k + 1] - thr[k])[:4]
         if sc[0] - sc[i[0] + 1] > 2 * thr[i[0]] + .1: break
-        bad = [k for k in sorted(range(len(R)), key=lambda k: -sc[k + 1] - thr[k]) if sc[0] - sc[k + 1] < .4 * thr[k]][:6]
+        bad = [k for k in sorted(range(len(R)), key=lambda k: -sc[k + 1] - thr[k]) if sc[0] - sc[k + 1] < .4 * thr[k]][:12]
         if len(bad) > 2:      # T12: with many rules, the clearly useless ones go together
             u = ru
             for k in bad:
@@ -436,7 +439,7 @@ def solve(task):
     if x: ru = dict(ru, shiftp=d.stack_for(rows, sp))
     rows, ru, _ = d.best_shiftp(rows, ru, log=lambda *x: None)
     assert d.complete(rows, ru), rows
-    rows = S.improve(rows, ru, 'im'); s = ev(rows, ru); ru, s = gate(rows, ru, s); keep(rows, ru, s, 'polished')
+    rows = S.improve(rows, ru, 'im'); s = ev(rows, ru); ru, s = gate(rows, ru, s); ru, s = prune(rows, ru, s, t0 + .2 * (t_end - t0)); keep(rows, ru, s, 'polished')
     span = t_end - t0; gains = {}; first = True; n = 0
     ru, s = phrases(rows, ru, s, t0 + .3 * span, keep)
     def rescan(limit):
@@ -479,7 +482,7 @@ def solve(task):
     if sc[i] > s + 1e-6: d.T3 = orders[i]; geo.set_board18('flat', HALF, HALF); s = sc[i]
     import verify
     bad, total, used, ex = verify.check(rows, ru)
-    st = C.stats(rows, ru, 'fs'); keys = ('usfb', 'asfb', 'ksfb', 'usfs', 'asfs', 'ksfs', 'sks', 'tsfb', 'lsb', 'vsb', 'fullscissor', 'reach', 'offpinky', 'redirectnothumbs', 'rollnothumbs', 'lefthand', 'righthand', 'afu-LP', 'afu-RP', 'perpress', 'saved', 'thumbA', 'thumbB', 'far2', 'run4', 'run5', 'rollsf', 'shpair')
+    st = C.stats(rows, ru, 'fs'); keys = ('usfb', 'asfb', 'ksfb', 'usfs', 'asfs', 'ksfs', 'sks', 'tsfb', 'lsb', 'vsb', 'fullscissor', 'reach', 'offpinky', 'redirectnothumbs', 'rollnothumbs', 'lefthand', 'righthand', 'afu-LP', 'afu-RP', 'perpress', 'saved', 'thumbA', 'thumbB', 'far2', 'run4', 'run5', 'rollsf', 'shpair', 'skb', 'redirectweak', 'ruleprice')
     # is it still good if covering a key costs less or more than assumed?
     cover = {}
     for b in ('0.5', '1.5'):
@@ -551,7 +554,7 @@ def summary(out, res, status):
             try: live.append(json.load(open(os.path.join(out, 'partial', f))))
             except Exception: pass
     with open(os.path.join(out, 'summary.txt'), 'w') as f:
-        f.write(f'Tetra T15, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: {status}\nHigher is better (above 0 is fine: saved key presses count).\n')
+        f.write(f'Tetra T16, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: {status}\nHigher is better (above 0 is fine: saved key presses count). Every rule costs 0.5 points, the same swap after another letter 0.2.\n')
         if live:
             f.write('\nRUNNING NOW\n')
             for r in sorted(live, key=lambda r: -r['score']): f.write(f"  {r['score']:8.2f}  {r['name']:30s} {r['stage']} at {r['time']}\n")

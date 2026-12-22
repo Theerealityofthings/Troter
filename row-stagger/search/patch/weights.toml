@@ -64,13 +64,13 @@ sfbw = [0]
 # sfbw = [-4, 0.4, -16, 0.9, -28]
 sfs = [0]
 sfsw = [0]
-skb = [-4, 0.5, -13, 1, -26] # skb and sks are given the same weights as sfbw and sfsw
+skb = [-12]   # T16: the same key twice took TypeGG's typists as long as a same finger pair
 # T8: same key again after one letter (e v e). 136M trigrams: 0.01 to 0.31 of a same finger pair, no slower than moving
 # that finger to another key (0.31 to 0.39), so -2 per % without the step to -8.2, which made it the dearer of the two.
 sks = [-2]
 # Scissors
 # measured: 12 ms per 100 rating units, 0.19 of a same-finger pair (was -2 then -4)
-vsb = [-2.3]
+vsb = [-3.5]   # T16: comfort (measured -2.3)
 # measured: a skip scissor costs 0.51 x a direct one of the same rating (was -1.5, -3, -6 in steps)
 vss = [-1.2]
 # for col stag
@@ -78,7 +78,7 @@ vss = [-1.2]
 # vss = [-1.5, 3, -2.8, 3.8, -5.5]
 
 # Stretches
-lsb = [-1.6, 1.5, -3.2, 3.5, -6.4]   # T7: measured per rating unit: 7.1 ms per 100 = 0.13 of a same finger pair (T6 used a yes/no count of stretches, about 1.8x too high here)
+lsb = [-2.6, 1.5, -4.2, 3.5, -7.4]   # T16: 1 more than measured, for comfort
 lss = [-0.4, 3.4, -1.2, 3.8, -2.5]
 
 # Trigram weights
@@ -104,12 +104,12 @@ outroll3 = [0]
 outroll3nothumbs = [-1.9]
 
 redirect = [0]
-redirectnothumbs = [-5]   # T14 measured: 21% of a key (was -3); its two same-hand pairs still earn theirs, so a redirect ends up about as fast as alternation
+redirectnothumbs = [-7, 1.2, -14]   # T16: measured -5; more for comfort, and double above 1.2% of presses (Gallium and Cure: 1.2, Opal 3.0)
 redirectsfs = [0]
 redirectsfsnothumbs = [0]
 redirectsfsweak = [-20]
 redirectsfsweaknothumbs = [0]
-redirectweak = [-10, 0.3, -20]
+redirectweak = [-15, 0.1, -40]   # T16: comfort (was -10, then -20 above 0.3)
 redirectweaknothumbs = [0]
 
 # Tetra alt-fingering: punish SFBs that can't be alted harder than stock sfbw/sfsw

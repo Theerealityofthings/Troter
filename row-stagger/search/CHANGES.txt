@@ -247,3 +247,17 @@ Gallium 3.5, Cure 3.4, Opal 2.3, chog-v2 -2.4, Eclipse -3.1.
 Checked: 120 random rule sets with 28 to 38 word pairs each typed 14 million characters back without a mistake.
 Test (16 minutes, from the T14 test's layout): 49.4 -> 54.3 with 18 rules, three of them word pairs (h+c = have, t+c = they,
 p+t = people). T14's leaders after half an hour score 74 on this scale, with about 100 rules, so the full run starts from there.
+
+
+T16 (22 Dec): every rule pays its way, and awkward movements cost more.
+1. No limit on rules. Each rule costs 0.5 points, so it stays only if it earns more than that; the same swap after another letter
+   costs 0.2, because most of it is learned already. A mirrored key must earn 0.5. Why 0.5: in T14's best layout (92 rules) the
+   first ten rules earned 2.2 points each, the next ten 0.8, then 0.5, 0.4, 0.25 and at the end 0.13. Shown scores have this
+   taken off, for the references too.
+2. Costs per 1% of presses: redirects -5 -> -7, and -14 above 1.2% (Gallium and Cure have 1.1, Opal 3.0); redirects without an
+   index finger -10 -> -15, and -40 above 0.1%; scissors -2.3 -> -3.5; stretches -1.6 -> -2.6. These four are for comfort: they
+   are above what typing speed shows. The same key twice -4 -> -12: measured, as slow as a same-finger pair.
+Starts: T15's best five layouts, its T11 and T13 kinds (fewer redirects), the T16 test's layout and six random ones.
+Scores are NOT comparable with T15's. On this scale: Gallium -1.3, Cure -3.6, Eclipse -10.8, chog-v2 -17.1, Opal -27.7.
+Test: one of T15's layouts with 133 rules scores 2.5; cut down by this rule price it has 27 rules and scores 31.5 (54 rules at
+half the price). Letters only: rolls 66.3%, redirects 8.2, same finger 0.70, skips 5.6, stretches 1.2, the same key twice 0.21.

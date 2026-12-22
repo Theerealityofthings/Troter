@@ -190,6 +190,14 @@ def flow(I, name):
         if r and i>1 and F[i-2]==a and t[i-2]!=t[i-1]: c[3]+=1
         if i>2 and b>=0 and F[i-3]==b and t[i-3]!=t[i] and a!=b and F[i-2]!=b: c[0]+=1
     return [100.0*x/max(n,1) for x in c]
+# T16: what a rule must earn: RULE_P points each, taken off the score, instead of a limit on their number. In T14's best layout
+# the 20th to 30th rule still earned about 0.5 each, the 40th 0.25, the 80th 0.13. The same swap after another letter is mostly
+# learned already, so it costs FAM_P.
+RULE_P=float(os.environ.get('T16_RULE','0.5')); FAM_P=float(os.environ.get('T16_FAM','0.2'))
+def rule_price(rules):
+    sw=[frozenset(c) for _,c in cycles(rules.get('adapt') or {},1)]+[frozenset(c) for _,c in cycles(rules.get('adapt2') or {},2)]; k=len(set(sw))
+    n=len(rules.get('magic') or {})+len(rules.get('magic2') or {})+len(rules.get('mswap') or {})+len(rules.get('cswap') or {})+len(rules.get('wpair') or {})
+    return RULE_P*(n+k)+FAM_P*(len(sw)-k)
 def press_info(rules, I, name, screen=False):
     """(presses per character, Magic thumb and Space thumb presses per 100 characters) of a typed text"""
     raw=SCREEN_RAW_CASE if screen else RAW_CASE
@@ -209,7 +217,7 @@ def whole_score(per_press, rules, I, name, screen=False):
     # once the average is above 0), the text-wide costs, and 2 points for each word pair on one finger (it can't be held together)
     k,a,b=press_info(rules,I,name,screen)
     bad=sum(1 for w,q in (rules.get('wpair') or {}).items() if q in I and w[0] in I and I[q]['f']==I[w[0]]['f'])
-    return per_press+sum(w*x for w,x in zip(FLOW_W,flow(I,name)))+SAVE_W*100*(1-k)-THUMB_W*(max(0.0,a-THUMB_A)+max(0.0,a+b-THUMB_AB))-2.0*bad
+    return per_press+sum(w*x for w,x in zip(FLOW_W,flow(I,name)))+SAVE_W*100*(1-k)-THUMB_W*(max(0.0,a-THUMB_A)+max(0.0,a+b-THUMB_AB))-2.0*bad-rule_price(rules)
 HOLD=os.environ.get('T12_HOLD','1')=='1'      # T12: Magic still held down after a phrase that ends in Space makes the next letter a capital
 def cycles(m, n):
     """The swaps of a rule table {(last letters..., typed): key}, as (last letters, (a, b)) or (last letters, (a, b, c)): a is
@@ -646,7 +654,7 @@ def eval_many(items, tag='bm', screen=False, t3s=None):
             raise RuntimeError('batch score parse failed: ' + o[-500:])
         out += vals
     global LASTQ
-    tot = [v + a + w for v, a, (w, k) in zip(out, adj, info)]; LASTQ = [t - SAVE_W * 100 * (1 - k) for t, (_, k) in zip(tot, info)]
+    tot = [v + a + w for v, a, (w, k) in zip(out, adj, info)]; LASTQ = [t - SAVE_W * 100 * (1 - k) + rule_price(it[2]) for t, (_, k), it in zip(tot, info, items)]
     return tot
 
 def score(name):

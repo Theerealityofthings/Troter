@@ -130,15 +130,15 @@ const (
 	costLongBigram = 8.0 / 12 // stacking share of a same finger pair: ksfbw -8 vs usfbw -12
 	costLongSkip   = 3.33 / 12
 	costSfsShare   = 5.0 / 12 // same finger skip: usfsw -5
-	costScissorB   = 2.3 / 12 // vsb -2.3 (T5: measured)
+	costScissorB   = 3.5 / 12 // vsb -3.5 (T16)
 	costScissorS   = 1.2 / 12 // vss -1.2 (T5: measured, 0.51 x vsb)
-	costStretchB   = 1.6 / 12 // lsb -1.6 (T7: follows the weight)
+	costStretchB   = 2.6 / 12 // lsb -2.6 (T16)
 	costStretchS   = 0.4 / 12 // lss -0.4
 	costFullScB    = 500.0 / 12
 	costFullScS    = 100.0 / 12
 	costThumbSF    = 3000.0 / 12 // a same thumb pair: tsfbw -12 x 100 x the thumb's weight 2.5
-	costRedirect   = 500.0 / 12  // redirectnothumbs -5 per %
-	costRedirWeak  = 1000.0 / 12 // redirectweak -10 per %
+	costRedirect   = 700.0 / 12  // redirectnothumbs -7 per %
+	costRedirWeak  = 1500.0 / 12 // redirectweak -15 per %
 	// T14 (22 Dec): from the TypeGG typists (34 typist-layouts, 41M key presses). Same hand beats the other hand.
 	costOneHand3 = 190.0 / 12  // inroll3nothumbs / outroll3nothumbs -1.9 per %: the third key of a one-hand roll
 	costSameHand = -600.0 / 12 // shpair +6 per %
