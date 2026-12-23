@@ -1,0 +1,140 @@
+{
+ "g": [
+  "flat",
+  [
+   -2,
+   -2,
+   -2,
+   -2,
+   -2,
+   -2
+  ],
+  [
+   -2,
+   -2,
+   -2,
+   -2,
+   -2,
+   -2
+  ],
+  "{\"A\": [\"magic\", \"shift\", \"x\"], \"B\": [\"x\", \"space\", \"enter\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+ ],
+ "share": 10.7,
+ "name": "T8 best 7 (H index, B by L)",
+ "stage": "1 round 3",
+ "score": -53.39534982496252,
+ "rows": [
+  "< b l d m c k f o u . >",
+  "x n r t s w y h a e i -",
+  "| q \" j g v ' p ? z , &"
+ ],
+ "rules": {
+  "magic": {
+   "u": "e",
+   "i": "c",
+   "a": "y",
+   "w": "s",
+   "h": "y",
+   "k": "y",
+   "q": "u",
+   "y": ","
+  },
+  "adapt": {
+   "ke": "r",
+   "kr": "e",
+   "mo": "h",
+   "mh": "o",
+   "bo": "h",
+   "bh": "o",
+   "ly": "h",
+   "lh": "y",
+   "io": "h",
+   "ih": "o",
+   "if": "w",
+   "iw": "f",
+   "tu": "k",
+   "tk": "u",
+   "yo": "n",
+   "yn": "o",
+   "to": "a",
+   "ta": "o",
+   "ak": "h",
+   "ah": "k",
+   "ed": "h",
+   "eh": "d",
+   "no": "h",
+   "nh": "o",
+   "oh": "p",
+   "op": "h",
+   "uh": "p",
+   "up": "h",
+   "do": "h",
+   "dh": "o",
+   "ms": "d",
+   "md": "s",
+   "ph": "n",
+   "pn": "h",
+   "ze": "n",
+   "zn": "e",
+   "sc": "r",
+   "sr": "c",
+   "e.": "k",
+   "ek": ".",
+   "sm": "x",
+   "sx": "m",
+   "sw": "j",
+   "sj": "w",
+   "lr": "x",
+   "lx": "r",
+   "s.": "y",
+   "sy": "."
+  },
+  "chiral": false,
+  "thumb": {},
+  "mswap": {
+   "r": [
+    "l",
+    "j"
+   ]
+  },
+  "magic2": {
+   "wa": "s",
+   "ev": "e",
+   "ra": "l",
+   "ha": "v",
+   "ou": "l"
+  },
+  "adapt2": {
+   "ing": "r",
+   "inr": "g",
+   "and": "r",
+   "anr": "d",
+   "use": "n",
+   "usn": "e",
+   "wit": "a",
+   "wia": "t",
+   "one": "r",
+   "onr": "e",
+   "can": "e",
+   "cae": "n",
+   "way": "e",
+   "wae": "y",
+   "fro": "t",
+   "frt": "o",
+   "hey": "t",
+   "het": "y",
+   "you": "r",
+   "yor": "u",
+   "now": "e",
+   "noe": "w"
+  },
+  "cswap": {},
+  "shiftp": {
+   "!": "'",
+   ":": "?"
+  }
+ },
+ "pins": "",
+ "x": null,
+ "time": "02:31:06"
+}

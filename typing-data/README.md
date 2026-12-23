@@ -1,7 +1,7 @@
 # What typing really costs (TypeGG data, 22 Dec 2026)
 
 Source: TypeGG public typing data, tgg.akl.gg (CC0). The data itself is not in this repository.
-34 typist-layouts with known fingering (26 not QWERTY), 41 million timed key presses. Every person counts equally. The same
+34 combinations of a typist and a layout with known fingering, from 32 people (26 of the 34 not QWERTY), 41 million timed key presses. Every person counts equally. The same
 three letters are compared across layouts (typist and letter-triple effects removed), so common words can't favour rolls.
 In % of a typist's middle key time (73 ms for the middle typist); the range is a 95% bootstrap over people.
 
@@ -39,6 +39,34 @@ eight typist-layouts are QWERTY.
 - A roll right after a same-finger pair loses 15 (11..20) of its gain. After a scissor it loses nothing measurable.
 - Average per key: switching every key 0; 2 keys per hand -13; 3 keys -15; 4 keys -16; 5 keys -15; 3 keys with a redirect -10.
   So a hand gains most of it with 2 keys, and nothing more after 3 or 4.
-- T14 does not have these yet: fading long runs, the roll after a same-finger pair, same finger with 2 between. Of the last,
+- Search version T14 did not have these: fading long runs, the roll after a same-finger pair, same finger with 2 between. Of the last,
   the T14 test has 4.7% of presses, T13's 3.4%, the six references 3.6 to 4.9%.
-- For T15: count these three over the typed keys.
+- They were added in T15.
+
+## Which rolls help? (22 Dec, for search version T18)
+
+![Time saved by each kind of roll](../images/roll-savings.png)
+
+Time against switching hands, % of a key press (95% range). Negative is faster.
+
+| Fingers | Same row | One row apart | Two rows apart |
+|---|---|---|---|
+| Pinky and ring | -20 (-29..-11) | +8 (-2..18) | +36 (23..49) |
+| Pinky and middle | -17 (-23..-11) | -4 (-10..3) | +11 (0..21) |
+| Pinky and index | -16 (-19..-12) | -13 (-19..-8) | 0 (-12..14) |
+| Ring and middle | -26 (-31..-21) | -6 (-13..2) | +19 (9..34) |
+| Ring and index | -15 (-19..-10) | -6 (-11..-1) | -9 (-17..-1) |
+| Middle and index | -22 (-27..-17) | -11 (-17..-6) | -5 (-12..2) |
+
+The score uses these after pulling the thinly measured ones toward what their finger pair and row change predict.
+
+- Rolls don't seem to help less in layouts that roll more, though 34 is too few to be sure.
+- Removing every redirect from T17's best layouts would save about 0.1 to 0.2 words per minute at 100.
+
+## Getting the data
+
+| Data | Where | Terms |
+|---|---|---|
+| TypeGG contributions | https://tgg.akl.gg | CC0 |
+| 136M Keystrokes | https://userinterfaces.aalto.fi/136Mkeystrokes/ | Research and non-commercial use, with attribution |
+| How We Type | https://userinterfaces.aalto.fi/how-we-type/ | The page says it is open for anyone to use. Check the license on its Zenodo record |

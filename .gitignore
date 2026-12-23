@@ -11,3 +11,6 @@ build/
 __pycache__/
 *.pyc
 mix9
+
+# parts lists and placement files are ours
+!tetra/hardware/**/*.csv

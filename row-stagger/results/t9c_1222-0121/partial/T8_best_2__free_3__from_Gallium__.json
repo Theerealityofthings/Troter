@@ -1,0 +1,140 @@
+{
+ "g": [
+  "flat",
+  [
+   -2,
+   -2,
+   -2,
+   -2,
+   -2,
+   -2
+  ],
+  [
+   -2,
+   -2,
+   -2,
+   -2,
+   -2,
+   -2
+  ],
+  "{\"A\": [\"magic\", \"shift\", \"x\"], \"B\": [\"x\", \"space\", \"enter\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+ ],
+ "share": 10.7,
+ "name": "T8 best 2 (free 3 (from Gallium))",
+ "stage": "1 round 6",
+ "score": -53.246494824962525,
+ "rows": [
+  "< b l d m w k f o u . >",
+  "\" n r t s c y h a e i -",
+  "| q z x g v ' p ? j , &"
+ ],
+ "rules": {
+  "magic": {
+   "u": "e",
+   "i": "c",
+   "w": "s",
+   "h": "y",
+   "k": "y",
+   "y": "e",
+   "a": "c",
+   "q": "u"
+  },
+  "adapt": {
+   "io": "h",
+   "ih": "o",
+   "ly": "h",
+   "lh": "y",
+   "ms": "h",
+   "mh": "s",
+   "if": "w",
+   "iw": "f",
+   "bo": "h",
+   "bh": "o",
+   "ed": "h",
+   "eh": "d",
+   "to": "a",
+   "ta": "o",
+   "e.": "k",
+   "ek": ".",
+   "ak": "h",
+   "ah": "k",
+   "oh": "p",
+   "op": "h",
+   "uh": "p",
+   "up": "h",
+   "ay": "e",
+   "ae": "y",
+   "do": "h",
+   "dh": "o",
+   "ju": "h",
+   "jh": "u",
+   "ct": "p",
+   "cp": "t",
+   "sw": "z",
+   "sz": "w",
+   "ke": "t",
+   "kt": "e",
+   "sd": "c",
+   "sc": "d",
+   "yo": "n",
+   "yn": "o"
+  },
+  "chiral": false,
+  "thumb": {},
+  "mswap": {
+   "r": [
+    "l",
+    "j"
+   ],
+   "x": [
+    "t",
+    "k"
+   ]
+  },
+  "magic2": {
+   "wa": "s",
+   "ev": "e",
+   "ha": "v",
+   "di": "d",
+   "ra": "l",
+   "ou": "g"
+  },
+  "adapt2": {
+   "ing": "r",
+   "inr": "g",
+   "ure": "h",
+   "urh": "e",
+   "and": "r",
+   "anr": "d",
+   "use": "r",
+   "usr": "e",
+   "any": "h",
+   "anh": "y",
+   "wit": "a",
+   "wia": "t",
+   "one": "r",
+   "onr": "e",
+   "kno": "r",
+   "knr": "o",
+   "hey": "t",
+   "het": "y",
+   "fro": "t",
+   "frt": "o",
+   "you": "r",
+   "yor": "u",
+   "now": "e",
+   "noe": "w"
+  },
+  "cswap": {
+   "x": "j",
+   "n": "p"
+  },
+  "shiftp": {
+   "!": "'",
+   ":": "?"
+  }
+ },
+ "pins": "",
+ "x": null,
+ "time": "03:05:20"
+}

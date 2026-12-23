@@ -1,0 +1,133 @@
+{
+ "g": [
+  "flat",
+  [
+   -2,
+   -2,
+   -2,
+   -2,
+   -2,
+   -2
+  ],
+  [
+   -2,
+   -2,
+   -2,
+   -2,
+   -2,
+   -2
+  ],
+  "{\"A\": [\"magic\", \"shift\", \"x\"], \"B\": [\"x\", \"space\", \"enter\"], \"aside\": 1, \"dup\": null, \"mode\": \"opp\", \"x\": null}"
+ ],
+ "share": 10.7,
+ "name": "T8 best 6 (free 4 (from Cure))",
+ "stage": "1 round 2",
+ "score": -54.67846382496253,
+ "rows": [
+  "< b l m d c p f o u - >",
+  "x n r t s w k h a e i ?",
+  "| q z j g v ' y , \" . &"
+ ],
+ "rules": {
+  "magic": {
+   "i": "c",
+   "a": "y",
+   "u": "e",
+   "h": "y",
+   "w": "s",
+   "q": "u",
+   "'": "m"
+  },
+  "adapt": {
+   "io": "h",
+   "ih": "o",
+   "ke": "t",
+   "kt": "e",
+   "if": "w",
+   "iw": "f",
+   "bo": "h",
+   "bh": "o",
+   "mp": "h",
+   "mh": "p",
+   "ly": "h",
+   "lh": "y",
+   "tu": "k",
+   "tk": "u",
+   "yo": "a",
+   "ya": "o",
+   "to": "a",
+   "ta": "o",
+   "no": "h",
+   "nh": "o",
+   "ds": "h",
+   "dh": "s",
+   "ak": "h",
+   "ah": "k",
+   "o,": "q",
+   "oq": ",",
+   "op": "h",
+   "oh": "p",
+   "fo": "s",
+   "fs": "o",
+   "ek": ".",
+   "e.": "k",
+   "lr": "x",
+   "lx": "r",
+   "ed": "h",
+   "eh": "d",
+   "s,": "r",
+   "sr": ",",
+   "nc": "w",
+   "nw": "c"
+  },
+  "chiral": false,
+  "thumb": {},
+  "mswap": {
+   "r": [
+    "l",
+    "j"
+   ]
+  },
+  "magic2": {
+   "wa": "s",
+   "ev": "e",
+   "ha": "v",
+   "ra": "l",
+   "di": "s",
+   "ou": "'"
+  },
+  "adapt2": {
+   "and": "r",
+   "anr": "d",
+   "hey": "b",
+   "heb": "y",
+   "ing": "r",
+   "inr": "g",
+   "you": "t",
+   "yot": "u",
+   "use": "n",
+   "usn": "e",
+   "tim": "r",
+   "tir": "m",
+   "one": "r",
+   "onr": "e",
+   "wit": "a",
+   "wia": "t",
+   "can": "e",
+   "cae": "n",
+   "way": "e",
+   "wae": "y"
+  },
+  "cswap": {
+   "p": "x",
+   "'": "q"
+  },
+  "shiftp": {
+   "!": "'",
+   ":": ","
+  }
+ },
+ "pins": "",
+ "x": null,
+ "time": "02:25:22"
+}

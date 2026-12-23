@@ -1,0 +1,51 @@
+# Troter
+
+A letter layout for [Tetra](../tetra/README.md)'s row-stagger board. A computer search chooses the letters, the typing rules and the alternate fingers together.
+
+**Status: the search is still running, and nobody has typed on the result.**
+
+![The best layout so far](images/troter-layout.png)
+
+*Best so far, from a short test of search version T18 on 22 December 2026. It uses 26 rules.*
+
+**[Read the full write-up](write-up/README.md)** for how it works, the measured costs, the comparison with six known layouts, and the reasons to doubt it.
+
+## In short
+
+| | Troter so far | Gallium |
+|---|---|---|
+| Rolls | 59.8% | 50.9% |
+| Rolls that clearly save time | 85% of them | 76% of them |
+| Same finger, one key between | 4.0% | 5.8% |
+| Same finger twice | 0.85% | 0.93% |
+| Redirects | 4.7% | **3.6%** |
+| Rules to learn | 26 | **0** |
+
+Counted on our board and scored with our own prices, so read it as progress and not as proof.
+
+## What is here
+
+| Folder | What is in it |
+|---|---|
+| [`write-up/`](write-up/README.md) | The write-up for the AKL community |
+| [`layouts/`](layouts/) | The current best layout, and all the numbers behind the comparison |
+| [`row-stagger/search/`](row-stagger/search/) | The search code, version T18. [How to run it](row-stagger/search/HOW_TO_RUN.txt), [what changed in each version](row-stagger/search/CHANGES.txt) |
+| [`row-stagger/results/`](row-stagger/results/README.md) | Summaries and best layouts of every run |
+| [`typing-data/`](typing-data/README.md) | What typing movements really cost, measured from public data |
+| [`docs/`](docs/how-layout-designers-work.md) | How experienced layout designers work |
+| [`tests/`](tests/) | Random rule sets, to check that every rule types what it should |
+
+## Choosing the stagger
+
+Before the letters, we compared ways to shift the rows. Darker green is better:
+
+![49 row stagger combinations](images/stagger-49-combinations.png)
+
+*An early quick comparison from 19 December, with older prices. Later versions compared 81 combinations with separate left and right hands. Half a key toward the pinky, on both rows, did best or close to best, and it is the simplest to build.*
+
+## Versions planned
+
+- **Row stagger**, for Tetra: being searched now.
+- **Column stagger**, and versions for ordinary keyboards: later.
+
+The code also mentions a layout called Trot. That is a different one, kept there as a benchmark.

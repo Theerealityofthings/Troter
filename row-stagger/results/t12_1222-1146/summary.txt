@@ -1,0 +1,18 @@
+Tetra T12, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: stage 1, 0/14 finished
+Higher is better (above 0 is fine: saved key presses count).
+
+RUNNING NOW
+     82.47  T12 test                       1  at 11:52:32
+     49.03  T11 layout 4                   1  at 11:52:08
+     49.01  T11 layout 7                   1  at 11:52:07
+     44.24  T11 layout 9                   1  at 11:52:05
+     44.21  T11 winner                     1  at 11:52:09
+     42.86  T11 layout 3                   1  at 11:52:07
+     42.36  T11 layout 6                   1  at 11:52:09
+     42.04  T11 layout 2                   1  at 11:52:04
+     41.69  T11 layout 10                  1  at 11:52:06
+     40.80  T11 layout 5                   1  at 11:52:11
+     40.36  T11 layout 8                   1  at 11:52:14
+     35.25  random 2                       1  at 11:52:04
+     22.86  random 3                       1  at 11:52:25
+     22.07  random 1                       1  at 11:52:04

@@ -1,0 +1,128 @@
+{
+ "name": "Troter, best so far (from the short test of search version T18)",
+ "date": "2026-12-22",
+ "status": "not final; never typed on",
+ "board": "top and bottom rows half a key toward the pinky, 16 finger keys and 3 thumb keys per hand",
+ "rows": [
+  "_ m l d y p f w u o j _",
+  "x n r t s g . h e a i ,",
+  "_ q z k c v ' b \" - ? _"
+ ],
+ "rows_note": "_ is a place with no key",
+ "thumbs": {
+  "left_outer_to_inner": [
+   "Enter",
+   "Space",
+   "o (mirrored)"
+  ],
+  "right_inner_to_outer": [
+   "Shift",
+   "Magic",
+   "m (mirrored)"
+  ]
+ },
+ "rules_note": "{'after letters + key': 'what it types'}; Magic is @; mswap = [what Magic types, the key that repeats]; wpair = {word: second key}",
+ "rules": {
+  "magic": {
+   "a": "l",
+   " ": "c"
+  },
+  "adapt": {
+   "ih": "o",
+   "io": "h",
+   "wh": "u",
+   "wu": "h",
+   "yl": "s",
+   "ys": "l",
+   "so": "r",
+   "sr": "p",
+   "sp": "o",
+   " .": "m",
+   " m": ".",
+   "ue": "o",
+   "uo": "e",
+   "ed": "h",
+   "eh": "d",
+   "nd": "h",
+   "nh": "d",
+   " b": "i",
+   " i": "r",
+   " r": "b"
+  },
+  "mswap": {
+   "s": [
+    "c",
+    "x"
+   ]
+  },
+  "magic2": {
+   "ha": "ve "
+  },
+  "adapt2": {
+   " to": "s",
+   " ts": "o",
+   " an": "e",
+   " ae": "n",
+   "whe": "t",
+   "wht": "e",
+   "can": "e",
+   "cae": "n",
+   "som": "h",
+   "soh": "m",
+   "use": "r",
+   "usr": "e",
+   "ith": "g",
+   "itg": "h",
+   "one": "r",
+   "onr": "e"
+  },
+  "shiftp": {
+   "!": ".",
+   ":": ","
+  },
+  "wpair": {
+   "like": "d",
+   "not": "s",
+   "from": "j",
+   "don't": "s",
+   "your": "d"
+  }
+ },
+ "rule_count": 26,
+ "score_by_text": {
+  "search_mix": 25.4,
+  "web": 23.7,
+  "reddit": 26.2,
+  "monkeyracer": 25.0,
+  "community_chat_held_out": 19.4,
+  "typegg_held_out": 22.4
+ },
+ "wrong_characters_typed": 0,
+ "raw": {
+  "rows": [
+   "< m l d y p f w u o j >",
+   "x n r t s g . h e a i ,",
+   "| q z k c v ' b \" - ? &"
+  ],
+  "g": [
+   "flat",
+   [
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2
+   ],
+   [
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2
+   ],
+   "{\"A\": [\"shift\", \"magic\", \"x\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"own\", \"x\": null, \"m\": [\"m\", \"o\"]}"
+  ]
+ }
+}

@@ -1,0 +1,18 @@
+Tetra T14, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: stage 1, 0/14 finished
+Higher is better (above 0 is fine: saved key presses count).
+
+RUNNING NOW
+     84.78  random 8                       1 round 2 at 13:51:40
+     83.39  T14 test                       1 round 2 at 13:49:09
+     81.87  random 6                       1 round 2 at 13:50:07
+     78.90  random 2                       1 round 2 at 13:45:39
+     78.78  random 7                       1 round 2 at 13:48:28
+     78.48  random 3                       1 round 2 at 13:50:31
+     77.53  random 1                       1 round 3 at 13:50:22
+     76.93  random 4                       1 round 3 at 13:51:44
+     76.80  random 5                       1 round 2 at 13:47:40
+     75.80  T11 winner                     1 round 2 at 13:49:57
+     73.09  from T13 1                     1 round 1 at 13:42:05
+     71.79  from T13 2                     1 round 2 at 13:49:54
+     71.44  from T13 3                     1 round 2 at 13:51:44
+     71.14  T13 test                       1 round 1 at 13:44:28
