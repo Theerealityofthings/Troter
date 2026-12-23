@@ -2,7 +2,7 @@
 # 1 point is about 4% of a key press, so -12 (the same finger twice) is about half a press.
 # steps = [2, -12.5] means: above 2%, -12.5 instead. "measured" = from TypeGG's typists (see typing-data/); "comfort" = a choice.
 # The same numbers decide which finger presses a key that two fingers can reach.
-version = "T23"
+version = "T25"
 
 line = [
   # one key
@@ -19,9 +19,9 @@ line = [
 
   # two keys in a row
   {id = "rollpay",          of = "pair",   is = "roll",                                    points = 1.0,   group = "Rolls"},   # worth what [roll] says
-  {id = "skb",              of = "pair",   is = "same key",                                points = -12.0, group = "Same key"},
+  {id = "skb",              of = "pair",   is = "same key",                                points = -40.0, group = "Same key"},   # comfort (measured: about 12): Magic does the double letters, so a rule should never cause one
   {id = "usfbw",            of = "pair",   is = "same finger",                             points = -12.0, steps = [0.5, -40, 1, -78],     group = "Same finger"},
-  {id = "asfb",             of = "pair",   is = "same finger, saved",                      points = -1.0,  group = "Same finger"},   # a neighbouring finger takes one of the keys:
+  {id = "asfb",             of = "pair",   is = "same finger, saved",                      points = -8.0,  steps = [0.25, -25],            group = "Same finger"},   # comfort (measured: about 1); T25: rare even before a neighbouring finger takes one of the keys:
   {id = "rsfbw",            of = "pair",   is = "same finger, saved, reach",               points = -6.0,  group = "Same finger"},   #   the reach
   {id = "ksfbw",            of = "pair",   is = "same finger, saved, crowding",            points = -8.0,  steps = [0.5, -26.7, 1, -52],   group = "Same finger"},   #   two fingers in one column
   {id = "vsb",              of = "pair",   is = "scissor",                                 points = -2.0,  group = "Scissors and stretches"},
@@ -53,8 +53,8 @@ line = [
   {id = "tsfsw",            of = "skip",   is = "same thumb",                              points = -5.0,  group = "Thumbs"},
 
   # three keys in a row
-  {id = "redirectnothumbs", of = "triple", is = "redirect",                                points = -5.7,  steps = [1.7, -12],             group = "Redirects"},   # measured with typos; the step is comfort: Gallium has 1.57
-  {id = "redirectweak",     of = "triple", is = "redirect without the index",              points = -5.0,  steps = [0.3, -25],             group = "Redirects"},
+  {id = "redirectnothumbs", of = "triple", is = "redirect",                                points = -5.7,  steps = [1.4, -18],             group = "Redirects"},   # measured with typos; the step is comfort: Gallium has 1.57 (T25: from 1.4 on)
+  {id = "redirectweak",     of = "triple", is = "redirect without the index",              points = -5.0,  steps = [0.2, -25],             group = "Redirects"},
   {id = "redirectsfsweak",  of = "triple", is = "redirect without the index, same finger", points = -20.0, group = "Redirects"},
   {id = "third",            of = "triple", is = "third key of a roll",                     points = -2.1,  group = "Rolls"},   # measured
   {id = "altnothumbs",      of = "triple", is = "alternation",                             points = -0.1,  group = "Rolls"},

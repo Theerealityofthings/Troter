@@ -9,6 +9,8 @@ Roughly in order. Boxes are ticked only when something is really finished.
 - [x] Count typos and stumbles too, not only time
 - [x] Write Troter's own scorer, and check it against mana2
 - [x] Price thumbs together with the fingers, measured around Space
+- [x] Stop a letter beside Shift from needing the same thumb twice for its capital
+- [ ] Get same finger twice and same key twice much lower
 - [ ] Price what happens when a hand comes back after one key on the other hand
 - [ ] Run the newest search version in full
 - [ ] Check the finalists on six texts, two of them never used in the search

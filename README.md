@@ -33,7 +33,9 @@ With both a setting and a keyboard, it would be Full Troter Col EN.
 
 ![Full Troter EN so far: the keys and all 28 rules](images/full-troter-en.png)
 
-*The best so far on 22 December 2026, from search versions T22 and T23. "Full" means there is no limit on how many rules it may use, but each one still has to earn its place. The search is still running, and nobody has typed on it.*
+*The best so far on 22 December 2026, from search versions T22 and T23. "Full" means there is no limit on how many rules it may use, but each one still has to earn its place. A new search is running, and nobody has typed on it.*
+
+**What I'm fixing now.** This layout still types with the same finger twice too often: 1.31% of letter pairs, against 0.47% for chog-v2 and 0.93% for Gallium. It also has a letter beside Shift, so a capital V needs the same thumb twice. Search version T25 charges much more for both, and it can put that capital on a finger key instead. Its best layouts will replace this one if they hold up on all six texts.
 
 It isn't the layout with the very highest score. That one has 37 rules and drops from 29.2 to 15.0 points on a text it had never seen. This one has 28 rules and holds up best over six texts.
 
@@ -41,7 +43,7 @@ It isn't the layout with the very highest score. That one has 37 rules and drops
 
 ![Every statistic for nine layouts, side by side](images/full-comparison.png)
 
-*Higher scores are better. Everything is counted on my board and scored with my own prices, so read it as progress and not as proof. The same numbers are in [`comparison.json`](layouts/comparison.json).*
+*Higher scores are better. Everything is counted on my board and scored with my own prices from version T23 ([`prices-t23.toml`](layouts/prices-t23.toml)), so read it as progress and not as proof. The same numbers are in [`comparison.json`](layouts/comparison.json).*
 
 **[Read the full write-up](write-up/README.md)** for how Troter works, what typing really costs, every version of the search, what didn't work, and the reasons to doubt it.
 
@@ -52,7 +54,7 @@ It isn't the layout with the very highest score. That one has 37 rules and drops
 | [`write-up/`](write-up/README.md) | The full write-up: everything I tried, measured and got wrong |
 | [`layouts/`](layouts/) | Full Troter EN so far, the layout with the highest score, and the numbers behind the comparison |
 | [`scorer/`](scorer/README.md) | Troter's own scorer: give it a board, a layout and a text. Every price is in one file |
-| [`row-stagger/search/`](row-stagger/search/) | The search, version T23, set up for row-stagger boards. [How to run it](row-stagger/search/HOW_TO_RUN.txt), [what changed in each version](row-stagger/search/CHANGES.txt) |
+| [`row-stagger/search/`](row-stagger/search/) | The search, version T25, set up for row-stagger boards. [How to run it](row-stagger/search/HOW_TO_RUN.txt), [what changed in each version](row-stagger/search/CHANGES.txt) |
 | [`row-stagger/results/`](row-stagger/results/README.md) | Summaries and best layouts of every run |
 | [`typing-data/`](typing-data/README.md) | What typing movements really cost, measured from public data |
 | [`docs/`](docs/) | [How experienced layout designers work](docs/how-layout-designers-work.md), and [Troter's history](docs/history.md) |

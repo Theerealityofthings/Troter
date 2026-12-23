@@ -1,13 +1,13 @@
 # Troter: the full write-up
 
-*By Yves Glavtcheff, 22 December 2026. Not final: the search is still running, so the layout will change.*
+*By Yves Glavtcheff, last updated 23 December 2026. Not final: the search is still running, so the layout will change.*
 
 ## The short version
 
 **Troter is a program that generates keyboard layouts.** It picks the letters, the typing rules and the fingering together. The goal is any keyboard and any language. So far it has worked on one of each: English, for Tetra, a split keyboard that doesn't exist yet.
 
 - The prices in its score come mostly from public typing data, mainly 41 million key presses by 32 people.
-- The best layouts so far roll more and jump between rows less than the six known layouts I compare them with. They still have **more redirects than Gallium and Cure, and 28 or more rules to learn**.
+- The best layouts so far roll more and jump between rows less than the six known layouts I compare them with. They still have **more same-finger pairs than chog-v2, more redirects than Gallium and Cure, and 28 or more rules to learn**.
 - They keep their lead on two texts the search never saw. The score is my own, though, so that only shows the result is stable.
 - **Nobody has typed on any of it.** Everything here is calculated, and by my estimate the speed gain over Gallium would be small.
 
@@ -23,7 +23,7 @@ Troter began on 18 December 2026 as a search for one thing: the letters for Tetr
 | 19 Dec | Up to 49 ways to shift the rows compared. Studied how experienced designers work |
 | 20 Dec | 81 left and right combinations compared. Three thumb keys in a straight row, and an extra pinky key. Versions T3 to T5 |
 | 21 Dec | Half-key stagger settled for both rows. First costs from real typing data. Versions T5 to T8 |
-| 22 Dec | Versions T9 to T23 in one day: measured rolls, redirects, typos and thumbs, a price for every rule, and Troter's own scorer |
+| 22 Dec | Versions T9 to T23 in one day: measured rolls, redirects, typos and thumbs, a price for every rule, and Troter's own scorer. Then T24 and T25: capitals beside Shift, and much higher prices for same finger twice |
 
 The idea behind it hasn't changed: search the letters, the typing rules and the fingering **together**. As far as I know, most layouts settle the letters first and add rules later.
 
@@ -98,6 +98,7 @@ A rule changes what a key types, depending on what came just before. Every rule 
 | Hold Magic for a capital | After a phrase that ends in a space, keep Magic down and the next letter is a capital |  | T12 |
 | Word pairs | Two keys held together at the start of a word type the whole word and its space | `l` + `d` types `like` | T15 |
 | A letter on a thumb | One letter may move from its finger key to a spare thumb key | X | T21 |
+| A capital on a finger | The thumb letter's capital is Shift and a symbol key | Shift and apostrophe type `V` | T25 |
 
 Word pairs only use letter pairs that start fewer than 1 in 20,000 English words. The first letter appears at once and is already correct, so nothing waits and nothing gets erased.
 
@@ -123,6 +124,8 @@ Most of the gain came from knowing the future. Going by the last key alone, the 
 - A Magic phrase may not replace typing that already works. It stays only if the rest of the typing is at least as good with it (T13).
 - Each rule costs 0.5 points, and the same swap after another letter costs 0.2 (T16).
 - Each thumb has a limit on how much work it can do (T12).
+- A letter may sit beside Shift only if its capital is on a finger key. Otherwise every such capital needs the same thumb twice in a row, and a sticky Shift doesn't change that (T25).
+- Nothing sits beside Space. Every word starts and ends there, and no rule can help a word that ends in that letter (T25).
 
 ## What typing really costs
 
@@ -192,18 +195,18 @@ Until version T21 the thumbs were only charged for their own work. This was meas
 
 ## The score
 
-Higher is better. Prices are in points for each 1% of key presses, and these are the ones T22 and T23 use. "Measured" means the typing data above. "Judgment" means I chose it, mostly for comfort.
+Higher is better. Prices are in points for each 1% of key presses, and these are the ones T25 uses. "Measured" means the typing data above. "Judgment" means I chose it, mostly for comfort.
 
 | Item | Points per 1% | Where it comes from |
 | --- | --- | --- |
 | Same finger twice, no rescue possible | −12, then −40 above 0.5% and −78 above 1% | Measured; the steps are judgment |
-| Same finger twice, another finger takes one key | −1, plus the reach and crowding | Judgment, checked against 10 typists |
+| Same finger twice, another finger takes one key | −8, then −25 above 0.25%, plus the reach and crowding | Judgment. By time alone it would be about −1. It was −1 until T24 |
 | Same finger, one key between | −5, or about −3.5 in all when it can be rescued | Measured |
-| Same key twice | −12 | Measured |
+| Same key twice | −40 | Judgment. Measured: −12, the price until T24 |
 | Rolls | From +6.6 to −7, by finger pair and row | Measured |
 | Third key of a one-hand roll | −2.1 | Measured |
-| Redirect | −5.7, then −12 above 1.7% | Measured with typos; the step is judgment |
-| Redirect without the index | Another −5, then −25 above 0.3% | Measured, plus judgment |
+| Redirect | −5.7, then −18 above 1.4% | Measured with typos; the step is judgment. Until T24: −12 above 1.7% |
+| Redirect without the index | Another −5, then −25 above 0.2% | Measured, plus judgment |
 | Index or middle stretching sideways | −2.6, rising in two steps | 136M data, plus judgment |
 | Scissors, full scissors | −2, −5 | Judgment |
 | Bottom row, ring finger down | −1, −1.2 | Measured |
@@ -220,7 +223,7 @@ Higher is better. Prices are in points for each 1% of key presses, and these are
 
 There are smaller costs for finger and hand load, long one-hand runs and thumb overwork. Every number is in one file, [`prices.toml`](../scorer/prices.toml).
 
-The 1.7% step for redirects is there because Gallium has about 1.6%, and I want redirects to stay close to that. The measured cost alone would allow more.
+The step for redirects is there because Gallium has about 1.6%, and I want redirects to be at or below that. The measured cost alone would allow more.
 
 **Scores only compare within one version.** The prices changed almost every time, so a higher number in a later version doesn't mean a better layout.
 
@@ -304,12 +307,14 @@ Each version answered a problem the one before it showed. All of them worked on 
 | T21 | One key per letter. One letter may move to a thumb | Two keys for a letter meant knowing what comes next |
 | T22 | Thumbs priced together with the fingers | On one layout, moving Space to the other hand changed the score by 0.02 |
 | T23 | Short stages that share rules more often | Searches stopped improving long before the first stage ended |
+| T24 | No letter beside Shift | Its capital is the same thumb twice, every time. The score had only looked at how rare that is |
+| T25 | A capital may move to a finger key. Nothing beside Space. Much higher prices for same finger twice, same key twice and redirects | Full Troter EN's same finger twice was more than double chog-v2's, because the search leaned on neighboring fingers to rescue it |
 
-T10 and T16 were tested but never run in full. T12 to T15 and T18 to T22 were stopped early, because a better idea was ready.
+T10 and T16 were tested but never run in full. T12 to T15 and T18 to T24 were stopped early, because a better idea was ready.
 
 ## Results so far
 
-These are the best layouts of T22, which T23 is building on. T23 was still running when this was written, so they will change.
+These are the best layouts of T22 and T23, scored with their prices ([`prices-t23.toml`](../layouts/prices-t23.toml)). T25 was running when this was written, so they will change.
 
 ![Full Troter EN so far: the keys and all 28 rules](images/full-troter-en.png)
 
@@ -370,6 +375,9 @@ A search is very good at finding the places where the score is wrong. Most of th
 - **Phrases replaced good typing.** Saving key presses paid so well that Magic took over rolls that already worked.
 - **Mirrored letters needed the future.** They scored well only because the program could see the next keys.
 - **Thumbs were left out** of rolls and redirects until T22.
+- **Alternate fingers were still too cheap in T23.** Full Troter EN has the same finger twice in 1.31% of letter pairs, against 0.47% for chog-v2 and 0.93% for Gallium. On paper a neighbor rescues almost all of them. In real typing people won't always do that, and the price now says so.
+- **Rules made their own problems.** In Full Troter EN, much of the same key twice comes from its own rules. After Space the I key types B, so "big" is that key twice in a row.
+- **A letter beside Shift looked free**, because its capital is rare.
 - **Long searches were mostly waiting.** Sharing rules did more in minutes than an hour of more shaking.
 - **Column stagger with shared keys.** I tried to combine them on one board. With a full key width per finger, shared keys end up too far from one of the two fingers.
 - **Bugs.** Two rules could claim one key press. Words in capitals came out wrong. A key could get lost between stages. The typing check exists because of these.
@@ -397,7 +405,7 @@ A search is very good at finding the places where the score is wrong. Most of th
 
 ## What is still open
 
-- [ ] Finish T23's run and check its best layouts on all six texts
+- [ ] Finish T25's run and check its best layouts on all six texts
 - [ ] Price what happens when a hand comes back after one key on the other hand. For letters it looks about 14% slower, and the score barely charges for it
 - [ ] Decide how many rules are worth learning
 - [ ] Compare the final layout on akl.gg and other analyzers

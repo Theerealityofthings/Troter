@@ -208,7 +208,7 @@ void tables_free(Tables *T) { if (T) { for (int k = 0; k < 4; k++) free(T->t[k])
 
 /* ---------------------------------------------------------------- the text as it is typed */
 typedef struct {
-    B rule[NC], press[NC], sym[NC], ph[NC];   /* may trigger a rule; counts as a key press; symbol key; a Shift symbol's own key (0 = none) */
+    B rule[NC], press[NC], sym[NC], ph[NC], ck[NC];   /* may trigger a rule; counts as a key press; symbol key; a Shift symbol's own key (0 = none); the key that types a letter's capital with Shift, if not its own */
     B m1[NC][8], m2[NC][NC][8];                /* what Magic types after one or two characters (0 at the end) */
     B ad[NC][NC], ms[NC][2], a2[NC][NC][NC];   /* swaps after one character, Magic swaps, swaps after two */
     int nw; B wa[256], wb[256], wl[256], w[256][24];   /* word pairs: first letter, second key, the rest of the word + Space */
@@ -227,6 +227,7 @@ long type_text(const Rules *r, const B *raw, long n, B *out, B *held, long *save
         if (r->ph[ch]) { if (many && prev == SPACE && !down) down = 1, sv++; PUT(r->ph[ch], down ? 1 : 2); prev2 = prev; prev = 0; lm = many = 0; down = 1; continue; }
         if (cap && !down) { if (many && prev == SPACE) sv++; else PUT(SHIFT, 0); }       /* Magic still held after a phrase that ends in Space makes a capital */
         if (cap) down = 1; else if (ch != SPACE) down = 0;
+        if (cap && r->ck[ch]) { PUT(r->ck[ch], 1); lm = many = 0; prev2 = prev; prev = ch; continue; }       /* T25: this capital is on Shift + a symbol key */
         int e = ch, M = 0, p = prev, act = r->rule[p] && !lm, ms = act && r->ms[p][0];
         if (act && !cap && !many && !ms) { const B *w = r->m2[prev2][p][0] ? r->m2[prev2][p] : r->m1[p];
             if (w[0] && w[1]) { int l = 0; while (w[l]) l++; if (i + l <= n) { int k = 0; while (k < l && raw[i + k] == w[k]) k++;

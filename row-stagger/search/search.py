@@ -23,17 +23,18 @@ THR = float(os.environ.get('T9_THR', '.05'))      # what a rule must earn to be 
 MTHR = float(os.environ.get('T11_MTHR', '.5'))      # what a mirrored key must earn to be kept
 PTHR = float(os.environ.get('T12_PTHR', '.05'))      # what a Magic rule that types several letters must earn: about one press saved in 3,000
 FTHR = .03      # what each rule of a swap family must earn (the same swap after 3 or more letters)
-TH = lambda x: dict(CFG, **x) if isinstance(x, dict) else dict(CFG, x=x, xa=True, xb=False, xf=False) if x else dict(CFG)      # a letter on the thumb: beside Magic and Shift
+TH = lambda x: dict(CFG, **x) if isinstance(x, dict) else dict(CFG, x=x, xa=True, xb=False, xf=False) if x else dict(CFG)      # a letter on the thumb: beside Shift
 
 
 def versions(n=10):
-    """name: (start rows or None, rules, mirrored letters). The best of starts.json and of T20's, T21's and T22's results, if they are in the folder next to this one, by this
+    """name: (start rows or None, rules, mirrored letters). The best of starts.json and of T20's to T24's results, if they are in the folder next to this one, by this
     version's prices; two layouts that share most of their keys count as one."""
     import glob
     import driver as d, geo
+    globals().update(d=d, geo=geo, S=d)      # (for fit and no_shift_letter)
     geo.STEP = .25; geo.SHARE_MM = 10.7; geo.KEYS16 = True; got = []
     for r in json.load(open(os.path.join(HERE, 'starts.json'))): got.append((r['name'], r['rows'], r['rules'], r.get('mir')))
-    for f in sorted([f for v in ('T20', 'T21', 'T22') for k in ('partial/*.json', 'phase2.json') for f in glob.glob(os.path.join(HERE, '..', f'Tetra_{v}', 'results', '*', k))]):
+    for f in sorted([f for v in ('T20', 'T21', 'T22', 'T23', 'T24') for k in ('partial/*.json', 'phase2.json') for f in glob.glob(os.path.join(HERE, '..', f'Tetra_{v}', 'results', '*', k))]):
         try:
             J = json.load(open(f)); v = f.split('Tetra_T')[-1][:2]; got += [(f"T{v} {q['name']}", q['rows'], q['rules'], q.get('mir')) for q in (J if isinstance(J, list) else [J])]
         except Exception as e: print('  left out:', os.path.basename(f), type(e).__name__)
@@ -43,7 +44,11 @@ def versions(n=10):
         k = json.dumps([rows, rules, mir], sort_keys=True)
         if k in seen: continue
         seen.add(k)
-        try: d.T3 = dict(json.loads(json.dumps(CFG)), **(mir or {})); geo.set_board18('flat', HALF, HALF); L.append((d.eval_rules(rows, 0, d.unclean(rules)), name, rows, rules, mir))
+        try:
+            moved = bool((mir or {}).get('x')); mir = no_shift_letter(mir or {}); d.T3 = dict(json.loads(json.dumps(CFG)), **mir); geo.set_board18('flat', HALF, HALF); ru = d.unclean(rules)
+            if moved: rows, ru = fit(rows, ru, d.T3); rows = d.improve(rows, ru)      # T25: what was beside Space gets a finger key; a letter beside Shift gets a finger key for its capital; then the keys settle
+            if not d.complete(rows, ru): continue
+            L.append((d.eval_rules(rows, 0, ru), name, rows, d.clean(ru), mir))
         except Exception as e: print('  left out:', name, type(e).__name__)
     L.sort(key=lambda t: -t[0]); V = {}; keys = lambda rows: ' '.join(rows).split(); near = lambda a, b: sum(x == y for x, y in zip(keys(a), keys(b)))
     for far in (20, 99):      # first only layouts that differ in many keys; the rest fill what is left
@@ -402,27 +407,39 @@ def complete_with(rows, ru, t3):
     finally: d.T3 = old
 
 
+def fit(rows, ru, t3):
+    """T24: the rows and Shift symbols that go with a thumb setup: what the thumb has leaves the fingers, and the key it frees takes the most common symbol that had none."""
+    old = d.T3; d.T3 = t3
+    try: r = geo.apply_dead(rows); return r, dict(ru, shiftp=d.stack_for(r, ru.get('shiftp') or {}))
+    finally: d.T3 = old
+
+
+def no_shift_letter(mir):
+    """T25: a thumb setup from an earlier version, without what sat beside Space (every word starts and ends there)."""
+    return dict(mir, x=None, xa=True, xb=False, xf=False) if mir.get('x') and not mir.get('xa', True) else mir
+
+
 def thumb_letter(rows, ru, base):
-    """T21, one key per letter: a letter may move from its finger key to a thumb's spare key (or back). Its old key is left empty ('~') and
-    can then be anywhere. Tries every letter on each thumb. Sets d.T3; returns (rows, score)."""
-    if MIRROR != 'none': return rows, base
+    """The spare key beside Shift may hold something that then leaves the finger keys: a symbol, or a letter whose capital is on Shift + a symbol's finger key (T25), so that
+    the thumb never has to do both. Tries each, and none; the best few are judged after the other keys settle. Sets d.T3; returns (rows, rules, score)."""
+    if MIRROR != 'none': return rows, ru, base
     for _ in range(3):
-        cur = d.T3; x = cur.get('x'); O = [(rows, cur)]; put = lambda a, b: [' '.join(b if u == a else u for u in q.split()) for q in rows]
-        if x and any('~' in q.split() for q in rows): O.append((put('~', x), dict(cur, x=None, xa=True, xb=False, xf=False)))      # (a symbol may have taken the empty key)
-        if x: O.append((rows, dict(cur, xa=not cur.get('xa'), xb=bool(cur.get('xa')))))
-        for t in [t for q in rows for t in q.split() if len(t) == 1 and t in d.LETTERS]:
-            r2 = put(t, x or '~')      # the letter that was on the thumb takes its key
-            for a in (True, False):
-                T = dict(cur, x=t, xa=a, xb=not a, xf=False)
-                if T != cur: O.append((r2, T))
+        cur = d.T3; x = cur.get('x'); O = [(rows, ru, cur)]; put = lambda a, b: [' '.join(b if u == a else u for u in q.split()) for q in rows]
+        T = [(rows, dict(cur, x=None, xa=True, xb=False, xf=False))] if x else []
+        for t in [t for q in rows for t in q.split() if t in d.LETTERS or t in ".,'-?:!" or t == '"']: T.append((put(t, x or '~'), dict(cur, x=t, xa=True, xb=False, xf=False)))
+        for r, t in T:
+            r2, u2 = fit(r, ru, t)
+            if complete_with(r2, u2, t): O.append((r2, u2, t))
         sc = []
-        for i in range(0, len(O), 24): sc += d.eval_many([(q, 0, ru) for q, _ in O[i:i + 24]], tag='tq', screen=True, t3s=[t for _, t in O[i:i + 24]])
-        ok = lambda k: complete_with(O[k][0], ru, O[k][1]); top = [k for k in sorted(range(1, len(O)), key=lambda k: -sc[k])[:8] if ok(k)][:4]
-        if not top: break
-        full = d.eval_many([(O[k][0], 0, ru) for k in top], tag='tl', t3s=[O[k][1] for k in top]); v, k = max(zip(full, top))
-        if v <= base + .05: break
-        rows, T = O[k]; d.T3 = json.loads(json.dumps(T)); geo.set_board18('flat', HALF, HALF); base = v
-    return rows, base
+        for i in range(0, len(O), 24): sc += d.eval_many([(q, 0, u) for q, u, _ in O[i:i + 24]], tag='tq', screen=True, t3s=[t for *_, t in O[i:i + 24]])
+        top = sorted(range(1, len(O)), key=lambda k: -sc[k])[:5]; best = None
+        for k in top:
+            r, u, t = O[k]; d.T3 = json.loads(json.dumps(t)); geo.set_board18('flat', HALF, HALF); r = S.improve(r, u, 'ts'); r, u, v = d.best_shiftp(r, u, log=lambda *x: None)
+            if d.complete(r, u) and (best is None or v > best[0]): best = (v, r, u, t)
+        d.T3 = cur; geo.set_board18('flat', HALF, HALF)
+        if not best or best[0] <= base + .05: break
+        base, rows, ru, t = best; d.T3 = json.loads(json.dumps(t)); geo.set_board18('flat', HALF, HALF)
+    return rows, ru, base
 
 
 def shake(rows, pins, k):
@@ -450,7 +467,7 @@ def tidy(rules, empty):
 
 
 def solve(task):
-    name, rows, rules, x, t_end, extra, stage = task; pins = ''; cfg = TH(x)
+    name, rows, rules, x, t_end, extra, stage = task; pins = ''; cfg = no_shift_letter(TH(x))
     if isinstance(x, dict): x = None
     cp = lambda: json.loads(json.dumps(d.T3))
     d.T3 = json.loads(json.dumps(cfg)); geo.set_board18('flat', HALF, HALF)
@@ -508,7 +525,7 @@ def solve(task):
         u1, s1 = prune(r1, u1, ev(r1, u1), t_end - .02 * span)
         if s1 > s + 1e-6 or first:
             rows, ru, s = d.best_shiftp(r1, u1, log=lambda *x: None); keep(rows, ru, s, f'round {n}')
-            s = mirrors(rows, ru, s); rows, s = thumb_letter(rows, ru, s); keep(rows, ru, s, f'round {n}')
+            s = mirrors(rows, ru, s); rows, ru, s = thumb_letter(rows, ru, s); keep(rows, ru, s, f'round {n}')
             if first or n % 3 == 0: ru, s = families(rows, ru, s, t_end - .04 * span); keep(rows, ru, s, f'round {n}')
             if n % 2 == 0: ru, s = phrases(rows, ru, s, t_end - .04 * span); keep(rows, ru, s, f'round {n}')
             if time.time() < t_end - .25 * span: rescan(420)
@@ -524,7 +541,7 @@ def solve(task):
     if sc[i] > s + 1e-6: d.T3 = orders[i]; geo.set_board18('flat', HALF, HALF); s = sc[i]
     import verify
     bad, total, used, ex = verify.check(rows, ru)
-    st = C.stats(rows, ru, 'fs'); keys = ('usfb', 'asfb', 'ksfb', 'usfs', 'asfs', 'ksfs', 'sks', 'tsfb', 'lsb', 'vsb', 'fullscissor', 'reach', 'offpinky', 'redirectnothumbs', 'rollnothumbs', 'lefthand', 'righthand', 'afu-LP', 'afu-RP', 'perpress', 'saved', 'thumbA', 'thumbB', 'far2', 'run4', 'run5', 'rollsf', 'shpair', 'skb', 'redirectweak', 'ruleprice')
+    st = C.stats(rows, ru, 'fs'); keys = ('rawsfb', 'skb', 'usfb', 'asfb', 'ksfb', 'usfs', 'asfs', 'ksfs', 'sks', 'tsfb', 'lsb', 'vsb', 'fullscissor', 'reach', 'offpinky', 'redirectnothumbs', 'rollnothumbs', 'lefthand', 'righthand', 'afu-LP', 'afu-RP', 'perpress', 'saved', 'thumbA', 'thumbB', 'far2', 'run4', 'run5', 'rollsf', 'shpair', 'skb', 'redirectweak', 'ruleprice')
     # is it still good if covering a key costs less or more than assumed?
     cover = {}
     for b in ('0.5', '1.5'):
@@ -542,7 +559,7 @@ def cyc(m):
 
 
 def nrules(r):
-    return len(r['magic']) + len(r['magic2']) + len(r['mswap']) + len(r['cswap']) + d.adapt_rule_count(r['adapt']) + d.adapt2_rule_count(r['adapt2']) + len(r.get('wpair') or {})
+    return len(r['magic']) + len(r['magic2']) + len(r['mswap']) + len(r['cswap']) + sum(k.isupper() for k in r.get('shiftp') or {}) + d.adapt_rule_count(r['adapt']) + d.adapt2_rule_count(r['adapt2']) + len(r.get('wpair') or {})
 
 
 def trim(task):
@@ -596,7 +613,7 @@ def summary(out, res, status):
             try: live.append(json.load(open(os.path.join(out, 'partial', f))))
             except Exception: pass
     with open(os.path.join(out, 'summary.txt'), 'w') as f:
-        f.write(f'Tetra T23, thumbs priced with the fingers, mirrored letters: {MIRROR}, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: {status}\nHigher is better (above 0 is fine: saved key presses count). Every rule costs 0.5 points, the same swap after another letter 0.2.\n')
+        f.write(f'Tetra T25, a letter beside Shift only with its capital on a finger key, nothing beside Space, thumbs priced with the fingers, mirrored letters: {MIRROR}, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: {status}\nHigher is better (above 0 is fine: saved key presses count). Every rule costs 0.5 points, the same swap after another letter 0.2.\n')
         if live:
             f.write('\nRUNNING NOW\n')
             for r in sorted(live, key=lambda r: -r['score']): f.write(f"  {r['score']:8.2f}  {r['name']:30s} {r['stage']} at {r['time']}\n")

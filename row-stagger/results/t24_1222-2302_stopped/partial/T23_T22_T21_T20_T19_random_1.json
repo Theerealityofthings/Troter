@@ -1,0 +1,142 @@
+{
+ "g": [
+  "flat",
+  [
+   -2,
+   -2,
+   -2,
+   -2,
+   -2,
+   -2
+  ],
+  [
+   -2,
+   -2,
+   -2,
+   -2,
+   -2,
+   -2
+  ],
+  "{\"look\": \"around\", \"A\": [\"magic\", \"shift\", \"x\"], \"B\": [\"x\", \"space\", \"enter\"], \"aside\": 1, \"dup\": null, \"mode\": \"own\", \"x\": \"z\", \"m\": [\"\", \"\"], \"xa\": false, \"xb\": true, \"xf\": false}"
+ ],
+ "share": 10.7,
+ "name": "T23 T22 T21 T20 T19 random 1",
+ "stage": "share 3 polished",
+ "score": 29.5293532744405,
+ "rows": [
+  "< k l d g y p f o u - >",
+  "w r h t s c . n a e i ,",
+  "| x j m v q ' b \" : ? &"
+ ],
+ "rules": {
+  "magic": {
+   " ": "m",
+   "a": "l",
+   "q": "u"
+  },
+  "adapt": {
+   "ue": "n",
+   "un": "h",
+   "uh": "e",
+   "n'": "h",
+   "nh": "'",
+   "ia": "o",
+   "io": "a",
+   " r": "w",
+   " w": "r",
+   " b": "n",
+   " n": "b",
+   "oh": "m",
+   "om": "h",
+   "ah": "m",
+   "am": "h",
+   "rh": "m",
+   "rm": "h",
+   "ed": "h",
+   "eh": "f",
+   "ef": "d",
+   "ae": "y",
+   "ay": "e",
+   "ve": "t",
+   "vt": "e",
+   "sc": "p",
+   "sp": "r",
+   "sr": "c",
+   " g": "p",
+   " p": "g",
+   "ih": "m",
+   "im": "h",
+   "wr": "t",
+   "wt": "r",
+   "rc": "q",
+   "rq": "k",
+   "rk": "c"
+  },
+  "chiral": false,
+  "thumb": {},
+  "mswap": {
+   "t": [
+    "l",
+    "g"
+   ]
+  },
+  "magic2": {
+   "in": "g ",
+   "an": "d ",
+   "ai": "n",
+   "he": "re "
+  },
+  "adapt2": {
+   " to": "s",
+   " ts": "o",
+   "ine": "r",
+   "inr": "e",
+   "use": "r",
+   "usr": "e",
+   "one": "r",
+   "onr": "e",
+   "ome": "t",
+   "omt": "e",
+   "ver": "e",
+   "vee": "r",
+   "wor": "e",
+   "woe": "r",
+   "ame": "t",
+   "amt": "e",
+   " no": "s",
+   " ns": "o",
+   "ure": "h",
+   "urh": "e",
+   "are": "h",
+   "arh": "e",
+   "ime": "t",
+   "imt": "e",
+   "ghr": "t",
+   "ght": "r",
+   "abo": "s",
+   "abs": "o"
+  },
+  "cswap": {
+   ".": "q"
+  },
+  "shiftp": {
+   "!": "."
+  },
+  "wpair": {}
+ },
+ "pins": "",
+ "x": null,
+ "mir": {
+  "m": [
+   "",
+   ""
+  ],
+  "mode": "own",
+  "aside": 1,
+  "x": "z",
+  "xa": false,
+  "xb": true,
+  "xf": false
+ },
+ "time": "23:29:10"
+}

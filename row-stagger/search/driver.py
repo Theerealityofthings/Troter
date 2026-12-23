@@ -57,6 +57,9 @@ def wsfb(a,b,I):
 T3=None   # None, or dict(x=thumb letter or None, dup=duplicated finger letter or None,
           #               mode='opp'|'same', A=[3 of shift,magic,x], B=[3 of enter,space,x], aside=0|1,
           #               xa/xb: a copy of x on thumb A / thumb B (default both), xf: x also keeps its finger key)
+def shift_letter(T):
+    """T24: True when a letter shares Shift's thumb: its capital would need that thumb twice in a row, so no layout may do it. (A symbol may be there: it has no capital.)"""
+    return bool(T and T.get('x') and T['x'] in LETTERS and T.get('xa',True))
 def t3_copies(T):
     """(copy on thumb A, copy on thumb B, letter also on its finger key) for a thumb setup"""
     if not T or not T.get('x'): return (False, False, False)
@@ -127,6 +130,9 @@ def complete(rows, rules):
     have = set(' '.join(rows).split()) | set(rules.get('thumb', {}).values())
     # T5: a symbol stacked on Shift is on the board when its base key is
     have |= {s for s, b in (rules.get('shiftp') or {}).items() if b in have}
+    if T3 and T3.get('x'):      # T25: nothing beside Space; a letter beside Shift only with its capital on a finger key
+        if not T3.get('xa',True) or T3.get('xb'): return False
+        if shift_letter(T3) and (rules.get('shiftp') or {}).get(T3['x'].upper()) not in {t for r in rows for t in r.split()}: return False
     if T3 and T3.get('x'):
         if t3_copies(T3)[2]:
             if T3['x'] not in have: return False   # this setup keeps the letter's finger key too
@@ -408,10 +414,11 @@ def stack_for(rows,sp):
     """T5: the Shift-stacked symbols for these rows. A symbol with a key of its own (" and ? on the
     pinky alt keys) is typed with that key and leaves the Shift layer; every other symbol of
     DEFAULT_SHIFTP is stacked, one that had no key yet starting on its default key (or a free one)."""
-    on={t for r in rows for t in r.split()}
-    out={s:b for s,b in sp.items() if s not in on}
-    for s,b in DEFAULT_SHIFTP.items():
-        if s in on or s in out: continue
+    on={t for r in rows for t in r.split()}; own=on|{(T3 or {}).get('x')}      # T24: a symbol on the thumb has its own key, and nothing is stacked on it (Shift is that same thumb)
+    C=T3['x'].upper() if shift_letter(T3) else None      # T25: the capital of a letter that shares Shift's thumb goes on Shift + a symbol's finger key
+    out={s:b for s,b in sp.items() if s not in own and b in on and (not s.isupper() or s==C)}
+    for s,b in [*DEFAULT_SHIFTP.items(),*([(C,',')] if C else [])]:
+        if s in own or s in out: continue
         free=[k for k in STACK_SYMS if k in on and k not in out.values()]
         out[s]=b if (b in on and b not in out.values()) else (free[0] if free else b)
     return out
@@ -438,6 +445,8 @@ def best_shiftp(rows,rules,flips=False,tag='sp',log=print,score_fn=None):
         keys=[s for s in STACK_SYMS if s in on and s not in sp_]
         syms=sorted(sp_)
         opts=[dict(zip(syms,p)) for p in itertools.permutations(keys,len(syms))] if len(keys)>=len(syms) else [sp_]
+        if not score_fn and len(opts)>8:      # T25: many ways: the shorter text first
+            q=eval_many([(rw,0,dict(rules,shiftp=o)) for o in opts],tag=tag,screen=True); opts=[opts[i] for i in sorted(range(len(opts)),key=lambda i:-q[i])[:4]]+[o for o in opts if o==sp_]
         sc=[score_fn(rw,dict(rules,shiftp=o)) for o in opts] if score_fn else eval_many([(rw,0,dict(rules,shiftp=o)) for o in opts],tag=tag)
         b=max(range(len(opts)),key=lambda i:sc[i])
         return sc[b],rw,opts[b]

@@ -6,6 +6,8 @@ It takes a keyboard, a layout with its typing rules, and a text. It works out ev
 python3 troter.py boards/tetra.json ../layouts/full-troter-en.json your_text.txt
 ```
 
+It uses the newest prices, version T25. For older ones, add a price file at the end, for example `../layouts/prices-t23.toml`.
+
 It needs Python 3.11 or newer and gcc. The fast part (`troter.c`) is built by itself the first time.
 
 | File | What it is |
@@ -17,7 +19,7 @@ It needs Python 3.11 or newer and gcc. The fast part (`troter.c`) is built by it
 
 ## How it works
 
-1. **Type the text.** Capitals become Shift, and Magic, swaps, second keys for a letter and word pairs do what the layout says. Scores are about the keys that get pressed, not the letters in the text.
+1. **Type the text.** Capitals become Shift, or Shift and another key if the layout says so, and Magic, swaps, second keys for a letter and word pairs do what the layout says. Scores are about the keys that get pressed, not the letters in the text.
 2. **Choose the fingers.** Some keys can be reached by two or three fingers. For each pair or group of three keys it takes the cheapest, by the same prices as the score.
 3. **Count.** Every key, every pair, every two keys with one between, and every group of three.
 4. **Add up the prices.** The result says how many points each kind of movement cost or earned.

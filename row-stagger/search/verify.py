@@ -29,7 +29,7 @@ def simulate(keys, held, ru, I):
         if k==d.ENTER: out.append('\n'); p2,p1,mg=p1,'\n',False; last=kh; continue
         if not mk and k in pair and last==pair[k][1]: k=pair[k][0]; use['cswap']+=1
         if kh is not None: last=kh
-        if h and k in sym: out.append(sym[k]); p2,p1,mg=p1,'\x01',False; continue   # Shift + a punctuation key is always its Shift symbol
+        if h and k in sym: out.append(sym[k]); use['capital']+=sym[k].isupper(); p2,p1,mg=p1,(sym[k].lower() if sym[k].isupper() else '\x01'),False; continue   # Shift + a punctuation key is always its Shift symbol
         act=p1 in d.RULECH and not mg; c=k; nm=False
         if k=='@':
             nm=True

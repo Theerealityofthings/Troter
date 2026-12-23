@@ -370,3 +370,40 @@ its 14 searches had their last gain within 4 minutes. So now, for a run of 1 hou
 Between rounds at most two layouts of a kind go on, so that copies of the leader don't crowd out the others.
 Test (9 minutes on a small machine, the same start as T22's test): 26.8 with T22's stages, 27.1 with these, which also found T22's 26.8 on the way.
 Starts: the ten best different layouts of T20, T21 and T22, picked when it starts, and four random ones.
+
+
+T24 (22 Dec): no letter may share a thumb with Shift.
+T21 to T23 could move one letter to a thumb's spare key, and nearly every good layout put it beside Magic and Shift (V, X or G). A capital
+of that letter then needs the same thumb twice in a row: a same finger pair every time, which a sticky Shift only hides. The score charged
+it by how rare that capital is, so it looked almost free. Now it is a rule and not a price:
+1. Beside Shift: only a symbol, which never has a capital, or nothing. No other symbol is stacked on Shift + that key.
+2. Beside Space: a letter or a symbol, as before. Its capital uses both thumbs.
+3. The key this frees on the fingers takes the most common symbol that had none.
+4. The thumb's own letter or symbol now counts as work for that thumb (it was left out; no layout came near the limit).
+Prices are T22's, so scores ARE comparable with T22's and T23's.
+Before any search, T23's leaders with the letter moved and the comma or Z on a thumb: 30.7 (X) -> 30.3, 30.3 (X) -> 29.7, 30.7 (G) -> 26.4,
+and the layout on GitHub 28.8 (V) -> 24.5.
+Test (7 minutes on a small machine): 30.2, 38 rules, 0 typing errors, with Z beside Space and nothing beside Shift.
+Starts: the ten best different layouts of T20 to T23, picked when it starts, and random ones.
+
+
+T25 (22 Dec): a rule that makes a letter beside Shift fine, and the same finger twice, the same key twice and redirects priced much harder.
+1. A letter may sit beside Shift again if its CAPITAL is on a finger: Shift + a symbol key types it (for Full Troter EN: Shift + period = V).
+   The thumb then only holds Shift. This is one rule and costs 0.5 like any other. On T22's prices it is better than what it replaces:
+     T23's best (G) 30.7 -> 32.2, same thumb twice because of G once per 783 words instead of 247 (what is left: Magic next to G)
+     Full Troter EN's newest version (V) 29.1 -> 29.3, once per 6,900 words instead of 1,037
+2. Nothing sits beside Space any more: every word starts and ends there, and no rule can help a word that ends in the letter.
+3. What goes on the spare key is judged after the other keys have settled (T24 judged before, and missed good ones).
+4. Prices. These are choices about comfort, not measurements:
+     same finger twice, also when a neighbouring finger can take one of the keys: -8 per 1% of presses, -25 above 0.25% (was -1)
+     same key twice: -40 (was -12). In Full Troter EN it comes from its own rules: after Space, I types b, so "big" is the I key twice.
+     redirects: -18 above 1.4% (was -12 above 1.7%); without the index finger: -25 above 0.2% (was 0.3%)
+Scores are NOT comparable with T22's to T24's.
+Test (9 minutes on a small machine; above 0.5% the same finger still cost only 20), shares of all presses:
+                              same finger twice   left after neighbours   same key twice   redirects
+     Full Troter EN                0.68                 0.02                  0.28            1.72
+     T25 test                      0.44                 0.01                  0.23            1.54
+     Gallium                       0.55                 0.00                  0.16            1.57
+     chog-v2                       0.26                 0.01                  0.49            1.59
+0.16 of "same key twice" is numbers and the like, the same for every layout.
+Starts: the ten best different layouts of T20 to T24, picked when it starts, and random ones.

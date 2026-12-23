@@ -497,8 +497,9 @@ def active_syms():
     """Base-layer symbols that fit the keys left on the current 16-key board (rarest dropped first).
     A letter on the thumbs frees a finger key; a duplicated finger letter takes one."""
     x, dup = t3_letters()
-    free = 36 - len(DEAD_SLOTS) - (26 - (1 if x else 0) + 3 + (1 if dup else 0))
-    return KEEP_SYMS[:max(0, free)]
+    # (T24: a symbol may be on the thumb too; then it needs no finger key)
+    free = 36 - len(DEAD_SLOTS) - (26 - (1 if x and x.isalpha() else 0) + 3 - (1 if x and x in ".,'" else 0) + (1 if dup else 0))
+    return [s for s in KEEP_SYMS if s != x][:max(0, free)]
 def dead_slots(top, bot, limit=0.5):
     if KEYS16:
         # 5 keys in every row (pinky, ring, middle, index, index-extra): the outer pinky
@@ -529,7 +530,7 @@ def apply_dead(rows):
         # a thumb letter leaves the finger keys, a duplicated letter's second copy gets one
         x, dup = t3_letters()
         syms = active_syms()
-        keep = set(".,'") | set(syms) | {'@', '#'} | ({d.DUPK} if dup else set())
+        keep = (set(".,'") | set(syms) | {'@', '#'} | ({d.DUPK} if dup else set())) - {x}
         # a symbol on two keys (a 10-key-row layout widened with extra symbols on the outer pinky
         # column, which already had one of them): keep the copy on a key that stays, free the other
         gone = set(DEAD_SLOTS)
@@ -542,7 +543,7 @@ def apply_dead(rows):
         # a layout made for another thumb setup may lack a letter (it was the thumb letter there):
         # it takes the place of a key this setup doesn't need
         lost = [c for c in 'etaoinsrhldcumwfgypbvkjxqz' if c != x and c not in have]
-        missing = lost + ([d.DUPK] if dup and d.DUPK not in have else []) + [c for c in list(".,'") + [q for q in syms if q not in ".,'"] if c not in have]   # T7: . , ' are restored too
+        missing = lost + ([d.DUPK] if dup and d.DUPK not in have else []) + [c for c in list(".,'") + [q for q in syms if q not in ".,'"] if c not in have and c != x]   # T7: . , ' are restored too
         isletter = lambda t: t.isalpha() and t != x
         for r in g:
             for i, t in enumerate(r):

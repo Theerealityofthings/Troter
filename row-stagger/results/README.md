@@ -15,6 +15,7 @@ One folder per run. `summary.txt` is for reading, and the `.json` files hold the
 | `t20_1222-2030_stopped` | T20 when it was stopped, early in its second stage. The last version with mirrored letters |
 | `t21_1222-2148_stopped`, `t22_1222-2206_stopped` | Stopped after about 20 and 10 minutes, when a better version was ready. The best part-way layouts |
 | `t23_1222-2218_running` | A snapshot of T23 at 22:26 on 22 December, in its first stage. `T22_T20_T19_T18_test.json` is the layout on the front page |
+| `t24_1222-2302_stopped` | T24, stopped after about 28 minutes, when T25 was ready. Two of its best part-way layouts |
 | `*_test` | Short tests before a full run |
 
 T10 and T16 were tested but never run in full.

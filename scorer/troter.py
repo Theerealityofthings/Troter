@@ -27,7 +27,7 @@ class Key(C.Structure): _fields_ = [('x', F), ('y', F), ('row', I), ('col', I), 
 class Board(C.Structure): _fields_ = [('n', I), ('rowpitch', F), ('splay', F * 4), ('hassplay', I), ('share', D * 2), ('k', Key * 48)]
 class Line(C.Structure): _fields_ = [('kind', I), ('what', I), ('nb', I), ('m', D * 4), ('b', D * 4)]
 class Prices(C.Structure): _fields_ = [('nl', I), ('l', Line * 64)] + [(n, D) for n in 'base pair cover stacked skip skipcover skipstacked scissor skipscissor stretch skipstretch full skipfull thumbpair redirect weak third'.split()] + [('roll', D * 3 * 6), ('tothumb', D * 4), ('fromthumb', D * 2), ('scissorw', D * 2 * 4 * 4)]
-class Rules(C.Structure): _fields_ = [('rule', B * 64), ('press', B * 64), ('sym', B * 64), ('ph', B * 64), ('m1', B * 8 * 64), ('m2', B * 8 * 64 * 64), ('ad', B * 64 * 64), ('ms', B * 2 * 64), ('a2', B * 64 * 64 * 64), ('nw', I), ('wa', B * 256), ('wb', B * 256), ('wl', B * 256), ('w', B * 24 * 256)]
+class Rules(C.Structure): _fields_ = [('rule', B * 64), ('press', B * 64), ('sym', B * 64), ('ph', B * 64), ('ck', B * 64), ('m1', B * 8 * 64), ('m2', B * 8 * 64 * 64), ('ad', B * 64 * 64), ('ms', B * 2 * 64), ('a2', B * 64 * 64 * 64), ('nw', I), ('wa', B * 256), ('wb', B * 256), ('wl', B * 256), ('w', B * 24 * 256)]
 class Hands(C.Structure): _fields_ = [('f', I * 64), ('hand', I * 64), ('x', D * 64), ('pos', I * 64), ('mk', I * 2), ('mt', I * 2), ('mth', I * 2), ('own', I), ('same', I), ('TA', I), ('pair', I * 64), ('ph', I * 64), ('memory', I), ('look', I)]
 
 def _load():
@@ -135,7 +135,9 @@ class Scorer:
         for c in LETTERS + SYMKEYS + ' ': r.rule[CODE[c]] = 1
         for c in TYPED: r.press[CODE[c]] = 1
         for c in SYMKEYS: r.sym[CODE[c]] = 1
-        for c, b in sp.items(): r.ph[CODE[c]] = CODE[b]
+        for c, b in sp.items():
+            if c.isupper(): r.ck[CODE[c.lower()]] = CODE[b]      # T25: 'V': ',' = capital V is Shift + comma
+            else: r.ph[CODE[c]] = CODE[b]
         q = lambda w: [CODE[c] for c in w]
         for a, w in (ru.get('magic') or {}).items(): r.m1[CODE[a]][:len(w)] = q(w)
         for (a, b), w in (ru.get('magic2') or {}).items(): r.m2[CODE[a]][CODE[b]][:len(w)] = q(w)
@@ -170,10 +172,10 @@ class Scorer:
                 if k.pos[a] and k.pos[b] and a != b and k.hand[a] != k.hand[b]: k.pair[a] = b; k.pair[b] = a; k.ph[a] = k.ph[b] = k.hand[a]
             buf = C.create_string_buffer(o, n); LIB.pick_copies(C.byref(k), buf, h, n); o = buf
         if want: return ''.join(CH[c & 63] if not c & WPAIR else chr(0xE100 + ord(CH[c & 63])) for c in (o if isinstance(o, bytes) else C.string_at(o, n))), h
-        tri = (U * 64 ** 3)(); fl = (C.c_long * 4)(); LIB.count(o, n, (I * 64)(*f), tri, fl); g = LIB.grams_new(tri, o, n, s.limit); c = lambda *k: sum(LIB.gram_count(g, i) for i in k)
-        return g, [100 * x / max(n, 1) for x in fl], (c(SHIFT, MAGIC, XA), c(SPACE, ENTER, XB)), presses, sv, newshift
+        tri = (U * 64 ** 3)(); fl = (C.c_long * 4)(); LIB.count(o, n, (I * 64)(*f), tri, fl); g = LIB.grams_new(tri, o, n, s.limit); c = lambda *k: sum(LIB.gram_count(g, i) for i in k); x = [CODE[th['x']]] if th.get('x') and not th.get('xf') else []; xa = th.get('xa', True)      # (T24: the thumb's own letter or symbol is work for that thumb too)
+        return g, [100 * x / max(n, 1) for x in fl], (c(SHIFT, MAGIC, XA, *(x if xa else [])), c(SPACE, ENTER, XB, *([] if xa else x))), presses, sv, newshift
     def rule_price(s, ru):
-        sw = [frozenset(c) for _, c in cycles(ru.get('adapt') or {}, 1)] + [frozenset(c) for _, c in cycles(ru.get('adapt2') or {}, 2)]; k = len(set(sw)); n = sum(len(ru.get(x) or {}) for x in ('magic', 'magic2', 'mswap', 'cswap', 'wpair'))
+        sw = [frozenset(c) for _, c in cycles(ru.get('adapt') or {}, 1)] + [frozenset(c) for _, c in cycles(ru.get('adapt2') or {}, 2)]; k = len(set(sw)); n = sum(len(ru.get(x) or {}) for x in ('magic', 'magic2', 'mswap', 'cswap', 'wpair')) + sum(c.isupper() for c in ru.get('shiftp') or {})
         return s.p.rules['each'] * (n + k) + s.p.rules['again'] * (len(sw) - k)
     def evaluate(s, bd, rows, rules, thumbs, th=None, text='all'):
         """thumbs: the six thumb keys, left and right ('skip' = none). th: aside (the Magic thumb's side), m (letters mirrored on the thumbs), mode."""
@@ -219,8 +221,8 @@ def read_layout(path):
 
 if __name__ == '__main__':
     import sys
-    if len(sys.argv) != 4: sys.exit('python3 troter.py BOARD.json LAYOUT.json TEXT.txt')
-    rows, rules, thumbs, setup = read_layout(sys.argv[2]); s = Scorer(sys.argv[3]); r = s.evaluate(json.load(open(sys.argv[1])), rows, rules, thumbs, setup); m = r['measures']
+    if len(sys.argv) not in (4, 5): sys.exit('python3 troter.py BOARD.json LAYOUT.json TEXT.txt [PRICES.toml]')
+    rows, rules, thumbs, setup = read_layout(sys.argv[2]); s = Scorer(sys.argv[3], *sys.argv[4:]); r = s.evaluate(json.load(open(sys.argv[1])), rows, rules, thumbs, setup); m = r['measures']
     print(f"score {r['score']:.2f}  (higher is better; prices {s.p.version})\n\nWhere the points come from")
     for k, v in sorted(r['by_group'].items(), key=lambda t: -t[1]): print(f'  {k:24s}{v:8.2f}')
     print('\n% of key presses')

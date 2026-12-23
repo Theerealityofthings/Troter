@@ -30,8 +30,10 @@ Scores can't be compared between rows, because the prices behind them changed. T
 | T21 | Every letter has one key again. One letter may move to a spare thumb key |
 | T22 | Thumbs are priced together with the fingers, and Space is tried on both hands |
 | T23 | Short stages that share rules more often: one hour instead of three |
+| T24 | No letter beside Shift, because its capital would need the same thumb twice |
+| T25 | A letter may sit beside Shift again if its capital is on a finger. Nothing sits beside Space. Same finger twice, same key twice and redirects cost much more |
 
-The [write-up](../write-up/README.md#every-version) says what led to each version. T23 was still running when this page was written.
+The [write-up](../write-up/README.md#every-version) says what led to each version. T23 and T24 were stopped early, and T25 was running when this page was written.
 
 ## Things I changed my mind about
 
@@ -49,4 +51,6 @@ The [write-up](../write-up/README.md#every-version) says what led to each versio
 | The analyzer counts everything | It kept only the 2,000 most common groups of three keys, which hid a fifth to a third of my redirects | Every group counts |
 | A second key for a letter is a free gain | Its score came from knowing the next keys. Going by the last key alone, it was hardly ever used | One key per letter |
 | Thumbs can be scored by themselves | A finger followed by its own hand's thumb is about 10% faster than by the other thumb | Thumbs and fingers are priced together |
+| A rare capital makes a letter beside Shift fine | It is the same thumb twice every time, however rare it is | Its capital has to be on a finger key |
+| Same finger twice hardly matters if a neighbor can take a key | Full Troter EN then had more than twice as much of it as chog-v2, and people won't take the better finger every time | It costs eight times as much, and more above 0.25% |
 | Longer stages find more | The best layout stopped improving after 10 of 65 minutes, then gained 2 points in 2 minutes when rules were shared | Short stages, shared often |
