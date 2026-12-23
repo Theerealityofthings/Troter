@@ -94,7 +94,7 @@ A rule changes what a key types, depending on what came just before. Every rule 
 | Rules after Space | Rules can act on the first letter of a word | After Space, Magic types `m` | T10 |
 | Swap families | The same swap after several letters counts as mostly one thing to learn | H and M trade after `o`, `a`, `i` and `r` | T11 |
 | Magic phrases | Magic types several letters | After `in`, Magic types `g` and a space | T12 |
-| Three keys trading | Three keys move around instead of two | After `u`: E, N and H | T12 |
+| Three keys rotating | Three keys pass their letters around, all at once | After `u`: key N types `e`, key H types `n`, key E types `h` | T12 |
 | Hold Magic for a capital | After a phrase that ends in a space, keep Magic down and the next letter is a capital |  | T12 |
 | Word pairs | Two keys held together at the start of a word type the whole word and its space | `l` + `d` types `like` | T15 |
 | A letter on a thumb | One letter may move from its finger key to a spare thumb key | X | T21 |
@@ -320,7 +320,7 @@ These are the best layouts of T22, which T23 is building on. T23 was still runni
 |---|---|
 | Magic | after `a`: L · after Space: C · after most other letters it repeats |
 | Two keys trade after one letter | after `i`: H and O · after `w`: H and U · after Space: period and M · after `e` or `n`: D and H · after `u`: E and W · after `v`: E and T |
-| Three keys trade after one letter | after `s`: R types o, P types r, O types p · after Space: I types b, R types i, B types r · after `n`: R types g, K types r, G types k · after `r`: L types h, Y types l, H types y · after `b`: H types e, U types h, E types u |
+| Three keys rotate after one letter (all at once, not one by one) | after `s`: R types o, P types r, O types p · after Space: I types b, R types i, B types r · after `n`: R types g, K types r, G types k · after `r`: L types h, Y types l, H types y · after `b`: H types e, U types h, E types u |
 | Two keys trade after two letters | after Space `t`: O and S · after Space `a`: E and N · after `wh`: E and T, and A and R · after `ca`: E and N · after `it`: G and H · after Space `o`: F and U · after `so`: H and M · after `us`: E and N · after `me`: H and N · after `on`: E and R |
 | Magic swap | after `s`: Magic types a comma, X repeats |
 | Word pair | `l` + `d` types `like` |
