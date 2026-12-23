@@ -39,3 +39,49 @@ void run_count(long n) { long fl[4]; count(out, n, fin, tri, fl); if (G) grams_f
 double run_mono(int c) { return G->mono[c]; }
 double run_score(void) { return score(&pr, T, G, at, box + 16); }
 int run_climb(int nm, int maxit) { return climb(&pr, T, G, at, mv, nm, maxit, &box[0], &box[1]); }
+
+/* Which finger presses each key: one choice for every press of the typed text, so that the whole text is cheapest by the same prices that choose
+   the fingers in troter.c (there for two and three keys at a time). who[key][finger] = presses; pf[i] = the finger of press i. */
+#define OP 5
+int who[NC * 10]; int *who_(void) { return who; }
+static B *pf; static long pfroom;
+B *pf_(void) { return pf; }
+static float pc[MK * OP][MK * OP], sc[MK * OP][MK * OP], tc[10][10][10];
+static int opf(const Key *k, int o) { return o ? k->af[o - 1] : k->f; }
+static void who_tables(void) {
+    for (int i = 0; i < bd.n; i++) for (int a = 0; a <= bd.k[i].na; a++) for (int j = 0; j < bd.n; j++) for (int b = 0; b <= bd.k[j].na; b++) {
+        pc[i * OP + a][j * OP + b] = (float)paircost(&pr, &bd.k[i], opf(&bd.k[i], a), &bd.k[j], opf(&bd.k[j], b)); sc[i * OP + a][j * OP + b] = (float)skipcost(&pr, &bd.k[i], opf(&bd.k[i], a), &bd.k[j], opf(&bd.k[j], b)); }
+    for (int a = 0; a < 10; a++) for (int b = 0; b < 10; b++) for (int c = 0; c < 10; c++) { int th = isthumb(a) || isthumb(b) || isthumb(c); double v = 0;
+        if (redirect(a, b, c)) v += 100 * pr.redirect / 12 + (!th && mir(a) != 3 && mir(b) != 3 && mir(c) != 3 ? 100 * pr.weak / 12 : 0); if (!th && third(a, b, c)) v += 100 * pr.third / 12; tc[a][b][c] = (float)v; }
+}
+/* what it costs that another finger than its own takes key k. o: the key of its own finger next to it (or two away), if there is one */
+static double takeover(const Key *k, int op, const Key *o, int direct) {
+    if (!op) return 0; int i = op - 1, th = isthumb(k->af[i]); double own = fw(k->f), alt = 50 * (direct ? pr.cover : pr.skipcover) / 12, base = alt * own * pr.base;
+    double c = alt * own * reach01(k->ad[i]) * helperw(k->af[i], k->f) + (th ? bd.share[k->af[i] - 4] * 250 * pr.thumbpair / 12 : 0); if (o && !th) c *= gap(k, o);
+    if (o && k->stack[i] != 0 && (!direct || !slides(k, o))) c += k->stack[i] * 100 * (direct ? pr.stacked : pr.skipstacked) / 12 * own; return base + c;
+}
+#define KEYAT(i) ((i) >= 0 && (i) < n ? at[out[i] & 63] : -1)
+#define RIVAL(a, b) ((a) >= 0 && (b) >= 0 && (a) != (b) && !bd.k[a].thumb && bd.k[a].f == bd.k[b].f)
+double run_fingers(long n) {
+    memset(who, 0, sizeof who); if (n + 1 > pfroom) { free(pf); pf = malloc(n + 1); pfroom = n + 1; } if (n < 1) return 0; who_tables();
+    typedef struct { float v[OP][OP]; } V; V cur, nxt; B (*from)[OP][OP] = malloc((size_t)(n + 1) * OP * OP); if (!from) return -1;
+    for (int a = 0; a < OP; a++) for (int b = 0; b < OP; b++) cur.v[a][b] = 1e30f;
+    int N0 = KEYAT(0) >= 0 ? bd.k[KEYAT(0)].na : 0; for (int b = 0; b <= N0; b++) cur.v[0][b] = 0;       /* a state: the choices for the press before and for this one */
+    for (long i = 0; i < n; i++) {
+        int p = KEYAT(i - 1), k = KEYAT(i), q = KEYAT(i + 1), p2 = KEYAT(i - 2), q2 = KEYAT(i + 2), np = p >= 0 ? bd.k[p].na : 0, nk = k >= 0 ? bd.k[k].na : 0, nq = q >= 0 ? bd.k[q].na : 0;
+        int near = RIVAL(k, p) || RIVAL(k, q), far = near ? -1 : RIVAL(k, p2) ? p2 : RIVAL(k, q2) ? q2 : -1;
+        double cost[OP][3]; if (k >= 0) for (int b = 0; b <= nk; b++) { cost[b][0] = far >= 0 ? takeover(&bd.k[k], b, &bd.k[far], 0) : takeover(&bd.k[k], b, 0, 1); cost[b][1] = RIVAL(k, p) ? takeover(&bd.k[k], b, &bd.k[p], 1) : 0; cost[b][2] = RIVAL(k, q) ? takeover(&bd.k[k], b, &bd.k[q], 1) : 0; }
+        for (int b = 0; b < OP; b++) for (int c = 0; c < OP; c++) nxt.v[b][c] = 1e30f;
+        for (int b = 0; b <= nk; b++) for (int c = 0; c <= nq; c++) { if (k >= 0 && k == q && b != c) continue; float best = 1e30f; int arg = 0;
+            for (int a = 0; a <= np; a++) { float v = cur.v[a][b]; if (v >= 1e29f) continue; if (p >= 0 && p == q && a != c) continue;
+                if (k >= 0) v += (float)(RIVAL(k, p) && !a ? cost[b][1] : RIVAL(k, q) && !c ? cost[b][2] : cost[b][0]);
+                if (k >= 0 && q >= 0) { v += pc[k * OP + b][q * OP + c]; if (p >= 0) v += sc[p * OP + a][q * OP + c] + tc[opf(&bd.k[p], a)][opf(&bd.k[k], b)][opf(&bd.k[q], c)]; }
+                if (v < best) best = v, arg = a; }
+            nxt.v[b][c] = best; from[i][b][c] = (B)arg; }
+        float lo = 1e30f; for (int b = 0; b < OP; b++) for (int c = 0; c < OP; c++) if (nxt.v[b][c] < lo) lo = nxt.v[b][c];
+        box[60] = (i ? box[60] : 0) + lo; for (int b = 0; b < OP; b++) for (int c = 0; c < OP; c++) cur.v[b][c] = nxt.v[b][c] >= 1e29f ? 1e30f : nxt.v[b][c] - lo;
+    }
+    int b = 0, c = 0; for (int x = 1; x < OP; x++) if (cur.v[x][0] < cur.v[b][0]) b = x;
+    for (long i = n - 1; i >= 0; i--) { int k = KEYAT(i), f = k >= 0 ? opf(&bd.k[k], b) : 255; pf[i] = (B)f; if (k >= 0) who[(out[i] & 63) * 10 + f]++; int a = from[i][b][c]; c = b; b = a; }
+    free(from); return box[60];
+}

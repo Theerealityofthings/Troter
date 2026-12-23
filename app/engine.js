@@ -96,8 +96,15 @@ class Engine {
   }
   /* how often each key is pressed, % of all presses (after evaluate) */
   usage() { const u = {}, all = this.d.chars.reduce((s, c, i) => s + this.w.run_mono(i), 0) || 1; this.d.chars.forEach((c, i) => { const v = this.w.run_mono(i); if (v) u[c] = 100 * v / all; }); return u; }
-  /* the keys pressed for a short text: [{key, shift}] */
-  type(L, t) { this.setup(L); const u = this.codes(this.clean(t)); this.use(u); const n = this.w.run_type(this.hands), M = this.w.memory.buffer, o = new Uint8Array(M, this.w.out_(), n), h = new Uint8Array(M, this.w.held_(), n); return Array.from(o, (c, i) => ({ key: this.d.chars[c & 63], pair: !!(c & 64), shift: h[i] })); }
+  /* which finger presses each key: {key: {finger: share of its presses, 0 to 1}}. Now and then a neighbouring finger or a thumb takes a key, to avoid
+     the same finger twice; web.c picks the fingers for the whole text at once */
+  fingers(L, text = this.T) {
+    const w = this.w; this.setup(L); this.use(text); w.run_fingers(w.run_type(this.hands)); const a = new Int32Array(w.memory.buffer, w.who_(), 640), o = {};
+    for (const k in this.keys) { const s = a.subarray(10 * this.code[k], 10 * this.code[k] + 10), n = s.reduce((x, y) => x + y, 0); if (n) { o[k] = {}; s.forEach((v, f) => { if (v) o[k][f] = v / n; }); } }
+    return o;
+  }
+  /* the keys pressed for a short text: [{key, shift, finger}] */
+  type(L, t) { this.setup(L); const u = this.codes(this.clean(t)); this.use(u); const n = this.w.run_type(this.hands); this.w.run_fingers(n); const M = this.w.memory.buffer, o = new Uint8Array(M, this.w.out_(), n), p = new Uint8Array(M, this.w.pf_(), n), h = new Uint8Array(M, this.w.held_(), n); return Array.from(o, (c, i) => ({ key: this.d.chars[c & 63], pair: !!(c & 64), shift: h[i], finger: p[i] })); }
   /* trade keys until no trade helps. pins: characters that stay */
   climb(L, pins = '', maxit = 400, text = this.T) {
     const w = this.w; const slots = this.setup(L); this.use(text); w.run_count(w.run_type(this.hands)); const mv = Object.keys(this.keys).filter(k => !pins.includes(k) && w.run_mono(this.code[k])).map(k => this.code[k]);
