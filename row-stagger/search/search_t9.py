@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tetra layout search T17: one board (1/2 top, 1/2 bottom, both hands), nothing held in place.
+"""Tetra layout search T18: one board (1/2 top, 1/2 bottom, both hands), nothing held in place.
 
 Starts   the T11 winner, the T14 and T13 tests' best, T13's best three so far, and eight random ones.
 Text     an even mix of web pages, Reddit comments and typing quotes (mix9). Discord and TypeGG are kept out as a test.
@@ -28,7 +28,7 @@ def versions():
     """name: (start rows or None, rules, thumb letter)"""
     import glob
     got = json.load(open(os.path.join(HERE, 'starts.json')))      # T11's best layouts, the winner first
-    V = {r['name']: (r['rows'], r['rules'], r.get('mir')) for r in got}      # T17: chosen by hand: the kinds with few redirects, and T16's test
+    V = {r['name']: (r['rows'], r['rules'], r.get('mir')) for r in got}      # T18: T17's best ten part-way through, in T18's order; four random ones follow
     for i in range(5): V[f'random {i + 1}'] = (None, None, None)
     return V
 
@@ -537,7 +537,7 @@ def summary(out, res, status):
             try: live.append(json.load(open(os.path.join(out, 'partial', f))))
             except Exception: pass
     with open(os.path.join(out, 'summary.txt'), 'w') as f:
-        f.write(f'Tetra T17, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: {status}\nHigher is better (above 0 is fine: saved key presses count). Every rule costs 0.5 points, the same swap after another letter 0.2.\n')
+        f.write(f'Tetra T18, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: {status}\nHigher is better (above 0 is fine: saved key presses count). Every rule costs 0.5 points, the same swap after another letter 0.2.\n')
         if live:
             f.write('\nRUNNING NOW\n')
             for r in sorted(live, key=lambda r: -r['score']): f.write(f"  {r['score']:8.2f}  {r['name']:30s} {r['stage']} at {r['time']}\n")

@@ -70,7 +70,7 @@ skb = [-12]   # T16: the same key twice took TypeGG's typists as long as a same 
 sks = [-2]
 # Scissors
 # measured: 12 ms per 100 rating units, 0.19 of a same-finger pair (was -2 then -4)
-vsb = [-3.5]   # T16: comfort (measured -2.3)
+vsb = [-2]   # T18: most of what it measures is now in rollpay; this is the rest, for comfort (was -3.5)
 # measured: a skip scissor costs 0.51 x a direct one of the same rating (was -1.5, -3, -6 in steps)
 vss = [-1.2]
 # for col stag
@@ -96,27 +96,27 @@ inroll2 = [0]
 # inward and outward rolls count the same (only total rolls matter)
 inroll2nothumbs = [0]
 inroll3 = [0]
-inroll3nothumbs = [-1.9]   # T14 measured: the third key of a one-hand roll is 8% of a key slower than the second
+inroll3nothumbs = [-2.1]   # T18 measured: 8.3% of a key
 
 outroll2 = [0]
 outroll2nothumbs = [0]
 outroll3 = [0]
-outroll3nothumbs = [-1.9]
+outroll3nothumbs = [-2.1]
 
 redirect = [0]
-redirectnothumbs = [-9, 1.1, -30]   # T17: redirects held near Gallium's level (1.1% of presses, 3.6% of letter triples)
+redirectnothumbs = [-4.9, 2, -15]   # T18: as measured (19% of a key); above 2% of presses (about 6.5% of letter triples) it costs three times as much, for comfort
 redirectsfs = [0]
 redirectsfsnothumbs = [0]
 redirectsfsweak = [-20]
 redirectsfsweaknothumbs = [0]
-redirectweak = [-15, 0.1, -40]   # T16: comfort (was -10, then -20 above 0.3)
+redirectweak = [-5, 0.2, -25]   # T18: measured 2 more than a normal redirect; the rest is comfort (was -15, -40)
 redirectweaknothumbs = [0]
 
 # Tetra alt-fingering: punish SFBs that can't be alted harder than stock sfbw/sfsw
 usfbw = [-12, 0.5, -40, 1, -78]
 usfsw = [-5, 2, -12.5]   # same finger skips that no finger within 1/4-key reach can take: about 0.4x the same finger pair weight (usfbw), inside the range experts use; tested as the lowest-skip setting that keeps the home row
 asfb = [-1]
-asfs = [-0.2]
+asfs = [-1]   # T18: a skip that a neighbour rescues, at the same share of its price as a rescued same finger pair (was -0.2)
 rsfb = [0]
 rsfs = [0]
 rsfbw = [-6]   # same-finger pairs rescued by an alt finger, scaled by reach (0 = key right over the alt finger, 1 = full key width); a full reach-over costs about three lateral stretches (reach-overs on common pairs get tiring)
@@ -187,6 +187,7 @@ inpair = [0]
 # T14 (22 Dec), measured from TypeGG's public typing data (tgg.akl.gg, CC0): 34 typist-layouts (26 not QWERTY), 41 million
 # timed key presses, each person counted equally, the SAME three letters compared across layouts. In % of a normal key
 # press (a same finger pair = about 50% = 12 points, so 1 point = about 4%):
-shpair = [6]        # two fingers of one hand against two hands: 24-27% faster (31 of 34 typists; same at 70-220 wpm; in = out)
-shrow = [-1.9]      # that pair one row apart: 9-11% slower (part of it is in the scissor rating)
-shouter = [-2.5]    # that pair on pinky and ring: 10-13% slower
+rollpay = [1]       # T18: each roll is worth what it measured, by finger pair and row change (table in core/fingering.go)
+shpair = [0]
+shrow = [0]
+shouter = [0]

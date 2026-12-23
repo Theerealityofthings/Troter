@@ -163,6 +163,15 @@ func init() {
 		}.add()
 	}
 
+	// T18: what each roll saves, by finger pair and row change (core.RollPay)
+	bigramStat{
+		Id:           "rollpay",
+		GetStat:      func(board *core.Board, ngram core.Bigram) float64 { return 100 * board.RollPay(ngram) },
+		ViewingName:  "Roll value",
+		Visible:      false,
+		IsPercentage: false,
+	}.add()
+
 	bigramStat{
 		Id: "vsb",
 		GetStat: func(board *core.Board, ngram core.Bigram) float64 {

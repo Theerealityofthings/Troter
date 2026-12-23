@@ -130,20 +130,17 @@ const (
 	costLongBigram = 8.0 / 12 // stacking share of a same finger pair: ksfbw -8 vs usfbw -12
 	costLongSkip   = 3.33 / 12
 	costSfsShare   = 5.0 / 12 // same finger skip: usfsw -5
-	costScissorB   = 3.5 / 12 // vsb -3.5 (T16)
+	costScissorB   = 2.0 / 12 // vsb -2 (T18: what it measures is now in RollPay)
 	costScissorS   = 1.2 / 12 // vss -1.2 (T5: measured, 0.51 x vsb)
 	costStretchB   = 2.6 / 12 // lsb -2.6 (T16)
 	costStretchS   = 0.4 / 12 // lss -0.4
 	costFullScB    = 500.0 / 12
 	costFullScS    = 100.0 / 12
 	costThumbSF    = 3000.0 / 12 // a same thumb pair: tsfbw -12 x 100 x the thumb's weight 2.5
-	costRedirect   = 900.0 / 12  // redirectnothumbs -9 per %
-	costRedirWeak  = 1500.0 / 12 // redirectweak -15 per %
+	costRedirect   = 490.0 / 12  // redirectnothumbs -4.9 per % (T18: as measured)
+	costRedirWeak  = 500.0 / 12  // redirectweak -5 per %
 	// T14 (22 Dec): from the TypeGG typists (34 typist-layouts, 41M key presses). Same hand beats the other hand.
-	costOneHand3 = 190.0 / 12  // inroll3nothumbs / outroll3nothumbs -1.9 per %: the third key of a one-hand roll
-	costSameHand = -600.0 / 12 // shpair +6 per %
-	costHandRow  = 190.0 / 12  // shrow -1.9 per %
-	costOuter    = 250.0 / 12  // shouter -2.5 per %
+	costOneHand3 = 210.0 / 12  // inroll3nothumbs / outroll3nothumbs -2.1 per %: the third key of a one-hand roll
 )
 
 // T7 (21 Dec review): ONE price for a cover, used by the finger choice, the same finger pair stats
@@ -210,6 +207,38 @@ func (board Board) IsHandPair(bg Bigram) bool {
 	return !a.IsThumb() && !b.IsThumb() && a.IsLeftHand() == b.IsLeftHand() && a.Finger != b.Finger && a.OwnFinger != b.OwnFinger
 }
 
+// T18. rollPay: what a pair on two fingers of one hand saves against two hands, in points per 1% of presses
+// (1 point = 4% of a key press), for each finger pair and for keys 0, 1 or 2 rows apart. Measured on TypeGG's
+// typists (34 typist-layouts, 41M key presses); the pairs seen least are pulled toward finger pair + row change.
+var rollPay = [6][3]float64{
+	{4.3, -1.4, -7.0}, // pinky+ring
+	{4.3, 1.5, -2.4}, // pinky+middle
+	{5.0, 4.2, 0.4}, // pinky+index
+	{6.6, 2.1, -2.5}, // ring+middle
+	{4.6, 2.7, 2.6}, // ring+index
+	{6.5, 3.9, 2.1}, // middle+index
+}
+
+// RollPay is 0 for anything that is not such a pair.
+func (board Board) RollPay(bg Bigram) float64 {
+	if !board.IsHandPair(bg) {
+		return 0
+	}
+	a, b := m(board[bg[0]].Finger), m(board[bg[1]].Finger)
+	if a > b {
+		a, b = b, a
+	}
+	d := board[bg[0]].BoardCoord.Row - board[bg[1]].BoardCoord.Row
+	if d < 0 {
+		d = -d
+	}
+	if d > 2 || a < 0 || b > 3 || a == b {
+		return 0
+	}
+	i := int(a)*(7-int(a))/2 + int(b) - int(a) - 1
+	return rollPay[i][d]
+}
+
 // IsHandRow: such a pair with its keys one row apart (two rows apart is a scissor, see ScissorRating)
 func (board Board) IsHandRow(bg Bigram) bool {
 	d := board[bg[0]].BoardCoord.Row - board[bg[1]].BoardCoord.Row
@@ -267,7 +296,7 @@ func (board Board) bigramCost(a, b KeyIndex) float64 {
 	if fixChoice {
 		cost += costInward * InwardPair(board[bg[0]], board[bg[1]])
 	}
-	cost += costSameHand*b2f(board.IsHandPair(bg)) + costHandRow*b2f(board.IsHandRow(bg)) + costOuter*b2f(board.IsOuterPair(bg))
+	cost -= board.RollPay(bg) * 100 / 12
 	return cost
 }
 
