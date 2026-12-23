@@ -12,7 +12,7 @@ __pycache__/
 *.pyc
 mix9
 
-# parts lists and placement files are ours
+# parts lists and placement files may be committed
 !tetra/hardware/**/*.csv
 
 # built on first use

@@ -82,6 +82,25 @@ The score uses these after pulling the thinly measured ones toward what their fi
 - Rolls don't seem to help less in layouts that roll more, though 34 is too few to be sure.
 - Removing every redirect from T17's best layouts would save about 0.1 to 0.2 words per minute at 100.
 
+## Thumbs and fingers of one hand (22 Dec, for search version T22)
+
+31 people, 13 million presses around Space. Some of them press it with the left thumb and some with the right, so the same letters can be compared on the thumb's hand and on the other. Made with [`thumb_times.py`](thumb_times.py).
+
+| Movement | Time, % of a key press (95% range) | Price per 1% |
+|---|---|---|
+| Index, then its own thumb, against the other thumb | -11 (-17..-5) | +2.6 |
+| Middle | -11 (-16..-6) | +2.5 |
+| Ring | -10 (-15..-5) | +2.2 |
+| Pinky | -5 (-10..0) | +1.2 |
+| Thumb, then its hand on the home or top row | -5 (-9..0) | +1.0 |
+| Thumb, then its hand on the bottom row | +2 (-2..8) | -0.5 |
+| Roll outward, then back to the thumb | +6 (0..13) | -1.6 |
+| Finger, its own thumb, same finger: on top of the usual cost | +8 (3..13) | -2.0 |
+| Letters before and after Space on one hand, two fingers | +12 (10..15) | -3.0 |
+| Thumb, then a roll on its hand | +10 (0..21) | -1.2, half of it |
+
+The letters before and after Space cost the same whichever thumb types it. Only Space could be measured, on ordinary keyboards where both thumbs reach one Space bar.
+
 ## Getting the data
 
 | Data | Where | Terms |

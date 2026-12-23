@@ -15,8 +15,9 @@ LETTERS = 'abcdefghijklmnopqrstuvwxyz'; SYMKEYS = ".,'-"; TYPED = LETTERS + " '.
 SHIFT, ENTER, MAGIC, XA, XB, NL, SPACE = (CODE[c] for c in '^$@`_\n '); WPAIR, CAP = 0x40, 0x80
 MEASURE = {'key': {'ring down': 0, 'pinky down': 1, 'pinky up': 2, 'pinky sideways': 3, 'bottom row': 4, 'pinky off its key': 5, 'left hand': 6, 'right hand': 7, 'reach': 8, 'thumb reach': 9},
            'pair': {'same key': 10, 'same finger, as pressed': 11, 'same finger, count': 12, 'same finger': 13, 'same finger, saved': 14, 'same finger, saved, reach': 15, 'crowded, count': 16, 'same finger, saved, crowding': 17,
-                    'scissor': 18, 'full scissor': 19, 'stretch': 20, 'same thumb, count': 21, 'same thumb': 22, 'cover': 23, 'roll': 24, 'one hand': 25, **{f'finger {i}': 26 + i for i in range(10)}},
-           'triple': {'alternation': 36, 'redirect': 37, 'redirect without the index': 38, 'redirect without the index, same finger': 39, 'third key of a roll': 40, 'rolls': 41}}
+                    'scissor': 18, 'full scissor': 19, 'stretch': 20, 'same thumb, count': 21, 'same thumb': 22, 'cover': 23, 'roll': 24, 'one hand': 25, 'finger then its thumb': 42, 'thumb then its finger': 43, **{f'finger {i}': 26 + i for i in range(10)}},
+           'triple': {'alternation': 36, 'redirect': 37, 'redirect without the index': 38, 'redirect without the index, same finger': 39, 'third key of a roll': 40, 'rolls': 41,
+                      'turning back to the thumb': 44, 'thumb then a roll on its hand': 45, 'finger, its thumb, same finger': 46, 'finger, a thumb, same hand': 47}}
 MEASURE['skip'] = MEASURE['pair']; KIND = {'key': 0, 'pair': 1, 'skip': 2, 'triple': 3}
 # how often a thumb is needed for its own keys (share of all presses), for lending it to a bottom-row key
 SHARE = {' ': .1691, 'space': .1691, '$': .0060, "'": .0033, ',': .0087, '-': .0022, '.': .0094, '"': .0014, '?': .0007, '@': .0184, '^': .0232, 'a': .0624, 'b': .0120, 'c': .0227, 'd': .0284, 'e': .0899, 'f': .0162, 'g': .0172,
@@ -25,9 +26,9 @@ B, U, I, F, D = C.c_uint8, C.c_uint32, C.c_int, C.c_float, C.c_double
 class Key(C.Structure): _fields_ = [('x', F), ('y', F), ('row', I), ('col', I), ('f', I), ('na', I), ('af', I * 4), ('ad', F * 4), ('hx', F), ('hy', F), ('home', I), ('thumb', I), ('left', I), ('owncol', I), ('sy', F), ('drift', F * 10), ('stack', D * 4)]
 class Board(C.Structure): _fields_ = [('n', I), ('rowpitch', F), ('splay', F * 4), ('hassplay', I), ('share', D * 2), ('k', Key * 48)]
 class Line(C.Structure): _fields_ = [('kind', I), ('what', I), ('nb', I), ('m', D * 4), ('b', D * 4)]
-class Prices(C.Structure): _fields_ = [('nl', I), ('l', Line * 64)] + [(n, D) for n in 'base pair cover stacked skip skipcover skipstacked scissor skipscissor stretch skipstretch full skipfull thumbpair redirect weak third'.split()] + [('roll', D * 3 * 6), ('scissorw', D * 2 * 4 * 4)]
+class Prices(C.Structure): _fields_ = [('nl', I), ('l', Line * 64)] + [(n, D) for n in 'base pair cover stacked skip skipcover skipstacked scissor skipscissor stretch skipstretch full skipfull thumbpair redirect weak third'.split()] + [('roll', D * 3 * 6), ('tothumb', D * 4), ('fromthumb', D * 2), ('scissorw', D * 2 * 4 * 4)]
 class Rules(C.Structure): _fields_ = [('rule', B * 64), ('press', B * 64), ('sym', B * 64), ('ph', B * 64), ('m1', B * 8 * 64), ('m2', B * 8 * 64 * 64), ('ad', B * 64 * 64), ('ms', B * 2 * 64), ('a2', B * 64 * 64 * 64), ('nw', I), ('wa', B * 256), ('wb', B * 256), ('wl', B * 256), ('w', B * 24 * 256)]
-class Hands(C.Structure): _fields_ = [('f', I * 64), ('hand', I * 64), ('x', D * 64), ('pos', I * 64), ('mk', I * 2), ('mt', I * 2), ('mth', I * 2), ('own', I), ('same', I), ('TA', I), ('pair', I * 64), ('ph', I * 64), ('memory', I)]
+class Hands(C.Structure): _fields_ = [('f', I * 64), ('hand', I * 64), ('x', D * 64), ('pos', I * 64), ('mk', I * 2), ('mt', I * 2), ('mth', I * 2), ('own', I), ('same', I), ('TA', I), ('pair', I * 64), ('ph', I * 64), ('memory', I), ('look', I)]
 
 def _load():
     so, src = os.path.join(H, 'libtroter.so'), os.path.join(H, 'troter.c')
@@ -51,6 +52,7 @@ class PriceList:
                      ('skipfull', ('skip', 'full scissor')), ('thumbpair', ('pair', 'same thumb')), ('redirect', ('triple', 'redirect')), ('weak', ('triple', 'redirect without the index')), ('third', ('triple', 'third key of a roll'))): setattr(p, n, one.get(k, 0))
         fi = ['pinky', 'ring', 'middle', 'index']; ro = t['roll']; pairs = [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
         for i, (a, b) in enumerate(pairs): p.roll[i][:] = ro[f'{fi[a]}+{fi[b]}']
+        th = t.get('thumb', {}); p.tothumb[:] = [th.get(f'{f} then thumb', 0) for f in fi]; p.fromthumb[:] = [th.get('thumb then home or top row', 0), th.get('thumb then bottom row', 0)]      # (older price lists have none)
         ind = [t['independence'][f] for f in fi]; tied = {(b, a): (1 - ind[a]) + (1 - ind[b]) for a, b in pairs}; mean = sum(tied.values()) / 6
         for (o, i), v in tied.items(): p.scissorw[o][i][:] = [x * v / mean for x in t['scissor'][f'{fi[o]}+{fi[i]}']]
 
@@ -156,7 +158,7 @@ class Scorer:
         o, h, n, sv, presses, newshift = s.typed(ru, text); f = [-1] * 64
         for k, v in keys.items(): f[CODE[k]] = v['f']
         if any(mirror) or cs:
-            k = Hands(); k.memory = s.memory
+            k = Hands(); k.memory = s.memory; k.look = {'around': 0, 'last two': 1, 'last': 2}[th.get('look', 'around')]
             for c in range(64): k.f[c] = k.hand[c] = -1
             for c, v in keys.items(): i = CODE[c]; k.f[i] = v['f']; k.hand[i] = int(v['f'] > 4); k.pos[i] = 1; k.x[i] = v['x']
             for i, a, b in ((SHIFT, 20, aside), (MAGIC, 20, aside), (XA, 20, aside), (ENTER, 21, 1 - aside), (SPACE, 21, 1 - aside), (XB, 21, 1 - aside)): k.f[i] = a; k.hand[i] = b
@@ -210,7 +212,8 @@ def read_layout(path):
         r = []
         for k in side:
             if k.lower() in name: r.append(name[k.lower()])
-            else: i = int(h != aside); m[i] = k.split()[0].lower(); r.append('`_'[i])      # a mirrored letter
+            elif 'mirrored' in k: i = int(h != aside); m[i] = k.split()[0].lower(); r.append('`_'[i])      # a second key for a letter
+            else: r.append(k.split()[0].lower())      # a letter that lives on the thumb
         th.append(r)
     return [' '.join('skip' if k == '_' else k for k in r.split()) for r in J['rows']], from_json(J.get('rules') or {}), th, dict(aside=aside, m=m, mode=t.get('mirrored', 'own'))
 

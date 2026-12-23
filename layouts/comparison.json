@@ -1,161 +1,113 @@
 {
- "note": "Scored with search version T18's prices on Tetra's board, 22 December 2026. Shares in %. References are placed on Tetra's keys with their own rules, without combos.",
+ "note": "Scored with search version T23's prices (the same as T22's) on Tetra's board, 22 December 2026. Shares in %. References are placed on Tetra's keys with their own rules, without combos.",
  "layouts": {
-  "Full Troter EN so far (T18 test)": {
+  "Full Troter EN, the steadiest so far": {
+   "rows_on_tetra": [
+    "_ x l d y p f w u o j _",
+    "m n r t s g . h e a i -",
+    "_ q z k c , ' b ? : \" _"
+   ],
+   "score_by_text": {
+    "search_mix": 28.8,
+    "web": 25.9,
+    "reddit": 30.7,
+    "monkeyracer": 29.0,
+    "community_chat_held_out": 24.8,
+    "typegg_held_out": 24.0
+   },
+   "rules": 28,
+   "rolls": 59.91,
+   "hand_switches": 32.78,
+   "redirects": 4.27,
+   "redirects_without_index": 0.61,
+   "same_finger_twice": 1.31,
+   "same_finger_one_between": 4.46,
+   "stretches": 1.93,
+   "two_row_jumps": 0.44,
+   "same_key_twice": 0.23,
+   "home_row": 64.65,
+   "thumb_presses": 23.94
+  },
+  "Highest score on the search text so far": {
+   "rows_on_tetra": [
+    "_ m l d c y p f o u - _",
+    "w r h t s g . n a e i ,",
+    "_ j z k v q ' b \" : ? _"
+   ],
+   "score_by_text": {
+    "search_mix": 29.2,
+    "web": 26.2,
+    "reddit": 32.1,
+    "monkeyracer": 29.2,
+    "community_chat_held_out": 15.0,
+    "typegg_held_out": 21.7
+   },
+   "rules": 37,
+   "rolls": 58.21,
+   "hand_switches": 34.98,
+   "redirects": 4.75,
+   "redirects_without_index": 0.37,
+   "same_finger_twice": 0.66,
+   "same_finger_one_between": 4.59,
+   "stretches": 1.32,
+   "two_row_jumps": 0.42,
+   "same_key_twice": 0.26,
+   "home_row": 65.39,
+   "thumb_presses": 23.57
+  },
+  "Third": {
+   "rows_on_tetra": [
+    "_ j p l d y b w u o . _",
+    "k t n r s g f h e a i ,",
+    "_ q z \" c x ' m - : ? _"
+   ],
+   "score_by_text": {
+    "search_mix": 28.3,
+    "web": 26.4,
+    "reddit": 30.5,
+    "monkeyracer": 27.6,
+    "community_chat_held_out": 24.9,
+    "typegg_held_out": 21.7
+   },
+   "rules": 37,
+   "rolls": 61.96,
+   "hand_switches": 30.77,
+   "redirects": 4.51,
+   "redirects_without_index": 0.47,
+   "same_finger_twice": 0.89,
+   "same_finger_one_between": 4.54,
+   "stretches": 2.92,
+   "two_row_jumps": 0.46,
+   "same_key_twice": 0.31,
+   "home_row": 65.21,
+   "thumb_presses": 23.98
+  },
+  "Shown on GitHub before (T18 test, mirrored letters)": {
    "rows_on_tetra": [
     "_ m l d y p f w u o j _",
     "x n r t s g . h e a i ,",
     "_ q z k c v ' b \" - ? _"
    ],
    "score_by_text": {
-    "search_mix": 25.4,
-    "web": 23.7,
-    "reddit": 26.2,
-    "monkeyracer": 25.0,
-    "community_chat_held_out": 19.4,
-    "typegg_held_out": 22.4
+    "search_mix": 24.1,
+    "web": 22.2,
+    "reddit": 26.7,
+    "monkeyracer": 23.3,
+    "community_chat_held_out": 23.2,
+    "typegg_held_out": 18.1
    },
-   "rolls": 59.82,
-   "hand_switches": 33.3,
+   "rules": 26,
+   "rolls": 59.98,
+   "hand_switches": 33.22,
    "redirects": 4.7,
    "redirects_without_index": 0.67,
    "same_finger_twice": 0.85,
-   "same_finger_one_between": 3.95,
+   "same_finger_one_between": 3.96,
    "stretches": 1.83,
-   "two_row_jumps": 0.64,
-   "same_key_twice": 0.22,
-   "home_row": 63.1,
-   "thumb_presses": 23.41
-  },
-  "T17: T15 random 4": {
-   "rows_on_tetra": [
-    "_ . l d c y m f o u j _",
-    "' h r s t g v n a e i ,",
-    "_ z q x p k b w \" - ? _"
-   ],
-   "score_by_text": {
-    "search_mix": 21.8,
-    "web": 19.3,
-    "reddit": 22.9,
-    "monkeyracer": 21.2,
-    "community_chat_held_out": 16.5,
-    "typegg_held_out": 16.2
-   },
-   "rolls": 62.51,
-   "hand_switches": 29.47,
-   "redirects": 5.38,
-   "redirects_without_index": 0.57,
-   "same_finger_twice": 0.84,
-   "same_finger_one_between": 4.82,
-   "stretches": 2.54,
-   "two_row_jumps": 1.71,
-   "same_key_twice": 0.2,
-   "home_row": 61.71,
-   "thumb_presses": 24.03
-  },
-  "T17: T16 test": {
-   "rows_on_tetra": [
-    "_ ? , y d w b r u o f _",
-    "' c e h t v . n i a s j",
-    "_ g - p m k x l \" q z _"
-   ],
-   "score_by_text": {
-    "search_mix": 19.7,
-    "web": 16.0,
-    "reddit": 20.1,
-    "monkeyracer": 21.1,
-    "community_chat_held_out": 13.1,
-    "typegg_held_out": 16.3
-   },
-   "rolls": 64.8,
-   "hand_switches": 26.91,
-   "redirects": 5.33,
-   "redirects_without_index": 0.71,
-   "same_finger_twice": 1.02,
-   "same_finger_one_between": 5.06,
-   "stretches": 1.25,
-   "two_row_jumps": 1.44,
-   "same_key_twice": 0.27,
-   "home_row": 61.89,
-   "thumb_presses": 24.33
-  },
-  "T17: T17 test 2": {
-   "rows_on_tetra": [
-    "_ b l m c d p y o u j _",
-    "x n r t s g . h a e i ,",
-    "_ ' z k w v q f ? \" - _"
-   ],
-   "score_by_text": {
-    "search_mix": 19.0,
-    "web": 17.1,
-    "reddit": 20.7,
-    "monkeyracer": 18.4,
-    "community_chat_held_out": 3.0,
-    "typegg_held_out": 13.5
-   },
-   "rolls": 58.24,
-   "hand_switches": 35.58,
-   "redirects": 4.09,
-   "redirects_without_index": 0.38,
-   "same_finger_twice": 0.82,
-   "same_finger_one_between": 3.98,
-   "stretches": 1.08,
-   "two_row_jumps": 2.0,
+   "two_row_jumps": 0.63,
    "same_key_twice": 0.18,
-   "home_row": 64.1,
-   "thumb_presses": 23.24
-  },
-  "T17: T11 winner": {
-   "rows_on_tetra": [
-    "_ b l m c w f y o u j _",
-    "x n r t s d . h a e i ,",
-    "_ \" q k g v ' p ? z - _"
-   ],
-   "score_by_text": {
-    "search_mix": 21.0,
-    "web": 20.1,
-    "reddit": 22.1,
-    "monkeyracer": 19.2,
-    "community_chat_held_out": 3.9,
-    "typegg_held_out": 15.9
-   },
-   "rolls": 59.03,
-   "hand_switches": 34.93,
-   "redirects": 4.1,
-   "redirects_without_index": 0.41,
-   "same_finger_twice": 0.83,
-   "same_finger_one_between": 3.74,
-   "stretches": 1.98,
-   "two_row_jumps": 1.19,
-   "same_key_twice": 0.16,
-   "home_row": 63.9,
+   "home_row": 63.16,
    "thumb_presses": 23.45
-  },
-  "T17: random 1": {
-   "rows_on_tetra": [
-    "_ m l d y p f w u o j _",
-    "x n r t s g . h e a i ,",
-    "_ \" q k c v ' b z ? - _"
-   ],
-   "score_by_text": {
-    "search_mix": 22.0,
-    "web": 20.4,
-    "reddit": 23.9,
-    "monkeyracer": 21.1,
-    "community_chat_held_out": 17.6,
-    "typegg_held_out": 18.1
-   },
-   "rolls": 60.3,
-   "hand_switches": 33.13,
-   "redirects": 4.36,
-   "redirects_without_index": 0.53,
-   "same_finger_twice": 0.87,
-   "same_finger_one_between": 4.02,
-   "stretches": 1.81,
-   "two_row_jumps": 0.94,
-   "same_key_twice": 0.16,
-   "home_row": 62.3,
-   "thumb_presses": 23.4
   },
   "Gallium": {
    "rows_on_tetra": [
@@ -164,13 +116,14 @@
     "_ x q m w z k p ' ? . _"
    ],
    "score_by_text": {
-    "search_mix": -16.4,
-    "web": -14.0,
-    "reddit": -15.0,
-    "monkeyracer": -21.7,
-    "community_chat_held_out": -19.2,
-    "typegg_held_out": -18.7
+    "search_mix": -15.0,
+    "web": -12.7,
+    "reddit": -12.6,
+    "monkeyracer": -21.4,
+    "community_chat_held_out": -15.6,
+    "typegg_held_out": -19.3
    },
+   "rules": 0,
    "rolls": 50.9,
    "hand_switches": 43.49,
    "redirects": 3.58,
@@ -181,59 +134,34 @@
    "two_row_jumps": 1.2,
    "same_key_twice": 0.03,
    "home_row": 58.94,
-   "thumb_presses": 22.16
+   "thumb_presses": 22.13
   },
-  "chog-v2": {
+  "Cure": {
    "rows_on_tetra": [
-    "_ x k l c p z y o h , _",
-    "\" n t r d m ' s a e i -",
-    "_ b v j g w q f u ? . _"
+    "_ b l d m v ' f o u j _",
+    "- n r t s g y h a e i ,",
+    "_ x q c w z k p . \" ? _"
    ],
    "score_by_text": {
-    "search_mix": -28.5,
-    "web": -28.3,
-    "reddit": -27.7,
-    "monkeyracer": -31.0,
-    "community_chat_held_out": -31.3,
-    "typegg_held_out": -33.9
+    "search_mix": -16.2,
+    "web": -16.8,
+    "reddit": -13.7,
+    "monkeyracer": -18.8,
+    "community_chat_held_out": -13.2,
+    "typegg_held_out": -19.4
    },
-   "rolls": 46.49,
-   "hand_switches": 46.43,
-   "redirects": 4.31,
-   "redirects_without_index": 0.2,
-   "same_finger_twice": 0.48,
-   "same_finger_one_between": 5.12,
-   "stretches": 1.07,
-   "two_row_jumps": 1.77,
-   "same_key_twice": 0.63,
-   "home_row": 57.28,
-   "thumb_presses": 25.14
-  },
-  "Opal": {
-   "rows_on_tetra": [
-    "_ b f @ p w ' . u o y _",
-    "\" n s t d g k r e a i -",
-    "_ q v c m x l h , z j _"
-   ],
-   "score_by_text": {
-    "search_mix": -36.4,
-    "web": -37.6,
-    "reddit": -36.6,
-    "monkeyracer": -35.7,
-    "community_chat_held_out": -40.6,
-    "typegg_held_out": -40.0
-   },
-   "rolls": 54.92,
-   "hand_switches": 33.68,
-   "redirects": 6.92,
-   "redirects_without_index": 0.28,
-   "same_finger_twice": 1.86,
-   "same_finger_one_between": 5.61,
-   "stretches": 1.97,
-   "two_row_jumps": 2.36,
-   "same_key_twice": 0.14,
-   "home_row": 55.99,
-   "thumb_presses": 20.4
+   "rules": 3,
+   "rolls": 50.22,
+   "hand_switches": 43.56,
+   "redirects": 3.57,
+   "redirects_without_index": 0.49,
+   "same_finger_twice": 1.16,
+   "same_finger_one_between": 5.76,
+   "stretches": 1.68,
+   "two_row_jumps": 1.09,
+   "same_key_twice": 0.03,
+   "home_row": 58.85,
+   "thumb_presses": 22.13
   },
   "Eclipse": {
    "rows_on_tetra": [
@@ -242,13 +170,14 @@
     "_ z x k m q p w ' \" ? _"
    ],
    "score_by_text": {
-    "search_mix": -23.2,
-    "web": -24.7,
-    "reddit": -22.9,
-    "monkeyracer": -24.5,
-    "community_chat_held_out": -25.5,
-    "typegg_held_out": -26.8
+    "search_mix": -26.6,
+    "web": -29.0,
+    "reddit": -24.7,
+    "monkeyracer": -28.1,
+    "community_chat_held_out": -25.3,
+    "typegg_held_out": -32.1
    },
+   "rules": 0,
    "rolls": 48.15,
    "hand_switches": 44.14,
    "redirects": 4.87,
@@ -259,33 +188,61 @@
    "two_row_jumps": 2.0,
    "same_key_twice": 0.03,
    "home_row": 55.84,
-   "thumb_presses": 22.16
+   "thumb_presses": 22.13
   },
-  "Cure": {
+  "chog-v2": {
    "rows_on_tetra": [
-    "_ b l d m v ' f o u j _",
-    "- n r t s g y h a e i ,",
-    "_ x q c w z k p . \" ? _"
+    "_ x k l c p z y o h , _",
+    "\" n t r d m ' s a e i -",
+    "_ b v j g w q f u ? . _"
    ],
    "score_by_text": {
-    "search_mix": -17.4,
-    "web": -17.4,
-    "reddit": -15.7,
-    "monkeyracer": -19.2,
-    "community_chat_held_out": -16.9,
-    "typegg_held_out": -18.6
+    "search_mix": -25.8,
+    "web": -26.1,
+    "reddit": -24.1,
+    "monkeyracer": -28.5,
+    "community_chat_held_out": -26.6,
+    "typegg_held_out": -32.5
    },
-   "rolls": 50.23,
-   "hand_switches": 43.56,
-   "redirects": 3.58,
-   "redirects_without_index": 0.5,
-   "same_finger_twice": 1.15,
-   "same_finger_one_between": 5.77,
-   "stretches": 1.67,
-   "two_row_jumps": 1.08,
-   "same_key_twice": 0.03,
-   "home_row": 58.85,
-   "thumb_presses": 22.16
+   "rules": 11,
+   "rolls": 46.51,
+   "hand_switches": 46.43,
+   "redirects": 4.31,
+   "redirects_without_index": 0.2,
+   "same_finger_twice": 0.47,
+   "same_finger_one_between": 5.12,
+   "stretches": 1.07,
+   "two_row_jumps": 1.76,
+   "same_key_twice": 0.63,
+   "home_row": 57.28,
+   "thumb_presses": 25.11
+  },
+  "Opal": {
+   "rows_on_tetra": [
+    "_ b f @ p w ' . u o y _",
+    "\" n s t d g k r e a i -",
+    "_ q v c m x l h , z j _"
+   ],
+   "score_by_text": {
+    "search_mix": -36.4,
+    "web": -38.1,
+    "reddit": -35.8,
+    "monkeyracer": -36.1,
+    "community_chat_held_out": -39.3,
+    "typegg_held_out": -42.2
+   },
+   "rules": 13,
+   "rolls": 54.92,
+   "hand_switches": 33.68,
+   "redirects": 6.92,
+   "redirects_without_index": 0.28,
+   "same_finger_twice": 1.86,
+   "same_finger_one_between": 5.61,
+   "stretches": 1.97,
+   "two_row_jumps": 2.36,
+   "same_key_twice": 0.14,
+   "home_row": 56.0,
+   "thumb_presses": 20.4
   },
   "Amber": {
    "rows_on_tetra": [
@@ -294,13 +251,14 @@
     "_ q v c w - y l , : x _"
    ],
    "score_by_text": {
-    "search_mix": -56.6,
-    "web": -56.3,
-    "reddit": -55.6,
-    "monkeyracer": -58.1,
-    "community_chat_held_out": -54.4,
-    "typegg_held_out": -58.1
+    "search_mix": -50.3,
+    "web": -50.9,
+    "reddit": -49.1,
+    "monkeyracer": -51.8,
+    "community_chat_held_out": -46.5,
+    "typegg_held_out": -52.7
    },
+   "rules": 13,
    "rolls": 57.08,
    "hand_switches": 34.01,
    "redirects": 5.99,
@@ -311,7 +269,34 @@
    "two_row_jumps": 2.96,
    "same_key_twice": 0.05,
    "home_row": 58.42,
-   "thumb_presses": 31.7
+   "thumb_presses": 31.68
+  },
+  "Colemak-DH": {
+   "rows_on_tetra": [
+    "_ q w f p b j l u y ' _",
+    "\" a r s t g m n e i o -",
+    "_ z x c d v k h , . ? _"
+   ],
+   "score_by_text": {
+    "search_mix": -71.0,
+    "web": -64.1,
+    "reddit": -67.1,
+    "monkeyracer": -85.3,
+    "community_chat_held_out": -68.5,
+    "typegg_held_out": -75.4
+   },
+   "rules": 0,
+   "rolls": 52.76,
+   "hand_switches": 31.93,
+   "redirects": 12.19,
+   "redirects_without_index": 2.22,
+   "same_finger_twice": 1.53,
+   "same_finger_one_between": 9.29,
+   "stretches": 2.19,
+   "two_row_jumps": 0.48,
+   "same_key_twice": 0.04,
+   "home_row": 61.56,
+   "thumb_presses": 22.13
   },
   "QWERTY": {
    "rows_on_tetra": [
@@ -320,13 +305,14 @@
     "_ z x c v b n m , . ? _"
    ],
    "score_by_text": {
-    "search_mix": -214.4,
-    "web": -217.1,
-    "reddit": -213.7,
-    "monkeyracer": -212.3,
-    "community_chat_held_out": -204.2,
-    "typegg_held_out": -221.2
+    "search_mix": -201.0,
+    "web": -205.4,
+    "reddit": -198.6,
+    "monkeyracer": -198.8,
+    "community_chat_held_out": -188.5,
+    "typegg_held_out": -207.8
    },
+   "rules": 0,
    "rolls": 44.12,
    "hand_switches": 28.47,
    "redirects": 14.96,
@@ -337,33 +323,7 @@
    "two_row_jumps": 9.83,
    "same_key_twice": 0.03,
    "home_row": 24.76,
-   "thumb_presses": 22.16
-  },
-  "Colemak-DH": {
-   "rows_on_tetra": [
-    "_ q w f p b j l u y ' _",
-    "\" a r s t g m n e i o -",
-    "_ z x c d v k h , . ? _"
-   ],
-   "score_by_text": {
-    "search_mix": -77.6,
-    "web": -68.3,
-    "reddit": -75.2,
-    "monkeyracer": -92.6,
-    "community_chat_held_out": -79.6,
-    "typegg_held_out": -80.3
-   },
-   "rolls": 52.75,
-   "hand_switches": 31.93,
-   "redirects": 12.19,
-   "redirects_without_index": 2.23,
-   "same_finger_twice": 1.53,
-   "same_finger_one_between": 9.29,
-   "stretches": 2.19,
-   "two_row_jumps": 0.48,
-   "same_key_twice": 0.03,
-   "home_row": 61.56,
-   "thumb_presses": 22.16
+   "thumb_presses": 22.13
   }
  }
 }

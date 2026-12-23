@@ -322,3 +322,51 @@ Starts: the ten best different layouts of T18, T19 and T20's own test by T20's p
 Scores are NOT comparable with T19's. On this scale: Gallium -20.5, Cure -21.8, Eclipse -30.6, chog-v2 -32.8, Opal -40.8, Amber -59.9;
 T18's leader 16.5, its layout with fewer redirects 18.6, the one on GitHub 17.8.
 Test (9 minutes on a small machine): 19.9 -> 22.4, 32 rules, redirects 1.70% of presses, 0 typing errors.
+
+
+T21 (22 Dec): every letter has one key. No mirrored letters.
+Why: with two keys for a letter you have to know which one is better before you press it. T20 chose by looking at the next two keys as well.
+What the choice was worth, T20's leader unchanged: next keys count 22.4, only the last two keys count 19.5, only the last key 17.4, no
+second key 17.1. With only the last key the second key was used 3 times in 10,000 presses.
+1. Mirrored letters are off. Everything else about the rules is as in T20, Magic phrases and word pairs included.
+2. The two thumb keys this frees are not forced to do anything. The search may move ONE letter from its finger key to a spare thumb key,
+   if that scores better. The letter still has one key.
+3. To try mirrored letters by a fixed rule (the thumb key when one of the last two keys was on the letter's finger):
+   TETRA_MIRROR="last two" bash tetra_t21.sh
+   A 9-minute test of that reached 20.8.
+Prices are T20's, so the scores ARE comparable with T20's.
+Starts: the ten best different layouts of T20 and of this version's test, without their mirrored letters, picked when it starts, and four
+random ones.
+Test (9 minutes on a small machine): 18.5, 27 rules, redirects 1.71% of presses, 0 typing errors. T20's best without second keys: 17.1.
+
+
+T22 (22 Dec): the thumbs are priced together with the fingers. Until T21 a thumb was charged for its own work (two keys in a row, reach,
+how much it does, lending a hand to the bottom row), but rolls, redirects and scissors left it out. So for some layouts it made no
+difference which hand Space was on (0.02 points for one T21 test layout; now 6.6).
+Measured on Space with TypeGG's typists (31 people, 13 million presses, some with a left and some with a right Space thumb; the same letters
+compared across typists, 95% range over people), and the price per 1% of presses:
+     a finger, then the thumb of the same hand (against the other hand's thumb)
+        index 11% faster (5 to 17)   middle 11% (6 to 16)   ring 10% (5 to 15)   pinky 5% (0 to 10)        +2.6  +2.5  +2.2  +1.2
+     the thumb, then a finger of its hand: home or top row 5% faster (0 to 9), bottom row 2% slower (-2 to 8)      +1.0  -0.5
+     a roll toward the pinky, then back to the thumb: 6% slower (0 to 13)                                                  -1.6
+     finger, its own thumb, the same finger: 8% slower (3 to 13) on top of "same finger, one key between"             -2.0
+     the letters before and after Space on one hand, two fingers: 12% slower (10 to 15), whichever thumb                    -3.0
+     the thumb, then a roll on its hand: 10% slower (0 to 21); half of it is charged because it is so uncertain            -1.2
+Same finger twice and then the thumb (12% slower) was already charged.
+Limits: Space only. Magic, Shift and Enter are given the same prices. Ordinary keyboards, where both thumbs reach one Space bar.
+The search now also tries Space and Magic on both hands, at the start and all the way through, not only at the end.
+Everything else is as in T21: one key per letter. The prices are in prices.toml, group "Thumb and fingers".
+Starts: the ten best different layouts of T20, T21 and this version's test, picked when it starts, and four random ones.
+Scores are NOT comparable with T21's. On this scale: Gallium -15.0, Cure -16.2, chog-v2 -25.8, Eclipse -26.6, Opal -36.4, Amber -50.4;
+the layout on GitHub 24.1 and T20's leader 29.8 (both with mirrored letters).
+Test (9 minutes on a small machine): 21.9 -> 26.8, 27 rules, redirects 1.71% of presses, 0 typing errors. Trading its thumbs costs 7.7.
+
+
+T23 (22 Dec): shorter stages; everything else, prices too, is as in T22, so the scores ARE comparable with T22's.
+In T20's run no search found anything new in the second half of stage 1 (65 minutes; its later leader last
+improved after 10), and then stage 2, where the searches offer each other their rules, brought it from 22.6 to 24.6 within 2 minutes; 12 of
+its 14 searches had their last gain within 4 minutes. So now, for a run of 1 hour:
+     stage 1 12 minutes (was 70), then 5 sharing rounds of about 7 minutes (was one of 50), finals 8 (was 41), trimming 3
+Between rounds at most two layouts of a kind go on, so that copies of the leader don't crowd out the others.
+Test (9 minutes on a small machine, the same start as T22's test): 26.8 with T22's stages, 27.1 with these, which also found T22's 26.8 on the way.
+Starts: the ten best different layouts of T20, T21 and T22, picked when it starts, and four random ones.

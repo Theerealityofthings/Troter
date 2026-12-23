@@ -13,7 +13,7 @@ It's also to connect people with the rest of the world. It's making it so you ca
 | Keyboards | Tetra's row-stagger board | Any: column stagger, ordinary keyboards, one you draw, or one it suggests |
 | Languages | English | Any |
 | Your hands | One set of finger prices for everyone | Missing or sore fingers, your own comfort and weights |
-| Typing rules | Magic, swaps, mirrored letters, word pairs, alternate fingers | You choose which to allow, and how many you want to learn |
+| Typing rules | Magic, swaps, word pairs, alternate fingers, a letter on a thumb | You choose which to allow, and how many you want to learn |
 | Use | A script in a terminal | An app |
 
 ## How layouts are named
@@ -31,31 +31,28 @@ With both a setting and a keyboard, it would be Full Troter Col EN.
 
 ## The first layout: Full Troter EN
 
-![Full Troter EN, the best version so far](images/full-troter-en.png)
+![Full Troter EN so far: the keys and all 28 rules](images/full-troter-en.png)
 
-*The best so far, from a short test of version T18 on 22 December 2026. It uses 26 rules. "Full" means there is no limit on how many it may use, but each one still has to earn its place. The search is still running, and nobody has typed on it.*
+*The best so far on 22 December 2026, from search versions T22 and T23. "Full" means there is no limit on how many rules it may use, but each one still has to earn its place. The search is still running, and nobody has typed on it.*
 
-| | Full Troter EN so far | Gallium |
-|---|---|---|
-| Rolls | 59.8% | 50.9% |
-| Rolls that clearly save time | 85% of them | 76% of them |
-| Same finger, one key between | 4.0% | 5.8% |
-| Same finger twice | 0.85% | 0.93% |
-| Redirects | 4.7% | **3.6%** |
-| Rules to learn | 26 | **0** |
+It isn't the layout with the very highest score. That one has 37 rules and drops from 29.2 to 15.0 points on a text it had never seen. This one has 28 rules and holds up best over six texts.
 
-Counted on my board and scored with my own prices, so read it as progress and not as proof.
+### The full comparison
 
-**[Read the full write-up](write-up/README.md)** for how Troter works, the measured costs, the comparison with six known layouts, and the reasons to doubt it.
+![Every statistic for nine layouts, side by side](images/full-comparison.png)
+
+*Higher scores are better. Everything is counted on my board and scored with my own prices, so read it as progress and not as proof. The same numbers are in [`comparison.json`](layouts/comparison.json).*
+
+**[Read the full write-up](write-up/README.md)** for how Troter works, what typing really costs, every version of the search, what didn't work, and the reasons to doubt it.
 
 ## What is here
 
 | Folder | What is in it |
 |---|---|
-| [`write-up/`](write-up/README.md) | The write-up for the AKL community |
-| [`layouts/`](layouts/) | The best layout so far, and all the numbers behind the comparison |
+| [`write-up/`](write-up/README.md) | The full write-up: everything I tried, measured and got wrong |
+| [`layouts/`](layouts/) | Full Troter EN so far, the layout with the highest score, and the numbers behind the comparison |
 | [`scorer/`](scorer/README.md) | Troter's own scorer: give it a board, a layout and a text. Every price is in one file |
-| [`row-stagger/search/`](row-stagger/search/) | The search, version T20, set up for row-stagger boards. [How to run it](row-stagger/search/HOW_TO_RUN.txt), [what changed in each version](row-stagger/search/CHANGES.txt) |
+| [`row-stagger/search/`](row-stagger/search/) | The search, version T23, set up for row-stagger boards. [How to run it](row-stagger/search/HOW_TO_RUN.txt), [what changed in each version](row-stagger/search/CHANGES.txt) |
 | [`row-stagger/results/`](row-stagger/results/README.md) | Summaries and best layouts of every run |
 | [`typing-data/`](typing-data/README.md) | What typing movements really cost, measured from public data |
 | [`docs/`](docs/) | [How experienced layout designers work](docs/how-layout-designers-work.md), and [Troter's history](docs/history.md) |

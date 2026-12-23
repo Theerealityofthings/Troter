@@ -1,0 +1,257 @@
+Tetra T20, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: stage 2, 0/14 finished
+Higher is better (above 0 is fine: saved key presses count). Every rule costs 0.5 points, the same swap after another letter 0.2.
+
+RUNNING NOW
+     24.57  T19 T17 random 1               2 round 3 at 21:38:20
+     24.57  T19 T17 random 1 again         2 round 3 at 21:38:34
+     23.58  T19 random 1 again             2 round 17 at 21:39:36
+     23.58  T19 random 1                   2 round 21 at 21:38:44
+     23.15  T19 T18 test                   2 round 7 at 21:38:13
+     22.62  T19 T16 test                   2 round 75 at 21:42:05
+     22.55  T20 test                       2 round 15 at 21:39:59
+     22.52  T19 T11 winner                 2 round 3 at 21:38:15
+     21.87  random 2                       2 round 1 at 21:37:21
+     20.30  random 3                       2 round 3 at 21:37:31
+     20.15  T19 random 3                   2  at 21:37:03
+     20.13  T19 T18 random 4               2  at 21:37:36
+     20.03  random 1                       2 round 91 at 21:43:33
+     17.15  random 4                       2  at 21:37:37
+
+BEST OF EACH VERSION
+
+   22.59  T19 T17 random 1  (stage 1, 26 rules)
+       z p l d y      f w u o ,
+     v t n r s g      m h e a i .
+       j q k c x      ' b " - ?
+     thumbs: left (outer to inner) O Space Enter | right (inner to outer) Shift Magic S
+     mirrored: S, O (thumb copy only when it saves a same-finger pair or skip)
+     presses saved 1.2% | score per key press, as in T11: 39.82 | presses per 100 characters: Magic thumb 6.5, Space thumb 17.4
+     Magic types several letters (3; _ is Space): u+t_, wi+th_, ha+t_
+     Magic after a letter: a>l, Space>c
+     adaptive swaps: after i: h<>o, after w: h<>u, after u: e<>o, after e: d<>h, after o: h<>m, after Space: i on r on m on i, after a: h<>m, after n: d<>h, after n: g on r on k on g, after m: i<>t, after s: o<>r
+     two-key swaps: after Space t: o<>s, after Space a: e<>n, after ca: e<>n, after us: e<>r, after on: e<>r, after Space m: o<>s, after ho: w<>y
+     word pairs (2; held together at the start of a word, they type it and its Space): l+d=like, n+s=not
+     chiral: m<>x
+     Shift: ! on ', : on .
+     cheaper covers 22.85, dearer covers 21.16 | typing check: 0 wrong of 6861904
+     {'usfb': 0.023, 'asfb': 0.41, 'ksfb': 0.057, 'usfs': 0.094, 'asfs': 1.39, 'ksfs': 0.472, 'sks': 2.448, 'tsfb': 0.027, 'lsb': 1.401, 'vsb': 1.199, 'fullscissor': 0.003, 'reach': 24.181, 'offpinky': 3.179, 'redirectnothumbs': 1.952, 'rollnothumbs': 22.844, 'lefthand': 34.774, 'righthand': 41.183, 'afu-LP': 7.732, 'afu-RP': 6.835, 'perpress': 39.816, 'saved': 1.195, 'thumbA': 6.472, 'thumbB': 17.351, 'far2': 4.555, 'run4': 0.039, 'run5': 0.008, 'rollsf': 0.105, 'shpair': 22.842, 'skb': 0.207, 'redirectweak': 0.164, 'ruleprice': 11.5}
+
+   22.37  T19 random 1  (stage 1, 31 rules)
+       m l d y w      p f o u j
+     x r h t s g      . n a e i ,
+       q z k c v      ' b " ? -
+     thumbs: left (outer to inner) U Space Enter | right (inner to outer) Shift Magic S
+     mirrored: S, U (thumb copy only when it saves a same-finger pair or skip)
+     presses saved 2.7% | score per key press, as in T11: 37.95 | presses per 100 characters: Magic thumb 7.2, Space thumb 16.5
+     Magic types several letters (4; _ is Space): h+at_, in+g_, _a+bout_, an+d_
+     Magic after a letter: Space>m, a>l
+     two-key Magic: ai>n, gh>t, fi>n
+     adaptive swaps: after u: e on n on h on e, after n: '<>h, after i: a<>o, after Space: r<>w, after Space: b<>n, after o: h<>m, after i: h<>m, after a: h<>m, after a: e on y on l on e, after e: d<>h, after r: h<>m, after b: h on j on u on h
+     two-key swaps: after Space t: o<>s, after in: e<>r, after on: e<>x, after us: e<>r, after pr: h<>o, after Space n: a<>o
+     word pairs (4; held together at the start of a word, they type it and its Space): l+d=like, p+j=people, y+d=you're, h+s=have
+     Shift: ! on ', : on .
+     cheaper covers 23.69, dearer covers 21.08 | typing check: 0 wrong of 6861904
+     {'usfb': 0.018, 'asfb': 0.296, 'ksfb': 0.047, 'usfs': 0.12, 'asfs': 1.472, 'ksfs': 0.569, 'sks': 2.674, 'tsfb': 0.027, 'lsb': 0.687, 'vsb': 0.907, 'fullscissor': 0.013, 'reach': 23.804, 'offpinky': 2.176, 'redirectnothumbs': 1.741, 'rollnothumbs': 21.421, 'lefthand': 35.63, 'righthand': 40.056, 'afu-LP': 6.272, 'afu-RP': 6.907, 'perpress': 37.949, 'saved': 2.694, 'thumbA': 7.206, 'thumbB': 16.519, 'far2': 3.892, 'run4': 0.052, 'run5': 0.019, 'rollsf': 0.086, 'shpair': 21.126, 'skb': 0.244, 'redirectweak': 0.125, 'ruleprice': 14.0}
+
+   22.36  T20 test  (stage 1, 32 rules)
+       b l m y c      p f o u j
+     ' n r t s d      . h a e i ,
+       x z w k g      q v " - ?
+     thumbs: left (outer to inner) U Space Enter | right (inner to outer) Shift Magic D
+     mirrored: D, U (thumb copy only when it saves a same-finger pair or skip)
+     presses saved 0.4% | score per key press, as in T11: 42.79 | presses per 100 characters: Magic thumb 5.5, Space thumb 17.9
+     Magic types several letters (1; _ is Space): ha+ve_
+     Magic after a letter: Space>w
+     adaptive swaps: after i: h<>o, after a: h<>l, after a: e<>y, after Space: i<>r, after c: k<>m, after r: h<>l, after n: o<>r, after v: e<>t, after e: d<>h, after s: c on n on v on c, after Space: .<>b, after n: d<>t, after l: d<>m, after i: n<>t, after u: e<>o
+     two-key swaps: after wi: a<>t, after Space t: o<>s, after ca: e<>n, after Space a: e<>n, after pr: e<>t, after kn: h<>o, after pr: o<>s, after us: e<>n, after in: g<>r, after wi: h<>l, after on: '<>r, after er: j<>y, after wa: h<>s
+     word pairs (1; held together at the start of a word, they type it and its Space): p+t=people
+     chiral: '<>q
+     Shift: ! on ', : on .
+     cheaper covers 24.19, dearer covers 20.76 | typing check: 0 wrong of 6861904
+     {'usfb': 0.019, 'asfb': 0.425, 'ksfb': 0.095, 'usfs': 0.055, 'asfs': 1.637, 'ksfs': 0.709, 'sks': 2.705, 'tsfb': 0.026, 'lsb': 1.311, 'vsb': 1.039, 'fullscissor': 0.009, 'reach': 23.857, 'offpinky': 2.06, 'redirectnothumbs': 1.705, 'rollnothumbs': 24.08, 'lefthand': 36.741, 'righthand': 39.772, 'afu-LP': 4.791, 'afu-RP': 5.789, 'perpress': 42.789, 'saved': 0.41, 'thumbA': 5.525, 'thumbB': 17.933, 'far2': 4.13, 'run4': 0.066, 'run5': 0.01, 'rollsf': 0.081, 'shpair': 22.478, 'skb': 0.326, 'redirectweak': 0.137, 'ruleprice': 13.9}
+
+   22.14  T19 T11 winner  (stage 1, 29 rules)
+       b l m y c      p f o u j
+     x n r t s d      . h a e i ,
+       ' z w k g      - v q " ?
+     thumbs: left (outer to inner) U Space Enter | right (inner to outer) Shift Magic D
+     mirrored: D, U (thumb copy only when it saves a same-finger pair or skip)
+     presses saved 0.4% | score per key press, as in T11: 40.97 | presses per 100 characters: Magic thumb 5.4, Space thumb 18.0
+     Magic types several letters (1; _ is Space): ha+ve_
+     Magic after a letter: Space>w
+     adaptive swaps: after i: h<>o, after a: h<>l, after a: e<>y, after Space: i<>r, after c: k<>m, after r: h<>l, after n: o<>r, after v: e<>t, after n: d<>t, after e: d<>h, after l: d<>m, after Space: .<>b, after i: n<>t
+     two-key swaps: after wi: a<>t, after Space t: o<>s, after ca: e<>n, after Space a: e<>n, after pr: e<>t, after kn: h<>o, after us: e<>n, after in: g<>r, after wi: h<>l, after pr: o<>s, after on: '<>r
+     Magic swaps: after s: Magic=c, x=repeat
+     word pairs (1; held together at the start of a word, they type it and its Space): p+t=people
+     chiral: '<>q
+     Shift: ! on ', : on .
+     cheaper covers 23.97, dearer covers 20.57 | typing check: 0 wrong of 6861904
+     {'usfb': 0.018, 'asfb': 0.403, 'ksfb': 0.105, 'usfs': 0.068, 'asfs': 1.667, 'ksfs': 0.72, 'sks': 2.695, 'tsfb': 0.026, 'lsb': 1.289, 'vsb': 1.028, 'fullscissor': 0.012, 'reach': 23.863, 'offpinky': 2.156, 'redirectnothumbs': 1.762, 'rollnothumbs': 24.134, 'lefthand': 37.034, 'righthand': 39.538, 'afu-LP': 4.926, 'afu-RP': 5.727, 'perpress': 40.974, 'saved': 0.41, 'thumbA': 5.406, 'thumbB': 17.994, 'far2': 4.07, 'run4': 0.058, 'run5': 0.008, 'rollsf': 0.086, 'shpair': 22.503, 'skb': 0.325, 'redirectweak': 0.132, 'ruleprice': 12.4}
+
+   20.49  random 2  (stage 1, 24 rules)
+       j u o f p      w y d l k
+     , i e a n .      c s t h r '
+       - ? " b z      v g m q x
+     thumbs: left (outer to inner) C Space Enter | right (inner to outer) Shift Magic N
+     mirrored: N, C (thumb copy only when it saves a same-finger pair or skip)
+     presses saved 1.9% | score per key press, as in T11: 35.54 | presses per 100 characters: Magic thumb 6.1, Space thumb 16.7
+     Magic types several letters (5; _ is Space): '+s_, i+s_, e+re_, _a+bout_, an+d_
+     Magic after a letter: Space>m
+     two-key Magic: gh>t
+     adaptive swaps: after n: a<>o, after n: g<>r, after Space: b<>n, after b: e on h on u on e, after a: e on v on l on e, after s: c on p on r on c, after ': g<>r, after i: a<>o, after r: d on h on k on d
+     two-key swaps: after Space t: o<>s, after ti: h<>m, after wa: h<>y, after te: d<>i, after us: e<>r
+     word pairs (2; held together at the start of a word, they type it and its Space): w+d=was, f+s=from
+     chiral: e<>h
+     Shift: ! on ., : on ,
+     cheaper covers 22.38, dearer covers 19.31 | typing check: 0 wrong of 6861904
+     {'usfb': 0.018, 'asfb': 0.343, 'ksfb': 0.091, 'usfs': 0.045, 'asfs': 1.84, 'ksfs': 0.58, 'sks': 2.286, 'tsfb': 0.027, 'lsb': 1.154, 'vsb': 1.125, 'fullscissor': 0.008, 'reach': 24.89, 'offpinky': 2.532, 'redirectnothumbs': 1.71, 'rollnothumbs': 23.106, 'lefthand': 39.365, 'righthand': 37.47, 'afu-LP': 7.04, 'afu-RP': 6.55, 'perpress': 35.537, 'saved': 1.892, 'thumbA': 6.079, 'thumbB': 16.716, 'far2': 4.197, 'run4': 0.028, 'run5': 0.004, 'rollsf': 0.086, 'shpair': 21.425, 'skb': 0.202, 'redirectweak': 0.182, 'ruleprice': 11.4}
+
+   20.46  T19 T18 test  (stage 1, 26 rules)
+       x l d y p      f w u o j
+     m n r t s g      . h e a i ,
+       q z k c v      ' b " - ?
+     thumbs: left (outer to inner) O Space Enter | right (inner to outer) Shift Magic M
+     mirrored: M, O (thumb copy only when it saves a same-finger pair or skip)
+     presses saved 0.6% | score per key press, as in T11: 39.04 | presses per 100 characters: Magic thumb 5.1, Space thumb 17.9
+     Magic types several letters (1; _ is Space): ha+ve_
+     Magic after a letter: a>l, Space>c
+     adaptive swaps: after i: h<>o, after w: h<>u, after s: o on r on p on o, after Space: .<>m, after e: d<>h, after n: d<>h, after Space: b on i on r on b, after n: g on r on k on g, after b: g on u on s on g, after i: n<>t, after r: h on l on y on h, after u: e<>w
+     two-key swaps: after Space t: o<>s, after Space a: e<>n, after wh: e<>t, after ca: e<>n, after us: e<>r, after it: g<>h, after on: e<>r, after wh: a<>r
+     Magic swaps: after s: Magic=c, x=repeat
+     word pairs (2; held together at the start of a word, they type it and its Space): l+d=like, n+s=not
+     Shift: ! on ., : on ,
+     cheaper covers 22.43, dearer covers 18.85 | typing check: 0 wrong of 6861904
+     {'usfb': 0.012, 'asfb': 0.423, 'ksfb': 0.066, 'usfs': 0.1, 'asfs': 1.799, 'ksfs': 0.732, 'sks': 2.87, 'tsfb': 0.026, 'lsb': 1.412, 'vsb': 1.109, 'fullscissor': 0.013, 'reach': 24.274, 'offpinky': 2.644, 'redirectnothumbs': 1.704, 'rollnothumbs': 23.704, 'lefthand': 36.594, 'righthand': 40.333, 'afu-LP': 5.421, 'afu-RP': 6.099, 'perpress': 39.042, 'saved': 0.602, 'thumbA': 5.088, 'thumbB': 17.914, 'far2': 4.382, 'run4': 0.029, 'run5': 0.006, 'rollsf': 0.064, 'shpair': 22.878, 'skb': 0.365, 'redirectweak': 0.187, 'ruleprice': 12.1}
+
+   20.46  T19 T18 test, on GitHub  (stage 1, 26 rules)
+       x l d y p      f w u o j
+     m n r t s g      . h e a i ,
+       q z k c v      ' b " - ?
+     thumbs: left (outer to inner) O Space Enter | right (inner to outer) Shift Magic M
+     mirrored: M, O (thumb copy only when it saves a same-finger pair or skip)
+     presses saved 0.6% | score per key press, as in T11: 39.04 | presses per 100 characters: Magic thumb 5.1, Space thumb 17.9
+     Magic types several letters (1; _ is Space): ha+ve_
+     Magic after a letter: a>l, Space>c
+     adaptive swaps: after i: h<>o, after w: h<>u, after s: o on r on p on o, after Space: .<>m, after e: d<>h, after n: d<>h, after Space: b on i on r on b, after n: g on r on k on g, after b: g on u on s on g, after i: n<>t, after r: h on l on y on h, after u: e<>w
+     two-key swaps: after Space t: o<>s, after Space a: e<>n, after wh: e<>t, after ca: e<>n, after us: e<>r, after it: g<>h, after on: e<>r, after wh: a<>r
+     Magic swaps: after s: Magic=c, x=repeat
+     word pairs (2; held together at the start of a word, they type it and its Space): l+d=like, n+s=not
+     Shift: ! on ., : on ,
+     cheaper covers 22.43, dearer covers 18.85 | typing check: 0 wrong of 6861904
+     {'usfb': 0.012, 'asfb': 0.423, 'ksfb': 0.066, 'usfs': 0.1, 'asfs': 1.799, 'ksfs': 0.732, 'sks': 2.87, 'tsfb': 0.026, 'lsb': 1.412, 'vsb': 1.109, 'fullscissor': 0.013, 'reach': 24.274, 'offpinky': 2.644, 'redirectnothumbs': 1.704, 'rollnothumbs': 23.704, 'lefthand': 36.594, 'righthand': 40.333, 'afu-LP': 5.421, 'afu-RP': 6.099, 'perpress': 39.042, 'saved': 0.602, 'thumbA': 5.088, 'thumbB': 17.914, 'far2': 4.382, 'run4': 0.029, 'run5': 0.006, 'rollsf': 0.064, 'shpair': 22.878, 'skb': 0.365, 'redirectweak': 0.187, 'ruleprice': 12.1}
+
+   20.04  T19 random 3  (stage 1, 31 rules)
+       b l d c m      p y o u j
+     g s h t r w      . n a e i ,
+       v x q ' k      z f " ? -
+     thumbs: left (outer to inner) N Space Enter | right (inner to outer) Shift Magic R
+     mirrored: R, N (thumb copy only when it saves a same-finger pair or skip)
+     presses saved 1.4% | score per key press, as in T11: 37.77 | presses per 100 characters: Magic thumb 6.5, Space thumb 17.5
+     Magic types several letters (4; _ is Space): in+g_, pe+ople, on+e_, so+me
+     Magic after a letter: Space>m
+     adaptive swaps: after u: e on n on h on e, after c: d<>k, after e: d on h on f on d, after a: e<>y, after n: d on r on y on d, after a: h on v on l on h, after n: a<>o, after n: .<>h, after n: f on g on w on f, after y: .<>h, after Space: .<>b, after s: o<>r, after i: a<>o, after b: h on s on u on h, after Space: r<>w, after f: a<>o, after Space: f<>n
+     two-key swaps: after in: e<>r, after ha: f<>t, after Space o: f<>y, after ur: e<>h, after Space t: o<>r, after ar: e<>h, after us: e<>r
+     word pairs (2; held together at the start of a word, they type it and its Space): h+r=have, w+t=was
+     Shift: ! on ', : on .
+     cheaper covers 21.8, dearer covers 18.63 | typing check: 0 wrong of 6861904
+     {'usfb': 0.025, 'asfb': 0.322, 'ksfb': 0.031, 'usfs': 0.111, 'asfs': 1.584, 'ksfs': 0.478, 'sks': 2.469, 'tsfb': 0.026, 'lsb': 1.136, 'vsb': 1.031, 'fullscissor': 0.001, 'reach': 24.023, 'offpinky': 3.314, 'redirectnothumbs': 1.711, 'rollnothumbs': 22.076, 'lefthand': 35.199, 'righthand': 40.517, 'afu-LP': 6.855, 'afu-RP': 6.853, 'perpress': 37.773, 'saved': 1.354, 'thumbA': 6.507, 'thumbB': 17.514, 'far2': 3.828, 'run4': 0.036, 'run5': 0.004, 'rollsf': 0.062, 'shpair': 21.522, 'skb': 0.224, 'redirectweak': 0.16, 'ruleprice': 13.7}
+
+   20.01  random 3  (stage 1, 28 rules)
+       v c l d p      y f o u -
+     w r s t h m      . n i e a '
+       j z q g k      , b x ? "
+     thumbs: left (outer to inner) U Space Enter | right (inner to outer) Shift Magic R
+     mirrored: R, U (thumb copy only when it saves a same-finger pair or skip)
+     presses saved 1.5% | score per key press, as in T11: 36.59 | presses per 100 characters: Magic thumb 5.7, Space thumb 17.4
+     Magic types several letters (4; _ is Space): v+er, in+g_, ti+on, ab+out_
+     Magic after a letter: Space>m
+     adaptive swaps: after Space: r<>w, after Space: b<>h, after u: e on n on h on e, after n: d on r on y on d, after d: o<>t, after y: ,<>u, after e: d<>i, after y: .<>h, after f: e<>h, after i: d on h on o on d, after c: k on t on n on k, after m: p<>r, after s: c<>r, after n: .<>h
+     two-key swaps: after Space t: o<>s, after ar: e<>h, after on: e<>h, after fr: o<>s, after ur: e<>h
+     Magic swaps: after l: Magic=t, h=repeat, after g: Magic=h, w=repeat
+     word pairs (2; held together at the start of a word, they type it and its Space): b+t=but, b+s=because
+     Shift: ! on ., : on ,
+     cheaper covers 21.92, dearer covers 18.48 | typing check: 0 wrong of 6861904
+     {'usfb': 0.016, 'asfb': 0.359, 'ksfb': 0.127, 'usfs': 0.068, 'asfs': 1.966, 'ksfs': 0.731, 'sks': 2.435, 'tsfb': 0.027, 'lsb': 1.041, 'vsb': 0.886, 'fullscissor': 0.003, 'reach': 24.37, 'offpinky': 2.739, 'redirectnothumbs': 1.699, 'rollnothumbs': 22.679, 'lefthand': 36.398, 'righthand': 40.227, 'afu-LP': 7.261, 'afu-RP': 6.968, 'perpress': 36.592, 'saved': 1.465, 'thumbA': 5.737, 'thumbB': 17.363, 'far2': 3.867, 'run4': 0.058, 'run5': 0.007, 'rollsf': 0.122, 'shpair': 21.36, 'skb': 0.239, 'redirectweak': 0.186, 'ruleprice': 12.5}
+
+   19.72  T19 T16 test  (stage 1, 28 rules)
+       ' , y d w      l r u o f
+     g c e h t v      . n i a s j
+       q z p m k      - b x ? "
+     thumbs: left (outer to inner) Enter Space R | right (inner to outer) Shift Magic M
+     mirrored: M, R (whichever hand did not press last)
+     presses saved 1.3% | score per key press, as in T11: 37.36 | presses per 100 characters: Magic thumb 6.5, Space thumb 18.1
+     Magic types several letters (3; _ is Space): h+at_, an+d_, ab+out_
+     Magic after a letter: Space>f
+     two-key Magic: ev>e
+     adaptive swaps: after Space: b<>n, after e: ,<>h, after u: h<>s, after n: g on h on l on g, after d: h<>o, after f: h<>i, after b: c<>l, after e: j<>y, after e: d<>u, after i: h<>o, after a: e on f on l on e, after i: a on f on s on a, after a: b on r on h on b, after Space: p on w on v on p, after r: .<>j, after u: c<>l, after s: o<>v, after b: h on o on u on h
+     two-key swaps: after Space t: e<>o, after io: e<>n, after ec: n<>t, after Space n: h<>o, after wi: n<>t
+     Shift: ! on ,, : on .
+     cheaper covers 21.38, dearer covers 18.4 | typing check: 0 wrong of 6861904
+     {'usfb': 0.02, 'asfb': 0.454, 'ksfb': 0.087, 'usfs': 0.118, 'asfs': 1.621, 'ksfs': 0.919, 'sks': 2.594, 'tsfb': 0.027, 'lsb': 1.264, 'vsb': 1.547, 'fullscissor': 0.02, 'reach': 24.308, 'offpinky': 2.858, 'redirectnothumbs': 1.99, 'rollnothumbs': 23.695, 'lefthand': 37.83, 'righthand': 37.33, 'afu-LP': 3.91, 'afu-RP': 5.302, 'perpress': 37.357, 'saved': 1.29, 'thumbA': 6.533, 'thumbB': 18.053, 'far2': 4.061, 'run4': 0.092, 'run5': 0.038, 'rollsf': 0.114, 'shpair': 24.484, 'skb': 0.254, 'redirectweak': 0.254, 'ruleprice': 12.8}
+
+   19.63  random 1  (stage 1, 30 rules)
+       g w d l r      f y o u j
+     p c s t h m      . n a e i -
+       v z x ' k      , b " q ?
+     thumbs: left (outer to inner) U Space Enter | right (inner to outer) Shift Magic H
+     mirrored: H, U (thumb copy only when it saves a same-finger pair or skip)
+     presses saved 1.4% | score per key press, as in T11: 38.00 | presses per 100 characters: Magic thumb 6.6, Space thumb 17.4
+     Magic types several letters (4; _ is Space): h+ave_, _l+ike_, ab+out_, an+d_
+     Magic after a letter: Space>m
+     two-key Magic: ai>n
+     adaptive swaps: after u: e on n on h on e, after e: h on v on r on h, after Space: b<>n, after i: a<>o, after n: g on h on y on g, after a: h on v on r on h, after b: h on y on u on h, after a: e<>y, after o: h<>r, after y: ,<>h, after Space: c<>w, after ': a<>r, after i: h on v on l on h, after p: h<>r, after f: e<>h, after y: .<>j
+     two-key swaps: after Space t: o<>s, after Space o: f<>y, after Space n: a<>o, after on: e<>h, after us: e<>h, after ha: f<>t, after te: d<>i
+     word pairs (1; held together at the start of a word, they type it and its Space): f+s=from
+     Shift: ! on ', : on .
+     cheaper covers 21.34, dearer covers 18.01 | typing check: 0 wrong of 6861904
+     {'usfb': 0.031, 'asfb': 0.397, 'ksfb': 0.114, 'usfs': 0.132, 'asfs': 1.617, 'ksfs': 0.665, 'sks': 2.553, 'tsfb': 0.027, 'lsb': 0.813, 'vsb': 0.88, 'fullscissor': 0.001, 'reach': 24.74, 'offpinky': 3.291, 'redirectnothumbs': 1.7, 'rollnothumbs': 22.203, 'lefthand': 35.348, 'righthand': 40.404, 'afu-LP': 5.282, 'afu-RP': 6.195, 'perpress': 38.001, 'saved': 1.359, 'thumbA': 6.625, 'thumbB': 17.359, 'far2': 4.306, 'run4': 0.054, 'run5': 0.009, 'rollsf': 0.066, 'shpair': 21.039, 'skb': 0.211, 'redirectweak': 0.097, 'ruleprice': 13.5}
+
+   19.30  T19 T18 random 4  (stage 1, 34 rules)
+       w c l d y      p f o u j
+     v r s t h m      . n a e i ,
+       x z q g k      ' b " ? -
+     thumbs: left (outer to inner) O Space Enter | right (inner to outer) Shift Magic Y
+     mirrored: Y, O (thumb copy only when it saves a same-finger pair or skip)
+     presses saved 1.2% | score per key press, as in T11: 37.03 | presses per 100 characters: Magic thumb 5.5, Space thumb 17.1
+     Magic types several letters (2; _ is Space): an+d_, in+g_
+     Magic after a letter: Space>m
+     adaptive swaps: after Space: r<>w, after n: '<>h, after u: e<>o, after s: c on p on r on c, after Space: b<>n, after e: h<>v, after i: h<>v, after o: h<>v, after v: e<>t, after f: e<>h, after u: h<>n, after g: h<>n, after t: d<>r, after r: h<>v, after w: d<>r
+     two-key swaps: after Space t: o<>s, after us: e<>r, after ar: e<>h, after ha: f<>t, after ur: e<>h, after Space n: o<>s, after pr: o<>s, after ak: e<>t, after on: e<>r, after in: e<>r, after ai: h<>n, after ve: e<>r, after fr: o<>s
+     Magic swaps: after l: Magic=t, h=repeat, after t: Magic=l, g=repeat
+     word pairs (1; held together at the start of a word, they type it and its Space): p+j=people
+     Shift: ! on ', : on .
+     cheaper covers 21.12, dearer covers 17.8 | typing check: 0 wrong of 6861904
+     {'usfb': 0.019, 'asfb': 0.42, 'ksfb': 0.057, 'usfs': 0.041, 'asfs': 1.828, 'ksfs': 0.757, 'sks': 2.606, 'tsfb': 0.026, 'lsb': 0.89, 'vsb': 1.062, 'fullscissor': 0.002, 'reach': 24.944, 'offpinky': 2.695, 'redirectnothumbs': 1.756, 'rollnothumbs': 24.041, 'lefthand': 37.463, 'righthand': 39.659, 'afu-LP': 6.583, 'afu-RP': 6.882, 'perpress': 37.033, 'saved': 1.25, 'thumbA': 5.53, 'thumbB': 17.129, 'far2': 4.369, 'run4': 0.059, 'run5': 0.018, 'rollsf': 0.069, 'shpair': 22.229, 'skb': 0.219, 'redirectweak': 0.176, 'ruleprice': 12.5}
+
+   16.85  random 4  (stage 1, 22 rules)
+       b l d c m      f y o u j
+     g s h t r w      . n a e i ,
+       z q v ' k      - p x " ?
+     thumbs: left (outer to inner) U Space Enter | right (inner to outer) Shift Magic M
+     mirrored: M, U (thumb copy only when it saves a same-finger pair or skip)
+     presses saved 2.0% | score per key press, as in T11: 30.70 | presses per 100 characters: Magic thumb 6.2, Space thumb 16.7
+     Magic types several letters (5; _ is Space): e+re_, '+s_, in+g_, _h+ave_, an+d_
+     Magic after a letter: Space>b
+     adaptive swaps: after r: d on h on k on d, after n: a<>o, after n: .<>r, after Space: r<>w, after g: c on s on t on c, after i: h<>o, after a: h<>y, after y: .<>j, after c: d<>k
+     two-key swaps: after Space o: f<>y, after ha: f<>t, after te: d<>i, after Space t: o<>r, after fr: h<>o
+     word pairs (1; held together at the start of a word, they type it and its Space): w+t=was
+     chiral: e<>h
+     Shift: ! on ', : on .
+     cheaper covers 19.21, dearer covers 14.82 | typing check: 0 wrong of 6861904
+     {'usfb': 0.019, 'asfb': 0.611, 'ksfb': 0.098, 'usfs': 0.049, 'asfs': 2.084, 'ksfs': 0.793, 'sks': 2.32, 'tsfb': 0.026, 'lsb': 0.816, 'vsb': 1.106, 'fullscissor': 0.02, 'reach': 25.019, 'offpinky': 3.009, 'redirectnothumbs': 1.69, 'rollnothumbs': 22.483, 'lefthand': 36.61, 'righthand': 40.072, 'afu-LP': 6.384, 'afu-RP': 7.055, 'perpress': 30.703, 'saved': 1.964, 'thumbA': 6.193, 'thumbB': 16.735, 'far2': 3.881, 'run4': 0.056, 'run5': 0.013, 'rollsf': 0.132, 'shpair': 21.152, 'skb': 0.252, 'redirectweak': 0.159, 'ruleprice': 10.7}
+
+   15.66  T19 random 4  (stage 1, 22 rules)
+       p r m y c      f l u o j
+     k d n t s g      . h e a i x
+       v z q b w      ' , - ? "
+     thumbs: left (outer to inner) L Space Enter | right (inner to outer) Shift Magic R
+     mirrored: R, L (thumb copy only when it saves a same-finger pair or skip)
+     presses saved 1.1% | score per key press, as in T11: 31.00 | presses per 100 characters: Magic thumb 5.7, Space thumb 17.6
+     Magic types several letters (1; _ is Space): r+e_
+     Magic after a letter: Space>w
+     adaptive swaps: after u: e on o on w on e, after b: n<>u, after a: h<>l, after e: d<>h, after Space: .<>b, after s: c on p on d on c, after i: h on x on o on h
+     two-key swaps: after Space t: n<>o, after an: d<>t, after Space o: f<>u, after us: e<>n, after in: g<>t, after at: e<>n, after ca: e<>n, after te: h<>r, after we: h<>r, after wa: e<>s
+     word pairs (3; held together at the start of a word, they type it and its Space): n+t=not, w+n=with, f+n=from
+     Shift: ! on ,, : on .
+     cheaper covers 17.38, dearer covers 14.07 | typing check: 0 wrong of 6861904
+     {'usfb': 0.012, 'asfb': 0.43, 'ksfb': 0.115, 'usfs': 0.093, 'asfs': 1.763, 'ksfs': 0.658, 'sks': 2.575, 'tsfb': 0.027, 'lsb': 1.362, 'vsb': 1.266, 'fullscissor': 0.01, 'reach': 26.309, 'offpinky': 3.388, 'redirectnothumbs': 1.721, 'rollnothumbs': 23.247, 'lefthand': 36.063, 'righthand': 40.494, 'afu-LP': 5.077, 'afu-RP': 6.001, 'perpress': 31.004, 'saved': 1.134, 'thumbA': 5.679, 'thumbB': 17.566, 'far2': 4.3, 'run4': 0.038, 'run5': 0.006, 'rollsf': 0.05, 'shpair': 20.566, 'skb': 0.196, 'redirectweak': 0.105, 'ruleprice': 10.1}

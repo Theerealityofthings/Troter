@@ -1,0 +1,18 @@
+Tetra T21, mirrored letters: none, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: stage 1, 0/14 finished
+Higher is better (above 0 is fine: saved key presses count). Every rule costs 0.5 points, the same swap after another letter 0.2.
+
+RUNNING NOW
+     21.70  T20 T19 T17 random 1           1 round 5 at 21:50:14
+     21.39  T20 T19 random 1               1 round 39 at 21:52:34
+     17.94  T21 test                       1 polished at 21:48:32
+     17.81  T13 kind, more rolls           1 round 139 at 22:02:51
+     17.54  T15 random 4                   1 round 197 at 22:04:34
+     17.36  T20 random 3                   1 round 3 at 21:49:44
+     15.73  random 3                       1 round 2 at 21:51:52
+     15.60  random 4                       1 round 3 at 21:52:01
+     15.14  T20 random 1                   1 round 7 at 21:50:26
+     14.98  T20 random 4                   1 round 41 at 21:53:06
+     12.73  T20 T19 T16 test               1 round 3 at 21:50:40
+     12.60  T20 T19 random 4               1 round 185 at 22:00:02
+     12.34  random 2                       1 round 3 at 21:51:52
+     10.11  random 1                       1 round 4 at 21:52:53

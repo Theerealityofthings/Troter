@@ -1,0 +1,18 @@
+Tetra T22, thumbs priced with the fingers, mirrored letters: none, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: stage 1, 0/14 finished
+Higher is better (above 0 is fine: saved key presses count). Every rule costs 0.5 points, the same swap after another letter 0.2.
+
+RUNNING NOW
+     29.24  T21 T20 T19 random 1           1 round 5 at 22:08:19
+     28.09  T21 T20 T19 T17 random 1       1  at 22:08:02
+     28.03  T20 T19 T18 test               1 round 7 at 22:08:44
+     27.40  T21 T20 T19 random 4           1 round 71 at 22:11:42
+     26.60  T20 test                       1 round 7 at 22:08:40
+     26.13  T22 test                       1 polished at 22:07:11
+     25.07  T21 T20 random 1               1 round 1 at 22:08:43
+     24.50  T21 T13 kind, more rolls       1 round 1 at 22:08:48
+     24.28  T21 T20 random 3               1 round 5 at 22:09:33
+     23.71  random 1                       1 round 51 at 22:13:23
+     23.04  T21 T15 random 4               1 round 7 at 22:09:23
+     20.89  random 2                       1 round 5 at 22:10:45
+     20.81  random 3                       1 round 30 at 22:12:15
+     19.62  random 4                       1 round 15 at 22:13:43

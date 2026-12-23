@@ -1,0 +1,96 @@
+Tetra T21, mirrored letters: none, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: finished
+Higher is better (above 0 is fine: saved key presses count). Every rule costs 0.5 points, the same swap after another letter 0.2.
+
+BEST OF EACH VERSION
+
+   18.50  T21 test, second  (stage 2, 27 rules)
+       j u o f p      w y d l k
+     , i e a n .      c s t h r '
+       ? : " b -      v g m z q
+     thumbs: left (outer to inner) - Space Enter | right (inner to outer) Shift Magic X
+     presses saved 1.4% | score per key press, as in T11: 35.97 | presses per 100 characters: Magic thumb 5.7, Space thumb 17.0
+     Magic types several letters (4; _ is Space): '+s_, _a+bout_, an+d_, _s+ome
+     Magic after a letter: Space>m, u>n
+     two-key Magic: gh>t, ai>n, fi>n
+     adaptive swaps: after n: a<>o, after n: g<>r, after Space: b<>n, after b: e on h on u on e, after a: e on v on l on e, after s: c on p on r on c, after ': g<>r, after i: a<>o, after r: d on h on k on d, after Space: e<>i
+     two-key swaps: after Space t: o<>s, after ti: h<>m, after wa: h<>y, after te: d<>i, after us: e<>r
+     word pairs (2; held together at the start of a word, they type it and its Space): f+s=from, w+t=was
+     chiral: e<>h
+     Shift: ! on .
+     cheaper covers 20.48, dearer covers 16.95 | typing check: 0 wrong of 6861904
+     {'usfb': 0.017, 'asfb': 0.444, 'ksfb': 0.101, 'usfs': 0.044, 'asfs': 1.93, 'ksfs': 0.921, 'sks': 2.523, 'tsfb': 0.031, 'lsb': 1.092, 'vsb': 1.07, 'fullscissor': 0.008, 'reach': 24.546, 'offpinky': 2.372, 'redirectnothumbs': 1.707, 'rollnothumbs': 22.954, 'lefthand': 38.675, 'righthand': 38.188, 'afu-LP': 5.882, 'afu-RP': 6.526, 'perpress': 35.97, 'saved': 1.424, 'thumbA': 5.675, 'thumbB': 17.038, 'far2': 4.153, 'run4': 0.04, 'run5': 0.013, 'rollsf': 0.098, 'shpair': 21.354, 'skb': 0.233, 'redirectweak': 0.196, 'ruleprice': 12.9}
+
+   18.50  T21 test, second b  (stage 3, 27 rules)
+       j u o f p      w y d l k
+     , i e a n .      c s t h r '
+       ? : " b -      v g m z q
+     thumbs: left (outer to inner) - Space Enter | right (inner to outer) Shift Magic X
+     presses saved 1.4% | score per key press, as in T11: 35.97 | presses per 100 characters: Magic thumb 5.7, Space thumb 17.0
+     Magic types several letters (4; _ is Space): '+s_, _a+bout_, an+d_, _s+ome
+     Magic after a letter: Space>m, u>n
+     two-key Magic: gh>t, ai>n, fi>n
+     adaptive swaps: after n: a<>o, after n: g<>r, after Space: b<>n, after b: e on h on u on e, after a: e on v on l on e, after s: c on p on r on c, after ': g<>r, after i: a<>o, after r: d on h on k on d, after Space: e<>i
+     two-key swaps: after Space t: o<>s, after ti: h<>m, after wa: h<>y, after te: d<>i, after us: e<>r
+     word pairs (2; held together at the start of a word, they type it and its Space): f+s=from, w+t=was
+     chiral: e<>h
+     Shift: ! on .
+     cheaper covers 20.48, dearer covers 16.95 | typing check: 0 wrong of 6861904
+     {'usfb': 0.017, 'asfb': 0.444, 'ksfb': 0.101, 'usfs': 0.044, 'asfs': 1.93, 'ksfs': 0.921, 'sks': 2.523, 'tsfb': 0.031, 'lsb': 1.092, 'vsb': 1.07, 'fullscissor': 0.008, 'reach': 24.546, 'offpinky': 2.372, 'redirectnothumbs': 1.707, 'rollnothumbs': 22.954, 'lefthand': 38.675, 'righthand': 38.188, 'afu-LP': 5.882, 'afu-RP': 6.526, 'perpress': 35.97, 'saved': 1.424, 'thumbA': 5.675, 'thumbB': 17.038, 'far2': 4.153, 'run4': 0.04, 'run5': 0.013, 'rollsf': 0.098, 'shpair': 21.354, 'skb': 0.233, 'redirectweak': 0.196, 'ruleprice': 12.9}
+
+   18.50  T21 test, second a  (stage 3, 27 rules)
+       j u o f p      w y d l k
+     , i e a n .      c s t h r '
+       ? : " b -      v g m z q
+     thumbs: left (outer to inner) - Space Enter | right (inner to outer) Shift Magic X
+     presses saved 1.4% | score per key press, as in T11: 35.97 | presses per 100 characters: Magic thumb 5.7, Space thumb 17.0
+     Magic types several letters (4; _ is Space): '+s_, _a+bout_, an+d_, _s+ome
+     Magic after a letter: Space>m, u>n
+     two-key Magic: gh>t, ai>n, fi>n
+     adaptive swaps: after n: a<>o, after n: g<>r, after Space: b<>n, after b: e on h on u on e, after a: e on v on l on e, after s: c on p on r on c, after ': g<>r, after i: a<>o, after r: d on h on k on d, after Space: e<>i
+     two-key swaps: after Space t: o<>s, after ti: h<>m, after wa: h<>y, after te: d<>i, after us: e<>r
+     word pairs (2; held together at the start of a word, they type it and its Space): f+s=from, w+t=was
+     chiral: e<>h
+     Shift: ! on .
+     cheaper covers 20.48, dearer covers 16.95 | typing check: 0 wrong of 6861904
+     {'usfb': 0.017, 'asfb': 0.444, 'ksfb': 0.101, 'usfs': 0.044, 'asfs': 1.93, 'ksfs': 0.921, 'sks': 2.523, 'tsfb': 0.031, 'lsb': 1.092, 'vsb': 1.07, 'fullscissor': 0.008, 'reach': 24.546, 'offpinky': 2.372, 'redirectnothumbs': 1.707, 'rollnothumbs': 22.954, 'lefthand': 38.675, 'righthand': 38.188, 'afu-LP': 5.882, 'afu-RP': 6.526, 'perpress': 35.97, 'saved': 1.424, 'thumbA': 5.675, 'thumbB': 17.038, 'far2': 4.153, 'run4': 0.04, 'run5': 0.013, 'rollsf': 0.098, 'shpair': 21.354, 'skb': 0.233, 'redirectweak': 0.196, 'ruleprice': 12.9}
+
+   18.24  T21 test  (stage 2, 29 rules)
+       m l d y w      p f o u j
+     x r h t s g      . n a e i ,
+       q z k c -      ' b " : ?
+     thumbs: left (outer to inner) V Magic Shift | right (inner to outer) Enter Space -
+     presses saved 1.4% | score per key press, as in T11: 35.13 | presses per 100 characters: Magic thumb 5.5, Space thumb 17.1
+     Magic types several letters (3; _ is Space): in+g_, _a+bout_, _h+ave_
+     Magic after a letter: Space>m, a>l
+     two-key Magic: ai>n, gh>t, fi>n
+     adaptive swaps: after u: e on n on h on e, after n: '<>h, after i: a<>o, after Space: r<>w, after Space: b<>n, after o: h<>m, after i: h<>m, after a: h<>m, after a: e on y on l on e, after e: d<>h, after r: h<>m, after n: d<>r
+     two-key swaps: after Space t: o<>s, after in: e<>r, after on: e<>x, after us: e<>r, after pr: h<>o, after Space n: a<>o
+     Magic swaps: after s: Magic=c, x=repeat
+     word pairs (2; held together at the start of a word, they type it and its Space): l+d=like, p+j=people
+     Shift: ! on .
+     cheaper covers 19.99, dearer covers 16.68 | typing check: 0 wrong of 6861904
+     {'usfb': 0.021, 'asfb': 0.396, 'ksfb': 0.1, 'usfs': 0.069, 'asfs': 1.882, 'ksfs': 0.774, 'sks': 2.923, 'tsfb': 0.046, 'lsb': 0.694, 'vsb': 0.86, 'fullscissor': 0.013, 'reach': 22.979, 'offpinky': 2.294, 'redirectnothumbs': 1.825, 'rollnothumbs': 22.337, 'lefthand': 36.129, 'righthand': 40.17, 'afu-LP': 7.101, 'afu-RP': 6.801, 'perpress': 35.132, 'saved': 1.41, 'thumbA': 5.535, 'thumbB': 17.135, 'far2': 3.718, 'run4': 0.051, 'run5': 0.018, 'rollsf': 0.101, 'shpair': 21.259, 'skb': 0.225, 'redirectweak': 0.122, 'ruleprice': 13.0}
+
+FEWER RULES: T21 test, second
+      27 rules  18.50
+      20 rules  17.59
+      10 rules  14.61
+     what each rule is worth: cswap e h 10.31, adapt2 Space t o s 2.99, magic Space 2.63, adapt n g r 1.64, rot r d h k 1.14, magic2 a n 0.91, adapt i a o 0.90, rot b e h u 0.77, adapt Space b n 0.77, adapt ' g r 0.69, magic u 0.60, magic ' 0.53, rot s c p r 0.49, rot a e v l 0.35, adapt n a o 0.30, magic2 a i 0.27, magic2 Space a 0.23, adapt2 u s e r 0.21, adapt Space e i 0.21, wpair was t 0.20, magic2 g h 0.18, adapt2 w a y h 0.16, magic2 Space s 0.16, adapt2 t e d i 0.15, adapt2 t i m h 0.12, magic2 f i 0.10, wpair from s 0.09
+
+FEWER RULES: T21 test
+      29 rules  18.24
+      20 rules  16.75
+      10 rules  13.29
+     what each rule is worth: adapt2 Space t o s 2.97, magic a 2.64, adapt n ' h 1.87, magic Space 1.79, rot u e n h 1.78, adapt r h m 1.43, magic2 i n 0.98, adapt i a o 0.96, adapt o h m 0.94, magic2 Space a 0.93, adapt2 o n e x 0.63, adapt Space b n 0.61, adapt Space r w 0.59, adapt2 u s e r 0.59, rot a e y l 0.39, adapt e d h 0.35, wpair like d 0.32, adapt2 Space n o a 0.30, adapt n d r 0.30, mswap s 0.28, magic2 a i 0.25, magic2 g h 0.23, adapt a h m 0.23, magic2 Space h 0.19, adapt2 i n e r 0.18, wpair people j 0.14, adapt2 p r o h 0.11, magic2 f i 0.06, adapt i h m 0.03
+
+FEWER RULES: T21 test, second
+      27 rules  17.51
+      20 rules  16.77
+      10 rules  13.84
+     what each rule is worth: cswap e h 11.39, adapt2 Space t o s 3.01, magic Space 2.65, adapt n g r 1.64, rot r d h k 1.16, adapt i a o 0.90, magic2 a n 0.88, adapt Space b n 0.77, adapt ' g r 0.69, rot b e h u 0.68, magic u 0.60, magic ' 0.53, rot s c p r 0.46, rot a e v l 0.34, adapt n a o 0.30, magic2 a i 0.27, magic2 Space a 0.25, wpair was t 0.22, adapt2 u s e r 0.21, magic2 g h 0.18, adapt2 w a y h 0.16, magic2 Space s 0.16, adapt2 t e d i 0.14, adapt2 t i m h 0.13, magic2 f i 0.10, wpair from s 0.10, magic e 0.09
+
+FEWER RULES: T21 test
+      27 rules  16.50
+      20 rules  15.43
+      10 rules  11.91
+     what each rule is worth: adapt2 Space t o s 2.97, magic a 2.74, adapt n ' h 1.86, rot u e n h 1.56, adapt r h m 1.43, magic Space 1.27, adapt i a o 0.96, magic2 i n 0.96, adapt o h m 0.92, magic2 Space a 0.91, adapt2 o n e x 0.66, adapt Space r w 0.62, adapt Space b n 0.60, adapt2 u s e r 0.59, rot a e y l 0.38, adapt e d h 0.35, wpair like d 0.32, adapt2 Space n o a 0.31, mswap s 0.27, magic2 a i 0.25, magic2 g h 0.23, adapt2 i n e r 0.23, adapt a h m 0.22, wpair people j 0.14, adapt2 p r o h 0.12, magic2 f i 0.06, adapt i h m 0.03

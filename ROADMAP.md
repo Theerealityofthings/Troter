@@ -8,16 +8,19 @@ Roughly in order. Boxes are ticked only when something is really finished.
 - [x] Give every kind of roll and redirect its measured price (search version 18)
 - [x] Count typos and stumbles too, not only time
 - [x] Write Troter's own scorer, and check it against mana2
+- [x] Price thumbs together with the fingers, measured around Space
+- [ ] Price what happens when a hand comes back after one key on the other hand
 - [ ] Run the newest search version in full
-- [ ] Check the finalists on five texts, two of them never used in the search
+- [ ] Check the finalists on six texts, two of them never used in the search
 - [ ] Decide how much redirects matter for comfort, beyond speed
-- [ ] Decide how many rules are worth learning, for example 10, 20 or 26
+- [ ] Decide how many rules are worth learning, for example 10, 20 or 28
 - [ ] Try the result by hand: type on it for a few weeks before calling it final
 - [ ] Look at stenography-style chords as an option, triggered by letter pairs that rarely occur
 
 ## 2. Share it
 
-- [ ] Finish the [AKL write-up](write-up/README.md) with the final layout, and publish it
+- [x] Put a full [write-up](write-up/README.md) of the work so far on GitHub
+- [ ] Update it with the final layout, and share it with the AKL community
 - [ ] Enter the layout on akl.gg and compare the numbers with other analyzers
 
 ## 3. Troter: layouts for any keyboard, in any language

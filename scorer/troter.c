@@ -30,13 +30,16 @@ typedef struct {
     /* the same prices as the finger choice uses them (first step of each), points per 1% */
     double base, pair, cover, stacked, skip, skipcover, skipstacked, scissor, skipscissor, stretch, skipstretch, full, skipfull, thumbpair, redirect, weak, third;
     double roll[6][3];         /* what a roll earns: pinky+ring, pinky+middle, pinky+index, ring+middle, ring+index, middle+index; 0-2 rows apart */
+    double tothumb[4], fromthumb[2]; /* a finger (pinky to index) then its thumb; the thumb then a finger on the home or top row, on the bottom row */
     double scissorw[4][4][2];  /* how hard each finger pair is to pull apart: [outer][inner][outer finger higher] */
 } Prices;
 enum { KEY, PAIR, SKIP, TRIPLE };
 enum { M_RINGDOWN, M_PINKYDOWN, M_PINKYUP, M_PINKYSIDE, M_BOTTOM, M_OFFPINKY, M_LEFT, M_RIGHT, M_REACH, M_THUMBREACH,          /* one key */
        M_SAMEKEY, M_SF, M_SFUN, M_SFUNW, M_SFCOV, M_SFCOVW, M_SFSTACK, M_SFSTACKW, M_SCISSOR, M_FULL, M_STRETCH, M_THUMBSF, M_THUMBSFW, M_COVER, M_ROLL, M_HANDPAIR, /* two keys */
        M_FINGER0, M_FINGER1, M_FINGER2, M_FINGER3, M_FINGER4, M_FINGER5, M_FINGER6, M_FINGER7, M_FINGER8, M_FINGER9,
-       M_ALT, M_REDIRECT, M_REDWEAK, M_REDSKIPWEAK, M_THIRD, M_ROLLS };                                                          /* three keys */
+       M_ALT, M_REDIRECT, M_REDWEAK, M_REDSKIPWEAK, M_THIRD, M_ROLLS,
+       M_TOTHUMB, M_FROMTHUMB,                    /* two keys: a finger and the thumb of the same hand */
+       M_THUMBTURN, M_THUMBROLL, M_THUMBSKIP, M_THUMBSTAY };   /* three keys with the thumb of the same hand */                                                          /* three keys */
 
 static int mir(int f) { return f >= 5 ? 9 - f : f; }
 static double fw(int f) { int m = mir(f); return m == 0 || m == 4 ? 2.5 : m == 1 ? 1.3 : 1.0; }       /* pinky and thumb 2.5, ring 1.3 */
@@ -160,6 +163,8 @@ static double twokeys(const Board *bd, const Prices *p, int what, int kind, int 
     case M_SAMEKEY: return 100 * (same(a, b) && fa == fb); case M_SF: return 100 * (fa == fb && !same(a, b));
     case M_SCISSOR: return scissor(p, a, fa, b, fb); case M_FULL: return 100 * fullsc(a, fa, b, fb); case M_STRETCH: return stretch(a, fa, b, fb);
     case M_ROLL: return 100 * rollpay(p, a, fa, b, fb); case M_HANDPAIR: return 100 * handpair(a, fa, b, fb);
+    case M_TOTHUMB: return isthumb(fb) && !isthumb(fa) && (fa <= 4) == (fb <= 4) ? 100 * p->tothumb[mir(fa)] : 0;
+    case M_FROMTHUMB: return isthumb(fa) && !isthumb(fb) && (fa <= 4) == (fb <= 4) ? 100 * p->fromthumb[b->row == 2] : 0;
     case M_THUMBSF: return 100 * (a->thumb && a->f == b->f && !same(a, b)); case M_THUMBSFW: return a->thumb ? wsf(a, a->f, b, b->f) : 0;
     case M_COVER: { if (i != j && a->f == b->f && !same(a, b) && !a->thumb) return 0; double c = 0;    /* a neighbour takes a key though no same finger pair asks for it */
         for (int s = 0; s < (i == j ? 1 : 2); s++) { const Key *k = s ? b : a; int f = s ? fb : fa; if (f == k->f) continue;
@@ -175,6 +180,10 @@ static double twokeys(const Board *bd, const Prices *p, int what, int kind, int 
     } return 0;
 }
 static double threekeys(int what, int a, int b, int c) {
+    if (what == M_THUMBSTAY) return 100 * (isthumb(b) && !isthumb(a) && !isthumb(c) && a != c && (a <= 4) == (c <= 4));   /* either thumb */
+    if (what >= M_THUMBTURN) { if ((a <= 4) != (b <= 4) || (b <= 4) != (c <= 4)) return 0; int A = isthumb(a), Bt = isthumb(b), Ct = isthumb(c);
+        if (what == M_THUMBTURN) return 100 * (Ct && !A && !Bt && mir(a) > mir(b));      /* a roll toward the pinky, then back to the thumb */
+        if (what == M_THUMBROLL) return 100 * (A && !Bt && !Ct && b != c); return 100 * (Bt && !A && a == c); }
     if (isthumb(a) || isthumb(b) || isthumb(c)) return 0; int weak = mir(a) != 3 && mir(b) != 3 && mir(c) != 3;
     switch (what) {
     case M_ALT: return 100 * ((a <= 4) != (b <= 4) && (b <= 4) != (c <= 4)); case M_REDIRECT: return 100 * redirect(a, b, c); case M_REDWEAK: return 100 * (redirect(a, b, c) && weak);
@@ -238,9 +247,10 @@ long type_text(const Rules *r, const B *raw, long n, B *out, B *held, long *save
     *saved = sv; *presses = np; return o;
 }
 /* which copy of a mirrored letter is pressed (finger key or thumb key), and swaps that depend on the hand */
-typedef struct { int f[NC], hand[NC]; double x[NC]; int pos[NC]; int mk[2], mt[2], mth[2], own, same, TA; int pair[NC], ph[NC]; int memory; } Hands;
+typedef struct { int f[NC], hand[NC]; double x[NC]; int pos[NC]; int mk[2], mt[2], mth[2], own, same, TA; int pair[NC], ph[NC]; int memory, look; } Hands;
 static double st1(const Hands *k, int a, int b) { if (!k->pos[a] || !k->pos[b]) return 0; int f = k->f[a], g = k->f[b]; if (f == g || (f <= 4) != (g <= 4)) return 0; double d = fabs(k->x[a] - k->x[b]) - 0.25; d = (d > 0 ? d : 0) / abs(f - g); d = d * d - 1; return 80 * (d > 0 ? d : 0); }
 void pick_copies(const Hands *k, B *o, const B *held, long n) {
+    /* look: what the typist goes by. 0: the two keys before and the two after; 1: only the two before; 2: only the one before */
     /* memory 0: next to a mirrored letter's finger key the finger counts as unknown (as until T19); 1: once chosen, it is known */
     int m0 = k->mk[0], m1 = k->mk[1];
     #define CP(c) (((c) & 63) && (((c) & 63) == m0 || ((c) & 63) == m1) && !((c) & WPAIR))
@@ -249,12 +259,12 @@ void pick_copies(const Hands *k, B *o, const B *held, long n) {
         int m = o[i] == m0 ? 0 : 1, key[2] = {o[i], k->mt[m]}, f[2] = {k->f[key[0]], k->f[key[1]]}, h[2] = {k->hand[key[0]], k->mth[m]}, ok[2] = {1, 1}, a, b;
         if (held[i]) { a = f[0] != k->TA; b = f[1] != k->TA; if (a || b) ok[0] = a, ok[1] = b; }
         if (ok[0] + ok[1] == 1) { o[i] = key[!ok[0]]; continue; }
-        int n1 = FG(i - 1), a1 = FG(i + 1), n2 = FG(i - 2), a2 = FG(i + 2);
+        int n1 = FG(i - 1), a1 = k->look ? -1 : FG(i + 1), n2 = k->look > 1 ? -1 : FG(i - 2), a2 = k->look ? -1 : FG(i + 2);
         a = f[0] != n1 && f[0] != a1; b = f[1] != n1 && f[1] != a1; if (a || b) ok[0] = a, ok[1] = b;
         a = ok[0] && f[0] != n2 && f[0] != a2; b = ok[1] && f[1] != n2 && f[1] != a2; if (a || b) ok[0] = a, ok[1] = b;
         if (ok[0] + ok[1] == 1) { o[i] = key[!ok[0]]; continue; }
         if (k->own) { o[i] = key[0]; continue; }
-        int pk = i > 0 ? o[i - 1] & 63 : 0, nk = i + 1 < n && !CP(o[i + 1]) ? o[i + 1] & 63 : 0; double c0 = st1(k, pk, key[0]) + st1(k, key[0], nk), c1 = st1(k, pk, key[1]) + st1(k, key[1], nk);
+        int pk = i > 0 ? o[i - 1] & 63 : 0, nk = !k->look && i + 1 < n && !CP(o[i + 1]) ? o[i + 1] & 63 : 0; double c0 = st1(k, pk, key[0]) + st1(k, key[0], nk), c1 = st1(k, pk, key[1]) + st1(k, key[1], nk);
         if (c0 != c1) { double mn = c0 < c1 ? c0 : c1; ok[0] = c0 <= mn + 1e-9; ok[1] = c1 <= mn + 1e-9; if (ok[0] + ok[1] == 1) { o[i] = key[!ok[0]]; continue; } }
         int last = i > 0 ? k->hand[o[i - 1] & 63] : -1; if (last < 0 || h[0] == h[1]) { o[i] = key[0]; continue; }
         o[i] = h[0] == (k->same ? last : 1 - last) ? key[0] : key[1];

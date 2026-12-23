@@ -1,0 +1,148 @@
+{
+ "name": "Highest score on the search text so far (search versions T22 and T23)",
+ "date": "2026-12-22",
+ "status": "not final: T23 was still running; never typed on",
+ "board": "top and bottom rows half a key toward the pinky, 16 finger keys and 3 thumb keys per hand",
+ "rows": [
+  "_ m l d c y p f o u - _",
+  "w r h t s g . n a e i ,",
+  "_ j z k v q ' b \" : ? _"
+ ],
+ "rows_note": "_ is a place with no key",
+ "thumbs": {
+  "left_outer_to_inner": [
+   "none",
+   "Space",
+   "Enter"
+  ],
+  "right_inner_to_outer": [
+   "Magic",
+   "Shift",
+   "x"
+  ]
+ },
+ "rules_note": "{'after letters + key': 'what it types'}; Magic is @; mswap = [what Magic types, the key that repeats]; wpair = {word: second key}",
+ "rules": {
+  "magic": {
+   " ": "m",
+   "a": "l",
+   "q": "u"
+  },
+  "adapt": {
+   "ue": "n",
+   "un": "h",
+   "uh": "e",
+   "n'": "h",
+   "nh": "'",
+   "ia": "o",
+   "io": "a",
+   " r": "w",
+   " w": "r",
+   " b": "n",
+   " n": "b",
+   "oh": "m",
+   "om": "h",
+   "ah": "m",
+   "am": "h",
+   "rh": "m",
+   "rm": "h",
+   "ed": "h",
+   "eh": "f",
+   "ef": "d",
+   "ae": "y",
+   "ay": "e",
+   "ve": "t",
+   "vt": "e",
+   "sc": "p",
+   "sp": "r",
+   "sr": "c",
+   "cd": "k",
+   "ck": "d",
+   " g": "p",
+   " p": "g",
+   "ih": "m",
+   "im": "h"
+  },
+  "chiral": false,
+  "thumb": {},
+  "mswap": {},
+  "magic2": {
+   "in": "g ",
+   " a": "bout ",
+   "an": "d ",
+   "ai": "n",
+   "he": "re ",
+   "ou": "'"
+  },
+  "adapt2": {
+   " to": "s",
+   " ts": "o",
+   "ine": "r",
+   "inr": "e",
+   "use": "r",
+   "usr": "e",
+   "one": "r",
+   "onr": "e",
+   "ome": "t",
+   "omt": "e",
+   "ver": "e",
+   "vee": "r",
+   "wor": "e",
+   "woe": "r",
+   "ame": "t",
+   "amt": "e",
+   " no": "s",
+   " ns": "o",
+   "ure": "h",
+   "urh": "e",
+   "are": "h",
+   "arh": "e"
+  },
+  "cswap": {
+   ".": "q"
+  },
+  "shiftp": {
+   "!": "."
+  },
+  "wpair": {
+   "like": "d"
+  }
+ },
+ "rule_count": 37,
+ "score_by_text": {
+  "search_mix": 29.2,
+  "web": 26.2,
+  "reddit": 32.1,
+  "monkeyracer": 29.2,
+  "community_chat_held_out": 15.0,
+  "typegg_held_out": 21.7
+ },
+ "wrong_characters_typed": 0,
+ "raw": {
+  "rows": [
+   "< m l d c y p f o u - >",
+   "w r h t s g . n a e i ,",
+   "| j z k v q ' b \" : ? &"
+  ],
+  "g": [
+   "flat",
+   [
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2
+   ],
+   [
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2
+   ],
+   "{\"look\": \"around\", \"A\": [\"magic\", \"shift\", \"x\"], \"B\": [\"x\", \"space\", \"enter\"], \"aside\": 1, \"dup\": null, \"mode\": \"own\", \"x\": \"x\", \"m\": [\"\", \"\"], \"xa\": true, \"xb\": false, \"xf\": false}"
+  ]
+ }
+}

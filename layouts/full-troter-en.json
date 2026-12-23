@@ -1,24 +1,24 @@
 {
- "name": "Full Troter EN, best so far (from the short test of Troter version T18)",
+ "name": "Full Troter EN, the steadiest so far (search versions T22 and T23)",
  "date": "2026-12-22",
- "status": "not final; never typed on",
+ "status": "not final: T23 was still running; never typed on",
  "board": "top and bottom rows half a key toward the pinky, 16 finger keys and 3 thumb keys per hand",
  "rows": [
-  "_ m l d y p f w u o j _",
-  "x n r t s g . h e a i ,",
-  "_ q z k c v ' b \" - ? _"
+  "_ x l d y p f w u o j _",
+  "m n r t s g . h e a i -",
+  "_ q z k c , ' b ? : \" _"
  ],
  "rows_note": "_ is a place with no key",
  "thumbs": {
   "left_outer_to_inner": [
-   "Enter",
+   "none",
    "Space",
-   "o (mirrored)"
+   "Enter"
   ],
   "right_inner_to_outer": [
-   "Shift",
    "Magic",
-   "m (mirrored)"
+   "Shift",
+   "v"
   ]
  },
  "rules_note": "{'after letters + key': 'what it types'}; Magic is @; mswap = [what Magic types, the key that repeats]; wpair = {word: second key}",
@@ -32,32 +32,41 @@
    "io": "h",
    "wh": "u",
    "wu": "h",
-   "yl": "s",
-   "ys": "l",
    "so": "r",
    "sr": "p",
    "sp": "o",
    " .": "m",
    " m": ".",
-   "ue": "o",
-   "uo": "e",
    "ed": "h",
    "eh": "d",
    "nd": "h",
    "nh": "d",
    " b": "i",
    " i": "r",
-   " r": "b"
+   " r": "b",
+   "ng": "r",
+   "nr": "k",
+   "nk": "g",
+   "rh": "l",
+   "rl": "y",
+   "ry": "h",
+   "ue": "w",
+   "uw": "e",
+   "ve": "t",
+   "vt": "e",
+   "be": "h",
+   "bh": "u",
+   "bu": "e"
   },
+  "chiral": false,
+  "thumb": {},
   "mswap": {
    "s": [
-    "c",
+    ",",
     "x"
    ]
   },
-  "magic2": {
-   "ha": "ve "
-  },
+  "magic2": {},
   "adapt2": {
    " to": "s",
    " ts": "o",
@@ -67,42 +76,46 @@
    "wht": "e",
    "can": "e",
    "cae": "n",
-   "som": "h",
-   "soh": "m",
-   "use": "r",
-   "usr": "e",
    "ith": "g",
    "itg": "h",
+   "wha": "r",
+   "whr": "a",
+   " of": "u",
+   " ou": "f",
+   "som": "h",
+   "soh": "m",
+   "use": "n",
+   "usn": "e",
+   "men": "h",
+   "meh": "n",
    "one": "r",
    "onr": "e"
   },
+  "cswap": {
+   "b": "x"
+  },
   "shiftp": {
-   "!": ".",
-   ":": ","
+   "!": "."
   },
   "wpair": {
-   "like": "d",
-   "not": "s",
-   "from": "j",
-   "don't": "s",
-   "your": "d"
+   "like": "d"
   }
  },
- "rule_count": 26,
+ "rule_count": 28,
  "score_by_text": {
-  "search_mix": 25.4,
-  "web": 23.7,
-  "reddit": 26.2,
-  "monkeyracer": 25.0,
-  "community_chat_held_out": 19.4,
-  "typegg_held_out": 22.4
+  "search_mix": 28.8,
+  "web": 25.9,
+  "reddit": 30.7,
+  "monkeyracer": 29.0,
+  "community_chat_held_out": 24.8,
+  "typegg_held_out": 24.0
  },
  "wrong_characters_typed": 0,
  "raw": {
   "rows": [
-   "< m l d y p f w u o j >",
-   "x n r t s g . h e a i ,",
-   "| q z k c v ' b \" - ? &"
+   "< x l d y p f w u o j >",
+   "m n r t s g . h e a i -",
+   "| q z k c , ' b ? : \" &"
   ],
   "g": [
    "flat",
@@ -122,7 +135,7 @@
     -2,
     -2
    ],
-   "{\"A\": [\"shift\", \"magic\", \"x\"], \"B\": [\"enter\", \"space\", \"x\"], \"aside\": 1, \"dup\": null, \"mode\": \"own\", \"x\": null, \"m\": [\"m\", \"o\"]}"
+   "{\"look\": \"around\", \"A\": [\"magic\", \"shift\", \"x\"], \"B\": [\"x\", \"space\", \"enter\"], \"aside\": 1, \"dup\": null, \"mode\": \"own\", \"x\": \"v\", \"m\": [\"\", \"\"], \"xa\": true, \"xb\": false, \"xf\": false}"
   ]
  }
 }

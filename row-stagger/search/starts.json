@@ -1,5 +1,369 @@
 [
  {
+  "name": "T22 test",
+  "rows": [
+   "< j y o u f w v d l k >",
+   "- i e a n . c s t h r '",
+   "| \" : ? b , g p m z q &"
+  ],
+  "rules": {
+   "magic": {
+    " ": "m",
+    "u": "n",
+    "h": "at",
+    "v": "er"
+   },
+   "adapt": {
+    "na": "o",
+    "no": "a",
+    "ng": "r",
+    "nr": "g",
+    " b": "n",
+    " n": "b",
+    "be": "h",
+    "bh": "u",
+    "bu": "e",
+    "ae": "v",
+    "av": "l",
+    "al": "e",
+    "sc": "p",
+    "sp": "r",
+    "sr": "c",
+    "'g": "r",
+    "'r": "g",
+    "ia": "o",
+    "io": "a",
+    "rd": "h",
+    "rh": "k",
+    "rk": "d",
+    "ay": "h",
+    "ah": "y"
+   },
+   "chiral": false,
+   "thumb": {},
+   "mswap": {
+    "f": [
+     "u",
+     "c"
+    ]
+   },
+   "magic2": {
+    " a": "bout ",
+    "an": "d ",
+    " s": "ome",
+    "ai": "n"
+   },
+   "adapt2": {
+    " to": "s",
+    " ts": "o",
+    "tim": "h",
+    "tih": "m",
+    "ted": "i",
+    "tei": "d",
+    "hey": ".",
+    "he.": "y",
+    " of": "u",
+    " ou": "f"
+   },
+   "cswap": {
+    "e": "h"
+   },
+   "shiftp": {
+    "!": "."
+   },
+   "wpair": {
+    "from": "s",
+    "was": "t"
+   }
+  },
+  "mir": {
+   "m": [
+    "",
+    ""
+   ],
+   "mode": "own",
+   "aside": 1,
+   "x": "x",
+   "xa": true,
+   "xb": false,
+   "xf": false
+  }
+ },
+ {
+  "name": "T21 test",
+  "rows": [
+   "< j u o f p w y d l k >",
+   ", i e a n . c s t h r '",
+   "| ? : \" b - v g m z q &"
+  ],
+  "rules": {
+   "magic": {
+    "'": "s ",
+    " ": "m",
+    "u": "n"
+   },
+   "adapt": {
+    "na": "o",
+    "no": "a",
+    "ng": "r",
+    "nr": "g",
+    " b": "n",
+    " n": "b",
+    "be": "h",
+    "bh": "u",
+    "bu": "e",
+    "ae": "v",
+    "av": "l",
+    "al": "e",
+    "sc": "p",
+    "sp": "r",
+    "sr": "c",
+    "'g": "r",
+    "'r": "g",
+    "ia": "o",
+    "io": "a",
+    "rd": "h",
+    "rh": "k",
+    "rk": "d",
+    " i": "e",
+    " e": "i"
+   },
+   "chiral": false,
+   "thumb": {},
+   "mswap": {},
+   "magic2": {
+    " a": "bout ",
+    "an": "d ",
+    "gh": "t",
+    " s": "ome",
+    "ai": "n",
+    "fi": "n"
+   },
+   "adapt2": {
+    " to": "s",
+    " ts": "o",
+    "tim": "h",
+    "tih": "m",
+    "way": "h",
+    "wah": "y",
+    "ted": "i",
+    "tei": "d",
+    "use": "r",
+    "usr": "e"
+   },
+   "cswap": {
+    "e": "h"
+   },
+   "shiftp": {
+    "!": "."
+   },
+   "wpair": {
+    "from": "s",
+    "was": "t"
+   }
+  },
+  "mir": {
+   "m": [
+    "",
+    ""
+   ],
+   "mode": "own",
+   "aside": 1,
+   "x": "x",
+   "xa": true,
+   "xb": false,
+   "xf": false
+  }
+ },
+ {
+  "name": "T21 test, second",
+  "rows": [
+   "< m l d y w p f o u j >",
+   "x r h t s g . n a e i ,",
+   "| q z k c - ' b \" : ? &"
+  ],
+  "rules": {
+   "magic": {
+    " ": "m",
+    "a": "l"
+   },
+   "adapt": {
+    "ue": "n",
+    "un": "h",
+    "uh": "e",
+    "n'": "h",
+    "nh": "'",
+    "ia": "o",
+    "io": "a",
+    " r": "w",
+    " w": "r",
+    " b": "n",
+    " n": "b",
+    "oh": "m",
+    "om": "h",
+    "ih": "m",
+    "im": "h",
+    "ah": "m",
+    "am": "h",
+    "ae": "y",
+    "ay": "l",
+    "al": "e",
+    "ed": "h",
+    "eh": "d",
+    "rh": "m",
+    "rm": "h",
+    "nd": "r",
+    "nr": "d"
+   },
+   "chiral": false,
+   "thumb": {},
+   "mswap": {
+    "s": [
+     "c",
+     "x"
+    ]
+   },
+   "magic2": {
+    "in": "g ",
+    " a": "bout ",
+    "ai": "n",
+    "gh": "t",
+    "fi": "n",
+    " h": "ave "
+   },
+   "adapt2": {
+    " to": "s",
+    " ts": "o",
+    "ine": "r",
+    "inr": "e",
+    "one": "x",
+    "onx": "e",
+    "use": "r",
+    "usr": "e",
+    "pro": "h",
+    "prh": "o",
+    " no": "a",
+    " na": "o"
+   },
+   "cswap": {},
+   "shiftp": {
+    "!": "."
+   },
+   "wpair": {
+    "like": "d",
+    "people": "j"
+   }
+  },
+  "mir": {
+   "m": [
+    "",
+    ""
+   ],
+   "mode": "own",
+   "aside": 0,
+   "x": "v",
+   "xa": true,
+   "xb": false,
+   "xf": false
+  }
+ },
+ {
+  "name": "Y and U, no phrases",
+  "rows": [
+   "< b l m c y p f o u j >",
+   "q n r t s d . h a e i ,",
+   "| x z w g k ' v \" - ? &"
+  ],
+  "rules": {
+   "magic": {
+    " ": "w"
+   },
+   "adapt": {
+    "ih": "o",
+    "io": "h",
+    "ah": "l",
+    "al": "h",
+    "ae": "y",
+    "ay": "e",
+    " i": "r",
+    " r": "i",
+    "ck": "m",
+    "cm": "k",
+    "rh": "l",
+    "rl": "h",
+    "no": "r",
+    "nr": "o",
+    "ve": "t",
+    "vt": "e",
+    "ed": "h",
+    "eh": "d",
+    "sc": "n",
+    "sn": "v",
+    "sv": "c",
+    " .": "b",
+    " b": ".",
+    "nd": "t",
+    "nt": "d",
+    "ld": "m",
+    "lm": "d",
+    "in": "t",
+    "it": "n",
+    "ue": "o",
+    "uo": "e",
+    "ks": "h",
+    "kh": "s"
+   },
+   "chiral": false,
+   "thumb": {},
+   "mswap": {},
+   "magic2": {},
+   "adapt2": {
+    "wia": "t",
+    "wit": "a",
+    " to": "s",
+    " ts": "o",
+    "can": "e",
+    "cae": "n",
+    " an": "e",
+    " ae": "n",
+    "pre": "t",
+    "prt": "e",
+    "kno": "h",
+    "knh": "o",
+    "use": "n",
+    "usn": "e",
+    "ing": "r",
+    "inr": "g",
+    "wil": "h",
+    "wih": "l",
+    "on'": "r",
+    "onr": "'",
+    "ery": "j",
+    "erj": "y",
+    "was": "h",
+    "wah": "s",
+    "hav": "y",
+    "hay": "v"
+   },
+   "cswap": {
+    "'": "q"
+   },
+   "shiftp": {
+    "!": "'",
+    ":": "."
+   },
+   "wpair": {}
+  },
+  "mir": {
+   "m": [
+    "y",
+    "u"
+   ],
+   "mode": "own",
+   "aside": 1
+  }
+ },
+ {
   "name": "T20 test",
   "rows": [
    "< b l m y c p f o u j >",

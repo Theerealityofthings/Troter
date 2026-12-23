@@ -2,7 +2,7 @@
 # 1 point is about 4% of a key press, so -12 (the same finger twice) is about half a press.
 # steps = [2, -12.5] means: above 2%, -12.5 instead. "measured" = from TypeGG's typists (see typing-data/); "comfort" = a choice.
 # The same numbers decide which finger presses a key that two fingers can reach.
-version = "T20"
+version = "T23"
 
 line = [
   # one key
@@ -29,6 +29,8 @@ line = [
   {id = "lsb",              of = "pair",   is = "stretch",                                 points = -2.6,  steps = [1.5, -4.2, 3.5, -7.4], group = "Scissors and stretches"},
   {id = "xcov",             of = "pair",   is = "cover",                                   points = -6.0,  group = "Scissors and stretches"},   # a neighbour takes a key to avoid one of these
   {id = "tsfbw",            of = "pair",   is = "same thumb",                              points = -12.0, group = "Thumbs"},
+  {id = "tothumb",          of = "pair",   is = "finger then its thumb",                   points = 1.0,   group = "Thumb and fingers"},   # worth what [thumb] says
+  {id = "fromthumb",        of = "pair",   is = "thumb then its finger",                   points = 1.0,   group = "Thumb and fingers"},
   # how much each finger does (the finger that really presses)
   {id = "afu-LP",           of = "pair",   is = "finger 0",                                points = 0.0,   steps = [7.5, -1],              group = "Balance"},
   {id = "afu-RP",           of = "pair",   is = "finger 9",                                points = 0.0,   steps = [7.5, -1],              group = "Balance"},
@@ -57,6 +59,12 @@ line = [
   {id = "third",            of = "triple", is = "third key of a roll",                     points = -2.1,  group = "Rolls"},   # measured
   {id = "altnothumbs",      of = "triple", is = "alternation",                             points = -0.1,  group = "Rolls"},
 
+  {id = "thumbturn",        of = "triple", is = "turning back to the thumb",               points = -1.6,  group = "Thumb and fingers"},   # measured: a roll toward the pinky, then the thumb
+  {id = "thumbroll",        of = "triple", is = "thumb then a roll on its hand",           points = -1.2,  group = "Thumb and fingers"},   # half of what was measured (2.4, uncertain)
+  {id = "thumbskip",        of = "triple", is = "finger, its thumb, same finger",          points = -2.0,  group = "Thumb and fingers"},   # measured, on top of "same finger" above
+
+  {id = "thumbstay",        of = "triple", is = "finger, a thumb, same hand",              points = -3.0,  group = "Thumb and fingers"},   # measured: the letters before and after Space on one hand, two fingers
+
   # shown in reports, not priced
   {id = "sfb",              of = "pair",   is = "same finger, as pressed",                 points = 0.0},
   {id = "usfb",             of = "pair",   is = "same finger, count",                      points = 0.0},
@@ -77,6 +85,15 @@ line = [
 "ring+middle" = [6.6, 2.1, -2.5]
 "ring+index" = [4.6, 2.7, 2.6]
 "middle+index" = [6.5, 3.9, 2.1]
+
+# A finger and the thumb of the same hand, against the thumb of the other hand (measured on Space: 31 typists, 13 million presses)
+[thumb]
+"pinky then thumb" = 1.2
+"ring then thumb" = 2.2
+"middle then thumb" = 2.5
+"index then thumb" = 2.6
+"thumb then home or top row" = 1.0
+"thumb then bottom row" = -0.5
 
 # How hard two fingers are to pull apart: [the one nearer the index lower, it higher]. The first number's order follows mana2; each
 # pair is then scaled by how much its fingers drag each other along (Hager-Ross & Schieber 2000, J Neurosci 20:8542): [independence]
