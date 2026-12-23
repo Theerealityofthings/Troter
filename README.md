@@ -4,7 +4,7 @@
 
 A program that generates letter layouts. You would tell it which keyboard and which language, and it would work out where the letters go, which typing rules help, and which finger presses what.
 
-The goal is the same as for the other projects: connecting people with the rest of the world, in any language and on any keyboard, and using technology in a way that promotes health.
+It's also to connect people with the rest of the world. It's making it so you can use technology in a health promoting way.
 
 **Status: early.** Today it knows one keyboard, [Tetra](https://github.com/Theerealityofthings/Tetra), and one language, English. It runs from a terminal and takes hours. The goal is any keyboard, any language, and an app that anyone can use.
 
