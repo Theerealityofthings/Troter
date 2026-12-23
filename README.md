@@ -14,7 +14,7 @@ A program that generates letter layouts. You would tell it which keyboard and wh
 
 ## How layouts are named
 
-**What makes it different + Troter + language code.** The first part is the keyboard, or the setting that sets the layout apart. The language uses its two-letter code: EN, FR, DE and so on.
+**Setting + Troter + keyboard + language code**, using only the parts that make the layout different. The language is always there, as its two-letter code: EN, FR, DE and so on. With no keyboard in the name, the layout is for Tetra.
 
 | Name | What it would be |
 |---|---|
@@ -23,7 +23,7 @@ A program that generates letter layouts. You would tell it which keyboard and wh
 | Lite Troter EN | Only a few rules, so it is quicker to learn *(example)* |
 | Full Troter FR | The same settings as Full, in French *(example)* |
 
-If two parts are needed, both go in: Full Troter Col EN.
+With both a setting and a keyboard, it would be Full Troter Col EN.
 
 ## The first layout: Full Troter EN
 
