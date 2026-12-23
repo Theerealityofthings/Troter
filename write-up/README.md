@@ -5,13 +5,13 @@
 ## The short version
 
 - **Troter is a program that generates keyboard layouts.** The goal is any keyboard and any language. So far it has worked on one of each.
-- **Its first layout is in English, for Tetra, a keyboard that doesn't exist yet**: a small split board whose top and bottom rows sit half a key toward the pinky, so neighboring fingers can share keys. The layout has no name yet, so I call it the Tetra layout.
+- **Its first layout is in English, for Tetra, a keyboard that doesn't exist yet**: a small split board whose top and bottom rows sit half a key toward the pinky, so neighboring fingers can share keys. It is called **Full Troter EN**: "Full" because there is no limit on how many rules it may use, and EN for English.
 - Troter picks the letters, the typing rules (Magic, adaptive swaps and others) and the fingering together. As far as I know, most layouts settle the letters first.
 - The prices in the score come from public typing data where possible, mainly 41 million key presses by 32 people, most of them not on QWERTY.
 - The best layout so far has more rolls and fewer same-finger skips than the six layouts I compare it with. It also has **more redirects than Gallium and Cure, and 26 rules to learn**.
 - **Nobody has typed on it.** Everything below is calculated. By my estimate the speed gain over Gallium would be small, about one word per minute at 100.
 
-![The best Tetra layout so far](images/tetra-layout-so-far.png)
+![Full Troter EN, the best version so far](images/full-troter-en.png)
 
 *Colors show the finger that normally presses each key. O and M appear twice, on a finger and on the other hand's thumb.*
 
@@ -87,7 +87,7 @@ Inward and outward rolls were equally fast. The roll advantage showed no trend b
 
 - Rolls on one row save time for every finger pair, most of all ring and middle, then middle and index.
 - Pinky and ring two rows apart is clearly **slower** than switching hands. So is ring and middle two rows apart.
-- In the best Tetra layout, 85% of the roll steps are of a kind that clearly saves time and aren't part of a redirect. For Gallium and Cure it is 76%.
+- In Full Troter EN, 85% of the roll steps are of a kind that clearly saves time and aren't part of a redirect. For Gallium and Cure it is 76%.
 
 ### Redirects matter less for speed than I thought
 
@@ -127,9 +127,9 @@ A separate keyboard simulator then takes the scored key presses and types the wh
 
 ## Results so far
 
-![The Tetra layout so far against six others](images/layout-comparison.png)
+![Full Troter EN so far against six others](images/layout-comparison.png)
 
-| | Tetra layout so far | Gallium | Cure | Eclipse | chog-v2 | Opal | Amber |
+| | Full Troter EN so far | Gallium | Cure | Eclipse | chog-v2 | Opal | Amber |
 |---|---|---|---|---|---|---|---|
 | Rolls (%) | **59.8** | 50.9 | 50.2 | 48.1 | 46.5 | 54.9 | 57.1 |
 | Hand switches (%) | 33.3 | 43.5 | 43.6 | 44.1 | **46.4** | 33.7 | 34.0 |
@@ -144,13 +144,13 @@ A separate keyboard simulator then takes the scored key presses and types the wh
 | Key presses done by thumbs (%) | 23 | 22 | 22 | 22 | 25 | 20 | 32 |
 | Rules to learn | 26 | **0** | **0** | **0** | 11 | 13 | 13 |
 
-*Best value of each row in bold. Same-finger numbers are the usual ones, before alternate fingering. With it, almost all of the Tetra layout's same-finger pairs could be rescued, on paper. Shares are of letter pairs or triples; thumbs are left out except in their own row. Gallium, Cure and Eclipse get a Magic key that repeats the last letter, as the Tetra layout's does after most letters, so they rarely press a key twice.*
+*Best value of each row in bold. Same-finger numbers are the usual ones, before alternate fingering. With it, almost all of its same-finger pairs could be rescued, on paper. Shares are of letter pairs or triples; thumbs are left out except in their own row. Gallium, Cure and Eclipse get a Magic key that repeats the last letter, as mine does after most letters, so they rarely press a key twice.*
 
 *Cure has three swaps in this comparison, which its author designed and I count as 3 rules in the score.*
 
 ### Does it hold up on other texts?
 
-| Text | Used in the search? | Tetra layout so far | Next best of ours (T17) | Gallium | Cure |
+| Text | Used in the search? | Full Troter EN so far | Next best of ours (T17) | Gallium | Cure |
 |---|---|---|---|---|---|
 | Web pages | Partly | **23.7** | 20.4 | −14.0 | −17.4 |
 | Reddit | Partly | **26.2** | 23.9 | −15.0 | −15.7 |
@@ -194,7 +194,7 @@ If the points are taken as time, the whole gap to Gallium is worth about 2% of t
 
 ## Reproduce it
 
-Everything is in [`troter/row-stagger/search/`](../row-stagger/search/), with [instructions](../row-stagger/search/HOW_TO_RUN.txt). You need mana2, Go, Python and your own text file. The layout is saved as [`tetra-layout-so-far.json`](../layouts/tetra-layout-so-far.json). The texts and typing data aren't included, because they belong to others.
+Everything is in [`troter/row-stagger/search/`](../row-stagger/search/), with [instructions](../row-stagger/search/HOW_TO_RUN.txt). You need mana2, Go, Python and your own text file. The layout is saved as [`full-troter-en.json`](../layouts/full-troter-en.json). The texts and typing data aren't included, because they belong to others.
 
 ## Thanks and sources
 

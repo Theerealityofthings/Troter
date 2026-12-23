@@ -12,13 +12,26 @@ A program that generates letter layouts. You would tell it which keyboard and wh
 | Typing rules | Magic, swaps, mirrored letters, word pairs, alternate fingers | You choose which to allow, and how many you want to learn |
 | Use | A script in a terminal | An app |
 
-## Its first layout: for Tetra, in English
+## How layouts are named
 
-![The best layout so far](images/tetra-layout-so-far.png)
+**What makes it different + Troter + language code.** The first part is the keyboard, or the setting that sets the layout apart. The language uses its two-letter code: EN, FR, DE and so on.
 
-*The best so far, from a short test of version T18 on 22 December 2026. It uses 26 rules and has no name yet. The search is still running, and nobody has typed on it.*
+| Name | What it would be |
+|---|---|
+| **Full Troter EN** | No limit on rules, for Tetra, in English. The one being searched now |
+| Troter Col EN | For column-stagger keyboards *(planned)* |
+| Lite Troter EN | Only a few rules, so it is quicker to learn *(example)* |
+| Full Troter FR | The same settings as Full, in French *(example)* |
 
-| | Tetra layout so far | Gallium |
+If two parts are needed, both go in: Full Troter Col EN.
+
+## The first layout: Full Troter EN
+
+![Full Troter EN, the best version so far](images/full-troter-en.png)
+
+*The best so far, from a short test of version T18 on 22 December 2026. It uses 26 rules. "Full" means there is no limit on how many it may use, but each one still has to earn its place. The search is still running, and nobody has typed on it.*
+
+| | Full Troter EN so far | Gallium |
 |---|---|---|
 | Rolls | 59.8% | 50.9% |
 | Rolls that clearly save time | 85% of them | 76% of them |
