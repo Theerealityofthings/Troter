@@ -1,0 +1,637 @@
+[
+ {
+  "name": "Full Troter EN",
+  "note": "The one on GitHub now. 28 rules",
+  "kind": "troter",
+  "rows": [
+   "skip x l d y p f w u o j skip",
+   "m n r t s g . h e a i -",
+   "skip q z k c , ' b ? : \" skip"
+  ],
+  "thumbs": [
+   [
+    "skip",
+    "space",
+    "$"
+   ],
+   [
+    "@",
+    "^",
+    "v"
+   ]
+  ],
+  "aside": 1,
+  "x": "v",
+  "rules": {
+   "magic": {
+    "a": "l",
+    " ": "c"
+   },
+   "adapt": {
+    "ih": "o",
+    "io": "h",
+    "wh": "u",
+    "wu": "h",
+    "so": "r",
+    "sr": "p",
+    "sp": "o",
+    " .": "m",
+    " m": ".",
+    "ed": "h",
+    "eh": "d",
+    "nd": "h",
+    "nh": "d",
+    " b": "i",
+    " i": "r",
+    " r": "b",
+    "ng": "r",
+    "nr": "k",
+    "nk": "g",
+    "rh": "l",
+    "rl": "y",
+    "ry": "h",
+    "ue": "w",
+    "uw": "e",
+    "ve": "t",
+    "vt": "e",
+    "be": "h",
+    "bh": "u",
+    "bu": "e"
+   },
+   "mswap": {
+    "s": [
+     ",",
+     "x"
+    ]
+   },
+   "adapt2": {
+    " to": "s",
+    " ts": "o",
+    " an": "e",
+    " ae": "n",
+    "whe": "t",
+    "wht": "e",
+    "can": "e",
+    "cae": "n",
+    "ith": "g",
+    "itg": "h",
+    "wha": "r",
+    "whr": "a",
+    " of": "u",
+    " ou": "f",
+    "som": "h",
+    "soh": "m",
+    "use": "n",
+    "usn": "e",
+    "men": "h",
+    "meh": "n",
+    "one": "r",
+    "onr": "e"
+   },
+   "cswap": {
+    "b": "x"
+   },
+   "shiftp": {
+    "!": "."
+   },
+   "wpair": {
+    "like": "d"
+   }
+  }
+ },
+ {
+  "name": "New find A",
+  "note": "From random letters, search T25. 34 rules",
+  "kind": "troter",
+  "rows": [
+   "skip j l d y w p b u o - skip",
+   "m n r t s c . h e a i ,",
+   "skip x q k g z ' f \" : ? skip"
+  ],
+  "thumbs": [
+   [
+    "skip",
+    "space",
+    "$"
+   ],
+   [
+    "^",
+    "@",
+    "v"
+   ]
+  ],
+  "aside": 1,
+  "x": "v",
+  "rules": {
+   "magic": {
+    " ": "m",
+    "a": "l",
+    "u": "e"
+   },
+   "adapt": {
+    "sc": "d",
+    "sd": "c",
+    " n": "p",
+    " p": "n",
+    " .": "g",
+    " g": ".",
+    "ck": "n",
+    "cn": "s",
+    "cs": "k",
+    "rh": "j",
+    "rj": "l",
+    "rl": "h",
+    "yl": "s",
+    "ys": "l",
+    "ng": "r",
+    "nr": "k",
+    "nk": "g",
+    "nd": "h",
+    "nh": "j",
+    "nj": "d",
+    "ah": "p",
+    "ap": "l",
+    "al": "h",
+    "ve": "t",
+    "vt": "e",
+    "o-": "a",
+    "oa": "-",
+    "ed": "h",
+    "eh": "f",
+    "ef": "d",
+    "ia": "h",
+    "ih": "o",
+    "io": "a"
+   },
+   "mswap": {
+    "s": [
+     "y",
+     "j"
+    ]
+   },
+   "magic2": {
+    " a": "bout ",
+    " w": "ith",
+    " l": "ike ",
+    " p": "eople"
+   },
+   "adapt2": {
+    "use": "n",
+    "usn": "e",
+    "men": "h",
+    "meh": "n",
+    "can": "e",
+    "cae": "n",
+    "one": "r",
+    "onr": "e",
+    " to": "s",
+    " ts": "o",
+    " an": "e",
+    " ae": "n",
+    "ome": "r",
+    "omr": "e",
+    " ie": "n",
+    " in": "e",
+    " of": "u",
+    " ou": "f",
+    "was": "e",
+    "wae": "s",
+    "ime": "t",
+    "imt": "e"
+   },
+   "cswap": {
+    ".": "z"
+   },
+   "shiftp": {
+    "!": ".",
+    "V": "'"
+   }
+  }
+ },
+ {
+  "name": "New find B",
+  "note": "Best score of search T25. 40 rules",
+  "kind": "troter",
+  "rows": [
+   "skip b l d p y f w u o j skip",
+   "m n r t s g v h e a i .",
+   "skip q z k c , ' x \" : ? skip"
+  ],
+  "thumbs": [
+   [
+    "skip",
+    "space",
+    "$"
+   ],
+   [
+    "^",
+    "@",
+    "-"
+   ]
+  ],
+  "aside": 1,
+  "x": "-",
+  "rules": {
+   "magic": {
+    "a": "l",
+    " ": "c",
+    "v": "i",
+    "y": ","
+   },
+   "adapt": {
+    "ih": "o",
+    "io": "h",
+    "wh": "u",
+    "wu": "h",
+    "ed": "h",
+    "eh": "d",
+    "nd": "h",
+    "nh": "d",
+    "ng": "r",
+    "nr": "k",
+    "nk": "g",
+    "rh": "l",
+    "rl": "y",
+    "ry": "h",
+    "ve": "t",
+    "vt": "e",
+    "mh": "n",
+    "mn": "p",
+    "mp": "h",
+    " m": "n",
+    " n": "m",
+    "t.": "p",
+    "tp": ".",
+    "d.": "p",
+    "dp": ".",
+    "n.": "p",
+    "np": ".",
+    "r.": "p",
+    "rp": ".",
+    "ue": "o",
+    "uo": "w",
+    "uw": "e",
+    "sd": "p",
+    "sp": "d",
+    "sc": "m",
+    "sm": "r",
+    "sr": "c",
+    "oa": "j",
+    "oj": "a"
+   },
+   "mswap": {
+    "s": [
+     ",",
+     "x"
+    ]
+   },
+   "magic2": {
+    "ha": "ve",
+    " l": "ike ",
+    " f": "rom "
+   },
+   "adapt2": {
+    " to": "s",
+    " ts": "o",
+    " an": "e",
+    " ae": "n",
+    "whe": "t",
+    "wht": "e",
+    "ith": "g",
+    "itg": "h",
+    "wha": "r",
+    "whr": "a",
+    " of": "u",
+    " ou": "f",
+    "use": "n",
+    "usn": "e",
+    "one": "r",
+    "onr": "e",
+    "how": "y",
+    "hoy": "w",
+    " ie": "n",
+    " in": "e",
+    "meh": "n",
+    "men": "h",
+    "cae": "n",
+    "can": "e",
+    "ome": "r",
+    "omr": "e",
+    "ime": "t",
+    "imt": "e"
+   },
+   "cswap": {
+    "b": "x"
+   },
+   "shiftp": {
+    "!": ","
+   }
+  }
+ },
+ {
+  "name": "Gallium",
+  "note": "",
+  "kind": "known",
+  "rows": [
+   "skip b l d c v j f o u , skip",
+   "\" n r t s g y h a e i -",
+   "skip x q m w z k p ' ? . skip"
+  ],
+  "thumbs": [
+   [
+    "skip",
+    "space",
+    "$"
+   ],
+   [
+    "@",
+    "^",
+    "skip"
+   ]
+  ],
+  "aside": 1,
+  "x": null,
+  "rules": {
+   "shiftp": {
+    "!": "-",
+    ":": ","
+   }
+  }
+ },
+ {
+  "name": "Cure",
+  "note": "by deeroh",
+  "kind": "known",
+  "rows": [
+   "skip b l d m v ' f o u j skip",
+   "- n r t s g y h a e i ,",
+   "skip x q c w z k p . \" ? skip"
+  ],
+  "thumbs": [
+   [
+    "skip",
+    "space",
+    "$"
+   ],
+   [
+    "@",
+    "^",
+    "skip"
+   ]
+  ],
+  "aside": 1,
+  "x": null,
+  "rules": {
+   "adapt": {
+    "ph": "n",
+    "pn": "h",
+    "sc": "d",
+    "sd": "c",
+    "ue": "o",
+    "uo": "e"
+   },
+   "shiftp": {
+    "!": "-",
+    ":": ","
+   }
+  }
+ },
+ {
+  "name": "Eclipse",
+  "note": "by duodeath",
+  "kind": "known",
+  "rows": [
+   "skip b f r l v j g o u . skip",
+   "- n s h t d c y a e i ,",
+   "skip z x k m q p w ' \" ? skip"
+  ],
+  "thumbs": [
+   [
+    "skip",
+    "space",
+    "$"
+   ],
+   [
+    "@",
+    "^",
+    "skip"
+   ]
+  ],
+  "aside": 1,
+  "x": null,
+  "rules": {
+   "shiftp": {
+    "!": "-",
+    ":": ","
+   }
+  }
+ },
+ {
+  "name": "chog-v2",
+  "note": "by lenchog",
+  "kind": "known",
+  "rows": [
+   "skip x k l c p z y o h , skip",
+   "\" n t r d m ' s a e i -",
+   "skip b v j g w q f u ? . skip"
+  ],
+  "thumbs": [
+   [
+    "skip",
+    "space",
+    "$"
+   ],
+   [
+    "@",
+    "^",
+    "skip"
+   ]
+  ],
+  "aside": 1,
+  "x": null,
+  "rules": {
+   "magic": {
+    "a": "u",
+    "b": "l",
+    "g": "l",
+    "h": "e",
+    "m": "p",
+    "o": "u",
+    "r": "l",
+    "u": "a",
+    "w": "l",
+    "y": "s",
+    "'": "s"
+   },
+   "shiftp": {
+    "!": ".",
+    ":": "'"
+   }
+  }
+ },
+ {
+  "name": "Opal",
+  "note": "by zak.7",
+  "kind": "known",
+  "rows": [
+   "skip b f @ p w ' . u o y skip",
+   "\" n s t d g k r e a i -",
+   "skip q v c m x l h , z j skip"
+  ],
+  "thumbs": [
+   [
+    "skip",
+    "space",
+    "$"
+   ],
+   [
+    "skip",
+    "^",
+    "skip"
+   ]
+  ],
+  "aside": 1,
+  "x": null,
+  "rules": {
+   "magic": {
+    "'": "r",
+    "a": "y",
+    "h": "r",
+    "i": "k",
+    "j": "o",
+    "k": "e",
+    "r": "l",
+    "u": "'",
+    "y": "e"
+   },
+   "adapt": {
+    "'l": "f",
+    "'f": "l",
+    "jn": "u",
+    "ju": "n",
+    "ue": "o",
+    "uo": "e",
+    "y,": "u",
+    "yu": ","
+   },
+   "shiftp": {
+    "!": ".",
+    ":": "\"",
+    "?": "'"
+   }
+  }
+ },
+ {
+  "name": "Amber",
+  "note": "by nathrema",
+  "kind": "known",
+  "rows": [
+   "skip b p m f z \" j o u k skip",
+   "? n t s d g ' r i a h .",
+   "skip q v c w - y l , : x skip"
+  ],
+  "thumbs": [
+   [
+    "skip",
+    "space",
+    "$"
+   ],
+   [
+    "@",
+    "^",
+    "e"
+   ]
+  ],
+  "aside": 1,
+  "x": "e",
+  "rules": {
+   "magic": {
+    "'": "r",
+    "a": "u",
+    "h": ",",
+    "i": "o",
+    "k": "i",
+    "u": "a",
+    "y": "'"
+   },
+   "adapt": {
+    "ay": "e",
+    "ae": "y",
+    "ee": "u",
+    "eu": "e",
+    "ik": "h",
+    "ih": "k",
+    "ly": "h",
+    "lh": "y",
+    "ng": "w",
+    "nw": "g",
+    "ry": "h",
+    "rh": "y"
+   },
+   "shiftp": {
+    "!": "-",
+    "E": ","
+   }
+  }
+ },
+ {
+  "name": "Colemak-DH",
+  "note": "",
+  "kind": "known",
+  "rows": [
+   "skip q w f p b j l u y ' skip",
+   "\" a r s t g m n e i o -",
+   "skip z x c d v k h , . ? skip"
+  ],
+  "thumbs": [
+   [
+    "skip",
+    "space",
+    "$"
+   ],
+   [
+    "@",
+    "^",
+    "skip"
+   ]
+  ],
+  "aside": 1,
+  "x": null,
+  "rules": {
+   "shiftp": {
+    "!": ".",
+    ":": "\""
+   }
+  }
+ },
+ {
+  "name": "QWERTY",
+  "note": "",
+  "kind": "known",
+  "rows": [
+   "skip q w e r t y u i o p skip",
+   "\" a s d f g h j k l ' -",
+   "skip z x c v b n m , . ? skip"
+  ],
+  "thumbs": [
+   [
+    "skip",
+    "space",
+    "$"
+   ],
+   [
+    "@",
+    "^",
+    "skip"
+   ]
+  ],
+  "aside": 1,
+  "x": null,
+  "rules": {
+   "shiftp": {
+    "!": "-",
+    ":": ","
+   }
+  }
+ }
+]

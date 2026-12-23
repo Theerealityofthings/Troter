@@ -11,6 +11,8 @@
 - They keep their lead on two texts the search never saw. The score is my own, though, so that only shows the result is stable.
 - **Nobody has typed on any of it.** Everything here is calculated, and by my estimate the speed gain over Gallium would be small.
 
+If you want to make a layout yourself, start with [everything I learned about it](../docs/how-to-make-a-layout.md).
+
 I'd really like to hear where this is wrong, and about earlier work I should know or credit.
 
 ## How it started

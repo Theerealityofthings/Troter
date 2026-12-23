@@ -22,6 +22,7 @@ Roughly in order. Boxes are ticked only when something is really finished.
 ## 2. Share it
 
 - [x] Put a full [write-up](write-up/README.md) of the work so far on GitHub
+- [x] Collect every method in one guide: [how to make a layout](docs/how-to-make-a-layout.md)
 - [ ] Update it with the final layout, and share it with the AKL community
 - [ ] Enter the layout on akl.gg and compare the numbers with other analyzers
 
@@ -35,6 +36,7 @@ Today Troter knows one board and one language, and runs from a terminal.
 
 - [ ] Column-stagger keyboards
 - [ ] Ordinary keyboards and other sizes
+- [x] A first page that scores, changes and generates layouts in the browser
 - [ ] Turn it into an app anyone can run
 - [ ] Settings for missing fingers, comfort, weights, techniques and the number of rules
 - [ ] Any other shape, including one you draw yourself, or let it suggest one

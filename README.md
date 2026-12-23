@@ -6,7 +6,7 @@ A program that generates letter layouts. You would tell it which keyboard and wh
 
 It's also to connect people with the rest of the world. It's making it so you can use technology in a health promoting way.
 
-**Status: early.** Today it knows one keyboard, [Tetra](https://github.com/Theerealityofthings/Tetra), and one language, English. It runs from a terminal and takes hours. The goal is any keyboard, any language, and an app that anyone can use.
+**Status: early.** Today it knows one keyboard, [Tetra](https://github.com/Theerealityofthings/Tetra), and one language, English. The full search runs from a terminal and takes hours. [A first page](app/) does a smaller version in the browser. The goal is any keyboard, any language, and an app that anyone can use.
 
 | | Today | Goal |
 |---|---|---|
@@ -14,7 +14,7 @@ It's also to connect people with the rest of the world. It's making it so you ca
 | Languages | English | Any |
 | Your hands | One set of finger prices for everyone | Missing or sore fingers, your own comfort and weights |
 | Typing rules | Magic, swaps, word pairs, alternate fingers, a letter on a thumb | You choose which to allow, and how many you want to learn |
-| Use | A script in a terminal | An app |
+| Use | A script in a terminal, and a first version of a page | An app |
 
 ## How layouts are named
 
@@ -51,6 +51,8 @@ It isn't the layout with the very highest score. That one has 37 rules and drops
 
 | Folder | What is in it |
 |---|---|
+| [`app/`](app/README.md) | The first version of the interface: change a layout, generate one, compare. Start it with `python3 app/start.py` |
+| [`docs/how-to-make-a-layout.md`](docs/how-to-make-a-layout.md) | **Everything I learned about making a layout**, with every source: data, movements, rules, searching, checking and ergonomics |
 | [`write-up/`](write-up/README.md) | The full write-up: everything I tried, measured and got wrong |
 | [`layouts/`](layouts/) | Full Troter EN so far, the layout with the highest score, and the numbers behind the comparison |
 | [`scorer/`](scorer/README.md) | Troter's own scorer: give it a board, a layout and a text. Every price is in one file |
@@ -72,7 +74,7 @@ Before the letters, I compared ways to shift the rows. Darker green is better:
 
 - **Column-stagger keyboards**, then ordinary ones and other sizes.
 - **Other languages.** That needs text in each language, and support for accents and other alphabets.
-- **The app**, with the settings in the table above.
+- **The app**, with the settings in the table above. The first page knows one keyboard and one language.
 
 The [roadmap](ROADMAP.md) has the full list.
 

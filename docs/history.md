@@ -35,6 +35,8 @@ Scores can't be compared between rows, because the prices behind them changed. T
 
 The [write-up](../write-up/README.md#every-version) says what led to each version. T23 and T24 were stopped early, and T25 was running when this page was written.
 
+On 23 December came the first page for the browser ([`app/`](../app/README.md)), with the same scorer inside it, and [one guide with every method](how-to-make-a-layout.md).
+
 ## Things I changed my mind about
 
 | I thought | Then I found | So now |

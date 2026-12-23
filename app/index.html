@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Troter layout generator</title>
+<meta name="claude:search" content="A keyboard layout generator that runs in the page. It shows a split keyboard with colored keys, scores the letter layout, and makes new layouts with typing rules such as Magic keys and swaps. People trade or lock keys, set what matters to them, see how a word is typed, and compare with Gallium, Colemak-DH and QWERTY. Also called a layout analyzer or optimizer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0a0a);--ink:light-dark(#141212,#f3efec);--soft:light-dark(#5c5654,#aaa29e);--line:light-dark(#dcd6d3,#322d2b);--panel:light-dark(#f5f1ef,#171413);--red:light-dark(#c4161f,#ff5257);--on:light-dark(#fff,#1a0506);--slab:#141212}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}h2{font-size:23px}p{margin:0}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}.soft{color:var(--soft)}.small{font-size:14px}
+button,select,input,textarea{font:inherit;color:inherit}button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:disabled{opacity:.4;cursor:default}
+.go{background:var(--red);color:var(--on);border-color:var(--red);font-weight:600;font-size:18px;min-height:52px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px}h1{font-size:34px}
+.slab{background:var(--slab);color:#f3efec;padding-block:clamp(14px,2.4vw,30px) 14px}
+#kb{display:block;width:100%;max-width:1000px;margin:auto;height:auto;touch-action:manipulation}
+#kb g{cursor:pointer;outline:none}#kb rect{transition:fill .15s}#kb text{font:600 .34px "Barlow Semi Condensed",Barlow,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#1b1817;pointer-events:none}#kb .w{font-size:.21px}
+#kb .on rect{stroke:#ff5257;stroke-width:.07}#kb g:focus-visible rect{stroke:#fff;stroke-width:.06}#kb .hit rect{fill:#ff5257}#kb circle{fill:#c4161f}
+.bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin-top:12px}.bar button{background:transparent;border-color:#4a4341;color:#f3efec;min-height:44px}.bar button[aria-pressed=true]{background:#f3efec;color:#141212}
+.seg{display:flex}.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:8px 0 0 8px;margin:0}.seg button:last-child{border-radius:0 8px 8px 0}
+#tip{min-height:24px;color:#cfc7c3;font-size:15px}
+</style>
+<header class="wrap"><div><h1>Troter</h1><p class="small soft">Layout generator, first version</p></div><div class="row" style="flex:none;flex-wrap:nowrap"><button id="undo">Undo</button><button id="copy">Copy layout</button></div></header>
+<main>
+<section class="slab" aria-label="Keyboard"><div class="wrap">
+<svg id="kb" viewBox="-.12 -.55 10.74 3.24" role="group" aria-label="The keys"></svg>
+<div class="bar"><div class="seg" role="group" aria-label="What a tap does"><button id="m-swap" aria-pressed="true">Trade keys</button><button id="m-lock" aria-pressed="false">Lock keys</button></div><p id="tip" role="status">Loading…</p><div class="seg" role="group" aria-label="Key colors"><button id="c-finger" aria-pressed="true">Fingers</button><button id="c-use" aria-pressed="false">Use</button></div></div>
+</div></section>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:20px 48px;padding-block:24px;align-items:center}
+#score{font:600 68px/1 "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums}#diff{font-weight:600}
+#meters{display:grid;gap:9px}.m{display:grid;grid-template-columns:172px minmax(0,1fr) 58px;gap:12px;align-items:center}.m b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.t{position:relative;height:14px;background:var(--panel);border-radius:3px}.t i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:3px}.t u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--red);margin-left:-1px}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.m{grid-template-columns:124px minmax(0,1fr) 50px;gap:8px;font-size:15px}#score{font-size:56px}}
+</style>
+<section class="wrap top"><div><p id="name" style="font-weight:600">&nbsp;</p><p id="score">0.0</p><p><span id="diff"></span></p><p class="small soft">Higher is better. One point is about 4% of a key press for every 100 presses.</p></div>
+<div><div id="meters"></div><p class="small soft" style="margin-top:12px">Share of all key presses. The red line is Gallium, a well-known layout. For the first four, shorter is better.</p></div></section>
+
+<style>
+.gen{background:var(--panel);padding-block:30px}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px;margin-top:20px}@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;margin-bottom:10px}.f input{grid-column:1/-1;width:100%;height:32px;accent-color:var(--red)}.f output{font-weight:600}
+fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:600;padding:0;margin-bottom:8px}.chk{display:flex;gap:10px;min-height:40px;align-items:center}.chk input{width:22px;height:22px;accent-color:var(--red);flex:none}
+.hands{display:flex;flex-wrap:wrap;gap:6px}.hands button{padding:6px 10px;font-size:15px}
+#prog{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-block:12px 6px}#prog i{display:block;height:100%;width:0;background:var(--red)}
+</style>
+<section class="gen"><div class="wrap"><h2>Generate a layout</h2><p class="soft" style="margin-top:6px;max-width:66ch">It tries many layouts, keeps the best and adds typing rules that earn their place. Locked keys stay where they are.</p>
+<div class="cols"><div>
+<fieldset><legend>Start from</legend><div class="row"><button id="s-random" aria-pressed="true">Random letters</button><button id="s-this" aria-pressed="false">The layout above</button></div></fieldset>
+<div class="f"><label for="max">Rules you want to learn, at most</label><output id="max-o"></output><input id="max" type="range" min="0" max="40" step="1" value="12"></div>
+<fieldset><legend>Kinds of rules</legend>
+<label class="chk"><input type="checkbox" id="k-magic" checked>Magic types one letter, depending on the last one</label>
+<label class="chk"><input type="checkbox" id="k-adapt" checked>Two keys trade after a letter</label>
+<label class="chk"><input type="checkbox" id="k-adapt2" checked>Two keys trade after two letters</label>
+<label class="chk"><input type="checkbox" id="k-words">Magic types the rest of a word</label></fieldset>
+<fieldset><legend>Go easy on these fingers</legend><div class="hands" id="rest"></div></fieldset><div class="f"><label for="sec">Time</label><output id="sec-o"></output><input id="sec" type="range" min="0" max="5" step="1" value="1"></div>
+<div class="row"><button class="go" id="go" disabled>Generate</button><button id="stop" hidden>Stop and keep the best</button></div><div id="prog" hidden><i></i></div><p id="say" class="small soft" role="status">&nbsp;</p>
+</div><div>
+<fieldset><legend>What matters to you</legend><p class="small soft" style="margin-bottom:10px">Everything starts at the price list. Slide left to care less, right to care more.</p><div id="tune"></div></fieldset>
+<button id="reset">Reset these settings</button>
+</div></div></div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;padding-block:34px}@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.in{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+#keys{display:flex;flex-wrap:wrap;gap:5px;margin-block:14px 10px;min-height:42px}#keys span{min-width:34px;height:38px;padding:0 8px;border-radius:6px;display:grid;place-items:center;font-weight:600;color:#1b1817}
+#rules{list-style:none;margin:14px 0 0;padding:0}#rules li{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:10px;align-items:center;border-top:1px solid var(--line);min-height:46px}#rules b{font-variant-numeric:tabular-nums}#rules button{padding:0;border:0;min-height:44px;font-size:22px;color:var(--soft)}
+</style>
+<div class="wrap two"><section><h2>See how a word is typed</h2><input class="in" id="word" value="something about the night" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Words to type" style="margin-top:14px"><div id="keys"></div><p id="wsay" class="soft"></p><div class="row" style="margin-top:12px"><button id="play">Show it on the keyboard</button></div></section>
+<section><h2 id="rh">Rules in this layout</h2><p class="small soft" style="margin-top:6px">The number is what the rule earns after its price, on this text.</p><ul id="rules"></ul></section></div>
+
+<style>
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{font-weight:500;color:var(--soft);font-size:14px;text-align:right;padding:6px 0 6px 10px;vertical-align:bottom}td{border-top:1px solid var(--line);text-align:right;padding:0 0 0 10px;height:50px}th:first-child,td:first-child{text-align:left;padding-left:0}td button{border:0;background:none;padding:6px 0;text-align:left;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}tr.now td{background:var(--panel)}
+@media(max-width:600px){table{font-size:14px}.wide{display:none}}
+details{border-top:1px solid var(--line);padding-block:14px}summary{cursor:pointer;font-weight:600;min-height:32px}textarea.in{min-height:120px;margin-block:10px}footer{padding-block:10px 40px}
+</style>
+<section class="wrap" style="padding-bottom:30px"><h2>Compare</h2><p class="small soft" style="margin:6px 0 12px;max-width:70ch">Tap a name to load it. Known layouts are typed on Tetra's keys here, which they were not made for.</p>
+<table><thead><tr><th>Layout<th>Score<th>Same finger twice, %<th>Redirects, %<th class="wide">Rolls, %<th>Rules</thead><tbody id="cmp"></tbody></table></section>
+<footer class="wrap"><details><summary>Use your own text</summary><p class="soft" style="margin-top:8px;max-width:70ch">Paste at least a few pages of English. It stays in this page. A layout made for your own writing may do worse on everything else.</p><textarea class="in" id="own" aria-label="Your text"></textarea><div class="row"><button id="useown">Use this text</button><button id="usebook">Use the built-in text</button><span id="tsay" class="small soft" role="status"></span></div></details>
+<details><summary>What this version can and can't do</summary><p style="margin-top:8px;max-width:70ch">It knows one keyboard, Tetra, which hasn't been built yet, and one language, English. Column-stagger and ordinary keyboards, missing fingers and other languages are planned. The scoring is the same program as the full Troter, with price list <span id="ver"></span>. The generator here is a small version of the real search, which runs for hours and knows more kinds of rules. Scores use about 400,000 characters from three public-domain books, so they differ from the ones on GitHub. Nobody has typed on these layouts yet.</p></details>
+<p class="small soft" style="margin-top:16px">By Yves Glavtcheff, with help from Claude. <a href="https://github.com/Theerealityofthings/Troter" style="color:inherit">Troter on GitHub</a></p></footer>
+</main>
+<script src="engine.js"></script>
+<script>{
+const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), clone = x => JSON.parse(JSON.stringify(x));
+const COL = ['#f3a9a3', '#f0cf8c', '#b6d99f', '#9fcdea', '#d8d2ce', '#d8d2ce', '#9fcdea', '#b6d99f', '#f0cf8c', '#f3a9a3'], FN = ['left pinky', 'left ring', 'left middle', 'left index', 'left thumb', 'right thumb', 'right index', 'right middle', 'right ring', 'right pinky'];
+const TIMES = [10, 20, 40, 90, 180, 600], TUNE = [['Same finger', 'Avoid the same finger twice'], ['Same key', 'Avoid the same key twice'], ['Redirects', 'Avoid redirects'], ['Rolls', 'More rolls'], ['One key between', 'Avoid the same finger with one key between'], ['Scissors and stretches', 'Avoid stretches and scissors'], ['Key places', 'Stay on the home row'], ['Rules', 'Fewer rules to learn']], WORD = v => v === 0 ? 'Ignore' : v < 1 ? 'Less' : v === 1 ? 'As measured' : v <= 2 ? 'More' : 'Much more';
+const NAME = k => ({ ' ': 'Space', space: 'Space', $: 'Enter', '^': 'Shift', '@': 'Magic' })[k] || (/[a-z]/.test(k) ? k.toUpperCase() : k), SAY = k => ({ '.': 'period', ',': 'comma', "'": 'apostrophe', '-': 'hyphen', '?': 'question mark', '"': 'quote' })[k] || NAME(k), STORE = 'troter-1';
+let E, D, L, R, wasm, book = '', text = '', own = false, mode = 'swap', color = 'finger', sel = null, locks = '', hist = [], found = [], base = null, use = {}, gal, worker, job = 0, last, start = 'random', tune = {}, rest = [], timer, playing, worthJob = 0;
+const same = m => m.usfb + m.asfb + m.ksfb, strip = l => ({ name: l.name, note: l.note, rows: l.rows, thumbs: l.thumbs, aside: l.aside, x: l.x, rules: l.rules }), xs = x => x > 5.5 ? x - 1.05 : x;
+function save() { try { localStorage.setItem(STORE, JSON.stringify(state())); } catch {} }
+function state() { return { L: strip(L), found: found.map(strip), locks, tune, rest, start, max: $('max').value, sec: $('sec').value, kinds: ['magic', 'adapt', 'adapt2', 'words'].filter(k => $('k-' + k).checked), word: $('word').value }; }
+function draw() {
+  const b = D.board, top = Math.max(...Object.entries(use).filter(([k]) => k !== ' ').map(q => q[1]), 1), heat = v => { const t = Math.sqrt(Math.min(1, v / top)); return `rgb(${[245 - 25 * t, 238 - 190 * t, 235 - 180 * t].map(Math.round)})`; }, out = [];
+  const key = (k, x, y, w, f, big) => { const cap = Object.entries(L.rules.shiftp || {}).filter(([s, q]) => q === k && s !== s.toLowerCase()).map(q => q[0])[0], u = use[k === 'space' ? ' ' : k] || 0; out.push(`<g data-k="${esc(k)}" class="${sel === k ? 'on' : ''}" tabindex="0" role="button" aria-label="${esc(SAY(k))}, ${FN[f]}${locks.includes(k) ? ', locked' : ''}"><rect x="${xs(x) - w / 2}" y="${y - .37}" width="${w}" height=".74" rx=".1" fill="${color === 'use' ? heat(u) : COL[f]}"/><text class="${big ? '' : 'w'}" x="${xs(x) - (cap ? .1 : 0)}" y="${y + .01}">${esc(NAME(k))}</text>${cap ? `<text class="w" x="${xs(x) + .24}" y="${y - .16}">${esc(cap)}</text>` : ''}${locks.includes(k) && k.length === 1 && !'^$@'.includes(k) ? `<circle cx="${xs(x) + w / 2 - .12}" cy="${y - .25}" r=".06"/>` : ''}</g>`); };
+  L.rows.forEach((r, i) => { const fm = b.fingermap[i].split(' '); r.split(' ').forEach((k, c) => { if (k !== 'skip') key(k, ...b.physical[i][c], fm[c] === '0' || fm[c] === '9' ? .76 : .86, +fm[c], true); }); });
+  L.thumbs.forEach((r, h) => r.forEach((k, c) => { const [x, y] = b.thumbPhysical[h][c]; if (k !== 'skip') key(k, x, y, .76, 4 + h, k.length === 1 && !'^$@'.includes(k)); else out.push(`<rect x="${xs(x) - .38}" y="${y - .37}" width=".76" height=".74" rx=".1" fill="none" stroke="#4a4341" stroke-width=".03" pointer-events="none"/>`); }));
+  const act = document.activeElement?.dataset?.k; $('kb').innerHTML = out.join(''); if (act) $('kb').querySelector(`[data-k="${CSS.escape(act)}"]`)?.focus({ preventScroll: true });
+}
+const sign = v => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(1), num = (v, n = 1) => (Math.abs(v) < .5 * 10 ** -n ? 0 : v).toFixed(n).replace('-', '−');
+function show() {
+  R = E.evaluate(L); use = E.usage(); const m = R.measures; $('score').textContent = num(R.score); $('name').textContent = L.name + (L.note ? '. ' + L.note : '');
+  const d = base == null ? 0 : R.score - base; $('diff').textContent = Math.abs(d) < .05 ? '' : `${sign(d)} since you started changing it`; $('diff').style.color = d < 0 ? 'var(--red)' : 'inherit';
+  $('meters').innerHTML = [['Same finger twice', same(m), same(gal), 1.2, 2], ['Same key twice', m.skb, gal.skb, 1.2, 2], ['Redirects', m.redirectnothumbs, gal.redirectnothumbs, 3.5, 1], ['One key between', m.usfs + m.asfs + m.ksfs, gal.usfs + gal.asfs + gal.ksfs, 7, 1], ['Rolls', m.rollnothumbs, gal.rollnothumbs, 32, 1]].map(([n, v, g, x, p]) => `<div class="m"><span>${n}</span><span class="t"><i style="width:${Math.min(100, 100 * v / x)}%"></i><u style="left:${Math.min(100, 100 * g / x)}%"></u></span><b>${v.toFixed(p)}%</b></div>`).join('');
+  $('undo').disabled = !hist.length; draw(); word(); rules(); save();
+}
+function load(l, keep) { if (L && keep !== 'boot') { hist.push(clone(L)); hist.length > 60 && hist.shift(); } L = clone(l); L.rules ??= {}; sel = null; base = E.evaluate(L).score; show(); table(); }
+function change(f) { hist.push(clone(L)); f(L); if (!/ changed$/.test(L.name)) { L.name += ' changed'; L.note = ''; } sel = null; show(); table(); }
+function trade(a, b) { change(l => { l.rows = l.rows.map(r => r.split(' ').map(k => k === a ? b : k === b ? a : k).join(' ')); }); tip(`${SAY(a)} and ${SAY(b)} traded places.`); }
+function tip(t) { $('tip').textContent = t; }
+function tap(k) {
+  const fing = L.rows.some(r => r.split(' ').includes(k));
+  if (!fing) { sel = null; draw(); return tip(k === 'space' || '^$@'.includes(k) ? `${NAME(k)} stays on its thumb in this version.` : `${SAY(k)} sits on the thumb and stays there in this version.`); }
+  if (mode === 'lock') { locks = locks.includes(k) ? locks.replace(k, '') : locks + k; draw(); save(); return tip(locks ? `Locked: ${[...locks].map(SAY).join(', ')}` : 'No keys locked.'); }
+  if (sel === k) { sel = null; draw(); return tip('Tap two keys to trade them.'); }
+  if (sel) return trade(sel, k); sel = k; draw(); const f = E.keys[k]; tip(`${SAY(k)}: ${FN[f.f]}, ${(use[k] || 0).toFixed(1)}% of presses. Tap another key to trade.`);
+}
+function word() {
+  const t = $('word').value, ks = t ? E.type(L, t) : [], f = k => k === ' ' ? 4 + (1 - L.aside) : '^@'.includes(k) || k === L.x ? 4 + L.aside : k === '$' ? 4 + (1 - L.aside) : E.keys[k]?.f; last = ks;
+  $('keys').innerHTML = ks.map(q => `<span style="background:${COL[f(q.key)] || '#d8d2ce'}">${esc(NAME(q.key))}</span>`).join('');
+  const n = ks.length, m = [...t].length, dbl = ks.filter((q, i) => i && f(q.key) === f(ks[i - 1].key) && f(q.key) !== 4 && f(q.key) !== 5 && q.key !== ks[i - 1].key).length; $('wsay').textContent = t ? `${n} presses for ${m} characters. The same finger twice in a row: ${dbl ? dbl + (dbl > 1 ? ' times' : ' time') + ', before a neighbor helps' : 'never'}.` : 'Type something above.';
+}
+function play() { clearInterval(playing); let i = 0; const off = () => $('kb').querySelectorAll('.hit').forEach(g => g.classList.remove('hit')); $('kb').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); playing = setInterval(() => { off(); if (i >= last.length) return clearInterval(playing); const k = last[i++].key; $('kb').querySelector(`[data-k="${CSS.escape(k === ' ' ? 'space' : k)}"]`)?.classList.add('hit'); }, 420); }
+const wo = w => `“${w.replace(/ $/, '')}”` + (/ $/.test(w) ? ' and a space' : ''), ctx = c => [...c].map(SAY).join(' ');
+function ruleList(l) {
+  const o = [], r = l.rules, cut = (t, ks) => { const m = { ...r[t] }; ks.forEach(k => delete m[k]); return { ...r, [t]: m }; };
+  for (const [a, w] of Object.entries(r.magic || {})) o.push([`After ${SAY(a)}, Magic types ${w.length > 1 ? wo(w) : SAY(w)}`, cut('magic', [a])]);
+  for (const [a, w] of Object.entries(r.magic2 || {})) o.push([`After ${ctx(a)}, Magic types ${w.length > 1 ? wo(w) : SAY(w)}`, cut('magic2', [a])]);
+  for (const [t, n] of [['adapt', 1], ['adapt2', 2]]) for (const [cx, cy] of E.cycles(r[t] || {}, n)) o.push([cy.length === 2 ? `After ${ctx(cx)}, ${SAY(cy[0])} and ${SAY(cy[1])} trade` : `After ${ctx(cx)}: ` + cy.map((x, i) => `key ${SAY(cy[(i + 1) % cy.length])} types ${SAY(x)}`).join(', '), cut(t, cy.map(x => cx + x))]);
+  for (const [a, [m, x]] of Object.entries(r.mswap || {})) o.push([`After ${SAY(a)}, Magic types ${SAY(m)} and ${SAY(x)} repeats`, cut('mswap', [a])]);
+  for (const [w, k] of Object.entries(r.wpair || {})) o.push([`${SAY(w[0])} and ${SAY(k)} held together type ${wo(w + ' ')}`, cut('wpair', [w])]);
+  for (const [a, b] of Object.entries(r.cswap || {})) o.push([`${SAY(a)} and ${SAY(b)} trade, by the hand that pressed last`, cut('cswap', [a])]);
+  for (const [s, k] of Object.entries(r.shiftp || {})) if (s !== s.toLowerCase() && E.keys[k]) o.push([`Shift and ${SAY(k)} type capital ${s}`, cut('shiftp', [s])]);
+  return o;
+}
+function rules() {
+  const o = ruleList(L), id = ++worthJob; $('rh').textContent = o.length ? `${o.length} rules in this layout` : 'No rules in this layout'; $('rules').innerHTML = o.map((q, i) => `<li><span>${esc(q[0])}</span><b data-i="${i}"></b><button data-r="${i}" aria-label="Remove: ${esc(q[0])}">×</button></li>`).join('') || '<li class="soft">Magic repeats the last letter. Generate a layout with rules to see more here.</li>';
+  $('rules').onclick = e => { const b = e.target.closest('[data-r]'); if (b) change(l => { l.rules = o[b.dataset.r][1]; }); };
+  let i = 0; const l = L, s = R.score, step = () => { if (id !== worthJob || i >= o.length) return; const v = s - E.evaluate({ ...l, rules: o[i][1] }).score, b = $('rules').querySelector(`b[data-i="${i++}"]`); if (b) { b.textContent = sign(v); if (v < 0) b.style.color = 'var(--red)'; } setTimeout(step, 4); }; clearTimeout(timer); timer = setTimeout(step, 250);
+}
+function table() {
+  const all = [...found.map((l, i) => ({ l, mine: i })), ...D.layouts.map(l => ({ l }))].map(q => ({ ...q, r: E.evaluate(q.l) })).sort((a, b) => b.r.score - a.r.score), key = l => l.rows.join() + JSON.stringify(l.rules), now = key(L); table.all = all;
+  $('cmp').innerHTML = all.map((q, i) => `<tr class="${key(q.l) === now ? 'now' : ''}"><td><button data-l="${i}">${esc(q.l.name)}</button><td>${num(q.r.score)}<td>${same(q.r.measures).toFixed(2)}<td>${q.r.measures.redirectnothumbs.toFixed(1)}<td class="wide">${q.r.measures.rollnothumbs.toFixed(1)}<td>${q.r.rules}</tr>`).join('');
+}
+function prices() { E.prices(tune, rest); gal = E.evaluate(D.layouts.find(l => l.name === 'Gallium')).measures; if (L) { base = E.evaluate(L).score; show(); table(); } }
+function controls() {
+  $('tune').innerHTML = TUNE.map(([g, n], i) => `<div class="f"><label for="t${i}">${n}</label><output id="t${i}-o">${WORD(tune[g] ?? 1)}</output><input id="t${i}" data-g="${g}" type="range" min="0" max="3" step=".5" value="${tune[g] ?? 1}"></div>`).join('');
+  $('rest').innerHTML = [0, 1, 2, 3, 6, 7, 8, 9].map(f => `<button data-f="${f}" aria-pressed="${rest.includes(f)}">${FN[f][0].toUpperCase() + FN[f].slice(1)}</button>`).join('');
+}
+const labels = () => { $('max-o').textContent = $('max').value === '0' ? 'None' : $('max').value; const s = TIMES[$('sec').value]; $('sec-o').textContent = s < 60 ? s + ' seconds' : s === 90 ? '1½ minutes' : s / 60 + ' minutes'; };
+const press = (a, b, on) => { $(a).setAttribute('aria-pressed', on); $(b).setAttribute('aria-pressed', !on); };
+function finish(l) { worker?.terminate(); worker = null; $('stop').hidden = $('prog').hidden = true; $('go').hidden = false; if (l) { const n = 1 + Math.max(0, ...found.map(f => +(/^Mine (\d+)/.exec(f.name) || [0, 0])[1])); const x = { ...clone(l), name: 'Mine ' + n, note: '' }; found.unshift(x); if (found.length > 24) found.pop(); load(x); $('say').textContent = `Saved as Mine ${n}. It's on the keyboard above.`; $('kb').scrollIntoView({ block: 'center', behavior: 'auto' }); } }
+function generate() {
+  const id = ++job; let best = null; $('go').hidden = true; $('stop').hidden = $('prog').hidden = false; $('prog').firstChild.style.width = 0; $('say').textContent = 'Starting…';
+  const fail = e => { finish(); $('say').textContent = 'The generator could not start: ' + (e.message || 'blocked by the browser'); }; let heard = false;
+  const hear = ({ data: m }) => { if (m.id !== id) return; if (m.error) { finish(); $('say').textContent = 'Something went wrong: ' + m.error; return; } if (m.done) return finish(m.L); best = m.L; $('prog').firstChild.style.width = 100 * m.part + '%'; $('say').textContent = `Best so far ${num(m.s)}, ${m.what}`; const keep = L; L = { ...m.L, name: L.name, rules: m.L.rules || {} }; E.setup(L); draw(); L = keep; };
+  $('stop').onclick = () => finish(best); const go = (w, e) => { worker = w; w.onmessage = q => { heard = true; hear(q); }; w.onerror = e; w.postMessage(task); }, task = { id, wasm, data: D, o: { text, seconds: TIMES[$('sec').value], max: +$('max').value, kinds: Object.fromEntries(['magic', 'adapt', 'adapt2', 'words'].map(k => [k, $('k-' + k).checked])), pins: locks, lockedFrom: strip(L), from: start === 'this' ? strip(L) : null, tune, rest } };
+  const second = async () => { try { const src = (await Promise.all(['engine.js', 'worker.js'].map(u => fetch(u).then(r => r.text())))).join('\n').replace("importScripts('engine.js')", '0'); if (id === job && !heard) go(new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' }))), fail); } catch (e) { fail(e); } };
+  try { go(new Worker('worker.js'), e => heard ? fail(e) : second()); } catch { second(); } save();
+}
+async function boot(kept) {
+  const get = async (u, t) => { const r = await fetch(u); if (!r.ok) throw Error(u + ' did not load'); return r[t](); };
+  [D, wasm, book] = await Promise.all([get('data.json', 'json'), get('troter.wasm', 'arrayBuffer'), get('english.txt', 'text')]); E = await TroterEngine.load(wasm, D); text = book; E.text(text); $('ver').textContent = D.prices.version;
+  let s = kept; if (!s?.L) try { s = JSON.parse(localStorage.getItem(STORE)); } catch {} s ||= {}; tune = s.tune || {}; rest = s.rest || []; locks = s.locks || ''; found = s.found || []; start = s.start || 'random'; for (const k of ['max', 'sec', 'word']) if (s[k] != null) $(k).value = s[k]; if (s.kinds) for (const k of ['magic', 'adapt', 'adapt2', 'words']) $('k-' + k).checked = s.kinds.includes(k);
+  press('s-random', 's-this', start === 'random'); controls(); labels(); prices(); load(s.L || D.layouts[1], 'boot'); tip('Tap two keys to trade them.'); $('go').disabled = false; window.claude?.hot?.snapshot(state);
+}
+$('kb').onclick = e => { const g = e.target.closest('g'); if (g && $('stop').hidden) tap(g.dataset.k); }; $('kb').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { const g = e.target.closest('g'); if (g) { e.preventDefault(); tap(g.dataset.k); } } };
+$('m-swap').onclick = () => { mode = 'swap'; press('m-swap', 'm-lock', true); tip('Tap two keys to trade them.'); }; $('m-lock').onclick = () => { mode = 'lock'; sel = null; press('m-swap', 'm-lock', false); draw(); tip('Tap the keys that should stay where they are.'); };
+$('c-finger').onclick = () => { color = 'finger'; press('c-finger', 'c-use', true); draw(); }; $('c-use').onclick = () => { color = 'use'; press('c-finger', 'c-use', false); draw(); tip('Darker red keys are pressed more often.'); };
+$('s-random').onclick = () => { start = 'random'; press('s-random', 's-this', true); save(); }; $('s-this').onclick = () => { start = 'this'; press('s-random', 's-this', false); save(); };
+$('undo').onclick = () => { if (hist.length) { L = hist.pop(); sel = null; show(); table(); } }; $('go').onclick = generate; $('play').onclick = play; $('word').oninput = () => { word(); save(); };
+$('copy').onclick = async () => { const t = L.rows.map(r => r.split(' ').map(k => k === 'skip' ? ' ' : k).join(' ')).join('\n') + '\nthumbs: ' + L.thumbs.map(r => r.map(k => k === 'skip' ? '(free)' : NAME(k)).join(' ')).join(' | ') + '\n' + ruleList(L).map(q => q[0]).join('\n'); try { await navigator.clipboard.writeText(t); $('copy').textContent = 'Copied'; } catch { $('copy').textContent = 'Copying was blocked'; } setTimeout(() => { $('copy').textContent = 'Copy layout'; }, 1600); };
+for (const i of ['max', 'sec']) $(i).oninput = () => { labels(); save(); }; for (const k of ['magic', 'adapt', 'adapt2', 'words']) $('k-' + k).onchange = save;
+$('tune').oninput = e => { const g = e.target.dataset.g; if (!g) return; tune[g] = +e.target.value; $(e.target.id + '-o').textContent = WORD(tune[g]); }; $('tune').onchange = prices;
+$('rest').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; const f = +b.dataset.f; rest = rest.includes(f) ? rest.filter(x => x !== f) : [...rest, f]; b.setAttribute('aria-pressed', rest.includes(f)); prices(); };
+$('reset').onclick = () => { tune = {}; rest = []; controls(); prices(); };
+$('cmp').onclick = e => { const b = e.target.closest('[data-l]'); if (b) { load(table.all[b.dataset.l].l); $('kb').scrollIntoView({ block: 'center' }); } };
+function setText(t, s) { text = t; E.text(t); prices(); $('tsay').textContent = s; }
+$('useown').onclick = () => { const t = $('own').value; if (E.clean(t).length < 3000) $('tsay').textContent = 'That is too short to judge a layout. Paste at least 3,000 characters.'; else setText(t, `Using your text, ${t.length.toLocaleString('en')} characters.`); }; $('usebook').onclick = () => setText(book, 'Using the built-in text.');
+const go = k => boot(k).catch(e => tip('This page could not start: ' + e.message)); window.claude?.hot?.ready ? window.claude.hot.ready(go) : go(window.claude?.hot?.data);
+}</script></body></html>
