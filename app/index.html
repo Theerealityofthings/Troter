@@ -108,8 +108,8 @@ function blend(id, f, sh) {
   let at = 0, s = ''; for (const [c, w] of [...left.map(q => [COL[q[0]], q[1]]), [COL[f], 1 - sum(left) - sum(right)], ...right.map(q => [COL[q[0]], q[1]])]) { s += stop(at, c); at += w; s += stop(at, c); } return `<linearGradient id="${id}">${s}</linearGradient>`;
 }
 function fingers() {      /* after the score, so that a trade shows at once */
-  clearTimeout(altJob); altJob = setTimeout(() => { alt = E.fingers(L); draw(); const o = []; for (const k in E.keys) for (const [g, v] of helpers(k, E.keys[k].f)) if (v >= .01) o.push([k, g, v]); o.sort((a, b) => b[2] - a[2]);
-    $('shared').innerHTML = color === 'use' ? '' : o.length ? 'Another finger takes over: ' + o.map(([k, g, v]) => `<span><i style="background:${COL[g]}"></i><b>${esc(NAME(k))}</b> ${pct(v)} ${FN[g].replace(/^\w+ /, '')}</span>`).join('') : 'No key is shared between fingers.'; }, 40);
+  clearTimeout(altJob); altJob = setTimeout(() => { alt = E.fingers(L); draw(); const o = [], few = []; for (const k in E.keys) for (const [g, v] of helpers(k, E.keys[k].f)) (v >= .01 ? o : few).push([k, g, v]); o.sort((a, b) => b[2] - a[2]);
+    $('shared').innerHTML = color === 'use' ? '' : o.length ? 'Another finger takes over: ' + o.map(([k, g, v]) => `<span><i style="background:${COL[g]}"></i><b>${esc(NAME(k))}</b> ${pct(v)} ${FN[g].replace(/^\w+ /, '')}</span>`).join('') : 'No key is shared between fingers.'; if (few.length && color !== 'use') $('shared').innerHTML += `<br>Under 1%: ` + few.sort((a, b) => b[2] - a[2]).map(([k, g]) => `<span><i style="background:${COL[g]}"></i><b>${esc(NAME(k))}</b> ${FN[g].replace(/^\w+ /, '')}</span>`).join(''); }, 40);
 }
 function draw() {
   const b = D.board, top = Math.max(...Object.entries(use).filter(([k]) => k !== ' ').map(q => q[1]), 1), heat = v => { const t = Math.sqrt(Math.min(1, v / top)); return `rgb(${[245 - 25 * t, 238 - 190 * t, 235 - 180 * t].map(Math.round)})`; }, out = [], defs = [];
