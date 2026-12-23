@@ -1,0 +1,137 @@
+{
+ "g": [
+  "flat",
+  [
+   -2,
+   -2,
+   -2,
+   -2,
+   -2,
+   -2
+  ],
+  [
+   -2,
+   -2,
+   -2,
+   -2,
+   -2,
+   -2
+  ],
+  "{\"A\": [\"magic\", \"shift\", \"x\"], \"B\": [\"x\", \"space\", \"enter\"], \"aside\": 1, \"dup\": null, \"mode\": \"own\", \"x\": null, \"m\": [\"d\", \"u\"]}"
+ ],
+ "share": 10.7,
+ "name": "T11 kind, more rolls",
+ "stage": "1 round 67",
+ "score": 25.189185025654538,
+ "rows": [
+  "< b l w c d y f o u . >",
+  "q n r t s g m h a e i ,",
+  "| \" x z v k j p ' - ? &"
+ ],
+ "rules": {
+  "magic": {
+   " ": "b",
+   "a": "t "
+  },
+  "adapt": {
+   "ih": "o",
+   "io": "h",
+   " n": "p",
+   " p": "n",
+   "ae": "y",
+   "ay": "e",
+   "mt": "y",
+   "my": "t",
+   "so": "r",
+   "sr": "o",
+   "sn": "p",
+   "sp": "n",
+   "oh": "m",
+   "om": "h",
+   "ed": "h",
+   "eh": "x",
+   "ex": "d",
+   " i": "r",
+   " r": "i",
+   "ue": "o",
+   "uo": "e",
+   "mn": "p",
+   "mp": "n",
+   "dh": "s",
+   "ds": "h",
+   "al": "h",
+   "ah": "l",
+   "no": "r",
+   "nr": "o",
+   "cw": "k",
+   "ck": "w",
+   "rl": "h",
+   "rh": "l",
+   "md": "o",
+   "mo": "d",
+   "tw": "k",
+   "tk": "w"
+  },
+  "chiral": false,
+  "thumb": {},
+  "mswap": {},
+  "magic2": {},
+  "adapt2": {
+   "wia": "t",
+   "wit": "a",
+   "ing": "t",
+   "int": "g",
+   "ime": "r",
+   "imr": "e",
+   "ove": "t",
+   "ovt": "e",
+   "and": "s",
+   "ans": "d",
+   "ave": "r",
+   "avr": "e",
+   " to": "s",
+   " ts": "o",
+   "use": "r",
+   "usr": "e",
+   "was": "h",
+   "wah": "s",
+   "pre": "t",
+   "prt": "e",
+   "but": "a",
+   "bua": "t",
+   "can": "e",
+   "cae": "n",
+   "one": "r",
+   "onr": "e",
+   "ame": "t",
+   "amt": "e",
+   "ine": "r",
+   "inr": "e"
+  },
+  "cswap": {
+   "'": "q"
+  },
+  "shiftp": {
+   "!": ",",
+   ":": "."
+  },
+  "wpair": {
+   "they": "n",
+   "will": "l",
+   "like": "w",
+   "don't": "n",
+   "people": "t"
+  }
+ },
+ "pins": "",
+ "x": null,
+ "mir": {
+  "m": [
+   "d",
+   "u"
+  ],
+  "mode": "own",
+  "aside": 1
+ },
+ "time": "19:17:03"
+}

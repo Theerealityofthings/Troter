@@ -1,0 +1,121 @@
+{
+ "g": [
+  "flat",
+  [
+   -2,
+   -2,
+   -2,
+   -2,
+   -2,
+   -2
+  ],
+  [
+   -2,
+   -2,
+   -2,
+   -2,
+   -2,
+   -2
+  ],
+  "{\"A\": [\"magic\", \"shift\", \"x\"], \"B\": [\"x\", \"space\", \"enter\"], \"aside\": 1, \"dup\": null, \"mode\": \"own\", \"x\": null, \"m\": [\"s\", \"o\"]}"
+ ],
+ "share": 10.7,
+ "name": "T17 random 1",
+ "stage": "1 round 107",
+ "score": 28.343300776065327,
+ "rows": [
+  "< \" l d y p f w u o . >",
+  "x n r t s g m h e a i ,",
+  "| j q k c v ' b z - ? &"
+ ],
+ "rules": {
+  "magic": {
+   "a": "l",
+   " ": "c"
+  },
+  "adapt": {
+   "ih": "o",
+   "io": "h",
+   "wh": "u",
+   "wu": "h",
+   "so": "r",
+   "sr": "p",
+   "sp": "o",
+   "ue": "o",
+   "uo": "e",
+   "ed": "h",
+   "eh": "d",
+   "fo": "t",
+   "ft": "o",
+   "om": "h",
+   "oh": "m",
+   " m": "i",
+   " i": "r",
+   " r": "m",
+   "am": "h",
+   "ah": "m",
+   "nd": "h",
+   "nh": "d",
+   "'m": "i",
+   "'i": "m",
+   "rl": "y",
+   "ry": "h",
+   "rh": "l",
+   "ng": "r",
+   "nr": "k",
+   "nk": "g"
+  },
+  "chiral": false,
+  "thumb": {},
+  "mswap": {
+   "s": [
+    "c",
+    "x"
+   ]
+  },
+  "magic2": {
+   "ha": "ve ",
+   "wi": "th "
+  },
+  "adapt2": {
+   " to": "s",
+   " ts": "o",
+   " an": "e",
+   " ae": "n",
+   "whe": "t",
+   "wht": "e",
+   "can": "e",
+   "cae": "n",
+   "use": "r",
+   "usr": "e",
+   "one": "r",
+   "onr": "e",
+   "wha": "r",
+   "whr": "a",
+   " mo": "s",
+   " ms": "o"
+  },
+  "cswap": {},
+  "shiftp": {
+   "!": "?",
+   ":": ","
+  },
+  "wpair": {
+   "like": "d",
+   "not": "s",
+   "but": "z",
+   "don't": "l"
+  }
+ },
+ "pins": "",
+ "x": null,
+ "mir": {
+  "m": [
+   "s",
+   "o"
+  ],
+  "mode": "own",
+  "aside": 1
+ },
+ "time": "19:24:25"
+}

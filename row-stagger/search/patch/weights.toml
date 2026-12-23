@@ -104,7 +104,7 @@ outroll3 = [0]
 outroll3nothumbs = [-2.1]
 
 redirect = [0]
-redirectnothumbs = [-4.9, 2, -15]   # T18: as measured (19% of a key); above 2% of presses (about 6.5% of letter triples) it costs three times as much, for comfort
+redirectnothumbs = [-5.7, 1.3, -12]   # T19: 20% slower and 25% more typos = 23% of a key press; above 1.3% of presses (Gallium has 1.2) about twice that, for stumbles and comfort (was -4.9, then -15 above 2)
 redirectsfs = [0]
 redirectsfsnothumbs = [0]
 redirectsfsweak = [-20]

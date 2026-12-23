@@ -137,7 +137,7 @@ const (
 	costFullScB    = 500.0 / 12
 	costFullScS    = 100.0 / 12
 	costThumbSF    = 3000.0 / 12 // a same thumb pair: tsfbw -12 x 100 x the thumb's weight 2.5
-	costRedirect   = 490.0 / 12  // redirectnothumbs -4.9 per % (T18: as measured)
+	costRedirect   = 570.0 / 12  // redirectnothumbs -5.7 per % (T19: with typos)
 	costRedirWeak  = 500.0 / 12  // redirectweak -5 per %
 	// T14 (22 Dec): from the TypeGG typists (34 typist-layouts, 41M key presses). Same hand beats the other hand.
 	costOneHand3 = 210.0 / 12  // inroll3nothumbs / outroll3nothumbs -2.1 per %: the third key of a one-hand roll

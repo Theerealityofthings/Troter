@@ -1,0 +1,127 @@
+{
+ "g": [
+  "flat",
+  [
+   -2,
+   -2,
+   -2,
+   -2,
+   -2,
+   -2
+  ],
+  [
+   -2,
+   -2,
+   -2,
+   -2,
+   -2,
+   -2
+  ],
+  "{\"A\": [\"magic\", \"shift\", \"x\"], \"B\": [\"x\", \"space\", \"enter\"], \"aside\": 1, \"dup\": null, \"mode\": \"own\", \"x\": null, \"m\": [\"d\", \"u\"]}"
+ ],
+ "share": 10.7,
+ "name": "T13 test",
+ "stage": "1 round 28",
+ "score": 25.07420659718054,
+ "rows": [
+  "< x l m w d f y o u j >",
+  "b n r t s g . h a e i ,",
+  "| \" q k c v ' p ? z - &"
+ ],
+ "rules": {
+  "magic": {
+   " ": "m",
+   "v": "er"
+  },
+  "adapt": {
+   "ih": "o",
+   "io": "h",
+   "ah": "l",
+   "al": "h",
+   " .": "k",
+   " k": ".",
+   " b": "n",
+   " n": "b",
+   "no": "r",
+   "nr": "o",
+   "ed": "h",
+   "eh": "v",
+   "ev": "d",
+   " i": "r",
+   " r": "i",
+   "of": "y",
+   "oy": "f",
+   "y.": "j",
+   "yj": ".",
+   "ue": "o",
+   "uo": "e",
+   "rh": "l",
+   "rl": "h",
+   "an": "e",
+   "ae": "n",
+   "we": "t",
+   "wt": "e",
+   "so": "r",
+   "sr": "o"
+  },
+  "chiral": false,
+  "thumb": {},
+  "mswap": {
+   "s": [
+    "c",
+    "x"
+   ]
+  },
+  "magic2": {
+   "ea": "n",
+   "an": "d ",
+   "ha": "ve "
+  },
+  "adapt2": {
+   "one": "r",
+   "onr": "e",
+   "wai": "s",
+   "was": "i",
+   " to": "s",
+   " ts": "o",
+   "som": "h",
+   "soh": "m",
+   "ing": "t",
+   "int": "g",
+   "wil": "h",
+   "wih": "l",
+   "pre": "t",
+   "prt": "e",
+   "use": "n",
+   "usn": "e"
+  },
+  "cswap": {
+   "'": "x"
+  },
+  "shiftp": {
+   "!": ",",
+   ":": "."
+  },
+  "wpair": {
+   "but": "s",
+   "like": "w",
+   "from": "j",
+   "people": "z",
+   "with": "m",
+   "don't": "l",
+   "they": "b",
+   "are": "y"
+  }
+ },
+ "pins": "",
+ "x": null,
+ "mir": {
+  "m": [
+   "d",
+   "u"
+  ],
+  "mode": "own",
+  "aside": 1
+ },
+ "time": "19:03:06"
+}

@@ -287,3 +287,20 @@ T18 (22 Dec): each roll is worth what it really saves, and redirects cost what t
 Starts: this version's test, T17's best nine part-way through its first stage, and four random ones.
 Scores are NOT comparable with T17's. On this scale: Gallium -16.4, Cure -17.4, Eclipse -23.2, chog-v2 -28.5, Opal -36.4;
 T17's best part-way 21.9. Test (9 minutes on a small machine): 21.9 -> 25.4, 26 rules, 0 typing errors.
+
+
+T19 (22 Dec): redirects cost what they cost with typos counted, and are held nearer Gallium's level.
+Measured on TypeGG's typists (28 typist-layouts from 27 people, 26 million letter presses), the same three letters compared across layouts:
+     movement                          time per press    typos        both, in key presses (one typo costs about 9)
+     redirect                          20% slower        25% more     23% of a press
+     same finger, one key between      10% slower        20% more     12%
+     third key of a one-hand roll       6% slower        19% more      8%
+Redirects also bring about 40% more stumbles (presses over twice as long as usual).
+1. Redirects: -4.9 -> -5.7 per 1% of presses. Above 1.3% of presses (Gallium has 1.2) -12, where T18 had -15 above 2%. The first
+   number is measured; the step is a choice, for stumbles, for comfort and because redirects should be closer to Gallium's.
+2. Same finger with one key between: no change. A skip that a neighbouring finger could rescue was already charged about 3.5 points
+   per 1% in all (three separate charges: the skip, the reach and the crowding), a little more than the 3.0 measured.
+Everything else is as in T18.
+Starts: T18's best ten when it was stopped part-way through its first stage, in T19's order, and four random ones.
+Scores are NOT comparable with T18's. On this scale: Gallium -17.3, Cure -18.3, Eclipse -26.6, chog-v2 -29.5, Opal -39.4, Amber -57.6;
+the starts 22.1 to 26.5. A 9-minute test on a small machine ran every stage, improved its two starts (26.47 -> 27.22, 25.61 -> 26.16) and typed with 0 errors.

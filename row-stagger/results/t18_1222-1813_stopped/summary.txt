@@ -1,0 +1,18 @@
+Tetra T18, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: stage 1, 0/14 finished
+Higher is better (above 0 is fine: saved key presses count). Every rule costs 0.5 points, the same swap after another letter 0.2.
+
+RUNNING NOW
+     31.68  T16 test                       1 round 5 at 18:34:57
+     29.20  T15 random 4                   1 round 5 at 18:38:06
+     29.05  random 4                       1 round 5 at 18:51:04
+     29.04  T11 winner                     1 round 45 at 19:25:25
+     28.34  T17 random 1                   1 round 107 at 19:24:25
+     27.95  random 2                       1 round 4 at 18:49:03
+     27.59  T18 test                       1 round 3 at 18:30:28
+     27.53  T13 kind, more rolls           1 round 9 at 18:57:18
+     26.46  T17 random 4                   1 round 9 at 18:41:28
+     25.19  T11 kind, more rolls           1 round 67 at 19:17:03
+     25.07  T13 test                       1 round 28 at 19:03:06
+     23.78  T17 test 2                     1 round 31 at 18:53:08
+     23.68  random 1                       1 round 5 at 18:52:37
+     22.16  random 3                       1 round 4 at 18:44:18
