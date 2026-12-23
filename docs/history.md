@@ -30,9 +30,9 @@ Scores can't be compared between rows, because the prices behind them changed. T
 
 T17 was still running when this page was written. In its second stage its best layout went from 33.6 to 34.5 points on T17's own scale.
 
-## Things we changed our minds about
+## Things I changed my mind about
 
-| We thought | Then we found | So now |
+| I thought | Then I found | So now |
 |---|---|---|
 | Column stagger and shared keys could be combined | With a full key width per finger, shared keys end up too far from one of them | Separate boards for each |
 | Row and column stagger should each shift freely per key | Shifting single keys opens gaps that make shared keys harder to reach | Whole rows shift together |
@@ -43,4 +43,4 @@ T17 was still running when this page was written. In its second stage its best l
 | More rules are always better | In one layout with 92 rules, the first ten earned 2.2 points each and the last ones 0.13 | A rule must earn at least 0.5 |
 | Redirects must go as low as possible | Removing all of them would save 0.1 to 0.2 words per minute at 100 | They cost what was measured, plus a comfort margin |
 | Redirects hardly matter | That left out typos. They come with 25% more typos and about 40% more stumbles | Typos count in their price |
-| The analyzer counts everything | It kept only the 2,000 most common groups of three keys, which hid a fifth to a third of our redirects | Every group counts |
+| The analyzer counts everything | It kept only the 2,000 most common groups of three keys, which hid a fifth to a third of my redirects | Every group counts |

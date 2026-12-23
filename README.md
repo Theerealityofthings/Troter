@@ -1,8 +1,10 @@
 # Troter
 
-*Part of [Thee Reality of Things](https://github.com/Theerealityofthings). **Not released yet. Private until the write-up is out.***
+*Part of [Thee Reality of Things](https://github.com/Theerealityofthings). **Early and unfinished: the layout and the write-up will still change.***
 
 A program that generates letter layouts. You would tell it which keyboard and which language, and it would work out where the letters go, which typing rules help, and which finger presses what.
+
+The aim is typing that connects people with the rest of the world, in their own language and on the keyboard they have, with less work for their hands.
 
 **Status: early.** Today it knows one keyboard, [Tetra](https://github.com/Theerealityofthings/Tetra), and one language, English. It runs from a terminal and takes hours. The goal is any keyboard, any language, and an app that anyone can use.
 
@@ -42,7 +44,7 @@ With both a setting and a keyboard, it would be Full Troter Col EN.
 | Redirects | 4.7% | **3.6%** |
 | Rules to learn | 26 | **0** |
 
-Counted on our board and scored with our own prices, so read it as progress and not as proof.
+Counted on my board and scored with my own prices, so read it as progress and not as proof.
 
 **[Read the full write-up](write-up/README.md)** for how Troter works, the measured costs, the comparison with six known layouts, and the reasons to doubt it.
 
@@ -61,7 +63,7 @@ Counted on our board and scored with our own prices, so read it as progress and 
 
 ## How Tetra's stagger was chosen
 
-Before the letters, we compared ways to shift the rows. Darker green is better:
+Before the letters, I compared ways to shift the rows. Darker green is better:
 
 ![49 row stagger combinations](images/stagger-49-combinations.png)
 
@@ -83,9 +85,9 @@ The texts that layouts are scored on, and the typing data. They belong to other 
 
 ## Credits
 
-- [mana2](https://codeberg.org/Zakkkk/mana2) by the Mana2 contributors: the layout analyzer our searches were built on up to version T19. Troter's scorer follows its measures and is checked against it. MIT license ([notice](tests/against-mana2/LICENSE-mana2.txt)). Keep that notice with the files in `tests/against-mana2/patch/`.
+- [mana2](https://codeberg.org/Zakkkk/mana2) by the Mana2 contributors: the layout analyzer my searches were built on up to version T19. Troter's scorer follows its measures and is checked against it. MIT license ([notice](tests/against-mana2/LICENSE-mana2.txt)). Keep that notice with the files in `tests/against-mana2/patch/`.
 - TypeGG typing data ([tgg.akl.gg](https://tgg.akl.gg), CC0), 136M Keystrokes (Dhakal et al. 2018) and How We Type (Feit et al. 2016): the typing times. 136M Keystrokes is for research and non-commercial use, with attribution. Check How We Type's license on its Zenodo record.
 - [Apsu/alt](https://github.com/Apsu/alt): earlier work on alternate fingering. [Ikcelaks](https://github.com/Ikcelaks): Magic Sturdy and QMK Sequence Transform.
-- The authors of Gallium, Cure, Eclipse, chog-v2, Opal and Amber, the layouts we compare against.
+- The authors of Gallium, Cure, Eclipse, chog-v2, Opal and Amber, the layouts I compare against.
 
 The code and analysis are by Yves Glavtcheff with help from Claude, an AI model by Anthropic.

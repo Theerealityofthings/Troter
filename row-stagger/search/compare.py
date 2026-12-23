@@ -17,7 +17,7 @@ import driver as d, geo
 from driver import unclean
 
 PLAIN = {'magic': {}, 'adapt': {}, 'chiral': False, 'thumb': {}, 'mswap': {}}
-# Layouts we compare against, scored as their authors designed them (Magic repeats unless listed).
+# Layouts to compare against, scored as their authors designed them (Magic repeats unless listed).
 # chog-v2 by lenchog (akl.gg); its four combos (dg e; lr oa) are left out (Tetra uses no combos).
 REF = {
     # name: (rows, magic rules, adaptive swaps {(after, key): types}, Magic on a thumb?)

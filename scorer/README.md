@@ -30,7 +30,7 @@ Up to version T19 the searches used a changed copy of [mana2](https://codeberg.o
 
 Since then it differs in three ways:
 
-- It counts every group of three keys. Mana2 keeps the 2,000 most common ones, a setting we had never changed.
+- It counts every group of three keys. Mana2 keeps the 2,000 most common ones, a setting I had never changed.
 - It knows which finger just typed a mirrored letter, also when the next key is a mirrored letter too.
 - The steps in the redirect prices are set for the full count.
 

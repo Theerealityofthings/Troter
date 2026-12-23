@@ -1,6 +1,6 @@
-# How layout designers work, and what we took from it
+# How layout designers work, and what I took from it
 
-*Written on 19 December 2026, before search version T3. The advice from designers still holds. The parts about our own search are history: see [`CHANGES.txt`](../row-stagger/search/CHANGES.txt) for what happened next.*
+*Written on 19 December 2026, before search version T3. The advice from designers still holds. The parts about my own search are history: see [`CHANGES.txt`](../row-stagger/search/CHANGES.txt) for what happened next.*
 
 ## Summary
 
@@ -61,7 +61,7 @@ The text a layout is scored on shapes the result, so the experts check their lay
 - **General or personal:** that guide favours a personal corpus. Tetra’s goal is general English, so a broad, mixed text is the right choice here.
 - **Ian Douglas’s corpus:** randomly generated text whose letters and letter pairs match English or program code ([Zenodo](https://zenodo.org/records/5501838)). It’s useful as an independent second check.
 
-**Where Tetra stands:** our 10 MB blend is 70% web text (iweb), 15% MonkeyRacer quotes, 10% Reddit and 5% AKL. That is broad and well sized. What’s missing is a second, independent text to confirm the winner holds its place.
+**Where Tetra stands:** my 10 MB blend is 70% web text (iweb), 15% MonkeyRacer quotes, 10% Reddit and 5% AKL. That is broad and well sized. What’s missing is a second, independent text to confirm the winner holds its place.
 
 ## Where the Tetra search differs from expert practice
 
@@ -83,7 +83,7 @@ The Tetra search already follows most expert practice: same-finger pairs come fi
 An accurate result is one that keeps winning when the conditions change: other random starts, another text, another analyzer and, finally, real hands. Each check catches a different kind of error.
 
 1. **Repeat the search.** The same board searched twice can differ by about 0.5 points, so smaller gaps mean nothing. The last run’s best board scored −25.6 and −25.9 in two searches, which is a good sign. A winner should hold across at least 4–8 searches, which is what the deep stage does.
-2. **Change the text.** Re-score the top layouts on a second, independent English text, such as MonkeyType quotes or Ian Douglas’s generated English. If the ranking flips, the winner was tuned to our blend rather than to English.
+2. **Change the text.** Re-score the top layouts on a second, independent English text, such as MonkeyType quotes or Ian Douglas’s generated English. If the ranking flips, the winner was tuned to my blend rather than to English.
 3. **Change the weights a little.** Re-score with the “soft” weight set. A winner that only wins at one exact weight setting is fragile.
 4. **Check with other tools.** Enter the final layout into akl.gg and compare its same-finger, skipgram, roll and redirect figures with Gallium, chog-v2, Opal, Eclipse and Cure there. Hands Down was validated across four analyzers this way ([Hands Down statistics](https://www.sites.google.com/alanreiser.com/handsdown/home/statistics)). akl.gg won’t model Tetra’s stagger or alt-fingering, so expect it to understate Tetra; the useful check is that nothing looks badly off.
 5. **Measure the hands.** Print the 1:1 hand-test sheet and note which shared keys feel natural to press with either finger, and how bad a full key-width reach-over feels. Those two answers set the sharing distance and reach cost, which decide the stagger.

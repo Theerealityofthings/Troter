@@ -161,7 +161,7 @@ A separate keyboard simulator then takes the scored key presses and types the wh
 
 ### Does it hold up on other texts?
 
-| Text | Used in the search? | Full Troter EN so far | Next best of ours (T17) | Gallium | Cure |
+| Text | Used in the search? | Full Troter EN so far | Next best of mine (T17) | Gallium | Cure |
 |---|---|---|---|---|---|
 | Web pages | Partly | **23.7** | 20.4 | −14.0 | −17.4 |
 | Reddit | Partly | **26.2** | 23.9 | −15.0 | −15.7 |
