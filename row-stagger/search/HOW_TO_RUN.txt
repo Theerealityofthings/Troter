@@ -1,6 +1,6 @@
-T19: START WITH   cd ~/Downloads/Tetra_T19 && bash tetra_t19.sh        (7 hours; stop with Ctrl+C)
-If another Tetra search is still going, T19 waits for it and then starts by itself. Leave the window open and the PC awake.
-Results: results/t19_<date-time>/summary.txt (updated every half minute). What changed: CHANGES.txt, "T19".
+T20: START WITH   cd ~/Downloads/Tetra_T20 && bash tetra_t20.sh        (3 hours; stop with Ctrl+C)
+If another Tetra search is still going, T20 waits for it and then starts by itself. Leave the window open and the PC awake.
+Results: results/t20_<date-time>/summary.txt (updated every half minute). What changed: CHANGES.txt, "T20". Prices: prices.toml.
 
 T8: START WITH   cd ~/Downloads/Tetra_T8 && bash tetra_t8.sh        (3 hours; stop with Ctrl+C)
       bash tetra_t8.sh 300   = 5 hours

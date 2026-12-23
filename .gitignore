@@ -14,3 +14,6 @@ mix9
 
 # parts lists and placement files are ours
 !tetra/hardware/**/*.csv
+
+# built on first use
+libtroter.so*

@@ -52,11 +52,12 @@ Counted on our board and scored with our own prices, so read it as progress and 
 |---|---|
 | [`write-up/`](write-up/README.md) | The write-up for the AKL community |
 | [`layouts/`](layouts/) | The best layout so far, and all the numbers behind the comparison |
-| [`row-stagger/search/`](row-stagger/search/) | The program, version T18, set up for row-stagger boards. [How to run it](row-stagger/search/HOW_TO_RUN.txt), [what changed in each version](row-stagger/search/CHANGES.txt) |
+| [`scorer/`](scorer/README.md) | Troter's own scorer: give it a board, a layout and a text. Every price is in one file |
+| [`row-stagger/search/`](row-stagger/search/) | The search, version T20, set up for row-stagger boards. [How to run it](row-stagger/search/HOW_TO_RUN.txt), [what changed in each version](row-stagger/search/CHANGES.txt) |
 | [`row-stagger/results/`](row-stagger/results/README.md) | Summaries and best layouts of every run |
 | [`typing-data/`](typing-data/README.md) | What typing movements really cost, measured from public data |
 | [`docs/`](docs/) | [How experienced layout designers work](docs/how-layout-designers-work.md), and [Troter's history](docs/history.md) |
-| [`tests/`](tests/) | Random rule sets, to check that every rule types what it should |
+| [`tests/`](tests/README.md) | Checks of the scorer, one of them against mana2 |
 
 ## How Tetra's stagger was chosen
 
@@ -82,7 +83,7 @@ The texts that layouts are scored on, and the typing data. They belong to other 
 
 ## Credits
 
-- [mana2](https://codeberg.org/Zakkkk/mana2) by the Mana2 contributors: the layout analyzer our search is built on, MIT license (`LICENSE-mana2.txt`). Keep that notice with the files in `row-stagger/search/patch/`.
+- [mana2](https://codeberg.org/Zakkkk/mana2) by the Mana2 contributors: the layout analyzer our searches were built on up to version T19. Troter's scorer follows its measures and is checked against it. MIT license ([notice](tests/against-mana2/LICENSE-mana2.txt)). Keep that notice with the files in `tests/against-mana2/patch/`.
 - TypeGG typing data ([tgg.akl.gg](https://tgg.akl.gg), CC0), 136M Keystrokes (Dhakal et al. 2018) and How We Type (Feit et al. 2016): the typing times. 136M Keystrokes is for research and non-commercial use, with attribution. Check How We Type's license on its Zenodo record.
 - [Apsu/alt](https://github.com/Apsu/alt): earlier work on alternate fingering. [Ikcelaks](https://github.com/Ikcelaks): Magic Sturdy and QMK Sequence Transform.
 - The authors of Gallium, Cure, Eclipse, chog-v2, Opal and Amber, the layouts we compare against.

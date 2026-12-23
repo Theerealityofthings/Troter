@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Tetra layout search T19: one board (1/2 top, 1/2 bottom, both hands), nothing held in place.
+"""Tetra layout search T20, with Troter's own scorer: one board (1/2 top, 1/2 bottom, both hands), nothing held in place.
 
-Starts   the T11 winner, the T14 and T13 tests' best, T13's best three so far, and eight random ones.
+Starts   the ten best different layouts of T18 and T19 by this version's prices, and four random ones.
 Text     an even mix of web pages, Reddit comments and typing quotes (mix9). Discord and TypeGG are kept out as a test.
 Stage 1  every start in its own process: polish, a wide rule search, then rounds of shaking letters and rules.
 Stage 2  all of them again, each also offered every rule that any other search found.
@@ -24,32 +24,49 @@ FTHR = .03      # what each rule of a swap family must earn (the same swap after
 TH = lambda x: dict(CFG, **x) if isinstance(x, dict) else dict(CFG, x=x, xa=True, xb=False, xf=False) if x else dict(CFG)      # a letter on the thumb: beside Magic and Shift
 
 
-def versions():
-    """name: (start rows or None, rules, thumb letter)"""
+def versions(n=10):
+    """name: (start rows or None, rules, mirrored letters). The best of starts.json and of T19's results, if they are in the folder next to this one, by this
+    version's prices; two layouts that share most of their keys count as one."""
     import glob
-    got = json.load(open(os.path.join(HERE, 'starts.json')))      # T11's best layouts, the winner first
-    V = {r['name']: (r['rows'], r['rules'], r.get('mir')) for r in got}      # T19: T18's best ten part-way through its first stage, in T19's order; four random ones follow
+    import driver as d, geo
+    geo.STEP = .25; geo.SHARE_MM = 10.7; geo.KEYS16 = True; got = []
+    for r in json.load(open(os.path.join(HERE, 'starts.json'))): got.append((r['name'], r['rows'], r['rules'], r.get('mir')))
+    for f in sorted(glob.glob(os.path.join(HERE, '..', 'Tetra_T19', 'results', '*', 'partial', '*.json')) + glob.glob(os.path.join(HERE, '..', 'Tetra_T19', 'results', '*', 'phase2.json'))):
+        try:
+            J = json.load(open(f)); got += [(f"T19 {q['name']}", q['rows'], q['rules'], q.get('mir')) for q in (J if isinstance(J, list) else [J])]
+        except Exception as e: print('  left out:', os.path.basename(f), type(e).__name__)
+    L = []; seen = set()
+    for name, rows, rules, mir in got:
+        k = json.dumps([rows, rules, mir], sort_keys=True)
+        if k in seen: continue
+        seen.add(k)
+        try: d.T3 = dict(json.loads(json.dumps(CFG)), **(mir or {})); geo.set_board18('flat', HALF, HALF); L.append((d.eval_rules(rows, 0, d.unclean(rules)), name, rows, rules, mir))
+        except Exception as e: print('  left out:', name, type(e).__name__)
+    L.sort(key=lambda t: -t[0]); V = {}; keys = lambda rows: ' '.join(rows).split(); near = lambda a, b: sum(x == y for x, y in zip(keys(a), keys(b)))
+    for far in (20, 99):      # first only layouts that differ in many keys; the rest fill what is left
+        for sc, name, rows, rules, mir in L:
+            if len(V) >= n: break
+            if name in V and V[name][0] == rows or any(near(rows, v[0]) >= far for v in V.values()): continue
+            nm = name; i = 2
+            while nm in V: nm = f'{name} {i}'; i += 1
+            V[nm] = (rows, rules, mir); print(f'  start: {sc:7.2f}  {nm}', flush=True)
+    d.T3 = None
     for i in range(5): V[f'random {i + 1}'] = (None, None, None)
     return V
 
 
 def winit(q, out):
-    wid = q.get(); w = os.path.join(out, 'workers', f'w{wid}')
-    os.environ['TETRA_MANA_DIR'] = w
+    wid = q.get()
     global d, geo, S, C, OUT
     OUT = out
-    import driver as d, geo, search_all as S, compare as C
-    S.d = d; S.geo = geo; d.M = w
+    import driver as d, geo, compare as C
+    S = d
     geo.STEP = .25; geo.SHARE_MM = 10.7; geo.KEYS16 = True
     d.T3 = json.loads(json.dumps(CFG)); geo.set_board18('flat', HALF, HALF)
     # quick scores use 1 million characters taken evenly from the whole text
     n = len(d.RAW_CASE); k = 40; L = 25000
-    d.SCREEN_RAW_CASE = ' '.join(d.RAW_CASE[i * n // k:i * n // k + L] for i in range(k)); d.SCREEN_RAW = d.SCREEN_RAW_CASE.lower()
+    d.set_screen(' '.join(d.RAW_CASE[i * n // k:i * n // k + L] for i in range(k)))
     random.seed(1000 + wid)
-    J = json.load(open(os.path.join(HERE, 'starts.json'))); d.T3 = dict(CFG, **J[0]['mir']); u = S.unclean(J[0]['rules'])
-    ok = d.fast_ok(J[0]['rows'], [u] + [d.apply(u, c) for c in (('magic2', ' ', 't', 'he '), ('magic', 'i', 'ng '), ('wpair', 'because', 'c'))], d.RAW_CASE[:300000])
-    d.T3 = json.loads(json.dumps(CFG))
-    if wid == 0: print('Fast text step: ' + ('on (checked against the slow one)' if ok else 'OFF, this run will be about five times slower'), flush=True)
 
 
 def ev(rows, ru, tag='ev'): return d.eval_rules(rows, 0, ru, tag)
@@ -469,8 +486,8 @@ def solve(task):
     # is it still good if covering a key costs less or more than assumed?
     cover = {}
     for b in ('0.5', '1.5'):
-        os.environ['TETRA_COVER_FLOOR'] = b; cover[b] = round(ev(rows, ru, 'cv'), 2)
-    os.environ.pop('TETRA_COVER_FLOOR')
+        d.COVER = float(b); cover[b] = round(ev(rows, ru, 'cv'), 2)
+    d.COVER = 1.0
     r = dict(g=['flat', list(HALF), list(HALF), json.dumps(d.T3)], share=10.7, name=name, stage=stage, score=st['score'], rows=rows, rules=S.clean(ru), pins=pins, x=x, mir={k: d.T3.get(k) for k in ('m', 'mode', 'aside')}, n=nrules(ru),
              stats={k: round(st[k], 3) for k in keys if k in st}, wrong=bad, chars=total, used=used, examples=ex, cover=cover, rounds=n, minutes=round((time.time() - t0) / 60))
     d.T3 = json.loads(json.dumps(CFG)); geo.set_board18('flat', HALF, HALF)
@@ -537,7 +554,7 @@ def summary(out, res, status):
             try: live.append(json.load(open(os.path.join(out, 'partial', f))))
             except Exception: pass
     with open(os.path.join(out, 'summary.txt'), 'w') as f:
-        f.write(f'Tetra T19, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: {status}\nHigher is better (above 0 is fine: saved key presses count). Every rule costs 0.5 points, the same swap after another letter 0.2.\n')
+        f.write(f'Tetra T20, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: {status}\nHigher is better (above 0 is fine: saved key presses count). Every rule costs 0.5 points, the same swap after another letter 0.2.\n')
         if live:
             f.write('\nRUNNING NOW\n')
             for r in sorted(live, key=lambda r: -r['score']): f.write(f"  {r['score']:8.2f}  {r['name']:30s} {r['stage']} at {r['time']}\n")
@@ -580,11 +597,8 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--minutes', type=float, default=180); ap.add_argument('--workers', type=int, default=14)
     ap.add_argument('--out', required=True); ap.add_argument('--only', type=int, default=0)
     a = ap.parse_args(); out = os.path.join(HERE, 'results', a.out); os.makedirs(os.path.join(out, 'partial'), exist_ok=True)
-    B = os.path.join(HERE, 'build'); q = mp.Queue()
-    for i in range(a.workers):
-        w = os.path.join(out, 'workers', f'w{i}'); os.makedirs(os.path.join(w, 'data', 'layouts')); os.makedirs(os.path.join(w, 'data', 'corpus_raw'))
-        for f in ('tetra_mana', 'config.jsonc', 'weights.toml'): shutil.copy(os.path.join(B, f), w)
-        shutil.copy(os.path.join(B, 'data', 'corpus_raw', os.environ['TETRA_CORPUS']), os.path.join(w, 'data', 'corpus_raw')); q.put(i)
+    q = mp.Queue()
+    for i in range(a.workers): q.put(i)
     start = time.time(); end = start + 60 * a.minutes; tot = end - start; res = []; V = versions()
     names = list(V)[:a.only] if a.only else list(V); W = a.workers; gap = 60 * min(6, a.minutes / 12)
     if os.environ.get('T9_PICK'): names = [n for n in V if any(p in n for p in os.environ['T9_PICK'].split(','))]
@@ -614,7 +628,7 @@ def main():
             for t in pool.imap_unordered(trim, [(r, end) for r in bests()[:6]]): TRIMS.append(t); summary(out, res, 'trimming the rules')
         summary(out, res, 'finished'); print(open(os.path.join(out, 'summary.txt')).read()[:6000])
     finally:
-        shutil.rmtree(os.path.join(out, 'workers'), ignore_errors=True)
+        pass
 
 
 if __name__ == '__main__':

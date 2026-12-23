@@ -1,20 +1,11 @@
-import json, re, subprocess, sys, math, os, hashlib
+"""What the search knows about the text, the board's letters and the typing rules, and how it asks Troter's scorer for a score."""
+import json, re, sys, math, os
 from collections import Counter
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-import mk
-import os
-M=os.environ.get('TETRA_MANA_DIR',os.path.join(os.path.dirname(os.path.abspath(__file__)),'build'))
-ANSI=re.compile(r'\x1b\[[0-9;]*m')
-CORPUS=os.environ.get('TETRA_CORPUS','monkeyracer')
-RAW_CASE=open(M+'/data/corpus_raw/'+CORPUS,encoding='utf8',errors='ignore').read()
-# T5: text that isn't typed prose goes before anything is counted: chat emoji codes (<:name:123>),
-# web addresses and smileys (about 31% of the colons and 24% of the slashes in iweb10m)
-for _p in (r'<a?:\w+:\d*>?', r'(?:https?://|www\.)\S+', r'(?<!\w)[:;]-?[()DPp/\\|](?!\w)'):
-    RAW_CASE=re.sub(r' ?(?:'+_p+r') ?',' ',RAW_CASE)
-RAW_CASE=re.sub('[\ue000-\ue0ff]','',RAW_CASE)   # (private-use characters: the stacked-symbol placeholders below)
-RAW_CASE=RAW_CASE.replace('@',' ').replace('#',' ')
-for _c in '<>|&{}[]': RAW_CASE=RAW_CASE.replace(_c,' ')   # dead keys (removed board positions)
-for _c in '^$`_%': RAW_CASE=RAW_CASE.replace(_c,'')        # placeholders: Shift, Enter, thumb letter copies, finger duplicate
+HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
+import mk, troter
+from troter import cycles, swaps2 as a2_full
+CORPUS=os.environ.get('TETRA_CORPUS','mix9')
+RAW_CASE=re.sub('[\ue000-\ue1ff]','',troter.clean(open(os.path.join(HERE,CORPUS),encoding='utf8',errors='ignore').read()))
 RAW=RAW_CASE.lower()
 DEAD=''
 SHARE_NEAR=10.7   # alt within this many mm counts as a shared key in reports and candidate scoring
@@ -23,7 +14,6 @@ def altd(tok):
     if tok=='-': return 99
     ds=[float(t.split('@')[1]) if '@' in t else (17.0 if t.startswith('r') else 5.0) for t in tok.split('+')]
     return min(ds)
-for a,b in (("’","'"),("‘","'"),("“",'"'),("”",'"')): RAW=RAW.replace(a,b); RAW_CASE=RAW_CASE.replace(a,b)
 LETTERS=set('abcdefghijklmnopqrstuvwxyz')
 SYMKEYS=set(".,'-")
 RULECH=LETTERS|SYMKEYS|{' '}   # T10: Space can trigger a rule too (the first letter of a word)   # characters rules can act on in the Tetra thumb setup (punctuation like letters)
@@ -33,7 +23,6 @@ RULECH=LETTERS|SYMKEYS|{' '}   # T10: Space can trigger a rule too (the first le
 # (best_shiftp); a symbol whose base key is not on the board is not typed (left out, as before).
 STACK_SYMS=['.',',',"'",'-','"','?',':','!']   # the symbols that live on the punctuation keys
 DEFAULT_SHIFTP={'"':"'",'?':'.',':':',','!':'-'}   # where a search starts (a symbol with a key of its own leaves it: stack_for)
-PH={s:chr(0xE000+i) for i,s in enumerate(STACK_SYMS)}   # placeholders: one typed text serves every pairing
 N=len(RAW)
 BI=Counter(RAW[i:i+2] for i in range(N-1))
 DBL={c:BI[c+c]/N for c in LETTERS}
@@ -43,14 +32,6 @@ MONO.update(c for c in RAW if c in ".,'-")
 LOWDBL=sorted(c for c in RULECH if MONO[c] and BI[c+c]/MONO[c] < 0.001)
 # exception: 'ww' only shows up in WWE / WWF / WWII / www. web addresses, not in normal words
 if 'w' not in LOWDBL: LOWDBL=sorted(LOWDBL+['w'])
-
-def run(cmd):
-    r=subprocess.run(['./tetra_mana',cmd],cwd=M,capture_output=True,text=True)
-    return ANSI.sub('',r.stdout+r.stderr)
-
-def set_corpus(name):
-    p=M+'/config.jsonc'; s=open(p).read()
-    s=re.sub(r'"corpus": "[^"]*"',f'"corpus": "{name}"',s); open(p,'w').write(s)
 
 # ---------- geometry for the proxy ----------
 FING=[l.split() for l in ["0 1 2 3 3 3 6 6 6 7 8 9","0 0 1 2 3 3 6 6 7 8 9 9","0 1 2 3 3 3 6 6 6 7 8 9"]]
@@ -70,45 +51,7 @@ def wsfb(a,b,I):
     fp=2.5 if A['f'] in (0,9) else 1.3 if A['f'] in (1,8) else 1.0
     d=max(1.0,math.hypot(A['x']-B['x'],A['y']-B['y'])-0.15)
     return d*fp, (A['alt'] or B['alt'])
-def hand(ch,I,space_side):
-    if ch in I: return 0 if I[ch]['f']<=4 else 1
-    return None
-
 # ---------- corpus transform ----------
-def transform(rules, I, space_side, raw=None):
-    magic=rules.get('magic',{}); adapt=rules.get('adapt',{}); chiral=rules.get('chiral',False)
-    magic2=rules.get('magic2',{})   # (x, y) -> z: after x then y, Magic types z (y is a rarely doubled letter)
-    adapt2=rules.get('adapt2',{})   # (x, y, z) -> key: after x then y, that key types z (a swap: z's key types the key's letter)
-    mswap=rules.get('mswap',{})   # A -> [C, X]: after A, Magic types C, key X repeats A, key C types X
-    at_hand=1-space_side
-    out=[]; prev=''; prev2=''; lastmagic=False
-    for ch in (RAW if raw is None else raw):
-        emit=ch
-        if prev in LETTERS and not lastmagic:
-            if prev in mswap:
-                c_, x_ = mswap[prev]
-                if ch==c_: emit='M'
-                elif ch==prev: emit=x_
-                elif ch==x_: emit=c_
-                elif (prev,ch) in adapt: emit=adapt[(prev,ch)]
-            elif prev in magic:
-                if magic[prev]==ch: emit='M'
-                elif (prev,ch) in adapt: emit=adapt[(prev,ch)]
-            elif (prev,ch) in adapt: emit=adapt[(prev,ch)]   # T7: a swap on a double letter (Amber's e e/u) comes before Magic's repeat
-            elif ch==prev: emit='M'
-            if magic2 and (prev2,prev) in magic2:
-                # after this two-letter context Magic types the rule's letter; anything else
-                # Magic would have typed here (a repeat, a one-letter Magic rule) uses its own key
-                if ch==magic2[(prev2,prev)]: emit='M'
-                elif emit=='M': emit=ch
-            if adapt2 and (prev2,prev,ch) in adapt2: emit=adapt2[(prev2,prev,ch)]
-        if emit=='M':
-            emit='#' if (chiral and hand(prev,I,space_side)==at_hand) else '@'
-            lastmagic=True
-        else: lastmagic=False
-        out.append(emit); prev2=prev; prev=ch
-    return ''.join(out)
-
 # ---------- Tetra thumbs: Shift + Magic + thumb letter on one thumb, Enter + Space + the same
 # letter on the other; optional chiral duplicate of a letter on finger keys ----------
 T3=None   # None, or dict(x=thumb letter or None, dup=duplicated finger letter or None,
@@ -124,22 +67,6 @@ def mirrored(T):
     its finger key, which must be on the other hand."""
     m=(T or {}).get('m') or ('','')
     return (m[0] or '', m[1] or '')
-_EMIT_CACHE={}
-# T5: what a Shift symbol held as a chord costs, per % of key presses, for each one that needs a NEW Shift
-# press (Shift already held for a capital or another Shift symbol, also across spaces, costs nothing more).
-# From the 136M-keystroke data (Dhakal et al. 2018), accurate fast-to-mid touch typists: Shift + key takes
-# 116 ms longer than the key alone, 1.83x a same-finger pair (63 ms), so 1.83 x the same-finger pair weight
-# (usfbw first band, 12) = 22. Measured with the other hand's pinky pressing Shift on QWERTY: an upper
-# bound for Tetra's thumb.
-SHIFT_HOLD_W=float(os.environ.get('TETRA_SHIFT_HOLD_W','-22.0'))
-TYPEABLE=None
-# T12: a Magic rule may type several letters at once ("he " after Space t). The analyser scores per key press, so it can't
-# see that there are fewer of them. SAVE_W: what 1% fewer presses is worth. A same-finger pair costs 63 ms more than another
-# pair and 12 points per 1%; a whole press takes about 110-150 ms, so 21-28 points by time. Half of that is counted, because
-# choosing the rule in time takes thought. Thumbs: per 100 typed characters the Magic thumb (Shift, Magic, its letter) may do
-# THUMB_A presses and both thumbs THUMB_AB, about what the T11 winner's thumbs do; each press over that costs THUMB_W.
-SAVE_W=float(os.environ.get('T12_SAVE','2')); THUMB_A=float(os.environ.get('T12_THUMB_A','12')); THUMB_AB=float(os.environ.get('T12_THUMB_AB','26.5')); THUMB_W=float(os.environ.get('T12_THUMB_W','25'))
-_CNT={}
 LASTQ=[]      # T13: the scores of the last eval_many without the points for saved presses: how good the typing itself is
 # T15: word pairs. At the start of a word, its first letter and then a second key type the whole word and the Space after it:
 # b + c = "because ". rules['wpair'] = {word: second key}. Only pairs that hardly ever start an English word are allowed
@@ -165,388 +92,6 @@ def wpair_drop(rules):
         if b==a or (a,b) in seen or S[a+b]>lim or any(S[a+t]>lim for t in L) or (a in ms and b in (a,*ms[a])): bad[w]=b
         else: seen.add((a,b))
     return bad
-# T15: costs that need the whole typed text (they span 3 or 4 presses), measured from TypeGG's typists, points per 1% of
-# presses (12 = a same-finger pair = half a key press): the same finger with two keys between (7% of a key), the 4th step
-# of a one-hand run (rolls gain less by then) and later ones, and a roll right after a same-finger pair (it loses half its gain).
-FLOW_W=[float(x) for x in os.environ.get('T15_FLOW','-1.7,-1,-2,-3').split(',')]
-_TXT={}
-def _keep(name,t=None):
-    if name not in _TXT:
-        if t is None: t=open(M+'/data/corpus_raw/'+name).read()
-        while _TXT and sum(map(len,_TXT.values()))>4e7: _TXT.pop(next(iter(_TXT)))
-        _TXT[name]=t.encode('latin-1','replace')
-    return _TXT[name]
-def flow(I, name):
-    """(same finger 2 between, 4th step, 5th+ step, roll after a same-finger pair), % of presses"""
-    t=_keep(name); f=[-1]*256
-    for k,v in I.items():
-        if len(k)==1 and ord(k)<256: f[ord(k)]=v['f']
-    if FAST: return fast.flow(t,f)
-    n=len(t); c=[0]*4; F=[f[x] for x in t]; r=0
-    for i in range(1,n):
-        a,b=F[i-1],F[i]; r=r+1 if a>=0 and b>=0 and a!=b and (a<=4)==(b<=4) else 0
-        if r==4: c[1]+=1
-        elif r>4: c[2]+=1
-        if r and i>1 and F[i-2]==a and t[i-2]!=t[i-1]: c[3]+=1
-        if i>2 and b>=0 and F[i-3]==b and t[i-3]!=t[i] and a!=b and F[i-2]!=b: c[0]+=1
-    return [100.0*x/max(n,1) for x in c]
-# T16: what a rule must earn: RULE_P points each, taken off the score, instead of a limit on their number. In T14's best layout
-# the 20th to 30th rule still earned about 0.5 each, the 40th 0.25, the 80th 0.13. The same swap after another letter is mostly
-# learned already, so it costs FAM_P.
-RULE_P=float(os.environ.get('T16_RULE','0.5')); FAM_P=float(os.environ.get('T16_FAM','0.2'))
-def rule_price(rules):
-    sw=[frozenset(c) for _,c in cycles(rules.get('adapt') or {},1)]+[frozenset(c) for _,c in cycles(rules.get('adapt2') or {},2)]; k=len(set(sw))
-    n=len(rules.get('magic') or {})+len(rules.get('magic2') or {})+len(rules.get('mswap') or {})+len(rules.get('cswap') or {})+len(rules.get('wpair') or {})
-    return RULE_P*(n+k)+FAM_P*(len(sw)-k)
-def press_info(rules, I, name, screen=False):
-    """(presses per character, Magic thumb and Space thumb presses per 100 characters) of a typed text"""
-    raw=SCREEN_RAW_CASE if screen else RAW_CASE
-    sp={s:b for s,b in (rules.get('shiftp') or {}).items() if b in I and s not in I}
-    _,_,nhold,ntype,saved=_emit_entry(dict(rules,shiftp=sp), raw)
-    if name not in _CNT:
-        t=open(M+'/data/corpus_raw/'+name).read()
-        if len(_CNT)>4000: _CNT.clear()
-        _keep(name,t)
-        _CNT[name]=(t.count(SHIFT)+t.count('@')+t.count(XA), t.count(' ')+t.count(ENTER)+t.count(XB))
-    a,b=_CNT[name]; n=max(ntype+saved,1)
-    return ntype/n, 100.0*(a+nhold)/n, 100.0*b/n
-def whole_score(per_press, rules, I, name, screen=False):
-    """T12: the analyser's score per 100 presses turned into one per 100 typed characters, plus the presses saved, less thumb overwork"""
-    if not T3: return per_press
-    # T15: the average over the presses that are left (before: times the presses per character, which punished saving presses
-    # once the average is above 0), the text-wide costs, and 2 points for each word pair on one finger (it can't be held together)
-    k,a,b=press_info(rules,I,name,screen)
-    bad=sum(1 for w,q in (rules.get('wpair') or {}).items() if q in I and w[0] in I and I[q]['f']==I[w[0]]['f'])
-    return per_press+sum(w*x for w,x in zip(FLOW_W,flow(I,name)))+SAVE_W*100*(1-k)-THUMB_W*(max(0.0,a-THUMB_A)+max(0.0,a+b-THUMB_AB))-2.0*bad-rule_price(rules)
-HOLD=os.environ.get('T12_HOLD','1')=='1'      # T12: Magic still held down after a phrase that ends in Space makes the next letter a capital
-def cycles(m, n):
-    """The swaps of a rule table {(last letters..., typed): key}, as (last letters, (a, b)) or (last letters, (a, b, c)): a is
-    typed with b's key, b with c's and c with a's."""
-    out=[]; seen=set()
-    for k in m:
-        if k in seen: continue
-        cx=k[:n]; c=[k[n]]; seen.add(k)
-        while True:
-            t=m.get(cx+(c[-1],))
-            if t is None or t==c[0] or t in c: break
-            c.append(t); seen.add(cx+(t,))
-        i=c.index(min(c)); out.append((cx,tuple(c[i:]+c[:i])))
-    return out
-def a2_full(rules):
-    """T12: a swap after two letters may use keys that a swap after the last letter moves too: there, that whole one-letter
-    swap is off, and the keys it leaves over type their own letters."""
-    a2=dict(rules.get('adapt2') or {}); ad=rules.get('adapt') or {}
-    if not a2 or not ad: return a2
-    by={}
-    for (y,),c in cycles(ad,1): by.setdefault(y,[]).append(c)
-    ctx={}
-    for x,y,z in a2: ctx.setdefault((x,y),set()).add(z)
-    for (x,y),ks in ctx.items():
-        for c in by.get(y,()):
-            if ks&set(c):
-                for t in c:
-                    if t not in ks: a2[(x,y,t)]=t
-    return a2
-def _emit_entry(rules, raw):
-    """(text with placeholders, held flags, new Shift holds for chords, key presses) for the rules,
-    cached: it depends only on the rules and on WHICH symbols are stacked, not on their keys."""
-    global TYPEABLE
-    sp=rules.get('shiftp') or {}
-    ck=(json.dumps([sorted(rules.get('magic',{}).items()),sorted((''.join(k),v) for k,v in rules.get('adapt',{}).items()),
-                    sorted((''.join(k),v) for k,v in rules.get('magic2',{}).items()),sorted((''.join(k),v) for k,v in rules.get('adapt2',{}).items()),
-                    sorted((k,list(v)) for k,v in rules.get('mswap',{}).items()),sorted(sp),HOLD,sorted((rules.get('wpair') or {}).items())]),len(raw),raw[:64])
-    if ck in _EMIT_CACHE:
-        return _EMIT_CACHE[ck]
-    out,held,saved=_t3_emissions(rules, raw)
-    es=''.join(out)
-    if TYPEABLE is None:
-        TYPEABLE=set(LETTERS)|set(" '.,-\"?")|{SHIFT,ENTER,'@'}|set(PH.values())
-    nhold=held.count(2)
-    ntype=sum(es.count(c) for c in TYPEABLE)+nhold+sum(es.count(chr(WP+ord(b))) for b in set((rules.get('wpair') or {}).values()))
-    if len(_EMIT_CACHE)>=3: _EMIT_CACHE.pop(next(iter(_EMIT_CACHE)))
-    _EMIT_CACHE[ck]=(es,held,nhold,ntype,saved)
-    return _EMIT_CACHE[ck]
-
-def t3_emissions(rules, raw):
-    """What is typed for the text on the Tetra thumbs, before any copy is chosen (as one string):
-    capitals become Shift + letter, line breaks Enter, Magic '@' with the rules as in transform().
-    A capital that Magic would type is typed with its own key: the thumb holding Shift can't press
-    Magic too. It depends only on the rules, so the last few results are kept."""
-    sp=rules.get('shiftp') or {}
-    # the cache holds the text with a placeholder for each stacked symbol, so it depends on WHICH
-    # symbols are stacked but not on their keys: every pairing relabels the same text
-    es,held,_,_,_=_emit_entry(rules, raw)
-    if sp:
-        es=es.translate({ord(PH[s]):b for s,b in sp.items()})
-    return es,held
-
-def shift_hold_pct(rules, raw):
-    """T5: new Shift presses made for Shift symbols (a chord, so not in the typed key sequence), as a %
-    of all key presses."""
-    if not rules.get('shiftp'):
-        return 0.0
-    _,_,nhold,ntype,_=_emit_entry(rules, raw)
-    return 100.0*nhold/max(ntype,1)
-
-def shift_hold_adj(rules, I, screen=False):
-    """The score's charge for those Shift presses (0 outside the Tetra thumb setup). The stacked symbols are
-    the ones write_corpus types: base key on the board, no key of their own."""
-    if not T3 or not rules.get('shiftp'):
-        return 0.0
-    sp={s:b for s,b in rules['shiftp'].items() if b in I and s not in I}
-    if not sp:
-        return 0.0
-    return SHIFT_HOLD_W*shift_hold_pct(dict(rules,shiftp=sp), SCREEN_RAW_CASE if screen else RAW_CASE)
-
-import fast, sys
-FAST=fast.LIB is not None and not os.environ.get('T12_SLOW')      # (checked against the Python code by fast_ok())
-def fast_ok(rows, sets, raw):
-    """The C version must give exactly what the Python version gives; else it is switched off."""
-    global FAST
-    if not FAST: return False
-    I=keyinfo(rows); saved=FAST
-    try:
-        for ru in sets:
-            got=[]
-            for f in (True,False):
-                FAST=f; _EMIT_CACHE.clear(); got.append((transform_t3(ru,I,raw),bytes(t3_emissions(ru,raw)[1]),_emit_entry(ru,raw)[4]))
-            if got[0]!=got[1]: saved=False; break
-    except Exception: saved=False
-    FAST=saved; _EMIT_CACHE.clear()
-    return FAST
-def _t3_emissions(rules, raw):
-    if FAST: return fast.emissions(sys.modules[__name__], rules, raw)
-    # held[j] = 1 when key j is pressed while Shift is held: Shift is pressed once for a run of
-    # capitals (US, THE) and held through it, as a typist does
-    magic=rules.get('magic',{}); adapt=rules.get('adapt',{})
-    magic2=rules.get('magic2',{}); adapt2=a2_full(rules); mswap=rules.get('mswap',{})
-    sp=rules.get('shiftp') or {}
-    wp={}
-    for w,b in (rules.get('wpair') or {}).items(): wp.setdefault(w[0],[]).append((w[1:]+' ',b))
-    # down: Shift is being held. It goes down for a capital or a Shift symbol and stays down through
-    # spaces (Shift + Space is still a space), so a capital or Shift symbol after it needs no new Shift
-    # press ("! The": one press); any other key lets it go. held[j] = 2 marks a Shift symbol that needs a
-    # new Shift press (charged by shift_hold_adj; a capital's new press is the Shift key in the text).
-    out=[]; held=bytearray(); prev=''; prev2=''; lastmagic=False; down=False
-    skip=saved=0; many=False      # T12: characters still covered by a Magic press that typed several; whether the last press was one
-    longest={}                    # is any rule longer than one letter?
-    multi=any(len(v)>1 for v in magic.values()) or any(len(v)>1 for v in magic2.values())
-    for i0,ch0 in enumerate(raw):
-        if skip: skip-=1; continue
-        if wp and prev in wp and prev2 in (' ','\n'):      # T15: the second key of a word pair
-            w,b=next(((w,b) for w,b in wp[prev] if raw.startswith(w,i0)),(None,None))
-            if w:
-                out.append(chr(WP+ord(b))); held.append(0); saved+=len(w)-1; skip=len(w)-1
-                prev2,prev=w[-2] if len(w)>1 else prev,' '; lastmagic=many=False; down=False; continue
-        if ch0=='\n':
-            out.append(ENTER); held.append(0); prev2=prev; prev='\n'; lastmagic=many=False; down=False; continue
-        if ch0 in sp:
-            # a Shift-stacked symbol: its punctuation key (a placeholder here, relabelled in
-            # t3_emissions), pressed while the Shift thumb holds Shift. Shift is a chord, not a key in
-            # the finger sequence: the fingers still go straight from the key before to this one, so
-            # no Shift press is put between them (that hid same-finger pairs and scissors and made
-            # stacking a common symbol look cheaper than not stacking it). The Shift thumb's extra
-            # load is in its press share (load_layout.go). No rule acts on it or on the key right
-            # after it, and Magic never types it.
-            if HOLD and many and prev==' ' and not down: down=True; saved+=1      # T12: Magic is still held
-            out.append(PH[ch0]); held.append(1 if down else 2)
-            prev2=prev; prev='\x01'; lastmagic=many=False; down=True
-            continue
-        ch=ch0.lower()
-        cap=ch!=ch0 and ch in LETTERS
-        if cap and not down:
-            if HOLD and many and prev==' ': saved+=1      # T12: Magic is still held after its Space: no Shift press
-            else: out.append(SHIFT); held.append(0)
-        if cap: down=True
-        elif ch0!=' ': down=False
-        emit=ch
-        if multi and not cap and not lastmagic and not many and prev in RULECH and prev not in mswap:
-            w=magic2.get((prev2,prev)) or magic.get(prev)
-            if w and len(w)>1 and raw.startswith(w,i0):
-                out.append('@'); held.append(0); saved+=len(w)-1; skip=len(w)-1
-                prev2,prev=w[-2],w[-1]; many=True; continue
-        if prev in RULECH and not lastmagic:
-            if prev in mswap:
-                c_, x_ = mswap[prev]
-                if cap and ch in (c_,prev,x_): emit=ch   # T9: while Shift is held a Magic swap is off (its thumb can't press Magic): every key types its own letter
-                elif ch==c_: emit='M'
-                elif ch==prev: emit=x_
-                elif ch==x_: emit=c_
-                elif (prev,ch) in adapt: emit=adapt[(prev,ch)]
-            elif prev in magic:
-                if magic[prev]==ch: emit='M'
-                elif (prev,ch) in adapt: emit=adapt[(prev,ch)]
-            elif (prev,ch) in adapt: emit=adapt[(prev,ch)]   # T7: a swap on a double letter (Amber's e e/u) comes before Magic's repeat
-            elif ch==prev: emit='M'
-            if magic2 and (prev2,prev) in magic2:
-                if ch==magic2[(prev2,prev)]: emit='M'
-                elif emit=='M': emit=adapt.get((prev,ch),ch)   # T9: Magic is taken here; the letter's key may itself be swapped after this letter
-            if emit=='M' and (cap or (many and prev not in mswap)): emit=adapt.get((prev,ch),ch)   # T12: never Magic twice in a row
-            if adapt2 and (prev2,prev,ch) in adapt2:
-                t_=adapt2[(prev2,prev,ch)]
-                if t_!=ch or emit!='M': emit=t_
-        if cap and emit in SYMKEYS: emit=ch   # T9: Shift + a punctuation key is its Shift symbol, so a swap with one is off while Shift is held
-        if emit=='M':
-            out.append('@'); lastmagic=True
-        else:
-            out.append(emit); lastmagic=False
-        many=False
-        held.append(1 if down else 0)
-        prev2=prev; prev=ch
-    return out,held,saved
-
-def transform_t3(rules, I, raw):
-    """Corpus for the Tetra thumbs (see t3_emissions), with the two chiral keys: both copies of
-    the thumb letter (one per thumb) and of the duplicated finger letter (one per hand) type the
-    same letter, so the TYPIST picks the copy, knowing the keys around it (the rules decide what
-    is typed, not which copy, so the whole sequence is known): first never the same thumb or
-    finger as the key just before or just after, then preferably not the same as the key two
-    before or two after (a skip), and otherwise the copy on the hand opposite to the last key
-    ('opp') or on the same hand ('same')."""
-    T=T3; x=T.get('x'); dup=T.get('dup'); mode=T.get('mode','opp'); aside=T.get('aside',0)
-    es,held=t3_emissions(rules, raw)
-    if FAST and not x and not dup: return fast.copies(sys.modules[__name__], es, held, I, T, rules.get('cswap'))
-    fing_of={k:v['f'] for k,v in I.items()}; hand_of={k:(0 if v['f']<=4 else 1) for k,v in I.items()}
-    TA=('T',aside); TB=('T',1-aside)
-    where={SHIFT:TA,'@':TA,XA:TA,ENTER:TB,' ':TB,XB:TB}
-    side={SHIFT:aside,'@':aside,XA:aside,ENTER:1-aside,' ':1-aside,XB:1-aside}
-    dupok=bool(dup) and dup in fing_of and DUPK in fing_of
-    cps={}
-    xa,xb,xf=t3_copies(T)
-    if x:
-        cps[x]=([(x,fing_of[x],hand_of[x])] if (xf and x in fing_of) else [])+([(XA,TA,aside)] if xa else [])+([(XB,TB,1-aside)] if xb else [])
-        if not cps[x]: del cps[x]
-    mA,mB=mirrored(T)
-    if mA in fing_of: cps[mA]=[(mA,fing_of[mA],hand_of[mA]),(XA,TA,aside)]
-    if mB=='@': cps['@']=[('@',TA,aside),(XB,TB,1-aside)]      # T15: a second Magic key on the Space thumb
-    elif mB in fing_of: cps[mB]=[(mB,fing_of[mB],hand_of[mB]),(XB,TB,1-aside)]
-    if dupok: cps[dup]=[(dup,fing_of[dup],hand_of[dup]),(DUPK,fing_of[DUPK],hand_of[DUPK])]
-    handk=dict(hand_of); handk.update(side)
-    def chiral_pass(seq):
-        # chiral swaps {a: b}: two keys on different hands that trade letters by the hand that
-        # pressed last: after a press by a's hand, a is typed with b's key and b with a's key, so a
-        # is always typed by the other hand and b by the same hand (thumb presses count for their hand)
-        cs=rules.get('cswap') or {}
-        if not cs: return seq if isinstance(seq,str) else ''.join(seq)
-        keyof={k:k for k in fing_of}
-        if x and not xf and xa!=xb: keyof[x]=XA if xa else XB      # a thumb letter: its thumb key
-        pairs={}
-        for a,b in cs.items():
-            if dup in (a,b): continue
-            ka,kb=keyof.get(a),keyof.get(b)
-            if ka is None or kb is None or ka==kb: continue
-            ha,hb=handk.get(ka),handk.get(kb)
-            if ha is None or hb is None or ha==hb: continue      # chiral only: the keys on different hands
-            pairs[ka]=(kb,ha); pairs[kb]=(ka,ha)
-        if not pairs: return seq if isinstance(seq,str) else ''.join(seq)
-        o=[]; last=None
-        for k in seq:
-            if '\ue100'<=k<'\ue180': o.append(k); last=handk.get(chr(ord(k)-WP),last); continue
-            if k in pairs:
-                p,hs=pairs[k]
-                if last==hs: k=p
-            o.append(k)
-            h=handk.get(k)
-            if h is not None: last=h
-        return ''.join(o)
-    if not cps: return chiral_pass(es)
-    out=list(es)
-    n=len(out)
-    def fid(j):
-        if j<0 or j>=n: return None
-        k=out[j]
-        if '\ue100'<=k<'\ue180': return fing_of.get(chr(ord(k)-WP))
-        if k in cps: return None          # a copy not chosen yet
-        if k in where: return where[k]
-        return fing_of.get(k)
-    pos={k:(v['x'],v['f']) for k,v in I.items()}
-    def stretch(a,b):
-        # the analyzer's lateral stretch (core/stats.go StretchRating) between two finger keys of one hand
-        A,B=[pos.get(chr(ord(q)-WP) if q and '\ue100'<=q<'\ue180' else q) for q in (a,b)]
-        if not A or not B or A[1]==B[1] or (A[1]<=4)!=(B[1]<=4) or A[1] in (4,5) or B[1] in (4,5): return 0.0
-        dx=max(abs(A[0]-B[0])-0.25,0.0); fx=abs(A[1]-B[1])
-        return 80*max((dx/fx)**2-1,0.0)
-    def hnd(j):
-        if j<0: return None
-        k=out[j]
-        if '\ue100'<=k<'\ue180': k=chr(ord(k)-WP)
-        if k in side: return side[k]
-        return hand_of.get(k)
-    for i in [m.start() for m in re.finditer('['+re.escape(''.join(cps))+']', es)]:
-        c=cps[out[i]]
-        if held[i]:
-            c=[q for q in c if q[1]!=TA] or c   # the Shift thumb is busy holding Shift (if it is the only copy: one-shot Shift, then the letter)
-        if len(c)==1: out[i]=c[0][0]; continue
-        n1,a1,n2,a2=fid(i-1),fid(i+1),fid(i-2),fid(i+2)
-        hard=[q for q in c if q[1]!=n1 and q[1]!=a1] or c
-        soft=[q for q in hard if q[1]!=n2 and q[1]!=a2] or hard
-        if len(soft)==1: out[i]=soft[0][0]; continue
-        if mode=='own': out[i]=soft[0][0]; continue      # T11: the finger key, unless the thumb copy saves a same-finger pair or skip
-        # then the copy that makes no lateral stretch (or the smallest) with the key before and after
-        # (a copy not chosen yet next to it counts as unknown)
-        pk=out[i-1] if i>0 else None
-        nk=out[i+1] if i+1<n and out[i+1] not in cps else None
-        cost=[stretch(pk,q[0])+stretch(q[0],nk) for q in soft]
-        if max(cost)>min(cost):
-            soft=[q for q,cq in zip(soft,cost) if cq<=min(cost)+1e-9]
-            if len(soft)==1: out[i]=soft[0][0]; continue
-        last=hnd(i-1)
-        if last is None or soft[0][2]==soft[1][2]: out[i]=soft[0][0]; continue
-        want=(1-last) if mode=='opp' else last
-        out[i]=soft[0][0] if soft[0][2]==want else soft[1][0]
-    return chiral_pass(out)
-
-def _corpus_cleanup(keep=30):
-    """Delete the oldest rule corpora (each candidate rule set writes its own 2.5-10 MB text), so
-    a long run doesn't fill the disk. Called only BEFORE a batch writes its corpora, never while
-    one is being scored (a corpus is written again when it is needed again)."""
-    d0=M+'/data/corpus_raw'
-    try:
-        fs=[os.path.join(d0,f) for f in os.listdir(d0) if f.startswith(('tc_','ts_'))]
-        if len(fs)>keep:
-            fs.sort(key=os.path.getmtime)
-            for f in fs[:len(fs)-keep]:
-                try: os.remove(f)
-                except OSError: pass
-        pd=M+'/data/corpus_parsed/standard_engine'
-        if os.path.isdir(pd):
-            ps=[os.path.join(pd,f) for f in os.listdir(pd) if '_tc_' in f or '_ts_' in f]
-            if len(ps)>4*keep:
-                ps.sort(key=os.path.getmtime)
-                for f in ps[:len(ps)-4*keep]:
-                    try: os.remove(f)
-                    except OSError: pass
-    except OSError:
-        pass
-
-SCREEN_RAW=RAW[:2500000]
-SCREEN_RAW_CASE=RAW_CASE[:2500000]
-def write_corpus(rules,I,space_side,screen=False):
-    # T5: a stacked symbol is typed only when its base key is on this board (a reference layout
-    # without that key leaves the symbol out, as before)
-    sp0=rules.get('shiftp') or {}
-    # a symbol with a key of its own (" and ? on the pinky alt keys) is typed with that key, not stacked
-    sp={s:b for s,b in sp0.items() if b in I and s not in I}
-    if sp!=sp0: rules=dict(rules,shiftp=sp)
-    # the source text is part of the name: a typed corpus made from one text must never be reused
-    # for another in the same folder (e.g. a monkeyracer check after an iweb10m run)
-    key=hashlib.md5(json.dumps([CORPUS,len(RAW_CASE),sorted(sp.items()),sorted((k,list(v)) for k,v in rules.get('mswap',{}).items()),sorted(rules.get('magic',{}).items()),sorted(map(list,rules.get('adapt',{}).items())),sorted((''.join(k),v) for k,v in rules.get('magic2',{}).items()),sorted((''.join(k),v) for k,v in rules.get('adapt2',{}).items()),sorted((rules.get('wpair') or {}).items()),rules.get('chiral',False),sorted(rules.get('cswap',{}).items()),space_side,sorted((k,v['f']) for k,v in I.items()) if rules.get('chiral') else 0]).encode()).hexdigest()[:10]
-    if T3:
-        chir=bool(T3.get('x') or any(mirrored(T3)) or T3.get('dup') or rules.get('cswap'))
-        key=hashlib.md5((key+('t3v11' if HOLD else 't3v11n')+json.dumps([[T3.get(k) for k in ('x','dup','mode','aside')]+list(t3_copies(T3))+list(mirrored(T3)),   # the key order on a thumb doesn't change what is typed
-              # a chiral copy is picked by the hand of the keys around it, and a second finger
-              # key also by their fingers and sideways positions (stretches)
-              sorted((k,v['f'],round(v['x'],4)) for k,v in I.items()) if (T3.get('dup') or t3_copies(T3)[2] or any(mirrored(T3))) else sorted((k,v['f']<=4) for k,v in I.items()) if chir else 0],default=str)).encode()).hexdigest()[:10]
-    name=('ts_' if screen else 'tc_')+key; p=M+'/data/corpus_raw/'+name
-    if not os.path.exists(p):
-        if T3:
-            txt=transform_t3(rules,I,SCREEN_RAW_CASE if screen else RAW_CASE)
-            if rules.get('wpair'): txt=txt.translate({WP+ord(b):b for b in rules['wpair'].values()})
-        else:
-            txt=transform(rules,I,space_side,SCREEN_RAW if screen else None)
-        open(p,'w').write(txt)
-    return name
-
 FILL=list('~{}^[]_=+*')   # placeholders: chars that almost never occur
 SYMS=['.',',',"'",'-','?','"','!',';',':','/']
 def thumbs_for(space_side,rules):
@@ -570,8 +115,6 @@ def rows_for(rows,rules):
     for r in rows:
         out.append(' '.join(next(fill) if tok in on else tok for tok in r.split()))
     return out
-def write_layout(name,rows,space_side,rules):
-    json.dump(mk.layout(rows_for(rows,rules),thumbs_for(space_side,rules)),open(f'{M}/data/layouts/{name}.jsonc','w'),indent=1)
 EXTRA_PINS=''   # T8: letters a search version keeps in place (search_t8.py)
 def pins_for(rules):
     return EXTRA_PINS+' @#'+(SHIFT+ENTER+XA+XB if T3 else '')+DEAD+''.join(rules.get('thumb',{}).values())
@@ -620,66 +163,6 @@ def chiral_ok(rows, T=None):
         if T['x'] in toks:
             return (toks.index(T['x']) >= len(toks) // 2) != copy_right
     return True
-
-def eval_many(items, tag='bm', screen=False, t3s=None):
-    """Score many (rows, space_side, rules) in ONE mana2 call (mana2 start-up
-    dominates single calls, so this is several times faster). t3s: optional thumb setup
-    for each item (Tetra 3-key thumbs), instead of the current one."""
-    global T3
-    if not items:
-        return []
-    _corpus_cleanup()
-    parts = []; adj = []; info = []
-    saved = T3
-    try:
-        for i, (rows, side, rules) in enumerate(items):
-            if t3s is not None:
-                T3 = t3s[i]
-            I = keyinfo(rows)
-            write_layout(f'{tag}{i}', rows, side, rules)
-            nm = write_corpus(rules, I, side, screen); parts.append(f'(corpus {nm}) (score {tag}{i})')
-            adj.append(shift_hold_adj(rules, I, screen)); info.append((whole_score(0.0, rules, I, nm, screen), press_info(rules, I, nm, screen)[0] if T3 else 1.0))
-    finally:
-        T3 = saved
-    out = []
-    for k in range(0, len(parts), 40):
-        o = run(' '.join(parts[k:k+40]))
-        vals = []
-        for l in o.split('\n'):
-            try:
-                vals.append(float(l.strip()))
-            except ValueError:
-                pass
-        if len(vals) != len(parts[k:k+40]):
-            raise RuntimeError('batch score parse failed: ' + o[-500:])
-        out += vals
-    global LASTQ
-    tot = [v + a + w for v, a, (w, k) in zip(out, adj, info)]; LASTQ = [t - SAVE_W * 100 * (1 - k) + rule_price(it[2]) for t, (_, k), it in zip(tot, info, items)]
-    return tot
-
-def score(name):
-    o=run(f'score {name}')
-    return float(o.strip().split()[-1])
-
-def gen(base,n):
-    o=run(f'generate {base} {n}')
-    blocks=re.findall(r'Layout (\d+) \(appeared (\d+) times?\): (-?[\d.]+)\n[^\n]*\n((?:[^\n]*\n){3})thumbs',o)
-    res=[]
-    for num,cnt,sc,grid in blocks:
-        rows=[' '.join(l.split()) for l in grid.strip('\n').split('\n')]
-        res.append((float(sc),int(cnt),rows))
-    res.sort(key=lambda t:-t[0]); return res
-
-def set_pins(p):
-    f=M+'/config.jsonc'; s=open(f).read()
-    s=re.sub(r'"pins": ".*?"(,?)\s*\n',lambda m:'"pins": '+json.dumps(p)+m.group(1)+'\n',s); open(f,'w').write(s)
-
-def eval_rules(rows,space_side,rules,tag='ev'):
-    _corpus_cleanup()
-    I=keyinfo(rows)
-    write_layout(tag,rows,space_side,rules)
-    nm=write_corpus(rules,I,space_side); set_corpus(nm)
-    return whole_score(score(tag)+shift_hold_adj(rules,I),rules,I,nm)
 
 def candidates(rows,space_side,rules):
     I=keyinfo(rows)
@@ -847,7 +330,6 @@ def cswap_ok(rules):
     cs=rules.get('cswap',{})
     lets=list(cs)+list(cs.values())
     return len(set(lets))==len(lets)
-RULE_THR=0.15  # a Magic / adaptive / magic-swap rule must improve the score by at least this much to be kept
 
 def _copy(rules):
     return {'magic':dict(rules.get('magic',{})),'adapt':dict(rules.get('adapt',{})),'chiral':rules.get('chiral',False),
@@ -882,20 +364,6 @@ def _removals(rules):
     for w,b in (rules.get('wpair') or {}).items():
         r=_copy(rules); del r['wpair'][w]; out.append((('wpair',w,b),r))
     return out
-def prune(rows,space_side,rules,thr=RULE_THR,log=print):
-    """Drop rules that no longer earn their keep (later rules can make earlier ones redundant):
-    repeatedly remove the rule whose removal costs least, while that cost is below thr."""
-    base=eval_rules(rows,space_side,rules)
-    while True:
-        cands=_removals(rules)
-        if not cands: break
-        scores=eval_many([(rows,space_side,r) for _,r in cands])
-        loss,i=min((base-sc,i) for i,sc in enumerate(scores))
-        if loss>=thr: break
-        log(f'  -{cands[i][0]}  costs only {loss:.3f}')
-        rules=cands[i][1]; base=scores[i]
-    return rules,base
-
 def cswap_candidates(rows,space_side,rules,na=3,nb=3):
     """Chiral swap candidates ('cswap', a, b) on the Tetra thumbs: a = the thumb letter and the letters
     that meet their own hand worst (same-finger pairs and stretches with keys of that hand), b = the
@@ -924,30 +392,6 @@ def cswap_candidates(rows,space_side,rules,na=3,nb=3):
         others=sorted((MONO.get(k,0),k) for k,h in hand.items() if h!=hand[a] and k not in used and k not in (a,x,dup,DUPK))
         out+=[('cswap',a,b) for _,b in others[:nb]]
     return out
-
-def greedy(rows,space_side,rules,thr,maxsteps=20,log=print,progress=None,stop_at=None):
-    import time as _t
-    base=eval_rules(rows,space_side,rules)
-    for step in range(maxsteps):
-        if stop_at and _t.time()>stop_at: break   # time-boxed run: keep the rules found so far
-        mags,ads=candidates(rows,space_side,rules)
-        used=thumbs_for(space_side,rules)
-        free=[f'{sd}{i}' for sd in (0,1) for i in (0,2) if used[sd][i]=='skip'] if THUMB_SYMBOLS else []
-        onrow={t for r in rows for t in r.split()}
-        tc=[('thumb',s,f) for s in SYMS if s in onrow and s not in rules.get('thumb',{}).values() for f in free]
-        # chiral as built here needs an extra thumb key, so it is only offered when the board has one
-        csw=cswap_candidates(rows,space_side,rules) if T3 else []
-        cands=[c for c in mags+ads+tc+csw+([('chiral',)] if THUMB_SYMBOLS else []) if within_budget(apply(rules,c))]
-        if not cands: break
-        quick=eval_many([(rows,space_side,apply(rules,c)) for c in cands], tag='sc', screen=True)
-        top=[cands[i] for _,i in sorted(zip(quick,range(len(cands))),reverse=True)[:4]]
-        scores=eval_many([(rows,space_side,apply(rules,c)) for c in top])
-        best=max(zip(scores,range(len(top))))
-        best=(best[0],top[best[1]])
-        if best[0]-base<thr: break
-        rules=apply(rules,best[1]); log(f'  +{best[1]}  {base:.4f} -> {best[0]:.4f}'); base=best[0]
-        if progress: progress(rules, base)
-    return rules,base
 
 def rule_symbols(rules):
     """Every character a Magic / adaptive / swap rule mentions (trigger, typed letter or key)."""
@@ -1016,3 +460,56 @@ def best_shiftp(rows,rules,flips=False,tag='sp',log=print,score_fn=None):
             log(f'  flip: {best[0]:.4f} -> {top[0]:.4f}  {top[2]}')
             best=top
     return best[1],dict(rules,shiftp=best[2]),best[0]
+
+# ---------- the score: Troter's scorer (troter.c, troter.py, prices.toml)
+_ENG={}; COVER=1.0      # COVER: what covering a key costs, to see how much a result depends on it
+def engine():
+    if COVER not in _ENG:
+        e=_ENG[COVER]=troter.Scorer(prices=troter.PriceList(cover=COVER)); e.add_text('all',RAW_CASE,cleaned=True); e.add_text('screen',SCREEN_RAW_CASE,cleaned=True)
+    return _ENG[COVER]
+SCREEN_RAW_CASE=RAW_CASE[:2500000]
+def set_screen(t):
+    """The shorter text for quick scores."""
+    global SCREEN_RAW_CASE
+    SCREEN_RAW_CASE=t; _ENG.clear()
+def rule_price(rules): return -engine().rule_price(rules)
+def on_board(rows,rules,thumb_magic=True):
+    """(board with this stagger, thumb keys)"""
+    th=thumbs_for(0,rules); x=(T3 or {}).get('x'); xa,xb,xf=t3_copies(T3)
+    if not thumb_magic: th=[['skip' if k=='@' else k for k in t] for t in th]      # Magic is a finger key there
+    if x: assert xa!=xb and not xf,'a thumb letter has one key'; th=[[x if k==(XA if xa else XB) else k for k in t] for t in th]
+    return mk.layout(rows_for(rows,rules),th),th
+def evaluate(rows,rules,screen=False,thumb_magic=True):
+    lay,th=on_board(rows,rules,thumb_magic); return engine().evaluate(lay,rows,rules,th,T3,'screen' if screen else 'all')
+def eval_rules(rows,space_side,rules,tag=''): return evaluate(rows,rules)['score']
+def eval_many(items,tag='',screen=False,t3s=None):
+    """Scores of many (rows, 0, rules). t3s: a thumb setup for each, instead of the current one."""
+    global T3,LASTQ
+    saved=T3; out=[]
+    try:
+        for i,(rows,_,rules) in enumerate(items):
+            if t3s is not None: T3=t3s[i]
+            out.append(evaluate(rows,rules,screen))
+    finally: T3=saved
+    LASTQ=[r['score']-troter_saved(r)-r['rules_cost'] for r in out]
+    return [r['score'] for r in out]
+def troter_saved(r): return engine().p.text['saved_press']*r['saved']
+def improve(rows,rules,tag=''):
+    """Trades letters while it gets better. The climb keeps the text of the layout it starts from, so its result is checked with its own text and kept only if it really is better (up to 3 times)."""
+    cur=evaluate(rows,rules)['score']
+    for _ in range(3):
+        lay,th=on_board(rows,rules); new=engine().climb(lay,rows,rules,th,T3,pins_for(rules))
+        if new==rows or not complete(new,rules): break
+        s=evaluate(new,rules)['score']
+        if s<=cur+1e-9: break
+        rows,cur=new,s
+    return rows
+def typed(rows,rules):
+    """(the key presses for the text as one string, held flags), for verify.py"""
+    lay,th=on_board(rows,rules); e=engine(); _,_,keys=e.board(lay,rows,th); return e._grams(rules,keys,T3 or {},'all',want=True)
+def unclean(r):
+    r=troter.from_json(r)
+    for k,v in (('thumb',{}),('chiral',False),('magic',{}),('mswap',{}),('cswap',{}),('wpair',{})): r.setdefault(k,v)
+    if 'shiftp' not in r: r['shiftp']=dict(DEFAULT_SHIFTP)
+    return r
+def clean(r): return {k:(v if k not in ('adapt','magic2','adapt2') else {''.join(q):b for q,b in v.items()}) for k,v in r.items()}

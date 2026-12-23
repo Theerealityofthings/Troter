@@ -24,7 +24,9 @@ Scores can't be compared between rows, because the prices behind them changed. T
 | T15 | Word pairs: two keys held together type a common word |
 | T16 | Every rule must earn its place. Awkward moves cost more |
 | T17 | Redirects pushed toward Gallium's level |
-| T18 | Each kind of roll earns what it was measured to save |
+| T18 | Each kind of roll earns what it was measured to save. Stopped part-way when T19 was ready |
+| T19 | Redirects are priced with the typos they cause, and held nearer Gallium's level |
+| T20 | Troter's own scorer replaces mana2: 12 to 15 times faster, and it counts every group of three keys |
 
 T17 was still running when this page was written. In its second stage its best layout went from 33.6 to 34.5 points on T17's own scale.
 
@@ -40,3 +42,5 @@ T17 was still running when this page was written. In its second stage its best l
 | All rolls are good | Pinky and ring two rows apart is slower than switching hands | Each kind has its own price |
 | More rules are always better | In one layout with 92 rules, the first ten earned 2.2 points each and the last ones 0.13 | A rule must earn at least 0.5 |
 | Redirects must go as low as possible | Removing all of them would save 0.1 to 0.2 words per minute at 100 | They cost what was measured, plus a comfort margin |
+| Redirects hardly matter | That left out typos. They come with 25% more typos and about 40% more stumbles | Typos count in their price |
+| The analyzer counts everything | It kept only the 2,000 most common groups of three keys, which hid a fifth to a third of our redirects | Every group counts |

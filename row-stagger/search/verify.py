@@ -47,11 +47,11 @@ def simulate(keys, held, ru, I):
         out.append(c.upper() if h and c.isalpha() else c); p2,p1,mg=p1,c,nm
     return ''.join(out),use
 
-def check(rows, rules, raw=None):
+def check(rows, rules):
     """(wrong ASCII characters, characters, how often each kind of rule fired, examples)"""
-    raw=d.RAW_CASE if raw is None else raw
+    raw=d.RAW_CASE
     I=d.keyinfo(rows); ru=dict(rules, shiftp={s:b for s,b in (rules.get('shiftp') or {}).items() if b in I and s not in I})
-    keys=d.transform_t3(ru,I,raw); _,held=d.t3_emissions(ru,raw); got,use=simulate(keys,held,ru,I); got=''.join(got)
-    bad=[i for i in range(min(len(got),len(raw))) if got[i]!=raw[i] and ord(raw[i])<128]
+    keys,held=d.typed(rows,ru); got,use=simulate(keys,held,ru,I); got=''.join(got)
+    bad=[i for i in range(min(len(got),len(raw))) if got[i]!=raw[i] and raw[i].lower() in d.troter.CODE]
     ex=collections.Counter((raw[max(0,i-3):i+1],got[max(0,i-3):i+1]) for i in bad).most_common(5)
     return len(bad)+abs(len(got)-len(raw)),len(raw),dict(use),ex

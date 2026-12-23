@@ -1,5 +1,103 @@
 [
  {
+  "name": "T20 test",
+  "rows": [
+   "< b l m y c p f o u j >",
+   "' n r t s d . h a e i ,",
+   "| x z w k g q v \" - ? &"
+  ],
+  "rules": {
+   "magic": {
+    " ": "w"
+   },
+   "adapt": {
+    "ih": "o",
+    "io": "h",
+    "ah": "l",
+    "al": "h",
+    "ae": "y",
+    "ay": "e",
+    " i": "r",
+    " r": "i",
+    "ck": "m",
+    "cm": "k",
+    "rh": "l",
+    "rl": "h",
+    "no": "r",
+    "nr": "o",
+    "ve": "t",
+    "vt": "e",
+    "ed": "h",
+    "eh": "d",
+    "sc": "n",
+    "sn": "v",
+    "sv": "c",
+    " .": "b",
+    " b": ".",
+    "nd": "t",
+    "nt": "d",
+    "ld": "m",
+    "lm": "d",
+    "in": "t",
+    "it": "n",
+    "uo": "e",
+    "ue": "o"
+   },
+   "chiral": false,
+   "thumb": {},
+   "mswap": {},
+   "magic2": {
+    "ha": "ve "
+   },
+   "adapt2": {
+    "wia": "t",
+    "wit": "a",
+    " to": "s",
+    " ts": "o",
+    "can": "e",
+    "cae": "n",
+    " an": "e",
+    " ae": "n",
+    "pre": "t",
+    "prt": "e",
+    "kno": "h",
+    "knh": "o",
+    "pro": "s",
+    "prs": "o",
+    "use": "n",
+    "usn": "e",
+    "ing": "r",
+    "inr": "g",
+    "wil": "h",
+    "wih": "l",
+    "on'": "r",
+    "onr": "'",
+    "ery": "j",
+    "erj": "y",
+    "was": "h",
+    "wah": "s"
+   },
+   "cswap": {
+    "'": "q"
+   },
+   "shiftp": {
+    "!": "'",
+    ":": "."
+   },
+   "wpair": {
+    "people": "t"
+   }
+  },
+  "mir": {
+   "m": [
+    "d",
+    "u"
+   ],
+   "mode": "own",
+   "aside": 1
+  }
+ },
+ {
   "name": "T16 test",
   "rows": [
    "< q , y d w l r u o f >",
@@ -94,9 +192,7 @@
    ],
    "mode": "own",
    "aside": 1
-  },
-  "score": 26.467356774972824,
-  "x": null
+  }
  },
  {
   "name": "T11 winner",
@@ -199,9 +295,7 @@
    ],
    "mode": "own",
    "aside": 1
-  },
-  "score": 25.605464943536376,
-  "x": null
+  }
  },
  {
   "name": "T18 test, on GitHub",
@@ -286,9 +380,7 @@
    ],
    "mode": "own",
    "aside": 1
-  },
-  "score": 24.17036036675934,
-  "x": null
+  }
  },
  {
   "name": "T13 kind, more rolls",
@@ -402,9 +494,7 @@
    ],
    "mode": "own",
    "aside": 1
-  },
-  "score": 24.066561519009703,
-  "x": null
+  }
  },
  {
   "name": "T18 test",
@@ -500,9 +590,7 @@
    ],
    "mode": "own",
    "aside": 1
-  },
-  "score": 23.734721152591355,
-  "x": null
+  }
  },
  {
   "name": "T17 random 1",
@@ -597,9 +685,7 @@
    ],
    "mode": "own",
    "aside": 1
-  },
-  "score": 23.422849776065327,
-  "x": null
+  }
  },
  {
   "name": "T15 random 4",
@@ -695,9 +781,7 @@
    ],
    "mode": "own",
    "aside": 1
-  },
-  "score": 23.27174966984574,
-  "x": null
+  }
  },
  {
   "name": "T18 random 4",
@@ -801,9 +885,7 @@
    ],
    "mode": "own",
    "aside": 1
-  },
-  "score": 23.15441393310364,
-  "x": null
+  }
  },
  {
   "name": "T13 test",
@@ -904,9 +986,7 @@
    ],
    "mode": "own",
    "aside": 1
-  },
-  "score": 22.729433597180545,
-  "x": null
+  }
  },
  {
   "name": "T18 random 2",
@@ -990,8 +1070,6 @@
    ],
    "mode": "own",
    "aside": 1
-  },
-  "score": 22.075147919247055,
-  "x": null
+  }
  }
 ]

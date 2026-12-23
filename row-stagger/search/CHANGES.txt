@@ -304,3 +304,21 @@ Everything else is as in T18.
 Starts: T18's best ten when it was stopped part-way through its first stage, in T19's order, and four random ones.
 Scores are NOT comparable with T18's. On this scale: Gallium -17.3, Cure -18.3, Eclipse -26.6, chog-v2 -29.5, Opal -39.4, Amber -57.6;
 the starts 22.1 to 26.5. A 9-minute test on a small machine ran every stage, improved its two starts (26.47 -> 27.22, 25.61 -> 26.16) and typed with 0 errors.
+
+
+T20 (22 Dec): Troter's own scorer (troter.c, troter.py) in place of the patched MANA2, and every price in one file, prices.toml.
+Checked against T19 before the switch: the same value for every key, pair, skip and triple on 20 layouts and 12 other boards (15.9 million
+values, 0 different), the same key presses typed for 160 rule sets, and the same total to 0.01 points on 18 of 20 layouts. The other two
+differ by 0.05 and 0.12: they have triples that tie for the last place among the 2,000 that MANA2 counts, and it may take either.
+About 12 to 15 times faster, so 3 hours do more than a day and a half did before. No Go and no mana2 folder needed; gcc and Python 3.11 or newer are.
+What it counts differently from T19, all found while checking:
+1. ALL triples of keys. MANA2 kept only the 2,000 most common ones. That hid a fifth to a third of our redirects, and every search until T19 could gain
+   points by moving redirects into rarer words. In % of presses, counted then and now: T18's leader 1.90 and 2.70, T18's fewer redirects
+   1.64 and 2.22, Gallium 1.18 and 1.57.
+2. The steps in the redirect prices moved with it, to the same distance from Gallium: 1.3 -> 1.7% of presses, without the index 0.2 -> 0.3%.
+3. A mirrored letter typed with its finger key is remembered: the next mirrored letter knows which finger was just used.
+4. Double spaces that text cleaning left behind (about 1,700) are gone.
+Starts: the ten best different layouts of T18, T19 and T20's own test by T20's prices, picked when it starts, and four random ones.
+Scores are NOT comparable with T19's. On this scale: Gallium -20.5, Cure -21.8, Eclipse -30.6, chog-v2 -32.8, Opal -40.8, Amber -59.9;
+T18's leader 16.5, its layout with fewer redirects 18.6, the one on GitHub 17.8.
+Test (9 minutes on a small machine): 19.9 -> 22.4, 32 rules, redirects 1.70% of presses, 0 typing errors.

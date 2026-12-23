@@ -6,7 +6,9 @@ Roughly in order. Boxes are ticked only when something is really finished.
 
 - [x] Measure what rolls, redirects and same-finger moves really cost, from public typing data
 - [x] Give every kind of roll and redirect its measured price (search version 18)
-- [ ] Run Troter version 18 in full (about 7 hours)
+- [x] Count typos and stumbles too, not only time
+- [x] Write Troter's own scorer, and check it against mana2
+- [ ] Run Troter version 20 in full (about 3 hours)
 - [ ] Check the finalists on five texts, two of them never used in the search
 - [ ] Decide how much redirects matter for comfort, beyond speed
 - [ ] Decide how many rules are worth learning, for example 10, 20 or 26
@@ -19,6 +21,8 @@ Roughly in order. Boxes are ticked only when something is really finished.
 - [ ] Enter the layout on akl.gg and compare the numbers with other analyzers
 
 ## 3. Troter: layouts for any keyboard, in any language
+
+The scorer already reads the keyboard from a file. The search doesn't yet.
 
 Each layout is named after what makes it different ([how names work](README.md#how-layouts-are-named)).
 

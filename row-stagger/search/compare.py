@@ -10,11 +10,11 @@ and prints the table. The reference layouts are scored as their authors designed
 import os, sys, json, glob
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-os.environ.setdefault('TETRA_CORPUS', 'iweb10m')
+os.environ.setdefault('TETRA_CORPUS', 'mix9')
 os.environ.setdefault('TETRA_SPLAY', '1')       # T7: the same board model as the search (it ran without splay)
 os.environ.setdefault('TETRA_PINKY_ALT', '1')
 import driver as d, geo
-from search_all import unclean
+from driver import unclean
 
 PLAIN = {'magic': {}, 'adapt': {}, 'chiral': False, 'thumb': {}, 'mswap': {}}
 # Layouts we compare against, scored as their authors designed them (Magic repeats unless listed).
@@ -60,37 +60,15 @@ def load_result(path, rank):
     return rows[rank - 1]
 
 
-def stats(rows, rules, tag, thumb_magic=True):
-    if thumb_magic:
-        d.write_layout(tag, rows, 0, rules)
-    else:   # Magic sits on a finger key: no Magic on the thumbs
-        th = d.thumbs_for(0, rules)
-        th = [[('skip' if k == '@' else k) for k in t] for t in th]
-        json.dump(d.mk.layout(d.rows_for(rows, rules), th), open(f'{d.M}/data/layouts/{tag}.jsonc', 'w'), indent=1)
-    I_ = d.keyinfo(rows)
-    nm_ = d.write_corpus(rules, I_, 0); d.set_corpus(nm_)
-    o = d.run(f'json {tag}')
-    J = json.loads(o[o.index('{'):o.rindex('}') + 1])
-    out = {}
-    for k, v in J.items():
-        for s in v:
-            out[s['Id']] = s['Value']
-    # T5: new Shift presses for Shift symbols (a chord, outside the typed text): their share and charge
-    sp_ = {s_: b_ for s_, b_ in (rules.get('shiftp') or {}).items() if b_ in I_ and s_ not in I_}
-    out['shifthold'] = d.shift_hold_pct(dict(rules, shiftp=sp_), d.RAW_CASE) if (d.T3 and sp_) else 0.0
-    out['perpress'] = d.score(tag) + d.shift_hold_adj(rules, I_); out['score'] = d.whole_score(out['perpress'], rules, I_, nm_)
-    out['far2'], out['run4'], out['run5'], out['rollsf'] = d.flow(I_, nm_)
-    out['ruleprice'] = d.rule_price(rules) if d.T3 else 0.0
-    k_, a_, b_ = d.press_info(rules, I_, nm_) if d.T3 else (1, 0, 0); out['saved'] = 100 * (1 - k_); out['thumbA'] = a_; out['thumbB'] = b_
-    # as a conventional analyzer counts it: every key always pressed by its own finger
-    out['rawsfb'] = out.get('usfb', 0) + out.get('asfb', 0) + out.get('ksfb', 0)
+def stats(rows, rules, tag='', thumb_magic=True):
+    """every measure of a layout by its id in prices.toml, and the rest of the score"""
     import collections
     global _FREQ
-    if '_FREQ' not in globals():
-        _FREQ = collections.Counter(ch for ch in d.RAW if ch.isalpha() or ch in ".,'")
-    tot = sum(_FREQ.values())
-    out['homerow'] = 100 * sum(_FREQ[t] for t in rows[1].split()[1:11]) / tot   # T6: the pinky alt keys are not home row
-    return out
+    r = d.evaluate(rows, rules, thumb_magic=thumb_magic); o = dict(r['measures']); o.update(score=r['score'], perpress=r['per_press'], saved=r['saved'], shifthold=r['shifthold'], thumbA=r['thumbA'], thumbB=r['thumbB'], ruleprice=-r['rules_cost'], groups=r['by_group'])
+    o['far2'], o['run4'], o['run5'], o['rollsf'] = r['flow']; o['rawsfb'] = o['usfb'] + o['asfb'] + o['ksfb']
+    if '_FREQ' not in globals(): _FREQ = collections.Counter(ch for ch in d.RAW if ch.isalpha() or ch in ".,'")
+    o['homerow'] = 100 * sum(_FREQ[t] for t in rows[1].split()[1:11]) / sum(_FREQ.values())
+    return o
 
 
 LINES = [  # (label, stat id, better: +1 higher / -1 lower, format)
@@ -106,15 +84,11 @@ LINES = [  # (label, stat id, better: +1 higher / -1 lower, format)
     ('Full scissors (AKL definition)', 'fullscissor', -1, '{:.3f}%'),
     ('Scissors, all vertical', 'vsb', -1, '{:.2f}%'),
     ('Rolls (letters only)', 'rollnothumbs', 1, '{:.1f}%'),
-    ('  inward 2-key', 'inroll2nothumbs', 1, '{:.1f}%'),
-    ('  outward 2-key', 'outroll2nothumbs', 0, '{:.1f}%'),
-    ('Rolls (incl. Space & Magic)', 'roll', 1, '{:.1f}%'),
-    ('Hand alternation (incl. thumbs)', 'alt', 1, '{:.1f}%'),
+    ('Hand alternation (letters only)', 'altnothumbs', 0, '{:.1f}%'),
     ('Redirects (letters only)', 'redirectnothumbs', -1, '{:.2f}%'),
     ('  weak (no index)', 'redirectweak', -1, '{:.2f}%'),
     ('Pinky off home row', 'offpinky', -1, '{:.2f}%'),
     ('Pinky/ring curl', 'pinkyringcurl', -1, '{:.2f}%'),
-    ('Inward minus outward pairs', 'inpair', 1, '{:.2f}%'),
     ('New Shift presses for Shift symbols', 'shifthold', -1, '{:.3f}%'),
     ('Home row share of letters', 'homerow', 1, '{:.1f}%'),
     ('Reach (avg distance from home, u x100)', 'reach', -1, '{:.1f}'),
@@ -178,8 +152,7 @@ def main():
         board = (f"LEFT top {names.get(g[1][0], g[1][0])}, bottom {names.get(g[2][0], g[2][0])} | "
                  f"RIGHT top {names.get(g[1][6], g[1][6])}, bottom {names.get(g[2][6], g[2][6])}")
     if len(g) > 3 and g[3]:
-        from search_all import t3_label
-        board += '\n' + t3_label(g[3])
+        board += '\nthumbs: ' + ' '.join(json.loads(g[3])['A']) + ' | ' + ' '.join(json.loads(g[3])['B'])
     print(board)
     refs = list(REF)
     print(f"{'':46s}{'Tetra':>12s}" + ''.join(f'{n:>12s}' for n in refs))
@@ -187,7 +160,6 @@ def main():
     lines = list(LINES)
     if len(g) > 3 and g[3]:
         lines[1:1] = [('Same-thumb pairs (thumb keys back to back)', 'tsfb', -1, '{:.2f}%'),
-                      ('Same-thumb skips (1 key between)', 'tsfs', -1, '{:.2f}%'),
                       ('Thumb reach (avg distance from middle key, u x100)', 'thumbreach', -1, '{:.1f}')]
     for label, key, better, f in lines:
         vals = [fmt(ours, key, f)] + [fmt(others[n][1], key, f) for n in refs]

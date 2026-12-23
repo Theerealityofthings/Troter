@@ -1,0 +1,110 @@
+# Troter's price list. Every price is in points for each 1% of key presses; below 0 costs, above 0 earns.
+# 1 point is about 4% of a key press, so -12 (the same finger twice) is about half a press.
+# steps = [2, -12.5] means: above 2%, -12.5 instead. "measured" = from TypeGG's typists (see typing-data/); "comfort" = a choice.
+# The same numbers decide which finger presses a key that two fingers can reach.
+version = "T20"
+
+line = [
+  # one key
+  {id = "bottomrow",        of = "key",    is = "bottom row",                              points = -1.0,  group = "Key places"},   # measured
+  {id = "pinkyringcurl",    of = "key",    is = "ring down",                               points = -1.2,  group = "Key places"},   # measured: 12-14% of a press in all
+  {id = "pinkydown",        of = "key",    is = "pinky down",                              points = 0.47,  group = "Key places"},   # comfort: down is the pinky's easiest move,
+  {id = "pinkyup",          of = "key",    is = "pinky up",                                points = -0.1,  group = "Key places"},   #          then up,
+  {id = "pinkyside",        of = "key",    is = "pinky sideways",                          points = -0.43, group = "Key places"},   #          then sideways
+  {id = "offpinky",         of = "key",    is = "pinky off its key",                       points = -0.6,  steps = [3.5, -3.6],            group = "Key places"},
+  {id = "reach",            of = "key",    is = "reach",                                   points = -0.5,  group = "Key places"},   # for each 1% of a key width, on average
+  {id = "thumbreach",       of = "key",    is = "thumb reach",                             points = -0.5,  group = "Thumbs"},
+  {id = "lefthand",         of = "key",    is = "left hand",                               points = 0.0,   steps = [45, -0.5],             group = "Balance"},
+  {id = "righthand",        of = "key",    is = "right hand",                              points = 0.0,   steps = [45, -0.5],             group = "Balance"},
+
+  # two keys in a row
+  {id = "rollpay",          of = "pair",   is = "roll",                                    points = 1.0,   group = "Rolls"},   # worth what [roll] says
+  {id = "skb",              of = "pair",   is = "same key",                                points = -12.0, group = "Same key"},
+  {id = "usfbw",            of = "pair",   is = "same finger",                             points = -12.0, steps = [0.5, -40, 1, -78],     group = "Same finger"},
+  {id = "asfb",             of = "pair",   is = "same finger, saved",                      points = -1.0,  group = "Same finger"},   # a neighbouring finger takes one of the keys:
+  {id = "rsfbw",            of = "pair",   is = "same finger, saved, reach",               points = -6.0,  group = "Same finger"},   #   the reach
+  {id = "ksfbw",            of = "pair",   is = "same finger, saved, crowding",            points = -8.0,  steps = [0.5, -26.7, 1, -52],   group = "Same finger"},   #   two fingers in one column
+  {id = "vsb",              of = "pair",   is = "scissor",                                 points = -2.0,  group = "Scissors and stretches"},
+  {id = "fullscissor",      of = "pair",   is = "full scissor",                            points = -5.0,  steps = [0.08, -30],            group = "Scissors and stretches"},
+  {id = "lsb",              of = "pair",   is = "stretch",                                 points = -2.6,  steps = [1.5, -4.2, 3.5, -7.4], group = "Scissors and stretches"},
+  {id = "xcov",             of = "pair",   is = "cover",                                   points = -6.0,  group = "Scissors and stretches"},   # a neighbour takes a key to avoid one of these
+  {id = "tsfbw",            of = "pair",   is = "same thumb",                              points = -12.0, group = "Thumbs"},
+  # how much each finger does (the finger that really presses)
+  {id = "afu-LP",           of = "pair",   is = "finger 0",                                points = 0.0,   steps = [7.5, -1],              group = "Balance"},
+  {id = "afu-RP",           of = "pair",   is = "finger 9",                                points = 0.0,   steps = [7.5, -1],              group = "Balance"},
+  {id = "afu-LR",           of = "pair",   is = "finger 1",                                points = 0.0,   steps = [11.5, -0.8],           group = "Balance"},
+  {id = "afu-RR",           of = "pair",   is = "finger 8",                                points = 0.0,   steps = [11.5, -0.8],           group = "Balance"},
+  {id = "afu-LM",           of = "pair",   is = "finger 2",                                points = 0.0,   steps = [15, -0.7],             group = "Balance"},
+  {id = "afu-RM",           of = "pair",   is = "finger 7",                                points = 0.0,   steps = [15, -0.7],             group = "Balance"},
+  {id = "afu-LI",           of = "pair",   is = "finger 3",                                points = 0.0,   steps = [18, -0.7],             group = "Balance"},
+  {id = "afu-RI",           of = "pair",   is = "finger 6",                                points = 0.0,   steps = [18, -0.7],             group = "Balance"},
+
+  # the same finger (or key) with one key between
+  {id = "sks",              of = "skip",   is = "same key",                                points = -2.0,  group = "One key between"},
+  {id = "usfsw",            of = "skip",   is = "same finger",                             points = -5.0,  steps = [2, -12.5],             group = "One key between"},
+  {id = "asfs",             of = "skip",   is = "same finger, saved",                      points = -1.0,  group = "One key between"},   # saved by a neighbour: these three lines together
+  {id = "rsfsw",            of = "skip",   is = "same finger, saved, reach",               points = -2.4,  group = "One key between"},   #   are about 3.5; measured 3.0
+  {id = "ksfsw",            of = "skip",   is = "same finger, saved, crowding",            points = -3.33, steps = [2, -8.3],              group = "One key between"},
+  {id = "vss",              of = "skip",   is = "scissor",                                 points = -1.2,  group = "One key between"},
+  {id = "fullscissors",     of = "skip",   is = "full scissor",                            points = -1.0,  steps = [0.3, -5],              group = "One key between"},
+  {id = "lss",              of = "skip",   is = "stretch",                                 points = -0.4,  steps = [3.4, -1.2, 3.8, -2.5], group = "One key between"},
+  {id = "tsfsw",            of = "skip",   is = "same thumb",                              points = -5.0,  group = "Thumbs"},
+
+  # three keys in a row
+  {id = "redirectnothumbs", of = "triple", is = "redirect",                                points = -5.7,  steps = [1.7, -12],             group = "Redirects"},   # measured with typos; the step is comfort: Gallium has 1.57
+  {id = "redirectweak",     of = "triple", is = "redirect without the index",              points = -5.0,  steps = [0.3, -25],             group = "Redirects"},
+  {id = "redirectsfsweak",  of = "triple", is = "redirect without the index, same finger", points = -20.0, group = "Redirects"},
+  {id = "third",            of = "triple", is = "third key of a roll",                     points = -2.1,  group = "Rolls"},   # measured
+  {id = "altnothumbs",      of = "triple", is = "alternation",                             points = -0.1,  group = "Rolls"},
+
+  # shown in reports, not priced
+  {id = "sfb",              of = "pair",   is = "same finger, as pressed",                 points = 0.0},
+  {id = "usfb",             of = "pair",   is = "same finger, count",                      points = 0.0},
+  {id = "ksfb",             of = "pair",   is = "crowded, count",                          points = 0.0},
+  {id = "tsfb",             of = "pair",   is = "same thumb, count",                       points = 0.0},
+  {id = "shpair",           of = "pair",   is = "one hand",                                points = 0.0},
+  {id = "sfs",              of = "skip",   is = "same finger, as pressed",                 points = 0.0},
+  {id = "usfs",             of = "skip",   is = "same finger, count",                      points = 0.0},
+  {id = "ksfs",             of = "skip",   is = "crowded, count",                          points = 0.0},
+  {id = "rollnothumbs",     of = "triple", is = "rolls",                                   points = 0.0},
+]
+
+# What a roll earns against using the other hand: keys on the same row, one row apart, two rows apart (measured)
+[roll]
+"pinky+ring" = [4.3, -1.4, -7.0]
+"pinky+middle" = [4.3, 1.5, -2.4]
+"pinky+index" = [5.0, 4.2, 0.4]
+"ring+middle" = [6.6, 2.1, -2.5]
+"ring+index" = [4.6, 2.7, 2.6]
+"middle+index" = [6.5, 3.9, 2.1]
+
+# How hard two fingers are to pull apart: [the one nearer the index lower, it higher]. The first number's order follows mana2; each
+# pair is then scaled by how much its fingers drag each other along (Hager-Ross & Schieber 2000, J Neurosci 20:8542): [independence]
+[scissor]
+"index+middle" = [0.0, 1.5]
+"index+ring" = [0.0, 1.0]
+"index+pinky" = [0.0, 1.0]
+"middle+ring" = [0.5, 1.0]
+"middle+pinky" = [1.75, 0.75]
+"ring+pinky" = [2.25, 0.5]
+[independence]
+pinky = 0.944
+ring = 0.9025
+middle = 0.936
+index = 0.978
+
+# Costs of the whole text
+[text]
+saved_press = 2.0            # for each 1% fewer key presses
+shift_symbol = -22.0         # a symbol that needs its own Shift press
+same_finger_two_between = -1.7
+fourth_step_of_a_run = -1.0  # four keys in a row on one hand
+later_steps_of_a_run = -2.0
+roll_after_same_finger = -3.0
+magic_thumb_free = 12.0      # presses per 100 characters before the Magic thumb is overworked,
+both_thumbs_free = 26.5      # and both thumbs together
+thumb_overwork = -25.0       # for each one over
+[rules]
+each = -0.5                  # every rule has to earn this
+again = -0.2                 # the same swap after another letter
+word_pair_on_one_finger = -2.0

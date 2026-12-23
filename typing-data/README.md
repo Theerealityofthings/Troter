@@ -43,6 +43,25 @@ eight typist-layouts are QWERTY.
   the T14 test has 4.7% of presses, T13's 3.4%, the six references 3.6 to 4.9%.
 - They were added in T15.
 
+## Typos and stumbles (22 Dec, for search version T19)
+
+28 combinations of a typist and a layout from 27 people, 26 million letter presses, 332,000 typos. Against switching hands, 95% range over people.
+A stumble is a press that takes over twice as long as usual. Typos are 1.17% of presses, stumbles 7.2%. One typo costs about 9.3 key presses (7 to 11).
+
+| Movement | Time, % of a key press | Typos | Stumbles |
+|---|---|---|---|
+| Roll, same row | -24.5 (-30..-19) | -6% (-11..-1) | -9% (-22..9) |
+| Roll, one row apart | -14 (-20..-9) | -1% | +27% (10..46) |
+| Roll, two rows apart | -11.5 | -4% | +74% |
+| Pinky and ring, on top of that | +2 | +9% | +53% |
+| Same finger pair | +35 (27..47) | +38% (22..54) | +314% |
+| Same finger, one key between | +10 (6..13) | +20% (14..27) | +16% (4..27) |
+| Redirect | +20 (15..25) | +25% (19..30) | +42% (25..57) |
+| Redirect without the index, on top | +15 (10..22) | +19% (-2..41) | +109% (70..171) |
+| Third key of a one-hand roll | +6 (2..10) | +19% (11..26) | +37% (23..53) |
+
+With only the typists who don't use QWERTY, a redirect is +21 / +26% / +51%.
+
 ## Which rolls help? (22 Dec, for search version T18)
 
 ![Time saved by each kind of roll](../images/roll-savings.png)

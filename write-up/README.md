@@ -89,9 +89,18 @@ Inward and outward rolls were equally fast. The roll advantage showed no trend b
 - Pinky and ring two rows apart is clearly **slower** than switching hands. So is ring and middle two rows apart.
 - In Full Troter EN, 85% of the roll steps are of a kind that clearly saves time and aren't part of a redirect. For Gallium and Cure it is 76%.
 
-### Redirects matter less for speed than I thought
+### Redirects cost more than their time
 
-Taking every redirect out of the best layouts of the previous search version would save about 0.1 to 0.2 words per minute at 100. They may still feel bad, and speed data can't show that. The score therefore charges what was measured, plus a comfort margin once redirects pass 2% of key presses.
+At first I only looked at time, and redirects seemed to hardly matter. Then I counted typos and stumbles too (a stumble is a press that takes over twice as long as usual), on 26 million letter presses from 27 of the typists:
+
+| Movement | Time (95% range) | Typos (95% range) | Stumbles |
+|---|---|---|---|
+| Redirect | 20% slower (15 to 25) | 25% more (19 to 30) | 42% more |
+| Same finger, one key between | 10% slower (6 to 13) | 20% more (14 to 27) | 16% more |
+| Third key of a one-hand roll | 6% slower (2 to 10) | 19% more (11 to 26) | 37% more |
+| Roll on one row | 25% faster (19 to 30) | 6% fewer (1 to 11) | No clear effect |
+
+One typo costs about nine key presses. With that included, a redirect costs about 23% of a key press. The score charges that, and about twice as much once redirects pass 1.7% of key presses. Gallium has 1.6%. That second step is a choice for comfort, not a measurement.
 
 ## The score
 
@@ -102,20 +111,20 @@ Higher is better. One point is roughly 4% of a key press for every 100 presses. 
 | Rolls, by finger pair and row | from +6.6 to −7.0 | TypeGG, smoothed where data is thin |
 | Same finger twice, no rescue possible | −12, rising above 0.5% | TypeGG; the steps are judgment |
 | Same finger twice, another finger takes one key | −1 and a reach cost | Judgment, checked against 10 typists |
-| Same finger with one key between | −5, or −1 when rescued | TypeGG, the rescued price is judgment |
-| Redirect | −4.9, then −15 above 2% | TypeGG, then comfort |
-| Redirect without the index finger | another −5, then −25 above 0.2% | TypeGG and comfort |
+| Same finger with one key between | −5, or about −3.5 in all when another finger could take one of the keys | TypeGG |
+| Redirect | −5.7, then −12 above 1.7% | TypeGG with typos, then comfort |
+| Redirect without the index finger | another −5, then −25 above 0.3% | TypeGG and comfort |
 | Same key twice | −12 | TypeGG |
 | Index or middle stretching sideways | −2.6, rising | 136M data plus comfort |
 | Saved key presses | +2 | Judgment, set low on purpose |
 | Each rule | −0.5 points in total, −0.2 for a repeated swap | Judgment |
 
-It also has smaller costs for reach, pinky and ring curls, finger load, two-row jumps, thumb use and long one-hand runs. All of them are in [`weights.toml`](../row-stagger/search/patch/weights.toml).
+It also has smaller costs for reach, pinky and ring curls, finger load, two-row jumps, thumb use and long one-hand runs. All of them are in [`prices.toml`](../scorer/prices.toml).
 
 ## The search
 
 1. Start from earlier results and from random layouts.
-2. Move letters with [mana2](https://codeberg.org/Zakkkk/mana2)'s optimizer, on the real key positions.
+2. Trade letters, always the best trade of two keys, until none helps, on the real key positions.
 3. Offer over a thousand possible rules, chosen by how often they apply and how awkward the keys are.
 4. Keep a rule only if it earns more than its price, and drop old ones that no longer do.
 5. Move letters again around the new rules. Repeat.
@@ -126,6 +135,8 @@ A separate keyboard simulator then takes the scored key presses and types the wh
 **The text** for the search is 6.9 million characters: equal parts of web pages (iWeb samples), Reddit comments and MonkeyRacer quotes. Two other texts are kept out of the search, to check that a result isn't tuned to one kind of writing.
 
 ## Results so far
+
+*These numbers are from search version T18. Versions T19 and T20 have different prices, so the scores below can't be compared with theirs. New results will replace them.*
 
 ![Full Troter EN so far against six others](images/layout-comparison.png)
 
@@ -164,8 +175,8 @@ If the points are taken as time, the whole gap to Gallium is worth about 2% of t
 
 ### What is running now
 
-- **Troter version T17** is in its second stage. Its best layout went from 33.6 to 34.5 on T17's own scale. T17 still uses the older prices, so its best layouts score 19 to 22 on the current scale.
-- **Version T18** has the measured roll prices from this page. The layout above comes from a nine-minute test of it. The full run takes about seven hours and hasn't been done yet.
+- **Version T19** was running on 22 December. It prices redirects with their typos.
+- **Version T20** comes next, with Troter's own scorer. In a nine-minute test, redirects came down to 1.70% of all key presses, counted in every group of three keys. The layout above has 1.94% that way, and Gallium 1.57%.
 
 ## What I got wrong along the way
 
@@ -173,6 +184,7 @@ If the points are taken as time, the whole gap to Gallium is worth about 2% of t
 - **Too many rules.** One result had 133. When each rule had to earn its place, 27 were left.
 - **Rolls were worth nothing.** The QWERTY-only data I used first couldn't separate rolls from hand switches. The TypeGG data could.
 - **One price for all rolls** paid the search for bad ones, such as pinky and ring two rows apart.
+- **I trusted a cutoff I didn't know about.** The analyzer I built on counts only the 2,000 most common groups of three keys. That's a sensible shortcut for comparing finished layouts. A search will find the gap, though: it moved redirects into rarer words, where they weren't counted. A fifth to a third of my layouts' redirects were hidden that way. Troter now has its own scorer that counts all of them.
 - **Bugs.** Two rules could claim the same key press. Words in capitals came out wrong. A key could get lost between stages. The typing check exists because of these.
 
 ## Reasons to doubt this
@@ -194,11 +206,11 @@ If the points are taken as time, the whole gap to Gallium is worth about 2% of t
 
 ## Reproduce it
 
-Everything is in [`row-stagger/search/`](../row-stagger/search/), with [instructions](../row-stagger/search/HOW_TO_RUN.txt). You need mana2, Go, Python and your own text file. The layout is saved as [`full-troter-en.json`](../layouts/full-troter-en.json). The texts and typing data aren't included, because they belong to others.
+Everything is in [`row-stagger/search/`](../row-stagger/search/), with [instructions](../row-stagger/search/HOW_TO_RUN.txt). You need Python 3.11 or newer, gcc and your own text file. The layout is saved as [`full-troter-en.json`](../layouts/full-troter-en.json). The texts and typing data aren't included, because they belong to others.
 
 ## Thanks and sources
 
-- [mana2](https://codeberg.org/Zakkkk/mana2) and its contributors: the analyzer and optimizer underneath all of this.
+- [mana2](https://codeberg.org/Zakkkk/mana2) and its contributors: the analyzer and optimizer underneath every version up to T19. The scorer in use now follows its measures and was checked against it.
 - [akl.gg](https://akl.gg/) and the authors of Gallium, Cure (deeroh), Eclipse (duodeath), chog-v2 (lenchog), Opal (zak.7) and Amber (nathrema).
 - TypeGG typing data, [tgg.akl.gg](https://tgg.akl.gg), CC0.
 - 136M Keystrokes: Dhakal, Feit, Kristensson and Oulasvirta, [Observations on Typing from 136 Million Keystrokes](https://doi.org/10.1145/3173574.3174220), CHI 2018.

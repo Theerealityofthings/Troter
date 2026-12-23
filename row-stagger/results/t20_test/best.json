@@ -1,0 +1,176 @@
+{
+ "g": [
+  "flat",
+  [
+   -2,
+   -2,
+   -2,
+   -2,
+   -2,
+   -2
+  ],
+  [
+   -2,
+   -2,
+   -2,
+   -2,
+   -2,
+   -2
+  ],
+  "{\"A\": [\"shift\", \"magic\", \"x\"], \"B\": [\"x\", \"space\", \"enter\"], \"aside\": 1, \"dup\": null, \"mode\": \"own\", \"x\": null, \"m\": [\"d\", \"u\"]}"
+ ],
+ "share": 10.7,
+ "name": "T11 winner b",
+ "stage": "3",
+ "score": 22.360951132489063,
+ "rows": [
+  "< b l m y c p f o u j >",
+  "' n r t s d . h a e i ,",
+  "| x z w k g q v \" - ? &"
+ ],
+ "rules": {
+  "magic": {
+   " ": "w"
+  },
+  "adapt": {
+   "ih": "o",
+   "io": "h",
+   "ah": "l",
+   "al": "h",
+   "ae": "y",
+   "ay": "e",
+   " i": "r",
+   " r": "i",
+   "ck": "m",
+   "cm": "k",
+   "rh": "l",
+   "rl": "h",
+   "no": "r",
+   "nr": "o",
+   "ve": "t",
+   "vt": "e",
+   "ed": "h",
+   "eh": "d",
+   "sc": "n",
+   "sn": "v",
+   "sv": "c",
+   " .": "b",
+   " b": ".",
+   "nd": "t",
+   "nt": "d",
+   "ld": "m",
+   "lm": "d",
+   "in": "t",
+   "it": "n",
+   "uo": "e",
+   "ue": "o"
+  },
+  "chiral": false,
+  "thumb": {},
+  "mswap": {},
+  "magic2": {
+   "ha": "ve "
+  },
+  "adapt2": {
+   "wia": "t",
+   "wit": "a",
+   " to": "s",
+   " ts": "o",
+   "can": "e",
+   "cae": "n",
+   " an": "e",
+   " ae": "n",
+   "pre": "t",
+   "prt": "e",
+   "kno": "h",
+   "knh": "o",
+   "pro": "s",
+   "prs": "o",
+   "use": "n",
+   "usn": "e",
+   "ing": "r",
+   "inr": "g",
+   "wil": "h",
+   "wih": "l",
+   "on'": "r",
+   "onr": "'",
+   "ery": "j",
+   "erj": "y",
+   "was": "h",
+   "wah": "s"
+  },
+  "cswap": {
+   "'": "q"
+  },
+  "shiftp": {
+   "!": "'",
+   ":": "."
+  },
+  "wpair": {
+   "people": "t"
+  }
+ },
+ "pins": "",
+ "x": null,
+ "mir": {
+  "m": [
+   "d",
+   "u"
+  ],
+  "mode": "own",
+  "aside": 1
+ },
+ "n": 32,
+ "stats": {
+  "usfb": 0.019,
+  "asfb": 0.425,
+  "ksfb": 0.095,
+  "usfs": 0.055,
+  "asfs": 1.637,
+  "ksfs": 0.709,
+  "sks": 2.705,
+  "tsfb": 0.026,
+  "lsb": 1.311,
+  "vsb": 1.039,
+  "fullscissor": 0.009,
+  "reach": 23.857,
+  "offpinky": 2.06,
+  "redirectnothumbs": 1.705,
+  "rollnothumbs": 24.08,
+  "lefthand": 36.741,
+  "righthand": 39.772,
+  "afu-LP": 4.791,
+  "afu-RP": 5.789,
+  "perpress": 42.789,
+  "saved": 0.41,
+  "thumbA": 5.525,
+  "thumbB": 17.933,
+  "far2": 4.13,
+  "run4": 0.066,
+  "run5": 0.01,
+  "rollsf": 0.081,
+  "shpair": 22.478,
+  "skb": 0.326,
+  "redirectweak": 0.137,
+  "ruleprice": 13.9
+ },
+ "wrong": 0,
+ "chars": 6861904,
+ "used": {
+  "magic": 69835,
+  "adapt": 611824,
+  "repeat": 118655,
+  "adapt2": 189376,
+  "cswap": 22990,
+  "magic2": 7359,
+  "several": 7359,
+  "wpair": 2766
+ },
+ "examples": [],
+ "cover": {
+  "0.5": 24.19,
+  "1.5": 20.76
+ },
+ "rounds": 12,
+ "minutes": 2
+}
