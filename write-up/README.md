@@ -194,7 +194,7 @@ If the points are taken as time, the whole gap to Gallium is worth about 2% of t
 
 ## Reproduce it
 
-Everything is in [`troter/row-stagger/search/`](../row-stagger/search/), with [instructions](../row-stagger/search/HOW_TO_RUN.txt). You need mana2, Go, Python and your own text file. The layout is saved as [`full-troter-en.json`](../layouts/full-troter-en.json). The texts and typing data aren't included, because they belong to others.
+Everything is in [`row-stagger/search/`](../row-stagger/search/), with [instructions](../row-stagger/search/HOW_TO_RUN.txt). You need mana2, Go, Python and your own text file. The layout is saved as [`full-troter-en.json`](../layouts/full-troter-en.json). The texts and typing data aren't included, because they belong to others.
 
 ## Thanks and sources
 

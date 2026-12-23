@@ -1,8 +1,10 @@
 # Troter
 
+*Part of [Thee Reality of Things](https://github.com/Theerealityofthings). **Not released yet. Private until the write-up is out.***
+
 A program that generates letter layouts. You would tell it which keyboard and which language, and it would work out where the letters go, which typing rules help, and which finger presses what.
 
-**Status: early.** Today it knows one keyboard, [Tetra](../tetra/README.md), and one language, English. It runs from a terminal and takes hours. The goal is any keyboard, any language, and an app that anyone can use.
+**Status: early.** Today it knows one keyboard, [Tetra](https://github.com/Theerealityofthings/Tetra), and one language, English. It runs from a terminal and takes hours. The goal is any keyboard, any language, and an app that anyone can use.
 
 | | Today | Goal |
 |---|---|---|
@@ -53,7 +55,7 @@ Counted on our board and scored with our own prices, so read it as progress and 
 | [`row-stagger/search/`](row-stagger/search/) | The program, version T18, set up for row-stagger boards. [How to run it](row-stagger/search/HOW_TO_RUN.txt), [what changed in each version](row-stagger/search/CHANGES.txt) |
 | [`row-stagger/results/`](row-stagger/results/README.md) | Summaries and best layouts of every run |
 | [`typing-data/`](typing-data/README.md) | What typing movements really cost, measured from public data |
-| [`docs/`](docs/how-layout-designers-work.md) | How experienced layout designers work |
+| [`docs/`](docs/) | [How experienced layout designers work](docs/how-layout-designers-work.md), and [Troter's history](docs/history.md) |
 | [`tests/`](tests/) | Random rule sets, to check that every rule types what it should |
 
 ## How Tetra's stagger was chosen
@@ -70,6 +72,19 @@ Before the letters, we compared ways to shift the rows. Darker green is better:
 - **Other languages.** That needs text in each language, and support for accents and other alphabets.
 - **The app**, with the settings in the table above.
 
-The [roadmap](../ROADMAP.md) has the full list.
+The [roadmap](ROADMAP.md) has the full list.
 
 The code also mentions a layout called Trot. That is a different thing, kept there as a benchmark.
+
+## What is left out on purpose
+
+The texts that layouts are scored on, and the typing data. They belong to other people. [Where to get them](typing-data/README.md)
+
+## Credits
+
+- [mana2](https://codeberg.org/Zakkkk/mana2) by the Mana2 contributors: the layout analyzer our search is built on, MIT license (`LICENSE-mana2.txt`). Keep that notice with the files in `row-stagger/search/patch/`.
+- TypeGG typing data ([tgg.akl.gg](https://tgg.akl.gg), CC0), 136M Keystrokes (Dhakal et al. 2018) and How We Type (Feit et al. 2016): the typing times. 136M Keystrokes is for research and non-commercial use, with attribution. Check How We Type's license on its Zenodo record.
+- [Apsu/alt](https://github.com/Apsu/alt): earlier work on alternate fingering. [Ikcelaks](https://github.com/Ikcelaks): Magic Sturdy and QMK Sequence Transform.
+- The authors of Gallium, Cure, Eclipse, chog-v2, Opal and Amber, the layouts we compare against.
+
+The code and analysis are by Yves Glavtcheff with help from Claude, an AI model by Anthropic.
