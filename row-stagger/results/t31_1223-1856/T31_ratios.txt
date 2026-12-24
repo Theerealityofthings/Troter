@@ -1,0 +1,154 @@
+Tetra T31, run 1223-1856: fine-tuning the prices. 14 of 14 rounds so far.
+Reference layout: the best of the base rounds, base_s1. "gain" = how far a round's best layout beats it by the round's own prices.
+"by base" = its score by the base prices after the whole-text check. The other numbers are % of key presses on the whole search text; "keys" = keys in the same place as the reference (of 36).
+
+round                        gain  by base rules keys  same finger  one finger, saved too  same key  one between  redirects    rolls  two ways
+base_s1                     +0.00     1.12     7   36        0.262                  0.418     0.175        0.658      2.412   18.752     0.042
+base_s2                     -0.97     0.15    10    6        0.361                  0.606     0.187        0.765      3.266   22.975     0.149
+samefinger_x0p5_s1          +3.29    -0.28     9   18        0.562                  0.788     0.191        0.756      3.818   23.223     0.404
+samefinger_x2_s1            +3.04     0.07    16    6        0.146                  0.213     0.186        1.114      1.543   21.678     0.682
+samekey_x0p5_s1             +1.51     2.52    11    4        0.332                  0.479     0.180        0.912      3.464   23.965     1.085
+samekey_x2_s1               -0.88    -0.05    14    6        0.169                  0.387     0.168        0.867      1.463   22.023     1.014
+redirects_x0p5_s1           +7.22     0.67     9    4        0.377                  0.580     0.177        0.936      4.004   24.096     1.091
+redirects_x2_s1             +8.85    -4.65    11    6        0.243                  0.581     0.168        0.650      1.040   21.907     0.681
+onebetween_x0p5_s1          +0.94     0.01    15    6        0.226                  0.360     0.172        1.140      1.607   22.040     0.682
+onebetween_x2_s1            -1.04    -0.86    11    4        0.479                  0.701     0.179        0.690      3.103   23.918     0.471
+rules_x0p5_s1               +7.37    -4.67    34    5        0.280                  0.404     0.211        0.957      2.337   23.562     0.702
+rules_x2_s1                 +1.68    -2.00     3   33        0.318                  0.555     0.166        0.600      2.503   19.199     0.040
+comfort_x0p5_s1             -0.64     0.18    15    6        0.188                  0.310     0.186        1.110      1.555   21.843     0.682
+comfort_x2_s1               -0.21    -0.97    10    5        0.426                  0.581     0.178        0.904      2.802   21.880     0.365
+
+the same finger twice: the average of each level's searches; in (brackets) how far they lie apart
+  level  n          gain       by base       rules          same finger          one finger, saved too          same key          one between          redirects            rolls          two ways
+    0.5  1   3.29 (0.00)  -0.28 (0.00)   9.0 (0.0)        0.562 (0.000)                  0.788 (0.000)     0.191 (0.000)        0.756 (0.000)      3.818 (0.000)   23.223 (0.000)     0.404 (0.000)
+      1  2  -0.48 (0.97)   0.63 (0.97)   8.5 (3.0)        0.311 (0.100)                  0.512 (0.188)     0.181 (0.012)        0.711 (0.107)      2.839 (0.854)   20.863 (4.224)     0.096 (0.107)
+      2  1   3.04 (0.00)   0.07 (0.00)  16.0 (0.0)        0.146 (0.000)                  0.213 (0.000)     0.186 (0.000)        1.114 (0.000)      1.543 (0.000)   21.678 (0.000)     0.682 (0.000)
+
+the same key twice: the average of each level's searches; in (brackets) how far they lie apart
+  level  n          gain       by base       rules          same finger          one finger, saved too          same key          one between          redirects            rolls          two ways
+    0.5  1   1.51 (0.00)   2.52 (0.00)  11.0 (0.0)        0.332 (0.000)                  0.479 (0.000)     0.180 (0.000)        0.912 (0.000)      3.464 (0.000)   23.965 (0.000)     1.085 (0.000)
+      1  2  -0.48 (0.97)   0.63 (0.97)   8.5 (3.0)        0.311 (0.100)                  0.512 (0.188)     0.181 (0.012)        0.711 (0.107)      2.839 (0.854)   20.863 (4.224)     0.096 (0.107)
+      2  1  -0.88 (0.00)  -0.05 (0.00)  14.0 (0.0)        0.169 (0.000)                  0.387 (0.000)     0.168 (0.000)        0.867 (0.000)      1.463 (0.000)   22.023 (0.000)     1.014 (0.000)
+
+redirects: the average of each level's searches; in (brackets) how far they lie apart
+  level  n          gain       by base       rules          same finger          one finger, saved too          same key          one between          redirects            rolls          two ways
+    0.5  1   7.22 (0.00)   0.67 (0.00)   9.0 (0.0)        0.377 (0.000)                  0.580 (0.000)     0.177 (0.000)        0.936 (0.000)      4.004 (0.000)   24.096 (0.000)     1.091 (0.000)
+      1  2  -0.48 (0.97)   0.63 (0.97)   8.5 (3.0)        0.311 (0.100)                  0.512 (0.188)     0.181 (0.012)        0.711 (0.107)      2.839 (0.854)   20.863 (4.224)     0.096 (0.107)
+      2  1   8.85 (0.00)  -4.65 (0.00)  11.0 (0.0)        0.243 (0.000)                  0.581 (0.000)     0.168 (0.000)        0.650 (0.000)      1.040 (0.000)   21.907 (0.000)     0.681 (0.000)
+
+the same finger with one key between: the average of each level's searches; in (brackets) how far they lie apart
+  level  n          gain       by base       rules          same finger          one finger, saved too          same key          one between          redirects            rolls          two ways
+    0.5  1   0.94 (0.00)   0.01 (0.00)  15.0 (0.0)        0.226 (0.000)                  0.360 (0.000)     0.172 (0.000)        1.140 (0.000)      1.607 (0.000)   22.040 (0.000)     0.682 (0.000)
+      1  2  -0.48 (0.97)   0.63 (0.97)   8.5 (3.0)        0.311 (0.100)                  0.512 (0.188)     0.181 (0.012)        0.711 (0.107)      2.839 (0.854)   20.863 (4.224)     0.096 (0.107)
+      2  1  -1.04 (0.00)  -0.86 (0.00)  11.0 (0.0)        0.479 (0.000)                  0.701 (0.000)     0.179 (0.000)        0.690 (0.000)      3.103 (0.000)   23.918 (0.000)     0.471 (0.000)
+
+a rule: the average of each level's searches; in (brackets) how far they lie apart
+  level  n          gain       by base       rules          same finger          one finger, saved too          same key          one between          redirects            rolls          two ways
+    0.5  1   7.37 (0.00)  -4.67 (0.00)  34.0 (0.0)        0.280 (0.000)                  0.404 (0.000)     0.211 (0.000)        0.957 (0.000)      2.337 (0.000)   23.562 (0.000)     0.702 (0.000)
+      1  2  -0.48 (0.97)   0.63 (0.97)   8.5 (3.0)        0.311 (0.100)                  0.512 (0.188)     0.181 (0.012)        0.711 (0.107)      2.839 (0.854)   20.863 (4.224)     0.096 (0.107)
+      2  1   1.68 (0.00)  -2.00 (0.00)   3.0 (0.0)        0.318 (0.000)                  0.555 (0.000)     0.166 (0.000)        0.600 (0.000)      2.503 (0.000)   19.199 (0.000)     0.040 (0.000)
+
+the bottom row, pinky movements and scissors: the average of each level's searches; in (brackets) how far they lie apart
+  level  n          gain       by base       rules          same finger          one finger, saved too          same key          one between          redirects            rolls          two ways
+    0.5  1  -0.64 (0.00)   0.18 (0.00)  15.0 (0.0)        0.188 (0.000)                  0.310 (0.000)     0.186 (0.000)        1.110 (0.000)      1.555 (0.000)   21.843 (0.000)     0.682 (0.000)
+      1  2  -0.48 (0.97)   0.63 (0.97)   8.5 (3.0)        0.311 (0.100)                  0.512 (0.188)     0.181 (0.012)        0.711 (0.107)      2.839 (0.854)   20.863 (4.224)     0.096 (0.107)
+      2  1  -0.21 (0.00)  -0.97 (0.00)  10.0 (0.0)        0.426 (0.000)                  0.581 (0.000)     0.178 (0.000)        0.904 (0.000)      2.802 (0.000)   21.880 (0.000)     0.365 (0.000)
+
+base_s1: the base prices (random numbers 1). Began from: random 2
+    < j u o f p . l d y g >
+    - i e a n b m h t s c w
+    | ? : " ' z k , v x q &
+    thumbs ['shift', 'x', 'magic'] | ['enter', 'space', 'x'], thumb letter r
+    rules {"magic": {}, "adapt": {"yd": "s", "ys": "d", "nh": "'", "n'": "h", "ue": "o", "uo": "q", "uq": "e", "bo": "h", "bh": "q", "bq": "o"}, "chiral": false, "thumb": {}, "mswap": {}, "magic2": {"in": "g "}, "adapt2": {" to": "s", " ts": "o"}, "cswap": {}, "shiftp": {"!": ".", "R": ","}, "wpair": {}}
+
+base_s2: the base prices (random numbers 2). Began from: random 5
+    < b d m y v l n u o j >
+    p w h t s f . r e a i -
+    | ' q k c z x , " : ? &
+    thumbs ['shift', 'magic', 'x'] | ['x', 'space', 'enter'], thumb letter g
+    rules {"magic": {" ": "c"}, "adapt": {"ae": "u", "au": "n", "an": "e", "ih": "n", "in": "r", "ir": "h", "ah": "l", "al": "h", "ie": "w", "iw": "o", "io": "e", "nd": "h", "nh": "l", "nl": "d", "ue": "o", "uo": "w", "uw": "e"}, "chiral": false, "thumb": {}, "mswap": {}, "magic2": {}, "adapt2": {" to": "s", " ts": "o"}, "cswap": {".": "z"}, "shiftp": {"!": ".", "G": "'"}, "wpair": {}}
+
+samefinger_x0p5_s1: the price of the same finger twice is 0.5 times the base (random numbers 1). Began from: random 2
+    < j o u n l p y m b q >
+    - i a e r , f h t s c w
+    | ? : " ' x k . v z g &
+    thumbs ['shift', 'x', 'magic'] | ['enter', 'space', 'x'], thumb letter d
+    rules {"magic": {}, "adapt": {"in": "r", "ir": "h", "ih": "n", "an": "e", "ae": "l", "al": "n", "to": "h", "th": "s", "ts": "o", "me": "h", "mh": "e", "n'": "w", "nw": "'"}, "chiral": false, "thumb": {}, "mswap": {}, "magic2": {"in": "g "}, "adapt2": {"use": "h", "ush": "e"}, "cswap": {",": "h"}, "shiftp": {"!": ".", "D": ","}, "wpair": {}}
+
+samefinger_x2_s1: the price of the same finger twice is 2 times the base (random numbers 1). Began from: T30 T29 round 4 random 4
+    < q l y m d f b u o - >
+    p n r s t g x h e a i .
+    | z j c k v ' , " : ? &
+    thumbs ['shift', 'magic', 'x'] | ['x', 'space', 'enter'], thumb letter w
+    rules {"magic": {" ": "c", "u": "e"}, "adapt": {"nc": "g", "ng": "r", "nr": "c", "ys": "x", "yx": "s", "ih": "o", "io": "h", "ab": "l", "al": "h", "ah": "b", "sc": "r", "sr": "g", "sg": "c", "ed": "h", "eh": "d"}, "chiral": false, "thumb": {}, "mswap": {}, "magic2": {}, "adapt2": {" to": "s", " ts": "o", " no": "s", " ns": "o", " an": "e", " ae": "n", "and": "h", "anh": "d", " ie": "n", " in": "e"}, "cswap": {"l": "x", ",": "z"}, "shiftp": {"!": "'", "W": ","}, "wpair": {}}
+
+samekey_x0p5_s1: the price of the same key twice is 0.5 times the base (random numbers 1). Began from: random 4 again
+    < p m d y f l n u o j >
+    ' c h t s g . r e a i -
+    | b q k , v z x " : ? &
+    thumbs ['shift', 'magic', 'x'] | ['x', 'space', 'enter'], thumb letter w
+    rules {"magic": {" ": "b"}, "adapt": {"ae": "u", "au": "n", "an": "e", "s,": "d", "sd": ",", "y,": "d", "yd": ",", "i.": "n", "in": ".", "ue": "o", "uo": "w", "uw": "e"}, "chiral": false, "thumb": {}, "mswap": {}, "magic2": {}, "adapt2": {" to": "s", " ts": "o", "ing": "t", "int": "g", " in": "r", " ir": "n"}, "cswap": {".": "h"}, "shiftp": {"!": ".", "W": ","}, "wpair": {}}
+
+samekey_x2_s1: the price of the same key twice is 2 times the base (random numbers 1). Began from: T29 best 2
+    < j l m d y f p u o - >
+    x r n t s g b h e a i ,
+    | z q k c v . ' " : ? &
+    thumbs ['shift', 'magic', 'x'] | ['x', 'space', 'enter'], thumb letter w
+    rules {"magic": {" ": "c"}, "adapt": {"ih": "o", "io": "h", " n": "p", " p": "n", "ab": "l", "al": "h", "ah": "b", "ue": "o", "uo": "w", "uw": "e", "ed": "h", "eh": "v", "ev": "d", "ys": "h", "yh": "j", "yj": "s"}, "chiral": false, "thumb": {}, "mswap": {"s": ["c", "x"]}, "magic2": {}, "adapt2": {" to": "s", " ts": "o", "and": "t", "ant": "d", "ing": "t", "int": "g"}, "cswap": {"l": "b", ".": "j"}, "shiftp": {"!": "'", "W": "."}, "wpair": {}}
+
+redirects_x0p5_s1: the price of redirects is 0.5 times the base (random numbers 1). Began from: random 2 again
+    < p m d y . l n u o j >
+    ' c h t s f , r e a i -
+    | g q k v b z x " : ? &
+    thumbs ['shift', 'magic', 'x'] | ['x', 'space', 'enter'], thumb letter w
+    rules {"magic": {" ": "b"}, "adapt": {"ih": "n", "in": "r", "ir": "h", "s.": "d", "sd": ".", "ae": "k", "ak": "n", "an": "e", "ue": "o", "uo": "w", "uw": "e"}, "chiral": false, "thumb": {}, "mswap": {}, "magic2": {"in": "g "}, "adapt2": {" to": "s", " ts": "o"}, "cswap": {",": "h"}, "shiftp": {"!": ",", "W": "."}, "wpair": {}}
+
+redirects_x2_s1: the price of redirects is 2 times the base (random numbers 1). Began from: T30 T29 best 3
+    < w n d l . y f o u j >
+    p c r t s g b h e i a ?
+    | v q k , z x ' - " : &
+    thumbs ['shift', 'magic', 'x'] | ['x', 'space', 'enter'], thumb letter m
+    rules {"magic": {" ": "w"}, "adapt": {"bc": "y", "by": "o", "bo": "c", "rh": "n", "rn": "h", "kh": "n", "kn": "h", "ed": "h", "eh": "y", "ey": "d", "s.": "b", "sb": "."}, "chiral": false, "thumb": {}, "mswap": {"s": [",", "v"]}, "magic2": {}, "adapt2": {" to": "s", " ts": "o", "ing": "d", "ind": "g", " in": "h", " ih": "n"}, "cswap": {}, "shiftp": {"!": ",", "M": "."}, "wpair": {}}
+
+onebetween_x0p5_s1: the price of the same finger with one key between is 0.5 times the base (random numbers 1). Began from: T30 T29 round 4 random 4
+    < q l y m d f b u o j >
+    p n r s t g x h e a i -
+    | c z v . k ' , " : ? &
+    thumbs ['shift', 'magic', 'x'] | ['x', 'space', 'enter'], thumb letter w
+    rules {"magic": {" ": "c"}, "adapt": {"nc": "g", "ng": "r", "nr": "c", "ys": "x", "yx": "s", "ih": "o", "io": "h", "ab": "l", "al": "h", "ah": "b", "t.": "n", "tn": ".", "ed": "h", "eh": "d", "ue": "o", "uo": "q", "uq": "e"}, "chiral": false, "thumb": {}, "mswap": {}, "magic2": {}, "adapt2": {" to": "s", " ts": "o", " no": "s", " ns": "o", " an": "e", " ae": "n", "and": "h", "anh": "d", " ie": "n", " in": "e"}, "cswap": {"l": "x"}, "shiftp": {"!": ",", "W": "."}, "wpair": {}}
+
+onebetween_x2_s1: the price of the same finger with one key between is 2 times the base (random numbers 1). Began from: random 2
+    < g y d . f l r o u - >
+    w c s t h p j n a i e z
+    | ' b v , k q x ? " : &
+    thumbs ['shift', 'magic', 'x'] | ['x', 'space', 'enter'], thumb letter m
+    rules {"magic": {" ": "b"}, "adapt": {"yd": "s", "ys": "d", "rh": "e", "re": "h", "ze": "h", "zh": "e", "ia": "h", "ih": "o", "io": "a", "nd": "h", "nh": "l", "nl": "d"}, "chiral": false, "thumb": {}, "mswap": {}, "magic2": {"in": "g "}, "adapt2": {" to": "s", " ts": "o", " of": "u", " ou": "f"}, "cswap": {"'": "q"}, "shiftp": {"!": ",", "M": "."}, "wpair": {}}
+
+rules_x0p5_s1: the price of a rule is 0.5 times the base (random numbers 1). Began from: T23 T22 T21 T15 random 4 again
+    < k l d c p m f o u j >
+    ' r h t s y w n a e i -
+    | z q x . b , v " : ? &
+    thumbs ['shift', 'magic', 'x'] | ['x', 'space', 'enter'], thumb letter g
+    rules {"magic": {" ": "m", "a": "l"}, "adapt": {" n": "w", " w": "n", "ve": "t", "vt": "e", "me": "t", "mt": "e", " b": "m", " m": "b", "oh": "w", "ow": "h", "ia": "h", "ih": "o", "io": "a", "na": "h", "nh": "o", "no": "a", "ed": "h", "eh": "f", "ef": "d", "lc": "y", "ly": "c", "ae": "y", "ay": "e", "t,": "p", "tp": ",", "d,": "p", "dp": ",", "r,": "p", "rp": ",", "sd": "p", "sp": "d", "ev": "y", "ey": "v", "s.": "r", "sr": ".", "cd": "r", "cr": "h", "ch": "d", "ue": "o", "uo": "w", "uw": "e", "'r": ".", "'.": "r"}, "chiral": false, "thumb": {}, "mswap": {"s": ["c", "x"]}, "magic2": {"he": "re"}, "adapt2": {" to": "s", " ts": "o", "one": "r", "onr": "e", "use": "r", "usr": "e", "are": "h", "arh": "e", "ure": "h", "urh": "e", "woe": "r", "wor": "e", "ark": "w", "arw": "k", "ome": "h", "omh": "e"}, "cswap": {"y": "f", ",": "x"}, "shiftp": {"!": ",", "G": "."}, "wpair": {}}
+
+rules_x2_s1: the price of a rule is 2 times the base (random numbers 1). Began from: random 5
+    < j u o f p . l d y g >
+    - i e a n b m h t s c w
+    | ? : ' z " k , v x q &
+    thumbs ['magic', 'x', 'shift'] | ['enter', 'space', 'x'], thumb letter r
+    rules {"magic": {}, "adapt": {}, "chiral": false, "thumb": {}, "mswap": {}, "magic2": {}, "adapt2": {" to": "s", " ts": "o", "ing": "t", "int": "g"}, "cswap": {}, "shiftp": {"!": ",", "R": "."}, "wpair": {}}
+
+comfort_x0p5_s1: the price of the bottom row, pinky movements and scissors is 0.5 times the base (random numbers 1). Began from: T30 T29 best 1
+    < j x y m d f b u o - >
+    p n r s t g l h e a i ,
+    | q z c k v ' . " : ? &
+    thumbs ['shift', 'magic', 'x'] | ['x', 'space', 'enter'], thumb letter w
+    rules {"magic": {" ": "c"}, "adapt": {"ih": "o", "io": "h", "ed": "h", "eh": "d", "ab": "l", "al": "h", "ah": "b", "ys": "x", "yx": "s", "ue": "o", "uo": "w", "uw": "e", "nc": "g", "ng": "r", "nr": "c", "sc": "r", "sr": "g", "sg": "c"}, "chiral": false, "thumb": {}, "mswap": {}, "magic2": {}, "adapt2": {" an": "e", " ae": "n", " to": "s", " ts": "o", " ie": "n", " in": "e", "and": "h", "anh": "d", " no": "s", " ns": "o"}, "cswap": {"l": "x"}, "shiftp": {"!": ".", "W": ","}, "wpair": {}}
+
+comfort_x2_s1: the price of the bottom row, pinky movements and scissors is 2 times the base (random numbers 1). Began from: random 1
+    < p m d y f w l o u j >
+    b n h t s g . r e i a '
+    | q z k , v - x " : ? &
+    thumbs ['shift', 'magic', 'x'] | ['x', 'space', 'enter'], thumb letter c
+    rules {"magic": {" ": "b"}, "adapt": {" n": "w", " w": "n", "nd": "h", "nh": "k", "nk": "d", "ed": "h", "eh": "o", "eo": "d", "s,": "d", "sd": ",", "uh": "i", "ui": "r", "ur": "h", "y,": "d", "yd": ","}, "chiral": false, "thumb": {}, "mswap": {}, "magic2": {}, "adapt2": {" to": "s", " ts": "o", " ie": "n", " in": "e"}, "cswap": {}, "shiftp": {"!": ".", "C": ","}, "wpair": {}}
+

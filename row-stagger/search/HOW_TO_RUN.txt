@@ -1,6 +1,26 @@
-T25: START WITH   cd ~/Downloads/Tetra_T25 && bash tetra_t25.sh        (1 hour; stop with Ctrl+C. Longer: bash tetra_t25.sh 120)
-If another Tetra search is still going, T25 waits for it and then starts by itself. Leave the window open and the PC awake.
-Results: results/t25_<date-time>/summary.txt (updated every half minute). What changed: CHANGES.txt, "T25". Prices: prices.toml.
+T32: START WITH   cd ~/Downloads/Tetra_T32 && bash tetra_t32.sh        (9 hours: 27 rounds of 20 minutes; stop with Ctrl+C)
+T32 is the overnight run after T31. Its base is T31's with the same finger twice at double and redirects at one and a half. Three families of prices
+(the same finger twice, redirects, a rule) run at four levels around that base, each level twice with other random numbers, and the base three times.
+The rounds: python3 variants.py. If another Tetra search is still going, T32 waits for it. Leave the window open and the PC awake.
+Results: results/T32_ratios.txt (the rounds side by side, written again after every round; by hand: python3 ratios.py), and for each round
+results/t32_<date-time>_<round>/summary.txt. Only some rounds: T30_ONLY="base_s1 rules_x1p6_s1" bash tetra_t32.sh 40. What changed: CHANGES.txt, "T32".
+
+T31: START WITH   cd ~/Downloads/Tetra_T31 && bash tetra_t31.sh        (2 hours 48 minutes: 14 rounds of 12 minutes; stop with Ctrl+C)
+T31 has a new base (no price steps for redirects and for one finger saved or not) and runs every family of prices at half and at double. The rounds: python3 variants.py
+If another Tetra search is still going, T31 waits for it: stop that one first (Ctrl+C in its window). Leave the window open and the PC awake.
+Results: results/T31_ratios.txt (the rounds side by side, written again after every round; by hand: python3 ratios.py), and for each round
+results/t31_<date-time>_<round>/summary.txt. Only some rounds: T30_ONLY="base_s1 rules_x2_s1" bash tetra_t31.sh 24. What changed: CHANGES.txt, "T31".
+
+T30: START WITH   cd ~/Downloads/Tetra_T30 && bash tetra_t30.sh        (3 hours 40 minutes: 11 rounds of 20 minutes; stop with Ctrl+C)
+T30 is a test of the prices, not a search for a better layout: each round is T29's search with one price changed. The rounds: python3 variants.py
+If another Tetra search is still going, T30 waits for it and then starts by itself. Leave the window open and the PC awake.
+Results: results/T30_ratios.txt (the rounds side by side, written again after every round; by hand: python3 ratios.py), and for each round
+results/t30_<date-time>_<round>/summary.txt. Only some rounds: T30_ONLY="base rules_half" bash tetra_t30.sh 40. What changed: CHANGES.txt, "T30".
+
+T29: START WITH   cd ~/Downloads/Tetra_T29 && bash tetra_t29.sh        (about 3 hours 25 minutes, in 8 short rounds; stop with Ctrl+C. Overnight: bash tetra_t29.sh 480)
+If another Tetra search is still going, T29 waits for it and then starts by itself. Leave the window open and the PC awake.
+Results: results/t29_<date-time>_r<round>/summary.txt (updated every half minute), and results/LATEST_summary.txt after each round. A round that
+is stopped keeps what it found. What changed: CHANGES.txt, "T29". Prices: prices.toml.
 
 T8: START WITH   cd ~/Downloads/Tetra_T8 && bash tetra_t8.sh        (3 hours; stop with Ctrl+C)
       bash tetra_t8.sh 300   = 5 hours

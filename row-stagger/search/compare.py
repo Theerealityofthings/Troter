@@ -17,7 +17,7 @@ import driver as d, geo
 from driver import unclean
 
 PLAIN = {'magic': {}, 'adapt': {}, 'chiral': False, 'thumb': {}, 'mswap': {}}
-# Layouts to compare against, scored as their authors designed them (Magic repeats unless listed).
+# Layouts we compare against, scored as their authors designed them (Magic repeats unless listed).
 # chog-v2 by lenchog (akl.gg); its four combos (dg e; lr oa) are left out (Tetra uses no combos).
 REF = {
     # name: (rows, magic rules, adaptive swaps {(after, key): types}, Magic on a thumb?)
@@ -64,7 +64,7 @@ def stats(rows, rules, tag='', thumb_magic=True):
     """every measure of a layout by its id in prices.toml, and the rest of the score"""
     import collections
     global _FREQ
-    r = d.evaluate(rows, rules, thumb_magic=thumb_magic); o = dict(r['measures']); o.update(score=r['score'], perpress=r['per_press'], saved=r['saved'], shifthold=r['shifthold'], thumbA=r['thumbA'], thumbB=r['thumbB'], ruleprice=-r['rules_cost'], groups=r['by_group'])
+    r = d.evaluate(rows, rules, thumb_magic=thumb_magic); o = dict(r['measures']); o.update(score=r['score'], perpress=r['per_press'], saved=r['saved'], shifthold=r['shifthold'], thumbA=r['thumbA'], thumbB=r['thumbB'], ruleprice=-r['rules_cost'], twoways=r['twoways'], groups=r['by_group'])
     o['far2'], o['run4'], o['run5'], o['rollsf'] = r['flow']; o['rawsfb'] = o['usfb'] + o['asfb'] + o['ksfb']
     if '_FREQ' not in globals(): _FREQ = collections.Counter(ch for ch in d.RAW if ch.isalpha() or ch in ".,'")
     o['homerow'] = 100 * sum(_FREQ[t] for t in rows[1].split()[1:11]) / sum(_FREQ.values())

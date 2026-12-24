@@ -311,10 +311,70 @@ Each version answered a problem the one before it showed. All of them worked on 
 | T23 | Short stages that share rules more often | Searches stopped improving long before the first stage ended |
 | T24 | No letter beside Shift | Its capital is the same thumb twice, every time. The score had only looked at how rare that is |
 | T25 | A capital may move to a finger key. Nothing beside Space. Much higher prices for same finger twice, same key twice and redirects | Full Troter EN's same finger twice was more than double chog-v2's, because the search leaned on neighboring fingers to rescue it |
+| T26 | A rule must earn 0.8 points. No reward for two-row jumps. The night split into rounds with new random starts | T25 cut same finger twice from 1.31% to about 0.5%, but needed 34 rules and doubled its two-row jumps |
+| T27 | A price for the hand opened wide: pinky and index both reaching outward | I saw "com" pull pinky and index apart in T26's layouts, and it had cost almost nothing |
+| T28 | A pair on one finger only counts as saved where another finger can really take it | A finger rests on its home key, so a neighbor can't take that key first |
+| T29 | A rule costs 1.2. Words typed two ways cost something. Every result is checked on whole text. Shorter rounds, more random starts | Playing whole texts through T28's best showed rules that hardly earned their price |
+| T30 | Not a search: T29's search with one price changed in each round | Both unchanged rounds ended on T29's best layout, so it is stable at T29's prices |
+| T31 | A base without price steps, and six families of prices at half and at double | Without the steps, redirects rose to 2.4% and 3.3%. Three families decide the layout |
+| T32 | Finer levels for those three families, each searched twice, the base three times | Running when this was written |
 
 T10 and T16 were tested but never run in full. T12 to T15 and T18 to T24 were stopped early, because a better idea was ready.
 
+T28 was stopped when T29 was ready, and T30 after three rounds.
+
+### What the prices are worth (T30 to T32)
+
+After T29 I stopped looking for a better layout for a day and asked what the prices themselves do. Each round is the same search, from the same starts, with one family of prices changed. The unchanged search runs more than once with other random numbers, which shows how much two runs differ by chance.
+
+What T31 showed, in 14 rounds of 12 minutes with no typing errors:
+
+| Price family | At half | At double | What I take from it |
+|---|---|---|---|
+| The same finger twice | 0.56% | 0.15% | It decides the layout, and the base was too cheap |
+| Redirects | 4.0% | 1.04% | It decides the layout, and the base was too cheap |
+| A rule | 34 rules | 3 rules | It decides the layout. The base gives 7 to 10 rules |
+| The same key twice | 0.18% | 0.17% | At a floor: the price doesn't matter |
+| The same finger with one key between | 1.14% | 0.69% | The base is already at its floor |
+| Bottom row, pinky movements, scissors | within chance | within chance | No effect I can tell from chance |
+
+Two unchanged rounds differed by about 1.0 in score, 0.85 points of redirects, 0.10 of same finger and 3 rules. Smaller differences than that mean nothing.
+
+The other thing T31 showed is that the steps in T29's prices were doing real work. T29 charged redirects 5.7, and 18 above 1.4%, and its best layout stood at 1.398%: right at the step. Without steps the search let redirects double. T32's base has no steps but charges more: the same finger twice at double and redirects at one and a half. In a short test that gave redirects of 1.56%, beside Gallium's 1.57%.
+
+Before these runs I compared the prices with what I had measured. At T29's best layout the same finger twice cost about 37 points per 1% of presses, where typing time says about 12. Redirects cost 5.7 where time says about 5, and a key between 5 where time says 3.5. So T29 charged the same finger about three times what time alone supports. That is a choice about comfort and typos, and I can't prove it. I also read what other people's analyzers charge and what the studies say: [`docs/sources-review.md`](../docs/sources-review.md).
+
+What is left for a later version, because it needs new scoring code and tests: a rule priced by how hard it is to live with (how seldom its odd side comes up, a rotation against a swap, one letter of context against two), a result limited to about 8 rules, the same finger with one key between charged by how far the finger travels, both thumbs allowed the same amount of work, and the thumb keys no longer fixed in place.
+
 ## Results so far
+
+### Newer: the best of T29
+
+This is the best layout so far. It came out of T29 on 23 December, and T30 then ran T29's search twice more, with other random numbers, and ended on it both times.
+
+```
+  p l m d y    f b u o -
+q n r t s g    x h e a i ,
+  z j k c v    . ' " : ?
+```
+
+Thumbs: left Backspace, Space, Enter. Right Shift, Magic, W. Backspace is not in the score.
+
+| Kind | Rules |
+|---|---|
+| Magic | after Space: C · after other letters it repeats |
+| Two keys trade after one letter | after Space: N and P · after `i`: H and O · after `e`: D and H · after `y`: H and S · after `d`: H and S |
+| Three keys rotate after one letter (all at once) | after `a`: B types l, L types h, H types b · after `n`: G types r, R types k, K types g · after `u`: E types o, O types w, W types e |
+| Two keys trade after two letters | after Space `a`: E and N · after `us`: E and N · after Space `t`: O and S · after Space `i`: E and N · after `an`: D and H |
+| Magic swap | after `s`: Magic types C, X repeats |
+| By the hand that pressed last | L and X trade · period and Z trade |
+| On Shift | `!` on the apostrophe key · W on the period key |
+
+It scores 2.86 by T29's prices, and 2.41 after the check on whole text ([`prices-t29.toml`](../layouts/prices-t29.toml)). On the same board and text Gallium scores -35.2, Cure -41.7 and chog-v2 -54.4. Over six texts it averages 0.17, the layout below -21.4, Gallium -37.2 and chog-v2 -58.6. These scores can't be compared with the ones further down, which use T23's prices.
+
+Where it is weaker than the others: the same finger with one key between (1.10% against Gallium's 0.83%), sideways stretches against chog-v2 (1.10% against 0.49%), and 18 rules to learn.
+
+### The 22 December layout
 
 These are the best layouts of T22 and T23, scored with their prices ([`prices-t23.toml`](../layouts/prices-t23.toml)). T25 was running when this was written, so they will change.
 

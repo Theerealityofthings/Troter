@@ -312,7 +312,7 @@ values, 0 different), the same key presses typed for 160 rule sets, and the same
 differ by 0.05 and 0.12: they have triples that tie for the last place among the 2,000 that MANA2 counts, and it may take either.
 About 12 to 15 times faster, so 3 hours do more than a day and a half did before. No Go and no mana2 folder needed; gcc and Python 3.11 or newer are.
 What it counts differently from T19, all found while checking:
-1. ALL triples of keys. MANA2 kept only the 2,000 most common ones. That hid a fifth to a third of the redirects, and every search until T19 could gain
+1. ALL triples of keys. MANA2 kept only the 2,000 most common ones. That hid a fifth to a third of our redirects, and every search until T19 could gain
    points by moving redirects into rarer words. In % of presses, counted then and now: T18's leader 1.90 and 2.70, T18's fewer redirects
    1.64 and 2.22, Gallium 1.18 and 1.57.
 2. The steps in the redirect prices moved with it, to the same distance from Gallium: 1.3 -> 1.7% of presses, without the index 0.2 -> 0.3%.
@@ -407,3 +407,95 @@ Test (9 minutes on a small machine; above 0.5% the same finger still cost only 2
      chog-v2                       0.26                 0.01                  0.49            1.59
 0.16 of "same key twice" is numbers and the like, the same for every layout.
 Starts: the ten best different layouts of T20 to T24, picked when it starts, and random ones.
+
+
+T26 (23 Dec): fewer rules, no reward for two-row jumps, and a night of separate rounds.
+T25's run cut same finger twice from 1.31% to about 0.5% of letter pairs, but its best layout needed 34 rules instead of 28, and its two-row jumps
+went from 0.44% to 0.98%.
+1. A rule has to earn 0.8 points (was 0.5), the same swap after another letter 0.3 (was 0.2). In T25's layout from random letters, 11 of the 36 rules
+   earned less than 0.3 on top of their price.
+2. A jump of two rows on one hand earns nothing any more. With the index finger it used to earn up to 2.6, because typists are measured to be quick at
+   it. Nearly all of the new jumps were F and O ("of", "for"), so the search was paid for them. The scissor price is as before: OF is not forbidden.
+3. The night is split into rounds of about 68 minutes. Each starts from the seven best different layouts so far and seven new random ones (the last
+   round: twelve and two). In T25 a random start gave the layout that does best on texts it never saw, and long stages stop finding anything new.
+4. Starts: T25's results and the rounds before.
+Scores are NOT comparable with T25's.
+
+T27 (23 Dec): the hand opened wide gets its own price.
+Yves saw it in T26's first layouts: M on the outer pinky key and C on the inner index key, so "com" pulls pinky and index apart. The scorer counted it as
+a stretch, but spread the distance over the three finger gaps, and with a key between it cost almost nothing (-0.4 per 1%).
+1. New: pinky and index of one hand both reaching outward, together at least a key further apart than at rest: -12 per 1% of presses next to each
+   other, -4 with one key between. It counts in full from two keys further apart. A choice about comfort: in TypeGG's data only 3 people do it.
+   Checked in the same data (23 people): a stretch of one key with a key between costs 0 to 3.5% of a press, so its price (-0.4) stays.
+2. Starts: T26's twelve best different layouts, its results and the rounds before.
+3. The default is three rounds (about 3 hours 25 minutes). The summary now names the right price of a rule (0.8 and 0.3, as T26 already used).
+Scores are NOT comparable with T26's, but close: only this one price is new.
+
+T28 (23 Dec): two keys of one finger are only saved where a finger can really help.
+- Order counts. A finger rests on its home key until it presses another one, so a neighbour can't take that key first: with C and S both on the index and S its home key, C then S can be helped (the index has left S), S then C can't.
+- 15 mm between two keys counts as far enough apart (the outer pinky key), so the ring finger can take the pinky's home key after the outer one.
+- A pair counts as saved only when the cheapest choice of fingers really uses two fingers. Otherwise it pays the whole same finger price.
+- Every pair of one finger pays the line "same finger, saved or not"; a pair nobody can help pays more on top. So a saved pair can never cost more than one that is not, and a crowded one never less than a clean one.
+- Scores are not comparable with T27's.
+
+T29 (23 Dec): what playing whole texts through T28's best layouts showed.
+- Enter starts a word, as Space does: rules after Space also work after Enter, so "The" is typed the same way on a new line. The firmware has to do the same.
+- Every rule costs 1.2 points (it was 0.8), the same swap after another letter 0.45 (0.3): rules that hardly earned more than their price were kept.
+- Words that come out in two ways, one with a capital and one without ("can" with Magic, "Can" with C), cost 1 point for each 1% of words. My pick: about one rule.
+- Every finished search is checked on whole text: which finger is really free when all the letters around a pair count. The ranking uses the score after that check, in [brackets].
+- Shorter rounds: about 26 minutes instead of 68. In T26 to T28 the third sharing round and later ones helped 3 of 308 times, and the finals never. A round is now stage 1 and two sharing rounds; only the last round has finals and the worth of each rule.
+- More random starts: 11 of 14 places in every round but the last (about 80 in 3.4 hours; it was about 20). The best layouts of T26 and T27 both began from one. The first sharing round takes all of them, however far behind.
+- The scores of the starting layouts are kept from round to round (results/starts_scored.json), so a round starts quicker.
+- Backspace is on the free thumb key beside Space. It is not in the score.
+- Starts also come from T28's results. Scores are not comparable with T28's.
+
+T30 (23 Dec): not a search for a better layout but a test of the prices.
+T29's best layout still has more of the same key twice than Gallium and more of the same finger twice than chog-v2. Whether that is the layout's fault or the
+prices' doing can't be seen from one search: the prices are the ratios between the statistics, and several of them are my choice and not a measurement.
+- The scorer and prices.toml are T29's, unchanged. A score "by T29's prices" in T30 can be compared with T29's scores.
+- Every round is T29's search with one thing changed in the price list (variants.py writes prices_<round>.toml; search.py reads the one named in T30_PRICES):
+    base, base_again          nothing changed, twice, with different random numbers: how far two runs differ by chance
+    samefinger_double         the same finger twice costs double
+    samefinger_measured       ... costs what the typing times say (12, a saved pair 1, no steps); T29 charges about three times that where its best layout stands
+    samekey_measured          the same key twice costs what the typing times say (12 instead of 40)
+    redirects_wall_16, _12    redirects get dear from 1.6% or from 1.2% on instead of 1.4%. T29's best layout has 1.398%: it stands right at that step
+    rules_half, rules_double  a rule costs 0.6 or 2.4 instead of 1.2
+    onebetween_double         the same finger with one key between costs double (the largest cost of T29's best layout after the rules)
+    fingerload_free           no limit on how much one finger does
+- Every round begins from the same layouts (starts.json, which now has T29's ten best different layouts, and T29's results in the folder next to this one;
+  not this folder's own results) and uses the same random numbers. Eight of the 14 places are the best starts by that round's prices, six are random.
+- A round is 20 minutes: stage 1 and two sharing rounds, as in T29. No finals and no trimming.
+- ratios.py lays the rounds side by side after every round (results/T30_ratios.txt): how far each round's best layout beats T29's best by that round's own
+  prices, what it scores by T29's prices, and its statistics. A price whose change gains nothing does not decide which layout wins. A price whose change moves its
+  own statistic a lot and costs little by T29's prices was too low; one whose relaxing frees a lot elsewhere was too high.
+- What it cannot say: which trade is right. That needs typing times or a typist's judgment.
+
+T31 (23 Dec, evening): a new base without the steps, and every price family at half and at double.
+T30 was stopped after three rounds: its two unchanged rounds both ended on T29's best layout, so that layout is stable at T29's prices.
+- New base (prices.toml): three steps are gone. Redirects cost 8 at any level (it was 5.7, and 18 above 1.4%: T29's best stood at 1.398%, held there by the step).
+  Redirects without the index cost 8 on top (it was 5, and 25 above 0.2%). Every pair of one finger costs 8 at any level (it was 25 above 0.25%, which
+  charged pairs a neighbour takes as if nobody took them). Nothing else changed, and the scorer is T29's. Scores are not comparable with T29's or T30's.
+- Six families of prices, each at 0.5 and at 2 times the base: the same finger twice, the same key twice, redirects, the same finger with one key between,
+  rules, and comfort (the bottom row, the pinky's movements and scissors). The comfort family is new: in the Engram study's preference data people disliked
+  two-row jumps, pinky keys and the bottom row more, against their typing time, than the same finger twice.
+- The base runs twice, with other random numbers. 14 rounds of 12 minutes.
+- Starts: starts.json, T29's results and the best eight of each T30 round; not this folder's own results, so every round has the same starts.
+- ratios.py: the reference layout is the best of the base rounds; after the rounds, each family's levels side by side.
+- Left for a later version, because they need new scoring code: a rule priced by how seldom its odd side comes up, a result limited to 8 rules, Magic pressing the same key again after a rule.
+
+T32 (23 Dec, overnight): finer levels for the three prices that decide the layout.
+What T31 showed (14 rounds of 12 minutes, 0 typing errors): without the steps the base is too loose. Its two rounds ended with redirects at 2.4% and 3.3%
+(T29's best: 1.40%, Gallium: 1.57%) and the same finger twice at 0.26% and 0.36%. Two base rounds differ by chance by about 1.0 in score, 0.85 in redirects,
+0.10 in the same finger and 3 rules. Beyond that: the same finger at half 0.56%, at double 0.15%; redirects at half 4.0%, at double 1.04%; a rule at half
+34 rules, at double 3. The same key twice (0.17 to 0.19% at any price), the same finger with one key between (already at its floor near 0.7%) and the comfort
+family (both levels within chance) did not move the result.
+- New base (prices.toml): T31's with the same finger twice at double (usfbw, sfany, rsfbw, ksfbw) and redirects at one and a half (12, 12 and 30). Nothing else
+  changed, and the scorer is T29's. Scores are not comparable with T31's or earlier ones.
+- Three families, each at four levels around the base: the same finger twice at 0.5, 0.75, 1.5 and 2 (that is 1, 1.5, 3 and 4 times T31's price); redirects at
+  0.67, 0.83, 1.17 and 1.33 (1, 1.25, 1.75 and 2 times T31's); a rule at 0.7, 0.85, 1.25 and 1.6.
+- Every level is searched twice and the base three times, with other random numbers. 27 rounds of 20 minutes. The order is one whole set with the first random
+  numbers, then the second set, then the third base, so a run that is stopped early still has every level once.
+- Starts: as T31, and the best eight of each T31 round (the folder Tetra_T31 next to this one). Not this folder's own results.
+- ratios.py: each family's own levels side by side, with how far the two searches of a level lie apart.
+- Still left for a daytime version with tests, because they need new scoring code: a rule priced by how seldom its odd side comes up, a result limited to
+  8 rules, Magic pressing the same key again after a rule.

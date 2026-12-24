@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
-"""Tetra layout search T23, with Troter's own scorer: one board (1/2 top, 1/2 bottom, both hands), nothing held in place.
+"""Tetra layout search T32, with Troter's own scorer: one board (1/2 top, 1/2 bottom, both hands), nothing held in place.
+T31 fine-tunes the prices: every round is the same search with one family of prices at another level (variants.py), from the same starts; each level is searched with more than one set of random numbers; ratios.py compares what the rounds found.
 
-Starts   the ten best different layouts of T20, T21 and T22 by this version's prices, and four random ones.
+
+Starts   the best different layouts of T26, T27 and of the rounds before by this version's prices, and random ones (T26: half of them, but only two in the last round).
 Text     an even mix of web pages, Reddit comments and typing quotes (mix9). Discord and TypeGG are kept out as a test.
 Stage 1  every start in its own process: polish, a wide rule search, then rounds of shaking letters and rules. A fifth of the time.
 Sharing  short rounds (about 7 minutes in an hour's run): the best different layouts go on, each also offered every rule that any search has
          found so far. T20's searches found nearly all they were going to find within 4 minutes of such a round.
-Finals   the best seven twice more, from there.
+         T29: two of them. The first takes every layout of stage 1, however far behind, because that is where random starts gain most.
+Finals   the best seven twice more, from there (T29: only in the last round).
+Ranking  T29: by the score after the whole-text check (which fingers really are free when all the letters around a pair count).
 Trim     the best layouts with 80, 60, 40, 30, 20 and 10 rules, to show what the rest are worth.
 """
-import os, sys, json, time, shutil, collections, random, argparse, multiprocessing as mp
+import os, re, sys, json, time, shutil, collections, random, argparse, multiprocessing as mp
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 MIRROR = os.environ.get("TETRA_MIRROR", "none")      # T21: none: every letter has one key. last two: mirrored letters by a fixed rule you know before the press, the thumb copy when one of the two keys before was on the letter's finger; last: only the one before; around: the next keys count too (until T20)
@@ -27,31 +31,46 @@ TH = lambda x: dict(CFG, **x) if isinstance(x, dict) else dict(CFG, x=x, xa=True
 
 
 def versions(n=10):
-    """name: (start rows or None, rules, mirrored letters). The best of starts.json and of T20's to T24's results, if they are in the folder next to this one, by this
-    version's prices; two layouts that share most of their keys count as one."""
+    """name: (start rows or None, rules, mirrored letters). The best of starts.json and of T29's results in the folder next to this one (T31: and T30's, not this folder's own rounds),
+    by this round's prices; two layouts that share most of their keys count as one. T29_BEST: how many of them; random starts fill the other places."""
+    n = int(os.environ.get('T29_BEST', n))
     import glob
     import driver as d, geo
     globals().update(d=d, geo=geo, S=d)      # (for fit and no_shift_letter)
     geo.STEP = .25; geo.SHARE_MM = 10.7; geo.KEYS16 = True; got = []
     for r in json.load(open(os.path.join(HERE, 'starts.json'))): got.append((r['name'], r['rows'], r['rules'], r.get('mir')))
-    for f in sorted([f for v in ('T20', 'T21', 'T22', 'T23', 'T24') for k in ('partial/*.json', 'phase2.json') for f in glob.glob(os.path.join(HERE, '..', f'Tetra_{v}', 'results', '*', k))]):
+    for f in sorted(glob.glob(os.path.join(HERE, '..', 'Tetra_T29', 'results', '*', 'phase2.json')) + glob.glob(os.path.join(HERE, '..', 'Tetra_T30', 'results', '*', 'phase2.json')) + glob.glob(os.path.join(HERE, '..', 'Tetra_T31', 'results', '*', 'phase2.json'))):      # T31: T29's and T30's results, and none of this folder's, so every round has the same starts. T30's rounds had other prices: their best eight each
         try:
-            J = json.load(open(f)); v = f.split('Tetra_T')[-1][:2]; got += [(f"T{v} {q['name']}", q['rows'], q['rules'], q.get('mir')) for q in (J if isinstance(J, list) else [J])]
+            J = json.load(open(f)); J = J[:8] if os.sep + 'Tetra_T30' + os.sep in os.path.abspath(f) or os.sep + 'Tetra_T31' + os.sep in os.path.abspath(f) else J; top = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(f)))); v = os.path.basename(top)[-3:] if top != HERE else 'round ' + (re.findall(r'_r(\d+)$', os.path.dirname(f)) or ['?'])[0]; kinds = collections.Counter()
+            for q in J:      # the best two of each start
+                nm = re.sub(r'( again| \(\d+\)| [ab]$)+', '', q['name']); kinds[nm] += 1
+                if kinds[nm] <= 2: got.append((q['name'] if v[0] != 'T' and q['name'].startswith(('T26', 'T27', 'T28', 'round')) else f'{v} {nm}', q['rows'], q['rules'], q.get('x') if isinstance(q.get('x'), dict) else q.get('mir')))
         except Exception as e: print('  left out:', os.path.basename(f), type(e).__name__)
+    import hashlib
+    PR = os.environ.get('T30_PRICES') or 'prices.toml'; cf = os.path.join(HERE, 'results', f'starts_scored_{PR[:-5]}.json'); ver = hashlib.md5(b''.join(open(os.path.join(HERE, f), 'rb').read() for f in ('troter.c', 'troter.py', PR, 'driver.py', 'geo.py', 'search.py'))).hexdigest()      # T30: one file for each price list
+    try: cache = json.load(open(cf)); cache = cache if cache.get('version') == ver else {'version': ver}
+    except Exception: cache = {'version': ver}
     L = []; seen = set()
     for name, rows, rules, mir in got:
         mir = dict(mir or {}, mode='own', **({'m': ['', '']} if MIRROR == 'none' else {}))
         k = json.dumps([rows, rules, mir], sort_keys=True)
         if k in seen: continue
         seen.add(k)
+        if k in cache:      # T29: scored in an earlier round
+            c = cache[k]
+            if c: L.append((c[0], name, c[1], c[2], c[3]))
+            continue
+        cache[k] = None
         try:
             moved = bool((mir or {}).get('x')); mir = no_shift_letter(mir or {}); d.T3 = dict(json.loads(json.dumps(CFG)), **mir); geo.set_board18('flat', HALF, HALF); ru = d.unclean(rules)
             if moved: rows, ru = fit(rows, ru, d.T3); rows = d.improve(rows, ru)      # T25: what was beside Space gets a finger key; a letter beside Shift gets a finger key for its capital; then the keys settle
             if not d.complete(rows, ru): continue
-            L.append((d.eval_rules(rows, 0, ru), name, rows, d.clean(ru), mir))
+            L.append((d.eval_rules(rows, 0, ru), name, rows, d.clean(ru), mir)); cache[k] = [L[-1][0], *L[-1][2:]]
         except Exception as e: print('  left out:', name, type(e).__name__)
+    try: os.makedirs(os.path.dirname(cf), exist_ok=True); json.dump(cache, open(cf + '.new', 'w')); os.replace(cf + '.new', cf)
+    except Exception as e: print('  (the scores of the starts were not saved)', type(e).__name__)
     L.sort(key=lambda t: -t[0]); V = {}; keys = lambda rows: ' '.join(rows).split(); near = lambda a, b: sum(x == y for x, y in zip(keys(a), keys(b)))
-    for far in (20, 99):      # first only layouts that differ in many keys; the rest fill what is left
+    for far in (26, 99):      # first only layouts that differ in 14 keys or more (of 39 places, 6 of them empty; until T25: 20); the rest fill what is left
         for sc, name, rows, rules, mir in L:
             if len(V) >= n: break
             if name in V and V[name][0] == rows or any(near(rows, v[0]) >= far for v in V.values()): continue
@@ -59,7 +78,7 @@ def versions(n=10):
             while nm in V: nm = f'{name} {i}'; i += 1
             V[nm] = (rows, rules, mir); print(f'  start: {sc:7.2f}  {nm}', flush=True)
     d.T3 = None
-    for i in range(5): V[f'random {i + 1}'] = (None, None, None)
+    for i in range(max(5, 14 - len(V))): V[f'random {i + 1}'] = (None, None, None)
     return V
 
 
@@ -74,7 +93,7 @@ def winit(q, out):
     # quick scores use 1 million characters taken evenly from the whole text
     n = len(d.RAW_CASE); k = 40; L = 25000
     d.set_screen(' '.join(d.RAW_CASE[i * n // k:i * n // k + L] for i in range(k)))
-    random.seed(1000 + wid)
+    random.seed(1000 + wid + 100 * int(os.environ.get('T29_ROUND', 0)))      # (every round has its own random starts)
 
 
 def ev(rows, ru, tag='ev'): return d.eval_rules(rows, 0, ru, tag)
@@ -541,13 +560,14 @@ def solve(task):
     if sc[i] > s + 1e-6: d.T3 = orders[i]; geo.set_board18('flat', HALF, HALF); s = sc[i]
     import verify
     bad, total, used, ex = verify.check(rows, ru)
-    st = C.stats(rows, ru, 'fs'); keys = ('rawsfb', 'skb', 'usfb', 'asfb', 'ksfb', 'usfs', 'asfs', 'ksfs', 'sks', 'tsfb', 'lsb', 'vsb', 'fullscissor', 'reach', 'offpinky', 'redirectnothumbs', 'rollnothumbs', 'lefthand', 'righthand', 'afu-LP', 'afu-RP', 'perpress', 'saved', 'thumbA', 'thumbB', 'far2', 'run4', 'run5', 'rollsf', 'shpair', 'skb', 'redirectweak', 'ruleprice')
+    st = C.stats(rows, ru, 'fs'); keys = ('whole', 'checked', 'twoways', 'rawsfb', 'skb', 'usfb', 'asfb', 'ksfb', 'usfs', 'asfs', 'ksfs', 'sks', 'tsfb', 'lsb', 'vsb', 'fullscissor', 'reach', 'offpinky', 'redirectnothumbs', 'rollnothumbs', 'lefthand', 'righthand', 'afu-LP', 'afu-RP', 'perpress', 'saved', 'thumbA', 'thumbB', 'far2', 'run4', 'run5', 'rollsf', 'shpair', 'skb', 'redirectweak', 'ruleprice')
     # is it still good if covering a key costs less or more than assumed?
     cover = {}
     for b in ('0.5', '1.5'):
         d.COVER = float(b); cover[b] = round(ev(rows, ru, 'cv'), 2)
     d.COVER = 1.0
-    r = dict(g=['flat', list(HALF), list(HALF), json.dumps(d.T3)], share=10.7, name=name, stage=stage, score=st['score'], rows=rows, rules=S.clean(ru), pins=pins, x=x, mir={k: d.T3.get(k) for k in ('m', 'mode', 'aside', 'x', 'xa', 'xb', 'xf')}, n=nrules(ru),
+    lay, th = d.on_board(rows, ru); wh = d.engine().whole(lay, rows, ru, th, d.T3); st['whole'] = wh; st['checked'] = st['score'] + next(l['points'] for l in d.engine().p.lines if l['id'] == 'usfbw') * max(0, wh - st['usfb'])      # T29
+    r = dict(checked=st['checked'], g=['flat', list(HALF), list(HALF), json.dumps(d.T3)], share=10.7, name=name, stage=stage, score=st['score'], rows=rows, rules=S.clean(ru), pins=pins, x=x, mir={k: d.T3.get(k) for k in ('m', 'mode', 'aside', 'x', 'xa', 'xb', 'xf')}, n=nrules(ru),
              stats={k: round(st[k], 3) for k in keys if k in st}, wrong=bad, chars=total, used=used, examples=ex, cover=cover, rounds=n, minutes=round((time.time() - t0) / 60))
     d.T3 = json.loads(json.dumps(CFG)); geo.set_board18('flat', HALF, HALF)
     return r
@@ -613,18 +633,19 @@ def summary(out, res, status):
             try: live.append(json.load(open(os.path.join(out, 'partial', f))))
             except Exception: pass
     with open(os.path.join(out, 'summary.txt'), 'w') as f:
-        f.write(f'Tetra T25, a letter beside Shift only with its capital on a finger key, nothing beside Space, thumbs priced with the fingers, mirrored letters: {MIRROR}, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: {status}\nHigher is better (above 0 is fine: saved key presses count). Every rule costs 0.5 points, the same swap after another letter 0.2.\n')
+        f.write(f'Tetra T32 (fine-tuning the prices, overnight), price list {os.environ.get("T30_PRICES") or "prices.toml"}: {os.environ.get("T30_WHAT") or "as T29"}. A letter beside Shift only with its capital on a finger key, nothing beside Space, thumbs priced with the fingers, mirrored letters: {MIRROR}, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: {status}\nHigher is better (above 0 is fine: saved key presses count). Every rule costs 1.2 points, the same swap after another letter 0.45; 1% of words typed in two ways costs 1. In brackets: checked on whole text.\n')
         if live:
             f.write('\nRUNNING NOW\n')
             for r in sorted(live, key=lambda r: -r['score']): f.write(f"  {r['score']:8.2f}  {r['name']:30s} {r['stage']} at {r['time']}\n")
         b = {}
         for r in res:
-            if r['name'] not in b or r['score'] > b[r['name']]['score']: b[r['name']] = r
+            if r['name'] not in b or r.get('checked', r['score']) > b[r['name']].get('checked', b[r['name']]['score']): b[r['name']] = r
         if b: f.write('\nBEST OF EACH VERSION\n')
-        for r in sorted(b.values(), key=lambda r: -r['score']):
+        for r in sorted(b.values(), key=lambda r: -r.get('checked', r['score'])):
             T = json.loads(r['g'][3]); nm = {'shift': 'Shift', 'magic': 'Magic', 'enter': 'Enter', 'space': 'Space', 'x': '-'}; mA, mB = [{'@': 'Magic2'}.get(q, (q or '-').upper()) for q in (T.get('m') or ('', ''))]; nA = dict(nm, x=T['x'].upper() if T.get('x') and T.get('xa') else mA); nB = dict(nm, x=T['x'].upper() if T.get('x') and T.get('xb') else mB)
+            if nB['x'] == '-': nB['x'] = 'Backspace'      # T29: the free key beside Space; not in the score
             A = ' '.join(nA[k] for k in T['A']); B = ' '.join(nB[k] for k in T['B']); L, R = (A, B) if T['aside'] == 0 else (B, A)
-            f.write(f"\n{r['score']:8.2f}  {r['name']}  (stage {r['stage']}, {r['n']} rules)\n" + '\n'.join(draw(r['rows'])) + f"\n     thumbs: left (outer to inner) {L} | right (inner to outer) {R}\n")
+            f.write(f"\n{r['score']:8.2f}  [{r.get('checked', r['score']):.2f}]  {r['name']}  (stage {r['stage']}, {r['n']} rules)\n" + '\n'.join(draw(r['rows'])) + f"\n     thumbs: left (outer to inner) {L} | right (inner to outer) {R}\n")
             if (mA, mB) != ('-', '-'): f.write('     mirrored: ' + ', '.join(q for q in (mA, mB) if q != '-') + ({'last': ' (thumb copy when the key just before was on that finger)', 'last two': ' (thumb copy when one of the two keys before was on that finger)'}.get(T.get('look'), ' (thumb copy only when it saves a same-finger pair or skip)') if T.get('mode') == 'own' else ' (whichever hand did not press last)') + '\n')
             q = r['stats']; f.write(f"     presses saved {q.get('saved', 0):.1f}% | score per key press, as in T11: {q.get('perpress', 0):.2f} | presses per 100 characters: Magic thumb {q.get('thumbA', 0):.1f}, Space thumb {q.get('thumbB', 0):.1f}\n")
             f.write(''.join(f'     {t}\n' for t in rtext(r['rules'])))
@@ -632,7 +653,7 @@ def summary(out, res, status):
         for t in TRIMS:
             f.write(f"\nFEWER RULES: {t['name']}\n" + ''.join(f"     {q['n']:3d} rules  {q['score']:.2f}\n" for q in t['trims']))
             f.write('     what each rule is worth: ' + ', '.join(f'{k} {v:.2f}' for v, k in t['worth']) + '\n')
-    json.dump(sorted(res, key=lambda r: -r['score']), open(os.path.join(out, 'phase2.json'), 'w'), indent=1)
+    json.dump(sorted(res, key=lambda r: -r.get('checked', r['score'])), open(os.path.join(out, 'phase2.json'), 'w'), indent=1)
 
 
 def stage(pool, tasks, out, res, label, t_end):
@@ -671,30 +692,34 @@ def main():
         return tuple(sorted(found))
     def bests():
         b = {}
-        for r in sorted(res, key=lambda r: -r['score']): b.setdefault(' '.join(r['rows']), r)
+        for r in sorted(res, key=lambda r: -r.get('checked', r['score'])): b.setdefault(' '.join(r['rows']), r)
         return list(b.values())
     def different(far):
         """The best layouts, no more than two of a kind (24 or more keys in the same place), none more than `far` points behind."""
         L = []; B = bests(); keys = lambda r: ' '.join(r['rows']).split(); n = collections.Counter()
         for r in B:
-            if len(L) >= W or r['score'] < B[0]['score'] - far: break
+            if len(L) >= W or r.get('checked', r['score']) < B[0].get('checked', B[0]['score']) - far: break
             if sum(sum(x == y for x, y in zip(keys(r), keys(q))) >= 24 for _, q in L) < 2: nm = r['name'].replace(' again', ''); n[nm] += 1; L.append((nm if n[nm] == 1 else f'{nm} ({n[nm]})', r))
         return L
     def clear():
         for f in os.listdir(os.path.join(out, 'partial')): os.remove(os.path.join(out, 'partial', f))
+    # T29: in T26 to T28, 9 rounds of an hour: the first sharing round helped 38 of 88 families, the second 10 of 79, the third 2, the fourth 1, the later ones and the finals none.
+    # The best layouts of T26 and T27 both began from a random start. So a round is short (stage 1, two sharing rounds) and most of its places are new random starts; only the last round has finals and the rules' worth.
+    LAST = bool(os.environ.get('T29_LAST')); S1 = .4 if LAST else .55
     try:
         with mp.Pool(W, initializer=winit, initargs=(q, out), maxtasksperchild=None) as pool:
-            stage(pool, [(n, V[n][0], V[n][1], V[n][2], start + .2 * tot, (), '1') for n in names[:W]], out, res, 'stage 1', start + .2 * tot)
-            K = max(2, min(8, round(.62 * a.minutes / 7)))
+            stage(pool, [(n, V[n][0], V[n][1], V[n][2], start + S1 * tot, (), '1') for n in names[:W]], out, res, 'stage 1', start + S1 * tot)
+            K = 2
             for i in range(K):
-                clear(); fd = shared(); now = time.time(); te = now + (start + .82 * tot - now) / (K - i); top = different(6)
+                clear(); fd = shared(); now = time.time(); te = now + (start + (.82 if LAST else .98) * tot - now) / (K - i); top = different(6 if LAST or i else 999)
                 print(f'Sharing round {i + 1} of {K}: {len(top)} layouts, {len(fd)} rules shared between them', flush=True); top += [(f'{n} again', q) for n, q in top][:max(0, W - len(top))]
                 stage(pool, [(n, q['rows'], q['rules'], q['x'] or q['mir'], te, fd, f'share {i + 1}') for n, q in top], out, res, f'sharing {i + 1} of {K}', te)
-            clear(); fd = shared(); te = start + .95 * tot; b = [q for _, q in different(6)][:max(1, W // 2)]
-            print(f'Finals: the best {len(b)} again, {len(fd)} rules shared', flush=True)
-            stage(pool, [(f"{r['name']} {'ab'[i]}", r['rows'], r['rules'], r['x'] or r['mir'], te, fd, 'final') for i in range(2) for r in b][:W], out, res, 'finals', te)
-            clear(); summary(out, res, 'trimming the rules'); print('Trimming the rules of the best layouts', flush=True)
-            for t in pool.imap_unordered(trim, [(r, end) for r in bests()[:6]]): TRIMS.append(t); summary(out, res, 'trimming the rules')
+            if LAST:
+                clear(); fd = shared(); te = start + .95 * tot; b = [q for _, q in different(6)][:max(1, W // 2)]
+                print(f'Finals: the best {len(b)} again, {len(fd)} rules shared', flush=True)
+                stage(pool, [(f"{r['name']} {'ab'[i]}", r['rows'], r['rules'], r['x'] or r['mir'], te, fd, 'final') for i in range(2) for r in b][:W], out, res, 'finals', te)
+                clear(); summary(out, res, 'trimming the rules'); print('Trimming the rules of the best layouts', flush=True)
+                for t in pool.imap_unordered(trim, [(r, end) for r in bests()[:6]]): TRIMS.append(t); summary(out, res, 'trimming the rules')
         summary(out, res, 'finished'); print(open(os.path.join(out, 'summary.txt')).read()[:6000])
     finally:
         pass

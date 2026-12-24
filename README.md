@@ -35,7 +35,27 @@ With both a setting and a keyboard, it would be Full Troter Col EN.
 
 *The best so far on 22 December 2026, from search versions T22 and T23. "Full" means there is no limit on how many rules it may use, but each one still has to earn its place. A new search is running, and nobody has typed on it.*
 
-**What I'm fixing now.** This layout still types with the same finger twice too often: 1.31% of letter pairs, against 0.47% for chog-v2 and 0.93% for Gallium. It also has a letter beside Shift, so a capital V needs the same thumb twice. Search version T25 charges much more for both, and it can put that capital on a finger key instead. Its best layouts will replace this one if they hold up on all six texts.
+**Newer result (23 December).** Search version T29 found a layout that fixes what was wrong with the one in the picture. It is the best so far, and the picture and the comparison below still show the 22 December layout until I redraw them.
+
+```
+  p l m d y    f b u o -
+q n r t s g    x h e a i ,
+  z j k c v    . ' " : ?
+```
+
+Thumbs: left Backspace, Space, Enter. Right Shift, Magic, W. It uses 18 rules instead of 28 ([`layouts/t29-best.json`](layouts/t29-best.json), [all rules as text](write-up/README.md#newer-the-best-of-t29)).
+
+| On the search text, with T29's prices | T29's best | Gallium | chog-v2 |
+|---|---|---|---|
+| Same finger twice, counted the usual way | 0.28% | 0.55% | 0.26% |
+| Redirects | 1.40% | 1.57% | 1.59% |
+| Scissors | 0.95% | 1.64% | 1.75% |
+| Sideways stretches | 1.10% | 1.98% | 0.49% |
+| Same finger with one key between | 1.10% | 0.83% | 0.97% |
+
+Over six texts it averages 0.17 points, against -21.4 for the layout in the picture, -37.2 for Gallium and -58.6 for chog-v2, and it is the best of those four on four of the six. Those points come from my own scorer and prices, so the percentages are the fairer comparison. Its weak spots are the same finger with one key between, and the 18 rules somebody has to learn. Nobody has typed on it.
+
+**What I'm working on now.** Which prices decide the layout, and what a rule should cost. Three short runs on 23 December (T30 to T32) changed one price at a time: the same finger twice, redirects and the price of a rule decide which layout wins, and the others hardly move it. [What they showed](write-up/README.md#what-the-prices-are-worth-t30-to-t32).
 
 It isn't the layout with the very highest score. That one has 37 rules and drops from 29.2 to 15.0 points on a text it had never seen. This one has 28 rules and holds up best over six texts.
 
@@ -53,10 +73,11 @@ It isn't the layout with the very highest score. That one has 37 rules and drops
 |---|---|
 | [`app/`](app/README.md) | The first version of the interface: change a layout, generate one, compare. Start it with `python3 app/start.py` |
 | [`docs/how-to-make-a-layout.md`](docs/how-to-make-a-layout.md) | **Everything I learned about making a layout**, with every source: data, movements, rules, searching, checking and ergonomics |
+| [`docs/sources-review.md`](docs/sources-review.md) | What other people's analyzers charge and what the studies say, read against my own prices |
 | [`write-up/`](write-up/README.md) | The full write-up: everything I tried, measured and got wrong |
-| [`layouts/`](layouts/) | Full Troter EN so far, the layout with the highest score, and the numbers behind the comparison |
+| [`layouts/`](layouts/) | The best layout so far (`t29-best.json`), the 22 December layout, the price lists, and the numbers behind the comparison |
 | [`scorer/`](scorer/README.md) | Troter's own scorer: give it a board, a layout and a text. Every price is in one file |
-| [`row-stagger/search/`](row-stagger/search/) | The search, version T25, set up for row-stagger boards. [How to run it](row-stagger/search/HOW_TO_RUN.txt), [what changed in each version](row-stagger/search/CHANGES.txt) |
+| [`row-stagger/search/`](row-stagger/search/) | The search, version T32, set up for row-stagger boards. [How to run it](row-stagger/search/HOW_TO_RUN.txt), [what changed in each version](row-stagger/search/CHANGES.txt) |
 | [`row-stagger/results/`](row-stagger/results/README.md) | Summaries and best layouts of every run |
 | [`typing-data/`](typing-data/README.md) | What typing movements really cost, measured from public data |
 | [`docs/`](docs/) | [How experienced layout designers work](docs/how-layout-designers-work.md), and [Troter's history](docs/history.md) |

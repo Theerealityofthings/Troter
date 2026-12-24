@@ -6,7 +6,7 @@ It takes a keyboard, a layout with its typing rules, and a text. It works out ev
 python3 troter.py boards/tetra.json ../layouts/full-troter-en.json your_text.txt
 ```
 
-It uses the newest prices, version T25. For older ones, add a price file at the end, for example `../layouts/prices-t23.toml`.
+It uses the prices of version T25. The search folder ([`row-stagger/search/`](../row-stagger/search/)) carries a newer scorer and newer prices (T32) until I bring this one up to date. For older ones, add a price file at the end, for example `../layouts/prices-t23.toml`.
 
 It needs Python 3.11 or newer and gcc. The fast part (`troter.c`) is built by itself the first time.
 

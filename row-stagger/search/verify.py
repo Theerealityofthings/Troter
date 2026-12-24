@@ -26,7 +26,7 @@ def simulate(keys, held, ru, I):
         if mk: k=mir[k]      # a mirrored key is its letter's key once more
         elif tx and k in (d.XA,d.XB): k=tx      # the thumb letter's key
         if k==d.SHIFT: last=kh; continue
-        if k==d.ENTER: out.append('\n'); p2,p1,mg=p1,'\n',False; last=kh; continue
+        if k==d.ENTER: out.append('\n'); p2,p1,mg=p1,' ',False; last=kh; continue      # T29: after Enter a word starts, as after Space
         if not mk and k in pair and last==pair[k][1]: k=pair[k][0]; use['cswap']+=1
         if kh is not None: last=kh
         if h and k in sym: out.append(sym[k]); use['capital']+=sym[k].isupper(); p2,p1,mg=p1,(sym[k].lower() if sym[k].isupper() else '\x01'),False; continue   # Shift + a punctuation key is always its Shift symbol
