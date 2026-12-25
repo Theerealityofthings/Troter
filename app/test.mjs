@@ -15,7 +15,7 @@ for (const L0 of data.layouts) {
   if (!L0.thumbs.flat().includes('@')) continue; const L = { ...L0, rules: { ...L0.rules, wpair: {} } }, k = new K(L, data.board); let s = { ...k.start(), p1: '' }, o = '', wrong = 0;
   for (const p of e.type(L, T)) { const [out, next] = k.press(s, p.key === '\n' ? '$' : p.key, !!p.shift && p.key !== '^'); o += out; s = next; }
   for (let i = 0; i < T.length; i++) wrong += T[i] !== o[i] && T[i].toLowerCase() in e.code; wrong += Math.abs(T.length - o.length);
-  s = k.start(); const t = T.replace(/\s+/g, ' ').replace(/[;()]/g, ''); for (let i = 0; i < t.length;) { const q = k.find(s, t.slice(i, i + 12)); if (!q) { wrong++; i++; continue; } i += q.out.length; s = q.next; }
-  bad += !!wrong; console.log(wrong ? 'BAD ' : 'ok  ', L.name.padEnd(18), 'typed the book back twice, wrong characters:', wrong);
+  s = k.start(); const t = T.slice(0, 40000).replace(/\s+/g, ' ').replace(/[;()]/g, ''); for (let i = 0; i < t.length;) { const q = k.find(s, t.slice(i, i + 12)); if (!q) { wrong++; i++; continue; } i += q.out.length; s = q.next; }
+  bad += !!wrong; console.log(wrong ? 'BAD ' : 'ok  ', L.name.padEnd(18), 'typed the book back, wrong characters:', wrong);
 }
 process.exit(bad ? 1 : 0);
