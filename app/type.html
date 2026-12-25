@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Type on a Troter layout</title>
+<meta name="claude:search" content="A typing practice page for keyboard layouts made by Troter. An ordinary keyboard types as the chosen layout, with Magic keys and letters that trade places. It shows a colored split keyboard with the next key marked, starts with eight letters, and times rolls, same-finger presses and every rule. Also called a typing trainer or typing test.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0a0a);--ink:light-dark(#141212,#f3efec);--soft:light-dark(#5c5654,#aaa29e);--line:light-dark(#dcd6d3,#322d2b);--panel:light-dark(#f5f1ef,#171413);--red:light-dark(#c4161f,#ff5257);--slab:#141212}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}h1{font-size:34px}h2{font-size:23px}p{margin:0}
+.wrap{max-width:1040px;margin:auto;padding-inline:max(16px,3vw)}.soft{color:var(--soft)}.small{font-size:14px}a{color:inherit}
+button,select,input{font:inherit;color:inherit}button,select{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}select{max-width:100%}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px}
+.slab{background:var(--slab);color:#f3efec;padding-block:clamp(18px,3vw,34px) 16px}
+#line{font:500 clamp(22px,3.6vw,36px)/1.45 "Barlow",sans-serif;letter-spacing:.01em;min-height:2.9em;outline:none;overflow-wrap:anywhere}#line .done{color:#7f7773}#line .now,#line .bad{background:#f3efec;color:#141212;border-radius:4px;padding:.05em .09em;margin:0 -.09em}#line .bad{background:#ff5257}#line .after{color:#6f6764;display:block;font-size:.62em}
+#kb{display:block;width:100%;height:auto;margin-top:6px;touch-action:manipulation}#kb g{cursor:pointer}#kb text{font:600 .34px "Barlow Semi Condensed",Barlow,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#1b1817;pointer-events:none}#kb .w{font-size:.21px}#kb .own{font-size:.17px;font-weight:500}
+#kb .next rect{stroke:#fff;stroke-width:.09}#kb .new rect{fill:#ff5257}#kb .pick rect{stroke:#ff5257;stroke-width:.09}
+#tip{min-height:26px;color:#cfc7c3;font-size:16px}.nums{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:10px}.nums b{font:600 30px/1.1 "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums;display:block}.nums span{color:#cfc7c3;font-size:14px}
+section.wrap{padding-block:26px;border-bottom:1px solid var(--line)}.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.set label{display:grid;gap:4px;font-weight:600}.set select{font-weight:400}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);font-weight:400}th{color:var(--soft);font-size:14px}td:not(:first-child),th:not(:first-child){text-align:right;white-space:nowrap}
+#trend{width:100%;height:90px;display:block;margin-top:12px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px 40px;margin-top:14px}
+</style></head><body><main>
+<header class="wrap"><div><h1>Type on it</h1><p class="small soft">Your keyboard becomes the layout, with its rules</p></div><a class="small" href="index.html" id="back">Back to the generator</a></header>
+<div class="slab"><div class="wrap">
+  <div id="line" tabindex="0" role="textbox" aria-label="Text to type. Click here, then type."></div>
+  <svg id="kb" role="img" aria-label="The layout"></svg>
+  <p id="tip" role="status"></p>
+  <div class="nums"><div><b id="n-wpm">–</b><span>words a minute, last line</span></div><div><b id="n-acc">–</b><span>right at once, last line</span></div><div><b id="n-all">0</b><span>presses so far</span></div></div>
+</div></div>
+<section class="wrap"><div class="set">
+  <label>Layout<select id="layout"></select></label>
+  <label>What to type<select id="mode"><option value="letters">A few letters at a time</option><option value="words">Common words</option><option value="rule">One rule</option><option value="text">A book</option></select></label>
+  <label id="l-count">Letters<select id="count"></select></label>
+  <label id="l-rule" hidden>Rule<select id="rule"></select></label>
+  <label>Show the next key<select id="hint"><option value="now">Always</option><option value="late">When I hesitate</option><option value="no">Never</option></select></label>
+</div><p id="more" class="small soft" style="margin-top:12px"></p></section>
+<section class="wrap"><h2>Your keyboard</h2><p class="soft" style="margin-top:6px;max-width:72ch">The letters are where they would be on Tetra: left hand on Caps Lock, A, S, D, F and G, right hand on H to the apostrophe key. Tetra has three keys under each thumb and an ordinary keyboard doesn't, so Magic and the thumb letter start on the two Alt keys. To move a key, press the button, tap the key in the drawing, then press the one you want on your keyboard.</p>
+<div class="row" style="margin-top:12px"><button id="map" aria-pressed="false">Move a key</button><button id="unmap">Put all keys back</button></div></section>
+<section class="wrap"><h2>How it goes</h2><svg id="trend" role="img" aria-label="Words a minute, line by line"></svg><div class="two"><div><table><thead><tr><th>Rule<th>Times<th>Yours</thead><tbody id="t-rules"></tbody></table></div><div><table><thead><tr><th>Kind of press<th>Times<th>Yours</thead><tbody id="t-kinds"></tbody></table></div></div>
+<p class="small soft" style="margin-top:12px;max-width:72ch">Yours is your middle time in milliseconds from the press before. Only right presses that follow a right press count, without pauses over two seconds. Everything stays in this browser.</p>
+<div class="row" style="margin-top:12px"><button id="save">Save my typing as a file</button><button id="copy">Copy my typing</button><button id="clear">Forget my typing</button><span id="ssay" class="small soft" role="status"></span></div></section>
+<footer class="wrap small soft" style="padding-block:20px"><p>By Yves Glavtcheff, with help from Claude. The book is <em>The Wisdom of Father Brown</em> and two others in the public domain.</p></footer>
+</main>
+<script src="engine.js"></script><script src="keys.js"></script>
+<script>{
+const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), STORE = 'troter-type-1';
+const COL = ['#f3a9a3', '#f0cf8c', '#b6d99f', '#9fcdea', '#d8d2ce', '#d8d2ce', '#9fcdea', '#b6d99f', '#f0cf8c', '#f3a9a3'], FN = ['left pinky', 'left ring', 'left middle', 'left index', 'left thumb', 'right thumb', 'right index', 'right middle', 'right ring', 'right pinky'];
+const NAME = k => ({ ' ': 'Space', $: 'Enter', '^': 'Shift', '@': 'Magic' })[k] || (/[a-z]/.test(k) ? k.toUpperCase() : k), xs = x => x > 5.5 ? x - 1.05 : x, mid = a => { const b = [...a].sort((x, y) => x - y); return b.length ? b[b.length >> 1] : 0; };
+/* which key of an ordinary keyboard stands for which place: twelve places a row, as in the layout */
+const ROWS = [['Tab', 'KeyQ', 'KeyW', 'KeyE', 'KeyR', 'KeyT', 'KeyY', 'KeyU', 'KeyI', 'KeyO', 'KeyP', 'BracketLeft'], ['CapsLock', 'KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyG', 'KeyH', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon', 'Quote'], ['', 'KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyB', 'KeyN', 'KeyM', 'Comma', 'Period', 'Slash', 'ShiftRight']];
+let D, book, L, K, vocab = [], S, text = '', at = 0, next = '', wrong = false, line, last, chain = false, shift = false, stuck = false, held = false, pick = null, mapping = false, timer, st = { layout: 0, mode: 'letters', count: 8, rule: '', hint: 'now', map: {}, log: [], lines: [] };
+try { st = { ...st, ...JSON.parse(localStorage.getItem(STORE) || '{}') }; } catch {}
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(st)); } catch {} };
+/* log: one entry a press [layout, key pressed, what it typed, rule or '', kind, milliseconds] */
+const place = k => K.keys[k] ? `${K.keys[k].r},${K.keys[k].c}` : `t${K.thumbs[k].f},${K.thumbs[k].c}`;
+function codes() { const m = {}; for (const k in K.keys) { const { r, c } = K.keys[k]; if (ROWS[r][c]) m[ROWS[r][c]] = k; } const t = { ' ': 'Space', $: 'Enter', '@': 'AltRight' }; for (const k in K.thumbs) m[t[k] || (k === '^' ? 'ShiftLeft' : 'AltLeft')] = k; for (const p in st.map) { const k = [...Object.keys(K.keys), ...Object.keys(K.thumbs)].find(q => place(q) === p); if (!k) continue; for (const c in m) if (m[c] === k) delete m[c]; m[st.map[p]] = k; } return m; }
+let M = {};
+const show = c => c.replace(/^Key|^Digit/, '').replace('CapsLock', 'Caps').replace('Semicolon', ';').replace('Quote', "'").replace('Comma', ',').replace('Period', '.').replace('Slash', '/').replace('BracketLeft', '[').replace(/^(Shift|Alt|Control)(Left|Right)$/, (_, a, b) => (b === 'Left' ? 'left ' : 'right ') + a.replace('Control', 'Ctrl'));
+function draw() {
+  const q = K.find(S, text.slice(at)), own = {}; for (const c in M) own[M[c]] = show(c); const o = [];
+  const key = (k, p, thumb) => { let label = NAME(k), changed = false; if (k !== '^' && k !== '$' && k !== ' ') { const [out] = K.press(shift ? K.press(S, '^')[1] : S, k, shift); if (k === '@') label = out && out !== ' ' && out !== '\x01' ? NAME(out) : 'Magic'; else if (out && out.toLowerCase() !== k) { label = out.length === 1 ? (/[a-z]/.test(out) ? out.toUpperCase() : out) : out; changed = true; } if (k === '@' && label !== 'Magic') changed = K.press(S, '@')[2] !== 'Magic repeats'; }
+    const hint = q && showing && (q.k === k || q.shift && !shift && k === '^'), w = thumb || p.f === 0 || p.f === 9 ? .745 : .845; o.push(`<g data-k="${esc(k)}" class="${hint ? 'next ' : ''}${changed ? 'new ' : ''}${pick === k ? 'pick' : ''}"><rect x="${xs(p.x) - w / 2}" y="${p.y - .37}" width="${w}" height=".74" rx=".1" fill="${COL[p.f]}"/><text class="${label.length > 1 ? 'w' : ''}" x="${xs(p.x)}" y="${p.y - .06}">${esc(label)}</text><text class="own" x="${xs(p.x)}" y="${p.y + .25}">${esc(own[k] || '')}</text></g>`); };
+  for (const k in K.keys) key(k, K.keys[k]); for (const k in K.thumbs) key(k, K.thumbs[k], true);
+  const P = [...Object.values(K.keys), ...Object.values(K.thumbs)], X = P.map(p => xs(p.x)), Y = P.map(p => p.y); $('kb').setAttribute('viewBox', `${Math.min(...X) - .6} ${Math.min(...Y) - .5} ${Math.max(...X) - Math.min(...X) + 1.2} ${Math.max(...Y) - Math.min(...Y) + 1}`); $('kb').innerHTML = o.join('');
+  const e = s => esc(s).replace(/ $/, '&nbsp;'); $('line').innerHTML = `<span class="done">${esc(text.slice(0, at))}</span><span class="${wrong ? 'bad' : 'now'}">${text[at] === ' ' ? '&nbsp;' : e(text[at] || '')}</span>${esc(text.slice(at + 1))}<span class="after">${esc(next)}</span>`;
+  if (!mapping && q && showing) $('tip').textContent = (q.shift ? 'Shift, then ' : '') + `${NAME(q.k)} with the ${FN[(K.keys[q.k] || K.thumbs[q.k]).f]}` + (q.rule ? `. ${names[q.rule]}.` : '.'); else if (!mapping) $('tip').textContent = '';
+}
+let names = {}, showing = true, W = {};
+function tease() { clearTimeout(timer); showing = st.hint === 'now'; if (st.hint === 'late') timer = setTimeout(() => { showing = true; draw(); }, 1200); }
+/* ---- what to type */
+const freq = {}; let order = [];
+function learn() {      /* the resting keys first, then the others by how common they are */
+  const home = Object.keys(K.keys).filter(k => /[a-z]/.test(k) && K.keys[k].r === 1 && K.keys[k].c > 0 && K.keys[k].c < 11 && ![5, 6].includes(K.keys[k].c)), by = a => a.sort((x, y) => (freq[y] || 0) - (freq[x] || 0)); order = [...by(home), ...by([...'abcdefghijklmnopqrstuvwxyz'].filter(c => !home.includes(c)))];
+  $('count').innerHTML = order.map((c, i) => i < 7 ? '' : `<option value="${i + 1}">${i + 1}${i > 7 ? ', new: ' + c.toUpperCase() : ' on the resting keys'}</option>`).join(''); $('count').value = Math.max(8, Math.min(26, st.count));
+  W = {}; names = K.names(); for (const [w, n] of vocab) { let s = K.start(), t = w + ' '; while (t) { const q = K.find(s, t); if (!q) break; if (q.rule) (W[q.rule] ??= []).push([w, n]); s = q.next; t = t.slice(q.out.length); } }
+  const usable = Object.keys(names).filter(r => W[r]?.length >= 4); $('rule').innerHTML = usable.map(r => `<option value="${esc(r)}">${esc(names[r])}</option>`).join(''); if (!usable.includes(st.rule)) st.rule = usable[0] || ''; $('rule').value = st.rule;
+}
+const some = a => { let t = 0; const c = a.map(q => t += Math.sqrt(q[1])), r = Math.random() * t; return a[c.findIndex(v => v >= r)][0]; };
+function chunk() {
+  if (st.mode === 'text') { for (let n = 0; n < 200; n++) { const i = st.page = ((st.page ?? 0) + 1) % book.length, s = book[i]; if ([...s].every((c, j) => typable(c))) return s; } }
+  const set = new Set(order.slice(0, st.count)), news = order[st.count - 1]; let pool = st.mode === 'letters' ? vocab.filter(([w]) => [...w].every(c => set.has(c))) : st.mode === 'rule' ? W[st.rule] || vocab : vocab.slice(0, 300); if (pool.length < 5) pool = vocab.slice(0, 100);
+  const fresh = st.mode === 'letters' && st.count > 8 ? pool.filter(([w]) => w.includes(news)) : [], o = []; let len = 0; while (len < 44) { const w = some(fresh.length > 2 && o.length % 2 ? fresh : pool); if (w === o.at(-1) && pool.length > 1) continue; o.push(w); len += w.length + 1; } return o.join(' ');
+}
+let can = {}; const typable = c => can[c] ??= c === ' ' || !!K.find(K.start(), c);
+function fill() { text = next || chunk(); next = chunk(); at = 0; wrong = false; chain = false; S = K.start(); line = { t: 0, n: 0, miss: 0 }; tease(); draw(); }
+function restart() { can = {}; next = ''; shift = held = stuck = false; fill(); }
+/* ---- a press */
+const HANDF = f => f > 4;
+function kind(a, b) { if (!a || !b) return ''; const f = (K.keys[a] || K.thumbs[a])?.f, g = (K.keys[b] || K.thumbs[b])?.f; if (f === undefined || g === undefined) return ''; const th = [4, 5].includes(f) || [4, 5].includes(g); return a === b ? 'The same key twice' : HANDF(f) !== HANDF(g) ? (th ? 'The other hand, with a thumb' : 'The other hand') : f === g ? 'The same finger twice' : th ? 'The same hand, with a thumb' : 'A roll'; }
+function press(k, now, tapped) {
+  if (k === '^') { S = K.press(S, '^')[1]; shift = stuck = true; draw(); return; }
+  const [out, s, rule] = K.press(S, k === '$' ? ' ' : k, shift); if (stuck) shift = held; stuck = false;
+  if (out && text.startsWith(out, at)) {
+    if (!line.t) line.t = now; const dt = chain && last ? Math.round(now - last.t) : 0;
+    if (dt > 0 && dt < 2000 && !tapped) { st.log.push([L.name, k, out, rule || '', kind(last.k, k), dt]); if (st.log.length > 20000) st.log.splice(0, 2000); }
+    at += out.length; S = s; line.n += out.length; wrong = false; chain = true; last = { k, t: now }; line.end = now;
+    if (at >= text.length) return finish(tapped);
+  } else { if (!wrong) line.miss++; wrong = true; chain = false; }
+  tease(); draw();
+}
+function finish(tapped) {
+  const m = (line.end - line.t) / 6e4, wpm = m > 0 ? (line.n - 1) / 5 / m : 0, acc = 100 * Math.max(0, 1 - line.miss / line.n); $('n-wpm').textContent = Math.round(wpm); $('n-acc').textContent = Math.round(acc) + '%';
+  if (!tapped) { st.lines.push([L.name, st.mode, Math.round(wpm * 10) / 10, Math.round(acc * 10) / 10, Date.now()]); if (st.lines.length > 2000) st.lines.splice(0, 200); } save(); fill(); report();
+}
+function report() {
+  const mine = st.log.filter(q => q[0] === L.name), by = i => { const o = {}; for (const q of mine) if (q[i]) (o[q[i]] ??= []).push(q[5]); return o; }, row = ([n, a]) => `<tr><td>${esc(n)}<td>${a.length}<td>${mid(a)} ms`; $('n-all').textContent = mine.length.toLocaleString('en');
+  const r = by(3); $('t-rules').innerHTML = Object.entries(r).sort((a, b) => mid(b[1]) - mid(a[1])).map(([k, a]) => row([names[k] || k, a])).join('') + (mine.length ? row(['No rule', mine.filter(q => !q[3]).map(q => q[5])]) : '<tr><td class="soft" colspan="3">Type a line and it fills in.');
+  $('t-kinds').innerHTML = Object.entries(by(4)).sort((a, b) => mid(a[1]) - mid(b[1])).map(row).join('') || '<tr><td class="soft" colspan="3">Type a line and it fills in.';
+  const v = st.lines.filter(q => q[0] === L.name).slice(-120).map(q => q[2]); $('trend').setAttribute('viewBox', '0 0 600 90'); $('trend').setAttribute('preserveAspectRatio', 'none'); if (v.length > 1) { const hi = Math.max(...v, 10); $('trend').innerHTML = `<polyline fill="none" stroke="var(--red)" stroke-width="2" vector-effect="non-scaling-stroke" points="${v.map((y, i) => `${(600 * i / (v.length - 1)).toFixed(1)},${(86 - 82 * y / hi).toFixed(1)}`).join(' ')}"/>`; } else $('trend').innerHTML = '';
+  const w = st.lines.filter(q => q[0] === L.name && q[1] === 'letters').slice(-4); $('more').textContent = st.mode === 'letters' && st.count < 26 && w.length === 4 && w.every(q => q[3] >= 95) ? `Four lines with 95% or more right at once. Ready for ${order[st.count].toUpperCase()}? Choose ${st.count + 1} letters above.` : st.mode === 'letters' ? 'It starts with the keys your fingers rest on. A new letter comes up in every second word.' : st.mode === 'rule' ? 'Only words that use this rule.' : '';
+}
+/* ---- the page */
+function use(i) { L = { ...D.layouts[i], rules: { ...D.layouts[i].rules, wpair: {} } }; st.layout = i; K = new TroterKeys(L, D.board, TroterEngine); M = codes(); learn(); vis(); restart(); report(); }
+function vis() { $('l-count').hidden = st.mode !== 'letters'; $('l-rule').hidden = st.mode !== 'rule'; }
+const typing = () => mapping || !/^(SELECT|INPUT|BUTTON|A)$/.test(document.activeElement?.tagName || '');
+addEventListener('keydown', e => {
+  if (!K || !typing()) return;
+  if (mapping) { if (pick === null) return; e.preventDefault(); if (e.code === 'Escape') { pick = null; draw(); return; } const p = place(pick); for (const q in st.map) if (st.map[q] === e.code) delete st.map[q]; st.map[p] = e.code; M = codes(); save(); $('tip').textContent = `${NAME(pick)} is on ${show(e.code)} now. Tap another key, or press Done.`; pick = null; draw(); return; }
+  const k = M[e.code] ?? (e.code === 'ShiftRight' && !M.ShiftRight ? '^' : undefined); if (k === undefined || e.metaKey || e.ctrlKey && !/^Control/.test(e.code)) return; e.preventDefault(); if (e.repeat) return; if (k === '^') held = true; press(k, e.timeStamp);
+});
+addEventListener('keyup', e => { if (!K) return; const k = M[e.code] ?? (e.code === 'ShiftRight' ? '^' : undefined); if (k !== undefined && typing()) e.preventDefault(); if (k === '^') { held = false; if (!stuck) { shift = false; draw(); } } });
+addEventListener('blur', () => { held = shift = stuck = false; chain = false; if (K) draw(); });
+$('kb').onpointerdown = e => { const g = e.target.closest('g'); if (!g) return; e.preventDefault(); if (mapping) { pick = g.dataset.k; $('tip').textContent = `Now press the key on your keyboard for ${NAME(pick)}.`; document.activeElement?.blur(); draw(); } else { $('line').focus({ preventScroll: true }); press(g.dataset.k, e.timeStamp, true); } };
+$('map').onclick = () => { mapping = !mapping; pick = null; $('map').setAttribute('aria-pressed', mapping); $('map').textContent = mapping ? 'Done' : 'Move a key'; $('tip').textContent = mapping ? 'Tap the key in the drawing that you want to move.' : ''; if (mapping) $('kb').scrollIntoView({ block: 'center' }); else $('line').focus(); draw(); };
+$('unmap').onclick = () => { st.map = {}; M = codes(); save(); draw(); };
+$('layout').onchange = e => { use(+e.target.value); save(); $('line').focus(); };
+$('mode').onchange = e => { st.mode = e.target.value; vis(); restart(); report(); save(); $('line').focus(); }; $('count').onchange = e => { st.count = +e.target.value; restart(); report(); save(); $('line').focus(); }; $('rule').onchange = e => { st.rule = e.target.value; restart(); save(); $('line').focus(); }; $('hint').onchange = e => { st.hint = e.target.value; tease(); draw(); save(); $('line').focus(); };
+const mine = () => JSON.stringify({ made: new Date().toISOString(), columns: ['layout', 'key', 'typed', 'rule', 'kind', 'ms'], presses: st.log, lines: st.lines, layouts: D.layouts.filter(l => st.log.some(q => q[0] === l.name)) });
+$('save').hidden = !!window.claude;      /* a page shown inside Claude can't save files, so it only copies */
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText(mine()); $('ssay').textContent = `Copied, ${st.log.length.toLocaleString('en')} presses.`; } catch { $('ssay').textContent = 'Copying was blocked.'; } };
+$('save').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([mine()], { type: 'application/json' })); a.download = 'my-typing.json'; a.click(); $('ssay').textContent = 'Saved as my-typing.json.'; };
+let sure = false; $('clear').onclick = () => { if (!sure) { sure = true; $('ssay').textContent = 'Press it again to delete every time it has kept.'; setTimeout(() => { sure = false; }, 5000); return; } st.log = []; st.lines = []; sure = false; save(); report(); $('ssay').textContent = 'Deleted.'; };
+(async () => {
+  const get = async (f, t) => (await fetch(f))[t](); let raw; [D, raw] = await Promise.all([get('data.json', 'json'), get('english.txt', 'text')]);
+  const n = new Map(); for (const w of raw.toLowerCase().match(/(?<![\w'])[a-z]+(?![\w'])/g)) { if (w.length > 1 && w.length < 11 || w === 'a') n.set(w, (n.get(w) || 0) + 1); for (const c of w) freq[c] = (freq[c] || 0) + 1; } vocab = [...n].filter(q => q[1] > 2).sort((a, b) => b[1] - a[1]);
+  book = []; let cur = ''; for (const w of raw.replace(/\s+/g, ' ').split(' ')) { if (cur.length + w.length > 62) { book.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w; }
+  $('layout').innerHTML = D.layouts.map((l, i) => l.thumbs.flat().includes('@') ? `<option value="${i}">${esc(l.name)}</option>` : '').join(''); if (!D.layouts[st.layout]) st.layout = 0; for (const i of ['mode', 'hint', 'layout']) $(i).value = st[i]; use(st.layout); $('line').focus({ preventScroll: true });
+})();
+}</script></body></html>

@@ -427,7 +427,7 @@ Thumbs: left Backspace, Space, Enter. Right Shift, Magic, W. Backspace is not in
 |---|---|
 | Magic | after Space: C · after other letters it repeats |
 | Two keys trade after one letter | after `a`: H and L · after `i`: H and O · after `u`: E and O · after Space: B and comma, and M and P |
-| Three keys rotate after one letter (all at once) | after `n`: C types g, G types r, R types c |
+| Three keys rotate after one letter (all at once) | after `n`: C types r, G types c, R types g |
 | Two keys trade after two letters | after Space `t`: O and S · after Space `n`: O and S · after `us`: E and O |
 | Magic swap | after `s`: Magic types Y, R repeats |
 | By the hand that pressed last | comma and Z trade · J and L trade |
@@ -481,7 +481,7 @@ Thumbs: left Backspace, Space, Enter. Right Shift, Magic, W.
 |---|---|
 | Magic | after Space: C · after other letters it repeats |
 | Two keys trade after one letter | after Space: N and P · after `i`: H and O · after `e`: D and H · after `y`: H and S · after `d`: H and S |
-| Three keys rotate after one letter (all at once) | after `a`: B types l, L types h, H types b · after `n`: G types r, R types k, K types g · after `u`: E types o, O types w, W types e |
+| Three keys rotate after one letter (all at once) | after `a`: L types b, H types l, B types h · after `n`: R types g, K types r, G types k · after `u`: O types e, W types o, E types w |
 | Two keys trade after two letters | after Space `a`: E and N · after `us`: E and N · after Space `t`: O and S · after Space `i`: E and N · after `an`: D and H |
 | Magic swap | after `s`: Magic types C, X repeats |
 | By the hand that pressed last | L and X trade · period and Z trade |
@@ -556,6 +556,7 @@ A search is very good at finding the places where the score is wrong. Most of th
 - [ ] Price what happens when a hand comes back after one key on the other hand. For letters it looks about 14% slower, and the score barely charges for it
 - [ ] Decide how many rules are worth learning
 - [ ] Compare the final layout on akl.gg and other analyzers
+- [x] A page to type on it with an ordinary keyboard, which times every kind of press ([`app/`](../app/README.md#typing-on-it))
 - [ ] Type on it for a few weeks before calling it final
 - [ ] Column-stagger keyboards, ordinary keyboards and other sizes
 - [ ] Other languages, with accents and other alphabets

@@ -21,7 +21,7 @@
    "w"
   ]
  },
- "rules_note": "{'after letters + key': 'what it types'}; Magic is @; mswap = [what Magic types, the key that repeats]; cswap = keys that trade places by the hand that pressed last; shiftp = {what Shift types: on which key}",
+ "rules_note": "{'the letters before + the letter you want': 'the key that types it'}; Magic is @; mswap = [what Magic types, the key that repeats]; cswap = keys that trade places by the hand that pressed last; shiftp = {what Shift types: on which key}",
  "rules": {
   "magic": {
    " ": "c"

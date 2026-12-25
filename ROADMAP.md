@@ -18,6 +18,7 @@ Roughly in order. Boxes are ticked only when something is really finished.
 - [ ] Check the finalists on six texts, two of them never used in the search
 - [ ] Decide how much redirects matter for comfort, beyond speed
 - [ ] Decide how many rules are worth learning, for example 10, 20 or 28
+- [x] A page to type on it with an ordinary keyboard, rules included
 - [ ] Try the result by hand: type on it for a few weeks before calling it final
 - [ ] Look at stenography-style chords as an option, triggered by letter pairs that rarely occur
 

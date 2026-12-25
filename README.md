@@ -69,7 +69,7 @@ Thumbs: left Backspace, Space, Enter. Right Shift, Magic, W. It has 14 rules. Th
 
 | Folder | What is in it |
 |---|---|
-| [`app/`](app/README.md) | The first version of the interface: change a layout, generate one, compare. Start it with `python3 app/start.py` |
+| [`app/`](app/README.md) | The first version of the interface: change a layout, generate one, compare, and **type on it with your own keyboard**. Start it with `python3 app/start.py` |
 | [`docs/how-to-make-a-layout.md`](docs/how-to-make-a-layout.md) | **Everything I learned about making a layout**, with every source: data, movements, rules, searching, checking and ergonomics |
 | [`docs/sources-review.md`](docs/sources-review.md) | What other people's analyzers charge and what the studies say, read against my own prices |
 | [`write-up/`](write-up/README.md) | The full write-up: everything I tried, measured and got wrong |

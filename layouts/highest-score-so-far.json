@@ -21,7 +21,7 @@
    "x"
   ]
  },
- "rules_note": "{'after letters + key': 'what it types'}; Magic is @; mswap = [what Magic types, the key that repeats]; wpair = {word: second key}",
+ "rules_note": "{'the letters before + the letter you want': 'the key that types it'}; Magic is @; mswap = [what Magic types, the key that repeats]; wpair = {word: second key}",
  "rules": {
   "magic": {
    " ": "m",
