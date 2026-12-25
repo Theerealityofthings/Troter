@@ -1,7 +1,149 @@
 [
  {
   "name": "Full Troter EN",
-  "note": "The one on GitHub now. 28 rules",
+  "note": "The best so far, 24 December. 14 rules",
+  "kind": "troter",
+  "rows": [
+   "skip b l y d m p f o u - skip",
+   "c n r s t g , h a e i .",
+   "skip z q x k v ' j \" : ? skip"
+  ],
+  "thumbs": [
+   [
+    "skip",
+    "space",
+    "$"
+   ],
+   [
+    "^",
+    "@",
+    "w"
+   ]
+  ],
+  "aside": 1,
+  "x": "w",
+  "rules": {
+   "magic": {
+    " ": "c"
+   },
+   "adapt": {
+    "ah": "l",
+    "al": "h",
+    " ,": "b",
+    " b": ",",
+    " m": "p",
+    " p": "m",
+    "ih": "o",
+    "io": "h",
+    "nc": "g",
+    "ng": "r",
+    "nr": "c",
+    "ue": "o",
+    "uo": "e"
+   },
+   "mswap": {
+    "s": [
+     "y",
+     "r"
+    ]
+   },
+   "adapt2": {
+    " to": "s",
+    " ts": "o",
+    " no": "s",
+    " ns": "o",
+    "use": "o",
+    "uso": "e"
+   },
+   "cswap": {
+    ",": "z",
+    "l": "j"
+   },
+   "shiftp": {
+    "!": "'",
+    "W": ","
+   }
+  }
+ },
+ {
+  "name": "23 December",
+  "note": "Best of search T29. 18 rules",
+  "kind": "troter",
+  "rows": [
+   "skip p l m d y f b u o - skip",
+   "q n r t s g x h e a i ,",
+   "skip z j k c v . ' \" : ? skip"
+  ],
+  "thumbs": [
+   [
+    "skip",
+    "space",
+    "$"
+   ],
+   [
+    "^",
+    "@",
+    "w"
+   ]
+  ],
+  "aside": 1,
+  "x": "w",
+  "rules": {
+   "magic": {
+    " ": "c"
+   },
+   "adapt": {
+    " n": "p",
+    " p": "n",
+    "ih": "o",
+    "io": "h",
+    "ed": "h",
+    "eh": "d",
+    "ab": "l",
+    "al": "h",
+    "ah": "b",
+    "ng": "r",
+    "nr": "k",
+    "nk": "g",
+    "ue": "o",
+    "uo": "w",
+    "uw": "e",
+    "yh": "s",
+    "ys": "h",
+    "ds": "h",
+    "dh": "s"
+   },
+   "mswap": {
+    "s": [
+     "c",
+     "x"
+    ]
+   },
+   "adapt2": {
+    " an": "e",
+    " ae": "n",
+    "use": "n",
+    "usn": "e",
+    " to": "s",
+    " ts": "o",
+    " ie": "n",
+    " in": "e",
+    "and": "h",
+    "anh": "d"
+   },
+   "cswap": {
+    "l": "x",
+    ".": "z"
+   },
+   "shiftp": {
+    "!": "'",
+    "W": "."
+   }
+  }
+ },
+ {
+  "name": "22 December",
+  "note": "The first one shown on GitHub. 28 rules",
   "kind": "troter",
   "rows": [
    "skip x l d y p f w u o j skip",
@@ -96,235 +238,6 @@
    },
    "wpair": {
     "like": "d"
-   }
-  }
- },
- {
-  "name": "New find A",
-  "note": "From random letters, search T25. 34 rules",
-  "kind": "troter",
-  "rows": [
-   "skip j l d y w p b u o - skip",
-   "m n r t s c . h e a i ,",
-   "skip x q k g z ' f \" : ? skip"
-  ],
-  "thumbs": [
-   [
-    "skip",
-    "space",
-    "$"
-   ],
-   [
-    "^",
-    "@",
-    "v"
-   ]
-  ],
-  "aside": 1,
-  "x": "v",
-  "rules": {
-   "magic": {
-    " ": "m",
-    "a": "l",
-    "u": "e"
-   },
-   "adapt": {
-    "sc": "d",
-    "sd": "c",
-    " n": "p",
-    " p": "n",
-    " .": "g",
-    " g": ".",
-    "ck": "n",
-    "cn": "s",
-    "cs": "k",
-    "rh": "j",
-    "rj": "l",
-    "rl": "h",
-    "yl": "s",
-    "ys": "l",
-    "ng": "r",
-    "nr": "k",
-    "nk": "g",
-    "nd": "h",
-    "nh": "j",
-    "nj": "d",
-    "ah": "p",
-    "ap": "l",
-    "al": "h",
-    "ve": "t",
-    "vt": "e",
-    "o-": "a",
-    "oa": "-",
-    "ed": "h",
-    "eh": "f",
-    "ef": "d",
-    "ia": "h",
-    "ih": "o",
-    "io": "a"
-   },
-   "mswap": {
-    "s": [
-     "y",
-     "j"
-    ]
-   },
-   "magic2": {
-    " a": "bout ",
-    " w": "ith",
-    " l": "ike ",
-    " p": "eople"
-   },
-   "adapt2": {
-    "use": "n",
-    "usn": "e",
-    "men": "h",
-    "meh": "n",
-    "can": "e",
-    "cae": "n",
-    "one": "r",
-    "onr": "e",
-    " to": "s",
-    " ts": "o",
-    " an": "e",
-    " ae": "n",
-    "ome": "r",
-    "omr": "e",
-    " ie": "n",
-    " in": "e",
-    " of": "u",
-    " ou": "f",
-    "was": "e",
-    "wae": "s",
-    "ime": "t",
-    "imt": "e"
-   },
-   "cswap": {
-    ".": "z"
-   },
-   "shiftp": {
-    "!": ".",
-    "V": "'"
-   }
-  }
- },
- {
-  "name": "New find B",
-  "note": "Best score of search T25. 40 rules",
-  "kind": "troter",
-  "rows": [
-   "skip b l d p y f w u o j skip",
-   "m n r t s g v h e a i .",
-   "skip q z k c , ' x \" : ? skip"
-  ],
-  "thumbs": [
-   [
-    "skip",
-    "space",
-    "$"
-   ],
-   [
-    "^",
-    "@",
-    "-"
-   ]
-  ],
-  "aside": 1,
-  "x": "-",
-  "rules": {
-   "magic": {
-    "a": "l",
-    " ": "c",
-    "v": "i",
-    "y": ","
-   },
-   "adapt": {
-    "ih": "o",
-    "io": "h",
-    "wh": "u",
-    "wu": "h",
-    "ed": "h",
-    "eh": "d",
-    "nd": "h",
-    "nh": "d",
-    "ng": "r",
-    "nr": "k",
-    "nk": "g",
-    "rh": "l",
-    "rl": "y",
-    "ry": "h",
-    "ve": "t",
-    "vt": "e",
-    "mh": "n",
-    "mn": "p",
-    "mp": "h",
-    " m": "n",
-    " n": "m",
-    "t.": "p",
-    "tp": ".",
-    "d.": "p",
-    "dp": ".",
-    "n.": "p",
-    "np": ".",
-    "r.": "p",
-    "rp": ".",
-    "ue": "o",
-    "uo": "w",
-    "uw": "e",
-    "sd": "p",
-    "sp": "d",
-    "sc": "m",
-    "sm": "r",
-    "sr": "c",
-    "oa": "j",
-    "oj": "a"
-   },
-   "mswap": {
-    "s": [
-     ",",
-     "x"
-    ]
-   },
-   "magic2": {
-    "ha": "ve",
-    " l": "ike ",
-    " f": "rom "
-   },
-   "adapt2": {
-    " to": "s",
-    " ts": "o",
-    " an": "e",
-    " ae": "n",
-    "whe": "t",
-    "wht": "e",
-    "ith": "g",
-    "itg": "h",
-    "wha": "r",
-    "whr": "a",
-    " of": "u",
-    " ou": "f",
-    "use": "n",
-    "usn": "e",
-    "one": "r",
-    "onr": "e",
-    "how": "y",
-    "hoy": "w",
-    " ie": "n",
-    " in": "e",
-    "meh": "n",
-    "men": "h",
-    "cae": "n",
-    "can": "e",
-    "ome": "r",
-    "omr": "e",
-    "ime": "t",
-    "imt": "e"
-   },
-   "cswap": {
-    "b": "x"
-   },
-   "shiftp": {
-    "!": ","
    }
   }
  },

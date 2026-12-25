@@ -1,0 +1,425 @@
+{
+ "note": "Scored with T33's prices on Tetra's board, 24 December 2026. Shares in % of key presses. Known layouts are placed on Tetra's keys with their own rules, without combos. Web, Reddit, quotes and chat are texts the search never saw.",
+ "layouts": {
+  "Full Troter EN, 24 December": {
+   "rows_on_tetra": [
+    "_ b l y d m p f o u - _",
+    "c n r s t g , h a e i .",
+    "_ z q x k v ' j \" : ? _"
+   ],
+   "score": {
+    "search_text": -9.5,
+    "web": -11.2,
+    "reddit": -3.0,
+    "typegg_quotes": -20.3,
+    "keyboard_chat": -7.4
+   },
+   "rules": 14,
+   "same_finger_twice": 0.29,
+   "left_when_another_finger_helps": 0.08,
+   "same_finger_one_between": 3.16,
+   "same_key_twice": 0.14,
+   "redirects": 1.43,
+   "redirects_without_index": 0.09,
+   "rolls": 22.2,
+   "scissors": 1.06,
+   "stretches": 1.19,
+   "points_by_part": {
+    "Key places": -18.76,
+    "Thumbs": -5.46,
+    "Balance": 0.0,
+    "Rolls": 88.77,
+    "Same key": -5.6,
+    "Same finger": -9.3,
+    "Scissors and stretches": -5.38,
+    "Thumb and fingers": 12.85,
+    "One key between": -27.17,
+    "Redirects": -19.39,
+    "Saved presses": 0.0,
+    "Rules": -19.78
+   },
+   "time_against_gallium_percent": [
+    -1.1,
+    -1.3
+   ]
+  },
+  "23 December (T29)": {
+   "rows_on_tetra": [
+    "_ p l m d y f b u o - _",
+    "q n r t s g x h e a i ,",
+    "_ z j k c v . ' \" : ? _"
+   ],
+   "score": {
+    "search_text": -18.1,
+    "web": -18.1,
+    "reddit": -10.9,
+    "typegg_quotes": -25.7,
+    "keyboard_chat": -23.0
+   },
+   "rules": 18,
+   "same_finger_twice": 0.32,
+   "left_when_another_finger_helps": 0.12,
+   "same_finger_one_between": 2.99,
+   "same_key_twice": 0.16,
+   "redirects": 1.41,
+   "redirects_without_index": 0.11,
+   "rolls": 21.7,
+   "scissors": 1.03,
+   "stretches": 1.15,
+   "points_by_part": {
+    "Key places": -18.36,
+    "Thumbs": -5.5,
+    "Balance": 0.0,
+    "Rolls": 92.4,
+    "Same key": -6.28,
+    "Same finger": -10.27,
+    "Scissors and stretches": -5.33,
+    "Thumb and fingers": 11.38,
+    "One key between": -27.0,
+    "Redirects": -19.89,
+    "Saved presses": 0.0,
+    "Rules": -28.37
+   },
+   "time_against_gallium_percent": [
+    -1.2,
+    -1.5
+   ]
+  },
+  "22 December (T22, T23)": {
+   "rows_on_tetra": [
+    "_ x l d y p f w u o j _",
+    "m n r t s g . h e a i -",
+    "_ q z k c , ' b ? : \" _"
+   ],
+   "score": {
+    "search_text": -47.0,
+    "web": -48.5,
+    "reddit": -39.5,
+    "typegg_quotes": -55.8,
+    "keyboard_chat": -54.0
+   },
+   "rules": 28,
+   "same_finger_twice": 0.78,
+   "left_when_another_finger_helps": 0.31,
+   "same_finger_one_between": 2.79,
+   "same_key_twice": 0.24,
+   "redirects": 1.71,
+   "redirects_without_index": 0.24,
+   "rolls": 23.6,
+   "scissors": 1.2,
+   "stretches": 1.43,
+   "points_by_part": {
+    "Key places": -18.03,
+    "Thumbs": -5.68,
+    "Balance": 0.0,
+    "Rolls": 107.78,
+    "Same key": -9.76,
+    "Same finger": -24.26,
+    "Scissors and stretches": -7.07,
+    "Thumb and fingers": 11.09,
+    "One key between": -24.84,
+    "Redirects": -26.49,
+    "Saved presses": 0.49,
+    "Rules": -45.64
+   },
+   "time_against_gallium_percent": [
+    -1.7,
+    -1.9
+   ]
+  },
+  "Gallium": {
+   "rows_on_tetra": [
+    "_ b l d c v j f o u , _",
+    "\" n r t s g y h a e i -",
+    "_ x q m w z k p ' ? . _"
+   ],
+   "score": {
+    "search_text": -45.8,
+    "web": -42.9,
+    "reddit": -40.1,
+    "typegg_quotes": -56.1,
+    "keyboard_chat": -45.0
+   },
+   "rules": 0,
+   "same_finger_twice": 0.59,
+   "left_when_another_finger_helps": 0.18,
+   "same_finger_one_between": 3.73,
+   "same_key_twice": 0.13,
+   "redirects": 1.57,
+   "redirects_without_index": 0.19,
+   "rolls": 21.6,
+   "scissors": 1.61,
+   "stretches": 2.15,
+   "points_by_part": {
+    "Key places": -23.15,
+    "Thumbs": -4.12,
+    "Balance": -0.05,
+    "Rolls": 69.17,
+    "Same key": -5.37,
+    "Same finger": -18.01,
+    "Scissors and stretches": -11.08,
+    "Thumb and fingers": 6.88,
+    "One key between": -34.33,
+    "Redirects": -23.44,
+    "Saved presses": 0.0,
+    "Rules": 0.0
+   },
+   "time_against_gallium_percent": [
+    0.0,
+    0.0
+   ]
+  },
+  "Cure": {
+   "rows_on_tetra": [
+    "_ b l d m v ' f o u j _",
+    "- n r t s g y h a e i ,",
+    "_ x q c w z k p . \" ? _"
+   ],
+   "score": {
+    "search_text": -54.3,
+    "web": -55.3,
+    "reddit": -49.4,
+    "typegg_quotes": -63.9,
+    "keyboard_chat": -49.3
+   },
+   "rules": 3,
+   "same_finger_twice": 0.71,
+   "left_when_another_finger_helps": 0.19,
+   "same_finger_one_between": 3.72,
+   "same_key_twice": 0.14,
+   "redirects": 1.55,
+   "redirects_without_index": 0.19,
+   "rolls": 21.6,
+   "scissors": 1.33,
+   "stretches": 2.3,
+   "points_by_part": {
+    "Key places": -23.52,
+    "Thumbs": -4.12,
+    "Balance": 0.0,
+    "Rolls": 70.14,
+    "Same key": -5.41,
+    "Same finger": -20.55,
+    "Scissors and stretches": -11.74,
+    "Thumb and fingers": 7.06,
+    "One key between": -34.19,
+    "Redirects": -22.76,
+    "Saved presses": 0.0,
+    "Rules": -7.2
+   },
+   "time_against_gallium_percent": [
+    0.0,
+    0.0
+   ]
+  },
+  "Eclipse": {
+   "rows_on_tetra": [
+    "_ b f r l v j g o u . _",
+    "- n s h t d c y a e i ,",
+    "_ z x k m q p w ' \" ? _"
+   ],
+   "score": {
+    "search_text": -61.1,
+    "web": -63.2,
+    "reddit": -55.6,
+    "typegg_quotes": -72.4,
+    "keyboard_chat": -64.4
+   },
+   "rules": 0,
+   "same_finger_twice": 0.78,
+   "left_when_another_finger_helps": 0.16,
+   "same_finger_one_between": 4.27,
+   "same_key_twice": 0.14,
+   "redirects": 2.07,
+   "redirects_without_index": 0.13,
+   "rolls": 20.7,
+   "scissors": 1.64,
+   "stretches": 3.39,
+   "points_by_part": {
+    "Key places": -24.92,
+    "Thumbs": -4.12,
+    "Balance": -0.06,
+    "Rolls": 70.52,
+    "Same key": -5.41,
+    "Same finger": -22.41,
+    "Scissors and stretches": -16.06,
+    "Thumb and fingers": 5.32,
+    "One key between": -33.46,
+    "Redirects": -28.75,
+    "Saved presses": 0.0,
+    "Rules": 0.0
+   },
+   "time_against_gallium_percent": [
+    0.1,
+    0.1
+   ]
+  },
+  "chog-v2": {
+   "rows_on_tetra": [
+    "_ x k l c p z y o h , _",
+    "\" n t r d m ' s a e i -",
+    "_ b v j g w q f u ? . _"
+   ],
+   "score": {
+    "search_text": -74.9,
+    "web": -75.6,
+    "reddit": -69.3,
+    "typegg_quotes": -86.4,
+    "keyboard_chat": -78.1
+   },
+   "rules": 11,
+   "same_finger_twice": 0.29,
+   "left_when_another_finger_helps": 0.07,
+   "same_finger_one_between": 2.94,
+   "same_key_twice": 0.48,
+   "redirects": 1.64,
+   "redirects_without_index": 0.09,
+   "rolls": 17.1,
+   "scissors": 1.79,
+   "stretches": 0.48,
+   "points_by_part": {
+    "Key places": -24.47,
+    "Thumbs": -5.63,
+    "Balance": -0.06,
+    "Rolls": 55.88,
+    "Same key": -19.02,
+    "Same finger": -9.1,
+    "Scissors and stretches": -5.56,
+    "Thumb and fingers": 8.15,
+    "One key between": -28.31,
+    "Redirects": -22.52,
+    "Saved presses": 0.0,
+    "Rules": -24.0
+   },
+   "time_against_gallium_percent": [
+    0.2,
+    0.2
+   ]
+  },
+  "Opal": {
+   "rows_on_tetra": [
+    "_ b f @ p w ' . u o y _",
+    "\" n s t d g k r e a i -",
+    "_ q v c m x l h , z j _"
+   ],
+   "score": {
+    "search_text": -105.0,
+    "web": -109.0,
+    "reddit": -99.5,
+    "typegg_quotes": -116.4,
+    "keyboard_chat": -106.2
+   },
+   "rules": 13,
+   "same_finger_twice": 1.15,
+   "left_when_another_finger_helps": 0.24,
+   "same_finger_one_between": 3.52,
+   "same_key_twice": 0.2,
+   "redirects": 3.2,
+   "redirects_without_index": 0.12,
+   "rolls": 26.1,
+   "scissors": 1.33,
+   "stretches": 1.44,
+   "points_by_part": {
+    "Key places": -31.46,
+    "Thumbs": -5.96,
+    "Balance": -0.97,
+    "Rolls": 79.64,
+    "Same key": -8.18,
+    "Same finger": -32.79,
+    "Scissors and stretches": -6.82,
+    "Thumb and fingers": 5.18,
+    "One key between": -32.59,
+    "Redirects": -41.78,
+    "Saved presses": 0.0,
+    "Rules": -27.6
+   },
+   "time_against_gallium_percent": [
+    -0.2,
+    -0.2
+   ]
+  },
+  "Amber": {
+   "rows_on_tetra": [
+    "_ b p m f z \" j o u k _",
+    "? n t s d g ' r i a h .",
+    "_ q v c w - y l , : x _"
+   ],
+   "score": {
+    "search_text": -94.6,
+    "web": -97.0,
+    "reddit": -91.7,
+    "typegg_quotes": -105.4,
+    "keyboard_chat": -87.3
+   },
+   "rules": 14,
+   "same_finger_twice": 0.55,
+   "left_when_another_finger_helps": 0.2,
+   "same_finger_one_between": 2.61,
+   "same_key_twice": 0.16,
+   "redirects": 1.59,
+   "redirects_without_index": 0.23,
+   "rolls": 15.0,
+   "scissors": 0.99,
+   "stretches": 1.0,
+   "points_by_part": {
+    "Key places": -26.61,
+    "Thumbs": -27.74,
+    "Balance": 0.0,
+    "Rolls": 53.73,
+    "Same key": -6.54,
+    "Same finger": -18.5,
+    "Scissors and stretches": -4.97,
+    "Thumb and fingers": 10.76,
+    "One key between": -25.54,
+    "Redirects": -24.24,
+    "Saved presses": 0.0,
+    "Rules": -22.98
+   },
+   "time_against_gallium_percent": [
+    0.3,
+    0.3
+   ]
+  },
+  "QWERTY": {
+   "rows_on_tetra": [
+    "_ q w e r t y u i o p _",
+    "\" a s d f g h j k l - ?",
+    "_ z x c v b n m , . ' _"
+   ],
+   "score": {
+    "search_text": -357.0,
+    "web": -374.2,
+    "reddit": -352.1,
+    "typegg_quotes": -380.0,
+    "keyboard_chat": -349.6
+   },
+   "rules": 0,
+   "same_finger_twice": 3.73,
+   "left_when_another_finger_helps": 0.91,
+   "same_finger_one_between": 7.11,
+   "same_key_twice": 0.13,
+   "redirects": 6.87,
+   "redirects_without_index": 0.68,
+   "rolls": 21.7,
+   "scissors": 6.74,
+   "stretches": 7.01,
+   "points_by_part": {
+    "Key places": -42.33,
+    "Thumbs": -4.12,
+    "Balance": 0.0,
+    "Rolls": 59.93,
+    "Same key": -5.37,
+    "Same finger": -102.9,
+    "Scissors and stretches": -60.61,
+    "Thumb and fingers": 6.24,
+    "One key between": -55.49,
+    "Redirects": -105.34,
+    "Saved presses": 0.0,
+    "Rules": 0.0
+   },
+   "time_against_gallium_percent": [
+    2.9,
+    4.0
+   ]
+  }
+ }
+}

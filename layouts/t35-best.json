@@ -1,0 +1,69 @@
+{
+ "name": "Full Troter EN, the best so far on 24 December 2026",
+ "date": "2026-12-24",
+ "status": "not final; never typed on",
+ "board": "top and bottom rows half a key toward the pinky, 16 finger keys and 3 thumb keys per hand",
+ "rows": [
+  "_ b l y d m p f o u - _",
+  "c n r s t g , h a e i .",
+  "_ z q x k v ' j \" : ? _"
+ ],
+ "rows_note": "_ is a place with no key",
+ "thumbs": {
+  "left_outer_to_inner": [
+   "none",
+   "Space",
+   "Enter"
+  ],
+  "right_inner_to_outer": [
+   "Shift",
+   "Magic",
+   "w"
+  ]
+ },
+ "rules_note": "{'after letters + key': 'what it types'}; Magic is @; mswap = [what Magic types, the key that repeats]; cswap = keys that trade places by the hand that pressed last; shiftp = {what Shift types: on which key}",
+ "rules": {
+  "magic": {
+   " ": "c"
+  },
+  "adapt": {
+   "ah": "l",
+   "al": "h",
+   " ,": "b",
+   " b": ",",
+   " m": "p",
+   " p": "m",
+   "ih": "o",
+   "io": "h",
+   "nc": "g",
+   "ng": "r",
+   "nr": "c",
+   "ue": "o",
+   "uo": "e"
+  },
+  "mswap": {
+   "s": [
+    "y",
+    "r"
+   ]
+  },
+  "adapt2": {
+   " to": "s",
+   " ts": "o",
+   " no": "s",
+   " ns": "o",
+   "use": "o",
+   "uso": "e"
+  },
+  "cswap": {
+   ",": "z",
+   "l": "j"
+  },
+  "shiftp": {
+   "!": "'",
+   "W": ","
+  }
+ },
+ "prices": "prices-t33.toml",
+ "score": -9.518274130012866
+}

@@ -9,7 +9,7 @@ double *box_(void) { return box; }  int *at_(void) { return at; }  int *fin_(voi
 
 void prices_new(void) { memset(&pr, 0, sizeof pr); }
 void price_line(int kind, int what, int nb) { Line *l = &pr.l[pr.nl++]; l->kind = kind; l->what = what; l->nb = nb; for (int i = 0; i < 4; i++) l->m[i] = box[i], l->b[i] = box[4 + i]; }
-void price_first(void) { memcpy(&pr.base, box, 17 * sizeof(double)); }                                   /* base ... third, in the struct's order */
+void price_first(void) { memcpy(&pr.base, box, 18 * sizeof(double)); }                                   /* base ... skipnear, in the struct's order */
 void price_tables(void) { const double *q = box; for (int i = 0; i < 6; i++) for (int j = 0; j < 3; j++) pr.roll[i][j] = *q++; for (int i = 0; i < 4; i++) pr.tothumb[i] = *q++; for (int i = 0; i < 2; i++) pr.fromthumb[i] = *q++;
     for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) for (int k = 0; k < 2; k++) pr.scissorw[i][j][k] = *q++; }
 
@@ -42,12 +42,12 @@ int run_climb(int nm, int maxit) { return climb(&pr, T, G, at, mv, nm, maxit, &b
 
 /* Which finger presses each key: one choice for every press of the typed text, so that the whole text is cheapest by the same prices that choose
    the fingers in troter.c (there for two and three keys at a time). who[key][finger] = presses; pf[i] = the finger of press i. */
+#undef OP
 #define OP 5
 int who[NC * 10]; int *who_(void) { return who; }
 static B *pf; static long pfroom;
 B *pf_(void) { return pf; }
 static float pc[MK * OP][MK * OP], sc[MK * OP][MK * OP], tc[10][10][10];
-static int opf(const Key *k, int o) { return o ? k->af[o - 1] : k->f; }
 static void who_tables(void) {
     for (int i = 0; i < bd.n; i++) for (int a = 0; a <= bd.k[i].na; a++) for (int j = 0; j < bd.n; j++) for (int b = 0; b <= bd.k[j].na; b++) {
         pc[i * OP + a][j * OP + b] = (float)paircost(&pr, &bd.k[i], opf(&bd.k[i], a), &bd.k[j], opf(&bd.k[j], b)); sc[i * OP + a][j * OP + b] = (float)skipcost(&pr, &bd.k[i], opf(&bd.k[i], a), &bd.k[j], opf(&bd.k[j], b)); }
@@ -60,6 +60,8 @@ static double takeover(const Key *k, int op, const Key *o, int direct) {
     double c = alt * own * reach01(k->ad[i]) * helperw(k->af[i], k->f) + (th ? bd.share[k->af[i] - 4] * 250 * pr.thumbpair / 12 : 0); if (o && !th) c *= gap(k, o);
     if (o && k->stack[i] != 0 && (!direct || !slides(k, o))) c += k->stack[i] * 100 * (direct ? pr.stacked : pr.skipstacked) / 12 * own; return base + c;
 }
+#undef KEYAT
+#undef RIVAL
 #define KEYAT(i) ((i) >= 0 && (i) < n ? at[out[i] & 63] : -1)
 #define RIVAL(a, b) ((a) >= 0 && (b) >= 0 && (a) != (b) && !bd.k[a].thumb && bd.k[a].f == bd.k[b].f)
 double run_fingers(long n) {
@@ -74,6 +76,7 @@ double run_fingers(long n) {
         for (int b = 0; b < OP; b++) for (int c = 0; c < OP; c++) nxt.v[b][c] = 1e30f;
         for (int b = 0; b <= nk; b++) for (int c = 0; c <= nq; c++) { if (k >= 0 && k == q && b != c) continue; float best = 1e30f; int arg = 0;
             for (int a = 0; a <= np; a++) { float v = cur.v[a][b]; if (v >= 1e29f) continue; if (p >= 0 && p == q && a != c) continue;
+                if (b && k >= 0 && resting(&bd.k[k]) && !(RIVAL(k, p) && !a) && !RIVAL(k, p2)) continue;      /* its own finger still rests on it, as in troter.c */
                 if (k >= 0) v += (float)(RIVAL(k, p) && !a ? cost[b][1] : RIVAL(k, q) && !c ? cost[b][2] : cost[b][0]);
                 if (k >= 0 && q >= 0) { v += pc[k * OP + b][q * OP + c]; if (p >= 0) v += sc[p * OP + a][q * OP + c] + tc[opf(&bd.k[p], a)][opf(&bd.k[k], b)][opf(&bd.k[q], c)]; }
                 if (v < best) best = v, arg = a; }

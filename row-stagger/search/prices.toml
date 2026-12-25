@@ -2,7 +2,7 @@
 # 1 point is about 4% of a key press, so -12 (the same finger twice) is about half a press.
 # steps = [2, -12.5] means: above 2%, -12.5 instead. "measured" = from TypeGG's typists (see typing-data/); "comfort" = a choice.
 # The same numbers decide which finger presses a key that two fingers can reach.
-version = "T32"      # T31's prices with the same finger twice at double and redirects at one and a half; each round of T32 multiplies one family of prices (variants.py)
+version = "T33"      # T32's base prices; new in T33: a rule costs more the harder it is to live with ([rules]), a short step with a key between counts less, both thumbs may do the same amount of work ([text])
 
 line = [
   # one key
@@ -122,11 +122,20 @@ same_finger_two_between = -1.7
 fourth_step_of_a_run = -1.0  # four keys in a row on one hand
 later_steps_of_a_run = -2.0
 roll_after_same_finger = -3.0
-magic_thumb_free = 12.0      # presses per 100 characters before the Magic thumb is overworked,
-both_thumbs_free = 26.5      # and both thumbs together
+magic_thumb_free = 18.0      # presses per 100 characters before the Magic thumb is overworked (T33: 18, what the Space thumb does; it was 12),
+both_thumbs_free = 36.0      # and both thumbs together (T33: twice 18; it was 26.5)
 thumb_overwork = -25.0       # for each one over
+same_finger_one_between_near = 0.6      # T33: with a key between, a step of one key or less counts this much (it was 1); from two keys on the distance counts in full, as before
 [rules]
 each = -1.2                  # every rule has to earn this (T29; it was 0.8: rules that hardly earned more were kept)
 again = -0.45                # the same swap after another letter (T29; it was 0.3)
 two_ways = -1.0              # for each 1% of words that come out in another way with a capital than without (T29; my pick: about one rule)
 word_pair_on_one_finger = -2.0
+# T33: how hard a rule is to live with. Its price (each, or again) is multiplied by every line that applies.
+seldom_below = 10.0          # a rule whose most common side comes up fewer times than this in 10,000 characters never becomes a habit ...
+seldom_times = 2.0           # ... and costs this many times as much
+trap_from = 0.5              # a rule whose rarest side comes up between this
+trap_to = 10.0               # and this many times in 10,000 characters is a trap: too seldom to learn, too often to ignore ...
+trap_times = 1.5             # ... and costs this many times as much
+rotation_times = 1.5         # three keys that change places, against two
+two_letters_times = 1.25     # a rule that looks at the two letters before, against one

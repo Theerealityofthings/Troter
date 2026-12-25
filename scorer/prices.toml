@@ -2,7 +2,7 @@
 # 1 point is about 4% of a key press, so -12 (the same finger twice) is about half a press.
 # steps = [2, -12.5] means: above 2%, -12.5 instead. "measured" = from TypeGG's typists (see typing-data/); "comfort" = a choice.
 # The same numbers decide which finger presses a key that two fingers can reach.
-version = "T25"
+version = "T33"      # T32's base prices; new in T33: a rule costs more the harder it is to live with ([rules]), a short step with a key between counts less, both thumbs may do the same amount of work ([text])
 
 line = [
   # one key
@@ -20,13 +20,15 @@ line = [
   # two keys in a row
   {id = "rollpay",          of = "pair",   is = "roll",                                    points = 1.0,   group = "Rolls"},   # worth what [roll] says
   {id = "skb",              of = "pair",   is = "same key",                                points = -40.0, group = "Same key"},   # comfort (measured: about 12): Magic does the double letters, so a rule should never cause one
-  {id = "usfbw",            of = "pair",   is = "same finger",                             points = -12.0, steps = [0.5, -40, 1, -78],     group = "Same finger"},
-  {id = "asfb",             of = "pair",   is = "same finger, saved",                      points = -8.0,  steps = [0.25, -25],            group = "Same finger"},   # comfort (measured: about 1); T25: rare even before a neighbouring finger takes one of the keys:
-  {id = "rsfbw",            of = "pair",   is = "same finger, saved, reach",               points = -6.0,  group = "Same finger"},   #   the reach
-  {id = "ksfbw",            of = "pair",   is = "same finger, saved, crowding",            points = -8.0,  steps = [0.5, -26.7, 1, -52],   group = "Same finger"},   #   two fingers in one column
+  {id = "usfbw",            of = "pair",   is = "same finger",                             points = -24.0, steps = [0.25, -50.0, 0.5, -80.0, 1, -156.0], group = "Same finger"},   # T28: what no finger can help with, on top of the line below   # T32 base: T31's price times 2
+  {id = "sfany",            of = "pair",   is = "same finger, saved or not",               points = -16.0,  group = "Same finger"},   # comfort (measured: about 1); T28: for every pair of one finger, so a saved one can never cost more. T31: no step (it was 25 above 0.25%, which charged pairs a neighbour takes as if nobody took them)   # T32 base: T31's price times 2
+  {id = "asfb",             of = "pair",   is = "same finger, saved",                      points = 0.0},
+  {id = "rsfbw",            of = "pair",   is = "same finger, saved, reach",               points = -12.0,  group = "Same finger"},   #   the reach   # T32 base: T31's price times 2
+  {id = "ksfbw",            of = "pair",   is = "same finger, saved, crowding",            points = -16.0,  group = "Same finger"},   #   two fingers in one column   # T32 base: T31's price times 2
   {id = "vsb",              of = "pair",   is = "scissor",                                 points = -2.0,  group = "Scissors and stretches"},
   {id = "fullscissor",      of = "pair",   is = "full scissor",                            points = -5.0,  steps = [0.08, -30],            group = "Scissors and stretches"},
   {id = "lsb",              of = "pair",   is = "stretch",                                 points = -2.6,  steps = [1.5, -4.2, 3.5, -7.4], group = "Scissors and stretches"},
+  {id = "wide",             of = "pair",   is = "hand opened wide",                        points = -12.0, group = "Scissors and stretches"},   # comfort (T27): pinky and index both reaching outward; too rare in the data to measure
   {id = "xcov",             of = "pair",   is = "cover",                                   points = -6.0,  group = "Scissors and stretches"},   # a neighbour takes a key to avoid one of these
   {id = "tsfbw",            of = "pair",   is = "same thumb",                              points = -12.0, group = "Thumbs"},
   {id = "tothumb",          of = "pair",   is = "finger then its thumb",                   points = 1.0,   group = "Thumb and fingers"},   # worth what [thumb] says
@@ -46,16 +48,17 @@ line = [
   {id = "usfsw",            of = "skip",   is = "same finger",                             points = -5.0,  steps = [2, -12.5],             group = "One key between"},
   {id = "asfs",             of = "skip",   is = "same finger, saved",                      points = -1.0,  group = "One key between"},   # saved by a neighbour: these three lines together
   {id = "rsfsw",            of = "skip",   is = "same finger, saved, reach",               points = -2.4,  group = "One key between"},   #   are about 3.5; measured 3.0
-  {id = "ksfsw",            of = "skip",   is = "same finger, saved, crowding",            points = -3.33, steps = [2, -8.3],              group = "One key between"},
+  {id = "ksfsw",            of = "skip",   is = "same finger, saved, crowding",            points = -3.33, group = "One key between"},
   {id = "vss",              of = "skip",   is = "scissor",                                 points = -1.2,  group = "One key between"},
   {id = "fullscissors",     of = "skip",   is = "full scissor",                            points = -1.0,  steps = [0.3, -5],              group = "One key between"},
   {id = "lss",              of = "skip",   is = "stretch",                                 points = -0.4,  steps = [3.4, -1.2, 3.8, -2.5], group = "One key between"},
   {id = "tsfsw",            of = "skip",   is = "same thumb",                              points = -5.0,  group = "Thumbs"},
+  {id = "wides",            of = "skip",   is = "hand opened wide",                        points = -4.0,  group = "One key between"},   # comfort (T27): "com" with M on the outer pinky key and C on the inner index key
 
   # three keys in a row
-  {id = "redirectnothumbs", of = "triple", is = "redirect",                                points = -5.7,  steps = [1.4, -18],             group = "Redirects"},   # measured with typos; the step is comfort: Gallium has 1.57 (T25: from 1.4 on)
-  {id = "redirectweak",     of = "triple", is = "redirect without the index",              points = -5.0,  steps = [0.2, -25],             group = "Redirects"},
-  {id = "redirectsfsweak",  of = "triple", is = "redirect without the index, same finger", points = -20.0, group = "Redirects"},
+  {id = "redirectnothumbs", of = "triple", is = "redirect",                                points = -12.0,  group = "Redirects"},   # T31: one price and no step. Measured with typos: about 5.7; 8 because redirects also bring typing errors and should stay near Gallium's 1.57%. Until T30 it was 5.7, and 18 above 1.4%: T29's best stood at 1.398%   # T32 base: T31's price times 1.5
+  {id = "redirectweak",     of = "triple", is = "redirect without the index",              points = -12.0,  group = "Redirects"},   # T31: one price and no step, about twice what was measured (it was 5, and 25 above 0.2%)   # T32 base: T31's price times 1.5
+  {id = "redirectsfsweak",  of = "triple", is = "redirect without the index, same finger", points = -30.0, group = "Redirects"},   # T32 base: T31's price times 1.5
   {id = "third",            of = "triple", is = "third key of a roll",                     points = -2.1,  group = "Rolls"},   # measured
   {id = "altnothumbs",      of = "triple", is = "alternation",                             points = -0.1,  group = "Rolls"},
 
@@ -77,14 +80,15 @@ line = [
   {id = "rollnothumbs",     of = "triple", is = "rolls",                                   points = 0.0},
 ]
 
-# What a roll earns against using the other hand: keys on the same row, one row apart, two rows apart (measured)
+# What a roll earns against using the other hand: keys on the same row, one row apart, two rows apart (measured; T26: a jump of two rows never
+# earns anything, for comfort. Measured, the three with the index earn 0.4, 2.6 and 2.1)
 [roll]
 "pinky+ring" = [4.3, -1.4, -7.0]
 "pinky+middle" = [4.3, 1.5, -2.4]
-"pinky+index" = [5.0, 4.2, 0.4]
+"pinky+index" = [5.0, 4.2, 0.0]
 "ring+middle" = [6.6, 2.1, -2.5]
-"ring+index" = [4.6, 2.7, 2.6]
-"middle+index" = [6.5, 3.9, 2.1]
+"ring+index" = [4.6, 2.7, 0.0]
+"middle+index" = [6.5, 3.9, 0.0]
 
 # A finger and the thumb of the same hand, against the thumb of the other hand (measured on Space: 31 typists, 13 million presses)
 [thumb]
@@ -118,10 +122,20 @@ same_finger_two_between = -1.7
 fourth_step_of_a_run = -1.0  # four keys in a row on one hand
 later_steps_of_a_run = -2.0
 roll_after_same_finger = -3.0
-magic_thumb_free = 12.0      # presses per 100 characters before the Magic thumb is overworked,
-both_thumbs_free = 26.5      # and both thumbs together
+magic_thumb_free = 18.0      # presses per 100 characters before the Magic thumb is overworked (T33: 18, what the Space thumb does; it was 12),
+both_thumbs_free = 36.0      # and both thumbs together (T33: twice 18; it was 26.5)
 thumb_overwork = -25.0       # for each one over
+same_finger_one_between_near = 0.6      # T33: with a key between, a step of one key or less counts this much (it was 1); from two keys on the distance counts in full, as before
 [rules]
-each = -0.5                  # every rule has to earn this
-again = -0.2                 # the same swap after another letter
+each = -1.2                  # every rule has to earn this (T29; it was 0.8: rules that hardly earned more were kept)
+again = -0.45                # the same swap after another letter (T29; it was 0.3)
+two_ways = -1.0              # for each 1% of words that come out in another way with a capital than without (T29; my pick: about one rule)
 word_pair_on_one_finger = -2.0
+# T33: how hard a rule is to live with. Its price (each, or again) is multiplied by every line that applies.
+seldom_below = 10.0          # a rule whose most common side comes up fewer times than this in 10,000 characters never becomes a habit ...
+seldom_times = 2.0           # ... and costs this many times as much
+trap_from = 0.5              # a rule whose rarest side comes up between this
+trap_to = 10.0               # and this many times in 10,000 characters is a trap: too seldom to learn, too often to ignore ...
+trap_times = 1.5             # ... and costs this many times as much
+rotation_times = 1.5         # three keys that change places, against two
+two_letters_times = 1.25     # a rule that looks at the two letters before, against one

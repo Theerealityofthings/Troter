@@ -101,6 +101,22 @@ The score uses these after pulling the thinly measured ones toward what their fi
 
 The letters before and after Space cost the same whichever thumb types it. Only Space could be measured, on ordinary keyboards where both thumbs reach one Space bar.
 
+## Does the score say how fast people type? (24 Dec)
+
+The same words, typed by different people on 17 layouts: is a word slower where the scorer charges more? 1 would mean a point costs exactly the time it stands for.
+
+| Part of the score | Everyone | Without QWERTY |
+|---|---|---|
+| Rolls | 0.94 ± 0.11 | 1.07 ± 0.10 |
+| One key between | 0.78 ± 0.12 | 0.78 ± 0.25 |
+| Redirects | 0.34 ± 0.02 | 0.39 ± 0.05 |
+| Same finger twice | 0.11 ± 0.05 | 0.20 ± 0.04 |
+| Scissors and stretches | 0.19 ± 0.10 | 0.52 ± 0.37 |
+| Key places, mostly reach | −1.04 ± 0.50 | −0.84 ± 0.30 |
+| The whole score | 0.19 ± 0.07 | 0.33 ± 0.04 |
+
+26 typists and layouts, 4,371 words. The ± is one standard error, from leaving out one layout at a time. Clean words only, so no typos. What it means is in the [write-up](../write-up/README.md#does-the-score-say-how-fast-people-type), and the code in [`score-check/`](score-check/): run `1_words.py`, `2_costs.py` and `3_fit.py` in that order.
+
 ## Getting the data
 
 | Data | Where | Terms |

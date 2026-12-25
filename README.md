@@ -31,39 +31,37 @@ With both a setting and a keyboard, it would be Full Troter Col EN.
 
 ## The first layout: Full Troter EN
 
-![Full Troter EN so far: the keys and all 28 rules](images/full-troter-en.png)
+![Full Troter EN so far: the keys and all 14 rules](images/full-troter-en.png)
 
-*The best so far on 22 December 2026, from search versions T22 and T23. "Full" means there is no limit on how many rules it may use, but each one still has to earn its place. A new search is running, and nobody has typed on it.*
-
-**Newer result (23 December).** Search version T29 found a layout that fixes what was wrong with the one in the picture. It is the best so far, and the picture and the comparison below still show the 22 December layout until I redraw them.
+*The best so far on 24 December 2026. "Full" means there is no limit on how many rules it may use, but each one still has to earn its place. The search is still running, and nobody has typed on it.*
 
 ```
-  p l m d y    f b u o -
-q n r t s g    x h e a i ,
-  z j k c v    . ' " : ?
+  b l y d m    p f o u -
+c n r s t g    , h a e i .
+  z q x k v    ' j " : ?
 ```
 
-Thumbs: left Backspace, Space, Enter. Right Shift, Magic, W. It uses 18 rules instead of 28 ([`layouts/t29-best.json`](layouts/t29-best.json), [all rules as text](write-up/README.md#newer-the-best-of-t29)).
+Thumbs: left Backspace, Space, Enter. Right Shift, Magic, W. It has 14 rules. The first one I showed here, on 22 December, had 28. ([The layout as a file](layouts/t35-best.json), [all its rules as text](write-up/README.md#the-best-so-far-24-december))
 
-| On the search text, with T29's prices | T29's best | Gallium | chog-v2 |
-|---|---|---|---|
-| Same finger twice, counted the usual way | 0.28% | 0.55% | 0.26% |
-| Redirects | 1.40% | 1.57% | 1.59% |
-| Scissors | 0.95% | 1.64% | 1.75% |
-| Sideways stretches | 1.10% | 1.98% | 0.49% |
-| Same finger with one key between | 1.10% | 0.83% | 0.97% |
+| % of key presses | Full Troter EN | Gallium | Cure | chog-v2 |
+|---|---|---|---|---|
+| Same finger twice, counted the usual way | **0.29** | 0.59 | 0.71 | **0.29** |
+| Same finger, one key between | 3.16 | 3.73 | 3.72 | **2.94** |
+| Redirects | **1.43** | 1.57 | 1.55 | 1.64 |
+| Rolls | **22.2** | 21.6 | 21.6 | 17.1 |
+| Scissors | **1.06** | 1.61 | 1.33 | 1.79 |
+| Sideways stretches | 1.19 | 2.15 | 2.30 | **0.48** |
+| Rules to learn | 14 | **0** | 3 | 11 |
 
-Over six texts it averages 0.17 points, against -21.4 for the layout in the picture, -37.2 for Gallium and -58.6 for chog-v2, and it is the best of those four on four of the six. Those points come from my own scorer and prices, so the percentages are the fairer comparison. Its weak spots are the same finger with one key between, and the 18 rules somebody has to learn. Nobody has typed on it.
+*Counted on my board, each layout with its own rules. [Nine layouts and five texts](write-up/README.md#the-full-comparison).*
 
-**What I'm working on now.** Which prices decide the layout, and what a rule should cost. Three short runs on 23 December (T30 to T32) changed one price at a time: the same finger twice, redirects and the price of a rule decide which layout wins, and the others hardly move it. [What they showed](write-up/README.md#what-the-prices-are-worth-t30-to-t32).
+**What it is weaker at:** 14 rules are a lot to learn, and chog-v2 has fewer sideways stretches and fewer presses of one finger with a key between.
 
-It isn't the layout with the very highest score. That one has 37 rules and drops from 29.2 to 15.0 points on a text it had never seen. This one has 28 rules and holds up best over six texts.
+**How much faster?** Not much. Going by real typing times, I estimate about 1% less time than Gallium. That leaves out the time it takes to think about the rules, typos and the thumbs.
 
-### The full comparison
+**Does a better score mean faster typing?** Only partly. I checked the score against people typing the same words on 17 layouts. Rolls are worth what the score says. The same finger twice costs far less time than I charge for it, and reaching for a key showed no cost at all. Those prices stand for comfort, which I chose and can't prove. [The whole test](write-up/README.md#does-the-score-say-how-fast-people-type).
 
-![Every statistic for nine layouts, side by side](images/full-comparison.png)
-
-*Higher scores are better. Everything is counted on my board and scored with my own prices from version T23 ([`prices-t23.toml`](layouts/prices-t23.toml)), so read it as progress and not as proof. The same numbers are in [`comparison.json`](layouts/comparison.json).*
+**What I'm working on now.** A search that uses the measured times as its prices, to see how much speed the comfort prices give away.
 
 **[Read the full write-up](write-up/README.md)** for how Troter works, what typing really costs, every version of the search, what didn't work, and the reasons to doubt it.
 
@@ -75,11 +73,11 @@ It isn't the layout with the very highest score. That one has 37 rules and drops
 | [`docs/how-to-make-a-layout.md`](docs/how-to-make-a-layout.md) | **Everything I learned about making a layout**, with every source: data, movements, rules, searching, checking and ergonomics |
 | [`docs/sources-review.md`](docs/sources-review.md) | What other people's analyzers charge and what the studies say, read against my own prices |
 | [`write-up/`](write-up/README.md) | The full write-up: everything I tried, measured and got wrong |
-| [`layouts/`](layouts/) | The best layout so far (`t29-best.json`), the 22 December layout, the price lists, and the numbers behind the comparison |
+| [`layouts/`](layouts/) | The best layout so far (`t35-best.json`), earlier ones, the price lists, and the numbers behind the comparisons |
 | [`scorer/`](scorer/README.md) | Troter's own scorer: give it a board, a layout and a text. Every price is in one file |
-| [`row-stagger/search/`](row-stagger/search/) | The search, version T32, set up for row-stagger boards. [How to run it](row-stagger/search/HOW_TO_RUN.txt), [what changed in each version](row-stagger/search/CHANGES.txt) |
+| [`row-stagger/search/`](row-stagger/search/) | The search, version T33, set up for row-stagger boards. [How to run it](row-stagger/search/HOW_TO_RUN.txt), [what changed in each version](row-stagger/search/CHANGES.txt) |
 | [`row-stagger/results/`](row-stagger/results/README.md) | Summaries and best layouts of every run |
-| [`typing-data/`](typing-data/README.md) | What typing movements really cost, measured from public data |
+| [`typing-data/`](typing-data/README.md) | What typing movements really cost, measured from public data, and [a check of the score against real typing](typing-data/score-check/) |
 | [`docs/`](docs/) | [How experienced layout designers work](docs/how-layout-designers-work.md), and [Troter's history](docs/history.md) |
 | [`tests/`](tests/README.md) | Checks of the scorer, one of them against mana2 |
 

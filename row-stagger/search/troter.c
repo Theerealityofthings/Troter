@@ -28,7 +28,7 @@ typedef struct { int kind, what, nb; double m[4], b[4]; } Line;  /* m[0] up to b
 typedef struct {
     int nl; Line l[ML];
     /* the same prices as the finger choice uses them (first step of each), points per 1% */
-    double base, pair, cover, stacked, skip, skipcover, skipstacked, scissor, skipscissor, stretch, skipstretch, full, skipfull, thumbpair, redirect, weak, third;
+    double base, pair, cover, stacked, skip, skipcover, skipstacked, scissor, skipscissor, stretch, skipstretch, full, skipfull, thumbpair, redirect, weak, third, skipnear;
     double roll[6][3];         /* what a roll earns: pinky+ring, pinky+middle, pinky+index, ring+middle, ring+index, middle+index; 0-2 rows apart */
     double tothumb[4], fromthumb[2]; /* a finger (pinky to index) then its thumb; the thumb then a finger on the home or top row, on the bottom row */
     double scissorw[4][4][2];  /* how hard each finger pair is to pull apart: [outer][inner][outer finger higher] */
@@ -68,10 +68,14 @@ void board_init(Board *bd) {
 }
 
 /* ---------------------------------------------------------------- what two or three presses are (fa, fb: the fingers used) */
-static double wsf(const Key *a, int fa, const Key *b, int fb) {        /* same finger, by distance (1 key or less = 1) and finger; x100 */
+/* T33: near = what a step of one key or less counts (1 for two presses in a row; with a key between, prices.toml's
+   same_finger_one_between_near). From two keys on the distance counts in full, as before; between one and two it rises evenly. */
+static double wsfn(const Key *a, int fa, const Key *b, int fb, double near) {        /* same finger, by distance and finger; x100 */
     if (fa != fb || same(a, b)) return 0;
-    double dx = (double)(b->x - a->x), dy = (double)(b->y - a->y), d = sqrt(dx * dx + dy * dy) - 0.15; return 100 * (d <= 1 ? 1 : d) * fw(fa);
+    double dx = (double)(b->x - a->x), dy = (double)(b->y - a->y), d = sqrt(dx * dx + dy * dy) - 0.15;
+    return 100 * (d <= 1 ? near : d >= 2 ? d : near + (2 - near) * (d - 1)) * fw(fa);
 }
+static double wsf(const Key *a, int fa, const Key *b, int fb) { return wsfn(a, fa, b, fb, 1); }
 static int flen(int f) { static const int L[5] = {1, 2, 3, 2, 0}; return L[mir(f)]; }
 static int fullsc(const Key *a, int fa, const Key *b, int fb) {        /* the shorter finger up, its longer neighbour curled down */
     if (isthumb(fa) || isthumb(fb) || (fa <= 4) != (fb <= 4) || abs(fa - fb) != 1) return 0;
@@ -116,7 +120,7 @@ static int resting(const Key *k) { return k->row == 1 && k->owncol; }
 static double paircost(const Prices *p, const Key *a, int fa, const Key *b, int fb) {
     return (p->pair * wsf(a, fa, b, fb) + p->scissor * scissor(p, a, fa, b, fb) + p->stretch * stretch(a, fa, b, fb) + 100 * p->full * fullsc(a, fa, b, fb) - 100 * rollpay(p, a, fa, b, fb)) / 12; }
 static double skipcost(const Prices *p, const Key *a, int fa, const Key *b, int fb) {
-    return (p->skip * wsf(a, fa, b, fb) + p->skipscissor * scissor(p, a, fa, b, fb) + p->skipstretch * stretch(a, fa, b, fb) + 100 * p->skipfull * fullsc(a, fa, b, fb)) / 12; }
+    return (p->skip * wsfn(a, fa, b, fb, p->skipnear) + p->skipscissor * scissor(p, a, fa, b, fb) + p->skipstretch * stretch(a, fa, b, fb) + 100 * p->skipfull * fullsc(a, fa, b, fb)) / 12; }
 static void choose(const Board *bd, const Prices *p, const int *ks, int nk, int kind, int *fing) {
     const Key *K[3]; for (int i = 0; i < nk; i++) K[i] = &bd->k[ks[i]], fing[i] = K[i]->f;
     int u[3], nu = 0; for (int i = 0; i < nk; i++) { int d = 0; for (int j = 0; j < nu; j++) d |= u[j] == ks[i]; if (!d && K[i]->na) u[nu++] = ks[i]; }
@@ -176,7 +180,7 @@ static double twokeys(const Board *bd, const Prices *p, int what, int kind, int 
     }
     /* two keys of one finger. Saved only if the fingers chosen above really differ, and then at the price they were chosen by (T28) */
     if (a->f != b->f || same(a, b) || a->thumb) return 0;
-    int ok = fa != fb, direct = kind == PAIR; double w = wsf(a, a->f, b, b->f), reach = 0, crowd = 0, r = direct ? 6 : 2.4, st = 0;
+    int ok = fa != fb, direct = kind == PAIR; double w = wsfn(a, a->f, b, b->f, direct ? 1 : p->skipnear), reach = 0, crowd = 0, r = direct ? 6 : 2.4, st = 0;
     if (ok) for (int s = 0; s < 2; s++) { const Key *k = s ? b : a, *o = s ? a : b; int f = s ? fb : fa; if (f == k->f) continue;
         for (int q = 0; q < k->na; q++) if (k->af[q] == f) { double own = fw(k->f), t = direct && slides(k, o) ? 0 : k->stack[q]; if (t > st) st = t;
             reach += 0.5 * own * (p->base + reach01(k->ad[q]) * (isthumb(f) ? 1 : gap(k, o)) * helperw(f, k->f)) + (isthumb(f) ? bd->share[f - 4] * 2.5 * 12 / r : 0); crowd += t * own; break; } }

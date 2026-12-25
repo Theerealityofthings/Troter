@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Tetra layout search T32, with Troter's own scorer: one board (1/2 top, 1/2 bottom, both hands), nothing held in place.
+"""Tetra layout search T33, with Troter's own scorer: one board (1/2 top, 1/2 bottom, both hands), nothing held in place.
 T31 fine-tunes the prices: every round is the same search with one family of prices at another level (variants.py), from the same starts; each level is searched with more than one set of random numbers; ratios.py compares what the rounds found.
 
 
 Starts   the best different layouts of T26, T27 and of the rounds before by this version's prices, and random ones (T26: half of them, but only two in the last round).
-Text     an even mix of web pages, Reddit comments and typing quotes (mix9). Discord and TypeGG are kept out as a test.
+Text     T33: an even mix of four types of typing: web pages, Reddit comments, typing quotes and chat (type_web, type_reddit, type_quotes, type_chat), or the text
+         that TETRA_CORPUS names. Of every type a part the search never sees is kept back as a check (check_web and so on; for quotes that is TypeGG).
 Stage 1  every start in its own process: polish, a wide rule search, then rounds of shaking letters and rules. A fifth of the time.
 Sharing  short rounds (about 7 minutes in an hour's run): the best different layouts go on, each also offered every rule that any search has
          found so far. T20's searches found nearly all they were going to find within 4 minutes of such a round.
@@ -39,15 +40,15 @@ def versions(n=10):
     globals().update(d=d, geo=geo, S=d)      # (for fit and no_shift_letter)
     geo.STEP = .25; geo.SHARE_MM = 10.7; geo.KEYS16 = True; got = []
     for r in json.load(open(os.path.join(HERE, 'starts.json'))): got.append((r['name'], r['rows'], r['rules'], r.get('mir')))
-    for f in sorted(glob.glob(os.path.join(HERE, '..', 'Tetra_T29', 'results', '*', 'phase2.json')) + glob.glob(os.path.join(HERE, '..', 'Tetra_T30', 'results', '*', 'phase2.json')) + glob.glob(os.path.join(HERE, '..', 'Tetra_T31', 'results', '*', 'phase2.json'))):      # T31: T29's and T30's results, and none of this folder's, so every round has the same starts. T30's rounds had other prices: their best eight each
+    for f in sorted(glob.glob(os.path.join(HERE, '..', 'Tetra_T29', 'results', '*', 'phase2.json')) + glob.glob(os.path.join(HERE, '..', 'Tetra_T30', 'results', '*', 'phase2.json')) + glob.glob(os.path.join(HERE, '..', 'Tetra_T31', 'results', '*', 'phase2.json')) + glob.glob(os.path.join(HERE, '..', 'Tetra_T32', 'results', '*', 'phase2.json')) + glob.glob(os.path.join(HERE, '..', 'Tetra_T32b', 'results', '*', 'phase2.json'))):      # T31: T29's and T30's results, and none of this folder's, so every round has the same starts. T30's rounds had other prices: their best eight each
         try:
-            J = json.load(open(f)); J = J[:8] if os.sep + 'Tetra_T30' + os.sep in os.path.abspath(f) or os.sep + 'Tetra_T31' + os.sep in os.path.abspath(f) else J; top = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(f)))); v = os.path.basename(top)[-3:] if top != HERE else 'round ' + (re.findall(r'_r(\d+)$', os.path.dirname(f)) or ['?'])[0]; kinds = collections.Counter()
+            J = json.load(open(f)); J = J[:8] if any(os.sep + t + os.sep in os.path.abspath(f) for t in ('Tetra_T30', 'Tetra_T31', 'Tetra_T32', 'Tetra_T32b')) else J; top = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(f)))); v = os.path.basename(top)[6:] if top != HERE else 'round ' + (re.findall(r'_r(\d+)$', os.path.dirname(f)) or ['?'])[0]; kinds = collections.Counter()
             for q in J:      # the best two of each start
-                nm = re.sub(r'( again| \(\d+\)| [ab]$)+', '', q['name']); kinds[nm] += 1
-                if kinds[nm] <= 2: got.append((q['name'] if v[0] != 'T' and q['name'].startswith(('T26', 'T27', 'T28', 'round')) else f'{v} {nm}', q['rows'], q['rules'], q.get('x') if isinstance(q.get('x'), dict) else q.get('mir')))
+                nm = re.sub(r'( again| \(\d+\)| [ab]$)+', '', q['name']); kinds[f, nm] += 1      # T33: counted for each results file (it was for all files together, which left out the best layouts of later rounds)
+                if kinds[f, nm] <= 2: got.append((q['name'] if v[0] != 'T' and q['name'].startswith(('T26', 'T27', 'T28', 'round')) else f'{v} {nm}', q['rows'], q['rules'], q.get('x') if isinstance(q.get('x'), dict) else q.get('mir')))
         except Exception as e: print('  left out:', os.path.basename(f), type(e).__name__)
     import hashlib
-    PR = os.environ.get('T30_PRICES') or 'prices.toml'; cf = os.path.join(HERE, 'results', f'starts_scored_{PR[:-5]}.json'); ver = hashlib.md5(b''.join(open(os.path.join(HERE, f), 'rb').read() for f in ('troter.c', 'troter.py', PR, 'driver.py', 'geo.py', 'search.py'))).hexdigest()      # T30: one file for each price list
+    PR = os.environ.get('T30_PRICES') or 'prices.toml'; cf = os.path.join(HERE, 'results', f'starts_scored_{PR[:-5]}.json'); ver = hashlib.md5(b''.join(open(os.path.join(HERE, f), 'rb').read() for f in ('troter.c', 'troter.py', PR, 'driver.py', 'geo.py', 'search.py')) + d.CORPUS.encode()).hexdigest()      # T30: one file for each price list
     try: cache = json.load(open(cf)); cache = cache if cache.get('version') == ver else {'version': ver}
     except Exception: cache = {'version': ver}
     L = []; seen = set()
@@ -77,6 +78,18 @@ def versions(n=10):
             nm = name; i = 2
             while nm in V: nm = f'{name} {i}'; i += 1
             V[nm] = (rows, rules, mir); print(f'  start: {sc:7.2f}  {nm}', flush=True)
+    sd = int(os.environ.get('T29_ROUND', 0) or 0)
+    if sd >= 2:
+        # T33: in T32 the repeats of a round came out the same, because the best starts were the same and the search from a start has no chance in it.
+        # From random numbers 2 on, every best start has pairs of keys traded at random (4 pairs with random numbers 2, 6 with 3, 8 with 4: three pairs were not
+        # enough, the search undid them), so a repeat has to find its own way back or elsewhere.
+        rnd = random.Random(7000 + sd); W_ = {}
+        for nm, (rows, rules, mir) in V.items():
+            g = [r.split() for r in rows]; cells = [(i, j) for i in range(3) for j in range(len(g[i])) if g[i][j] not in '<>|&']
+            for _ in range(2 * sd):
+                (i, j), (e, f_) = rnd.sample(cells, 2); g[i][j], g[e][f_] = g[e][f_], g[i][j]
+            W_[nm + ' shaken'] = ([' '.join(r) for r in g], rules, mir)
+        V = W_; print(f'  (random numbers {sd}: each of these starts has {2 * sd} pairs of keys traded at random)', flush=True)
     d.T3 = None
     for i in range(max(5, 14 - len(V))): V[f'random {i + 1}'] = (None, None, None)
     return V
@@ -633,7 +646,7 @@ def summary(out, res, status):
             try: live.append(json.load(open(os.path.join(out, 'partial', f))))
             except Exception: pass
     with open(os.path.join(out, 'summary.txt'), 'w') as f:
-        f.write(f'Tetra T32 (fine-tuning the prices, overnight), price list {os.environ.get("T30_PRICES") or "prices.toml"}: {os.environ.get("T30_WHAT") or "as T29"}. A letter beside Shift only with its capital on a finger key, nothing beside Space, thumbs priced with the fingers, mirrored letters: {MIRROR}, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: {status}\nHigher is better (above 0 is fine: saved key presses count). Every rule costs 1.2 points, the same swap after another letter 0.45; 1% of words typed in two ways costs 1. In brackets: checked on whole text.\n')
+        f.write(f'Tetra T33 (rules priced by how hard they are), price list {os.environ.get("T30_PRICES") or "prices.toml"}: {os.environ.get("T30_WHAT") or "as T29"}. A letter beside Shift only with its capital on a finger key, nothing beside Space, thumbs priced with the fingers, mirrored letters: {MIRROR}, 1/2 top and 1/2 bottom on both hands, nothing held in place. STATUS: {status}\nHigher is better (above 0 is fine: saved key presses count). Every rule costs 1.2 points, the same swap after another letter 0.45; 1% of words typed in two ways costs 1. In brackets: checked on whole text.\n')
         if live:
             f.write('\nRUNNING NOW\n')
             for r in sorted(live, key=lambda r: -r['score']): f.write(f"  {r['score']:8.2f}  {r['name']:30s} {r['stage']} at {r['time']}\n")

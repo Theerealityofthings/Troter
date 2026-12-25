@@ -9,7 +9,7 @@ H = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(H, '..'); sys.p
 import troter
 E = [l.split('(')[0].split()[-1].lstrip('*') for l in open(os.path.join(H, 'web.c')).read().split('static B *raw')[1].replace('; }  ', '; }\n').split('\n') if '(' in l and l[:1] in 'vdiBl' and not l.startswith('static')]
 subprocess.run([sys.executable, '-m', 'ziglang', 'cc', '-target', 'wasm32-wasi', '-mexec-model=reactor', '-O3', '-msimd128', '-s', '-o', os.path.join(H, 'troter.wasm'), os.path.join(H, 'web.c'), '-Wl,--stack,1048576', *[f'-Wl,--export={e}' for e in E]], check=True)
-p = troter.PriceList(); c = p.c; first = 'base pair cover stacked skip skipcover skipstacked scissor skipscissor stretch skipstretch full skipfull thumbpair redirect weak third'.split()
+p = troter.PriceList(); c = p.c; first = 'base pair cover stacked skip skipcover skipstacked scissor skipscissor stretch skipstretch full skipfull thumbpair redirect weak third skipnear'.split()
 prices = dict(version=p.version, text=p.text, rules=p.rules, first=[getattr(c, k) for k in first], roll=[list(r) for r in c.roll], tothumb=list(c.tothumb), fromthumb=list(c.fromthumb), scissorw=[[list(x) for x in y] for y in c.scissorw],
               lines=[dict(id=q['id'], kind=l.kind, what=l.what, points=q['points'], steps=q.get('steps', []), group=q.get('group')) for q, l in zip(p.lines, c.l)])
 L = json.load(open(os.path.join(H, 'layouts.json')))

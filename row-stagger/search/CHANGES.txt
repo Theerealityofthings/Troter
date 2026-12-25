@@ -499,3 +499,47 @@ family (both levels within chance) did not move the result.
 - ratios.py: each family's own levels side by side, with how far the two searches of a level lie apart.
 - Still left for a daytime version with tests, because they need new scoring code: a rule priced by how seldom its odd side comes up, a result limited to
   8 rules, Magic pressing the same key again after a rule.
+
+
+T33 (24 Dec): rules priced by how hard they are to live with; a short step with a key between; equal thumbs; every type of typing searched and checked.
+What T32 showed (27 rounds of 20 minutes, 0 typing errors): from 0.75 to 1.5 times the price of the same finger the letters do not move, only rules are added.
+Redirects have a cliff: at two thirds of the price they jump to 3.4%, from 0.83 times on they stay near 1.5%. A rule's price gives 15 to 20 rules up to 1.25 times
+and 6 rules on another layout at 1.6 times. The best layout by the base prices came from the rounds with redirects a third dearer (v l y m d / p n r s t g /
+q j c k z, 16 rules): on six texts it averages -10.4 by T32's prices, T29's best -13.0, Gallium -49.0. And a fault in my setup: the repeats of a round came out
+the same, because the search from a start has no chance in it and the best starts were the same.
+The rule ledger of that layout (what the score loses without each rule, how often its sides come up in 10,000 characters): for most rules the odd side almost
+never comes up, so they work as one-way rules; three rules fire only about 7 times in 10,000 characters; four rules earn 0.4 to 0.7 points.
+- A rule's price depends on the rule (troter.py: rule_weights, rule_price; prices.toml [rules]). Its price (each 1.2, or again 0.45) is multiplied by 2 if its
+  most common side comes up fewer than 10 times in 10,000 characters, by 1.5 if its rarest side comes up 0.5 to 10 times in 10,000 characters, by 1.5 if three
+  keys change places, by 1.25 if it looks at the two letters before. Of the same swap after several letters, the easiest one is the full rule. Without those
+  lines in prices.toml every rule costs what it did (checked: T32's prices give T32's scores to six decimals).
+- The same finger with a key between: a step of one key or less counts 0.6 (prices.toml [text] same_finger_one_between_near; troter.c wsfn). From two keys on
+  the distance counts in full, as before, and between one and two it rises evenly. G then T on the index with H between is one key sideways; it was charged
+  like any other. Two presses in a row are unchanged.
+- Both thumbs may do 18 presses in 100 characters, 36 together (it was 12 for the Magic thumb and 26.5 together). Today's layouts use 6 and 18, so this changes
+  nothing until the thumb keys are free to move, which is the next version.
+- Capitals: checked, no change. The scorer already counts a capital as a Shift press and then the letter, and a run of capitals as one Shift.
+- Repeats: from random numbers 2 on, every best start has pairs of keys traded at random: 4 pairs with random numbers 2, 6 with 3, 8 with 4 (search.py,
+  versions). In the tests the search came back to exactly the same layout after 3 pairs and after 6 pairs. So T32's equal repeats were no fault of the random
+  numbers: from these starts the search ends on one layout, and what differs between rounds comes from the prices (after 8 pairs: the same letters again).
+- Starts: the best two of each start are now taken from every results file (they were counted over all files together, which left out the best layouts of
+  later rounds, T32's best among them).
+- Starts: as T32, and the best eight of each round of T32 and T32b.
+- The text (driver.py read_corpus, variants.py): until now the search saw an even mix of web pages, Reddit comments and typing quotes (mix9); chat was only a
+  test, and the six-text check was a plain average, which can hide the type of typing a layout is worst at. Now the search text is equal parts of four types:
+  type_web, type_reddit, type_quotes (MonkeyRacer), type_chat (Discord), 2.29 million characters each. Of every type, text the search never sees is kept back:
+  check_web, check_reddit, check_chat (other blocks of the same collections, taken evenly through them) and check_quotes (TypeGG), 3 million characters each.
+  About 2% of the long lines of check_web and of check_quotes also stand in the search text (repeated web lines, the same quotes on both sites). The chat is
+  from one server about keyboard layouts, so it leans toward that talk. mix9 is not used any more. Scores on this text cannot be compared with earlier ones.
+- By the type of typing (ratios.py by_type, losses): every round's best layout is scored on the four check texts by the base prices. A type's loss = how far
+  the layout lies below the best layout for that type. The table shows the four losses, the worst and the average.
+- Type rounds: the base prices searched on ONE type alone (onlyweb, onlyreddit, onlyquotes, onlychat). They show what each type of typing would want for
+  itself, and so what it gives up on a layout made for the mix.
+- The balanced round (ratios.py balance): after the base round and the four type rounds, the losses of the base round's layout decide its text. A type that
+  loses twice the average gets one and a half times the text, never more than twice and never less than half; equal parts if no type loses half a point.
+  What it used is written in results/t33_<run>_balance.json and under the table.
+- The rounds (variants.py), 10 of 22 minutes: the base; the four type rounds; the balanced round; all three price changes taken back (T32's scoring with T33's
+  starts and text); every rule at one price; a short step counted in full; every rule one and a half times as dear. All with random numbers 1: no round
+  begins from traded keys (that code stays in search.py for random numbers 2 and up).
+- Not in T33: the thumb keys free to move (which thumb has Shift, Magic, Space and Enter; a letter on a thumb priced, not forbidden). The scorer has the two
+  thumbs' keys fixed in three places, and a change like that should run alone so its effect can be seen.

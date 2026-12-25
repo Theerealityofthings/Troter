@@ -32,8 +32,13 @@ Scores can't be compared between rows, because the prices behind them changed. T
 | T23 | Short stages that share rules more often: one hour instead of three |
 | T24 | No letter beside Shift, because its capital would need the same thumb twice |
 | T25 | A letter may sit beside Shift again if its capital is on a finger. Nothing sits beside Space. Same finger twice, same key twice and redirects cost much more |
+| T26, T27 | A rule must earn 0.8 points. The night split into rounds with new random starts. A price for the hand opened wide |
+| T28, T29 | A finger that rests on its key keeps it. A rule costs 1.2, and every result is checked on whole text |
+| T30 to T32 | The same search with one price changed at a time, to see which prices decide the layout |
+| T33 | A rule costs more the harder it is to live with. Four kinds of text in equal parts |
+| T34, T35 | Other shapes of the board. Not written up yet |
 
-The [write-up](../write-up/README.md#every-version) says what led to each version. T23 and T24 were stopped early, and T25 was running when this page was written.
+The [write-up](../write-up/README.md#every-version) says what led to each version. T23 and T24 were stopped early.
 
 On 23 December came the first page for the browser ([`app/`](../app/README.md)), with the same scorer inside it, and [one guide with every method](how-to-make-a-layout.md).
 
@@ -56,3 +61,5 @@ On 23 December came the first page for the browser ([`app/`](../app/README.md)),
 | A rare capital makes a letter beside Shift fine | It is the same thumb twice every time, however rare it is | Its capital has to be on a finger key |
 | Same finger twice hardly matters if a neighbor can take a key | Full Troter EN then had more than twice as much of it as chog-v2, and people won't take the better finger every time | It costs eight times as much, and more above 0.25% |
 | Longer stages find more | The best layout stopped improving after 10 of 65 minutes, then gained 2 points in 2 minutes when rules were shared | Short stages, shared often |
+| A better score means faster typing | Against real typing times, a point is worth a fifth to a third of the time it stands for. The rest is comfort, by my own judgment | Speed and comfort get looked at separately |
+| The same result twice means it is stable | The rounds began from the same layouts and left little to chance | New random starts, and text the search never saw |

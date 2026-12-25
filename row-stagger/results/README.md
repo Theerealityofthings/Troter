@@ -18,9 +18,11 @@ One folder per run. `summary.txt` is for reading, and the `.json` files hold the
 | `t24_1222-2302_stopped` | T24, stopped after about 28 minutes, when T25 was ready. Two of its best part-way layouts |
 | `t26_1223-0037` | T26, a night of separate rounds. The summary of its best layouts |
 | `t27_1223-1110` | T27's first round |
-| `t29_1223-1251` | T29, eight rounds. `best.json` is the best layout so far |
+| `t29_1223-1251` | T29, eight rounds. `best.json` is its best layout |
 | `t30_1223-1740_stopped` | T30, the test of the prices, stopped after three rounds. `T30_ratios.txt` lays the rounds side by side |
 | `t31_1223-1856` | T31: every price family at half and at double. `T31_ratios.txt` lays the 14 rounds side by side |
+| `t32_1223-2232` | T32: finer steps for three prices. `T32_ratios.txt` lays the 27 rounds side by side |
+| `t33_1224-1103` | T33: the four kinds of text, each by itself and together. Stopped after 7 of 10 rounds |
 | `*_test` | Short tests before a full run |
 
-T10 and T16 were tested but never run in full. T28 was stopped when T29 was ready. T32 was running when this was written.
+T10 and T16 were tested but never run in full. T28 was stopped when T29 was ready. T34 and T35 tried other boards and aren't written up yet. The best layout so far is [`t35-best.json`](../../layouts/t35-best.json).

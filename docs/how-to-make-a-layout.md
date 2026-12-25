@@ -177,7 +177,7 @@ A layout can only be as good as the keyboard under it. The papers here come from
 
 ## 9. What I still don't know
 
-- What is comfortable, as opposed to fast. Nobody has typed on my layouts yet.
+- What is comfortable, as opposed to fast. Nobody has typed on my layouts yet. When I checked my score against real typing, [only part of it was about speed](../write-up/README.md#does-the-score-say-how-fast-people-type).
 - How many rules people can really learn, and how much thinking about them costs.
 - How often people really pick the better of two fingers.
 - What it costs when a hand comes back after one key on the other hand. It looks about 14% slower.

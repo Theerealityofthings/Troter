@@ -1,15 +1,16 @@
 # Troter: the full write-up
 
-*By Yves Glavtcheff, last updated 23 December 2026. Not final: the search is still running, so the layout will change.*
+*By Yves Glavtcheff, last updated 24 December 2026. Not final: the search is still running, so the layout will change.*
 
 ## The short version
 
 **Troter is a program that generates keyboard layouts.** It picks the letters, the typing rules and the fingering together. The goal is any keyboard and any language. So far it has worked on one of each: English, for Tetra, a split keyboard that doesn't exist yet.
 
 - The prices in its score come mostly from public typing data, mainly 41 million key presses by 32 people.
-- The best layouts so far roll more and jump between rows less than the six known layouts I compare them with. They still have **more same-finger pairs than chog-v2, more redirects than Gallium and Cure, and 28 or more rules to learn**.
-- They keep their lead on two texts the search never saw. The score is my own, though, so that only shows the result is stable.
-- **Nobody has typed on any of it.** Everything here is calculated, and by my estimate the speed gain over Gallium would be small.
+- The best layout so far has as few same-finger pairs as chog-v2, fewer redirects than Gallium and Cure, and more rolls than all three. The price is **14 rules to learn**.
+- It keeps its lead on text the search never saw. The score is my own, though, so that says little about real typing.
+- So I checked the score against real typing times. **Only part of it is about speed.** The rest is my own judgment about comfort.
+- **Nobody has typed on any of it.** Everything here is calculated, and by my estimate the speed gain over Gallium would be about 1%.
 
 If you want to make a layout yourself, start with [everything I learned about it](../docs/how-to-make-a-layout.md).
 
@@ -26,6 +27,8 @@ Troter began on 18 December 2026 as a search for one thing: the letters for Tetr
 | 20 Dec | 81 left and right combinations compared. Three thumb keys in a straight row, and an extra pinky key. Versions T3 to T5 |
 | 21 Dec | Half-key stagger settled for both rows. First costs from real typing data. Versions T5 to T8 |
 | 22 Dec | Versions T9 to T23 in one day: measured rolls, redirects, typos and thumbs, a price for every rule, and Troter's own scorer. Then T24 and T25: capitals beside Shift, and much higher prices for same finger twice |
+| 23 Dec | Versions T26 to T32: what each price does to the layout |
+| 24 Dec | T33: rules priced by how hard they are to live with, and four kinds of text in equal parts. The score checked against real typing |
 
 The idea behind it hasn't changed: search the letters, the typing rules and the fingering **together**. As far as I know, most layouts settle the letters first and add rules later.
 
@@ -197,7 +200,7 @@ Until version T21 the thumbs were only charged for their own work. This was meas
 
 ## The score
 
-Higher is better. Prices are in points for each 1% of key presses, and these are the ones T25 uses. "Measured" means the typing data above. "Judgment" means I chose it, mostly for comfort.
+Higher is better. Prices are in points for each 1% of key presses, and these are the ones T25 used. The newest are in [`prices.toml`](../scorer/prices.toml), and [the section on prices](#what-the-prices-are-worth-t30-to-t32) says what changed since. "Measured" means the typing data above. "Judgment" means I chose it, mostly for comfort.
 
 | Item | Points per 1% | Where it comes from |
 | --- | --- | --- |
@@ -280,7 +283,7 @@ In a 9-minute test from the same start, the new timing reached 27.1 and the old 
 
 ### The text
 
-The search uses 6.9 million characters: equal parts of web pages (iWeb samples), Reddit comments and MonkeyRacer quotes. Chat from the keyboard community and TypeGG quotes are kept out of the search, as a test.
+Since T33 the search uses 9.1 million characters: equal parts of web pages (iWeb samples), Reddit comments, MonkeyRacer quotes and chat from the keyboard community. Other text of each kind is kept out of the search as a test, with TypeGG quotes for the quotes. Until T32 it was 6.9 million characters without the chat.
 
 ## Every version
 
@@ -315,9 +318,11 @@ Each version answered a problem the one before it showed. All of them worked on 
 | T27 | A price for the hand opened wide: pinky and index both reaching outward | I saw "com" pull pinky and index apart in T26's layouts, and it had cost almost nothing |
 | T28 | A pair on one finger only counts as saved where another finger can really take it | A finger rests on its home key, so a neighbor can't take that key first |
 | T29 | A rule costs 1.2. Words typed two ways cost something. Every result is checked on whole text. Shorter rounds, more random starts | Playing whole texts through T28's best showed rules that hardly earned their price |
-| T30 | Not a search: T29's search with one price changed in each round | Both unchanged rounds ended on T29's best layout, so it is stable at T29's prices |
+| T30 | Not a search: T29's search with one price changed in each round | Both unchanged rounds ended on T29's best layout. They also began from it, so this says less than I first thought |
 | T31 | A base without price steps, and six families of prices at half and at double | Without the steps, redirects rose to 2.4% and 3.3%. Three families decide the layout |
-| T32 | Finer levels for those three families, each searched twice, the base three times | Running when this was written |
+| T32 | Finer levels for those three families, each searched twice, the base three times | Between 0.75 and 1.5 times the price of the same finger, the letters stay the same. A cheaper redirect tips the whole layout over |
+| T33 | A rule costs more the harder it is to live with. A short step of one finger with a key between costs less. Four kinds of text in equal parts | 14 rules instead of 18, with a better score by the same prices |
+| T34, T35 | T33's scoring, tried on other shapes of the board | Not written up yet. The best layout so far came out of T35, on the same board as before |
 
 T10 and T16 were tested but never run in full. T12 to T15 and T18 to T24 were stopped early, because a better idea was ready.
 
@@ -344,13 +349,125 @@ The other thing T31 showed is that the steps in T29's prices were doing real wor
 
 Before these runs I compared the prices with what I had measured. At T29's best layout the same finger twice cost about 37 points per 1% of presses, where typing time says about 12. Redirects cost 5.7 where time says about 5, and a key between 5 where time says 3.5. So T29 charged the same finger about three times what time alone supports. That is a choice about comfort and typos, and I can't prove it. I also read what other people's analyzers charge and what the studies say: [`docs/sources-review.md`](../docs/sources-review.md).
 
-What is left for a later version, because it needs new scoring code and tests: a rule priced by how hard it is to live with (how seldom its odd side comes up, a rotation against a swap, one letter of context against two), a result limited to about 8 rules, the same finger with one key between charged by how far the finger travels, both thumbs allowed the same amount of work, and the thumb keys no longer fixed in place.
+**T32** tried finer steps around the new base, in 27 rounds of 20 minutes:
+
+- **The same finger twice:** from 0.75 to 1.5 times its price the letters hardly move. Only the number of rules changes a little.
+- **Redirects:** at two thirds of the price they jump from about 1.5% to 3.4%. From 0.83 times on they stay near 1.5%. There is a cliff, and nothing in between.
+- **A rule:** up to 1.25 times the price, the layouts keep 15 to 20 rules. At 1.6 times they keep 6, on quite different letters.
+
+It also showed a mistake in my setup. Repeated rounds came out exactly the same, because they began from the same layouts and the search from one start leaves little to chance. So "it ended on the same layout again" proves less than it sounds. I had called T29's layout stable for that reason, and T32 then found better ones by almost the same prices.
+
+### Four kinds of text (T33)
+
+Until T32 the search saw web pages, Reddit comments and typing quotes. Chat was only a test. T33 searches on all four in equal parts, and keeps other text of each kind aside to check on. Then I searched on one kind at a time, to see what a layout for everything gives up:
+
+| Searched on | Loses most on | By how much |
+|---|---|---|
+| All four | Chat | 7.6 points |
+| Web pages only | Chat | 9.6 |
+| Reddit only | Chat | 11.9 |
+| Quotes only | Chat | 9.4 |
+| Chat only | Quotes | 12.6 |
+| All four, with more chat | Chat | 4.9 |
+
+"Loses" is the distance to the best layout for that kind of text. Chat is the odd one out. The chat comes from one community about keyboard layouts, so it isn't chat in general. T33 was stopped after 7 of its 10 rounds.
+
+## Does the score say how fast people type?
+
+A search finds whatever the score rewards, so the score has to be about something real. On 24 December I checked it.
+
+**How.** TypeGG's data has people typing the same words on different layouts. For every word I took the time it really took, and what my scorer charges for that word on that layout. Then I took out how fast each word is for everybody, and how fast each person is with everything. What is left shows whether a word takes longer where the score charges more. That gave 26 typists and layouts, 17 different layouts and 4,371 words.
+
+![Real time per point charged, for six parts of the score](images/score_against_typing.png)
+
+*1 means a point costs exactly the time it stands for. 0 means the score charges for something that takes no time. The bars are two standard errors.*
+
+| Part of the score | Real time per point | Without QWERTY |
+|---|---|---|
+| Rolls | 0.94 ± 0.11 | 1.07 ± 0.10 |
+| One key between | 0.78 ± 0.12 | 0.78 ± 0.25 |
+| Redirects | 0.34 ± 0.02 | 0.39 ± 0.05 |
+| Same finger twice | 0.11 ± 0.05 | 0.20 ± 0.04 |
+| Scissors and stretches | 0.19 ± 0.10 | 0.52 ± 0.37 |
+| Key places, mostly reach | −1.04 ± 0.50 | −0.84 ± 0.30 |
+| **The whole score** | **0.19 ± 0.07** | **0.33 ± 0.04** |
+
+**What I take from it**
+
+- Rolls are priced about right.
+- The same finger twice costs several times more in the score than in time. I knew that, because I raised it for comfort. Now there is a number for it.
+- Reaching away from the home keys showed no slowdown. If anything it goes the other way, and I don't know why.
+- Fast and slower typists give the same picture.
+- **A better score doesn't have to mean faster typing.** Going by time alone, my layout from 22 December comes out slightly ahead of the newer ones, because it rolls more. It also has more than twice their same-finger pairs, and 28 rules.
+
+**What it can't say**
+
+- It only has words typed without a mistake and without a pause. Typos aren't in it, and redirects and same-finger pairs cause more of them.
+- It says nothing about strain or comfort.
+- Rolls and redirects got their prices from much of the same data, so for those two it isn't an independent check.
+- 17 layouts are few, and the people are volunteers on ordinary keyboards.
+
+The code is in [`typing-data/score-check/`](../typing-data/score-check/).
 
 ## Results so far
 
-### Newer: the best of T29
+### The best so far (24 December)
 
-This is the best layout so far. It came out of T29 on 23 December, and T30 then ran T29's search twice more, with other random numbers, and ended on it both times.
+![Full Troter EN so far: the keys and all 14 rules](images/full-troter-en.png)
+
+```
+  b l y d m    p f o u -
+c n r s t g    , h a e i .
+  z q x k v    ' j " : ?
+```
+
+Thumbs: left Backspace, Space, Enter. Right Shift, Magic, W. Backspace is not in the score.
+
+| Kind | Rules |
+|---|---|
+| Magic | after Space: C · after other letters it repeats |
+| Two keys trade after one letter | after `a`: H and L · after `i`: H and O · after `u`: E and O · after Space: B and comma, and M and P |
+| Three keys rotate after one letter (all at once) | after `n`: C types g, G types r, R types c |
+| Two keys trade after two letters | after Space `t`: O and S · after Space `n`: O and S · after `us`: E and O |
+| Magic swap | after `s`: Magic types Y, R repeats |
+| By the hand that pressed last | comma and Z trade · J and L trade |
+| On Shift | W on the comma key · `!` on the apostrophe key, which isn't counted as a rule |
+
+A separate program typed 9.1 million characters back from the rules alone, with no mistake. The layout is in [`t35-best.json`](../layouts/t35-best.json) and its prices in [`prices-t33.toml`](../layouts/prices-t33.toml).
+
+### The full comparison
+
+Every layout is counted on my board with its own rules, without combos. The five texts are web pages, Reddit comments, typing quotes and chat for the search itself, then other text of each kind that the search never saw. Scores use T33's prices, so they can't be compared with older ones on this page.
+
+| | **Full Troter EN** | 23 Dec | 22 Dec | Gallium | Cure | Eclipse | chog-v2 | Opal | Amber | QWERTY |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **Score** | | | | | | | | | | |
+| Search text | **−9.5** | −18.1 | −47.0 | −45.8 | −54.3 | −61.1 | −74.9 | −105.0 | −94.6 | −357.0 |
+| Web pages | **−11.2** | −18.1 | −48.5 | −42.9 | −55.3 | −63.2 | −75.6 | −109.0 | −97.0 | −374.2 |
+| Reddit comments | **−3.0** | −10.9 | −39.5 | −40.1 | −49.4 | −55.6 | −69.3 | −99.5 | −91.7 | −352.1 |
+| TypeGG quotes | **−20.3** | −25.7 | −55.8 | −56.1 | −63.9 | −72.4 | −86.4 | −116.4 | −105.4 | −380.0 |
+| Keyboard chat | **−7.4** | −23.0 | −54.0 | −45.0 | −49.3 | −64.4 | −78.1 | −106.2 | −87.3 | −349.6 |
+| **% of key presses** | | | | | | | | | | |
+| Same finger twice, counted the usual way | **0.29** | 0.32 | 0.78 | 0.59 | 0.71 | 0.78 | **0.29** | 1.15 | 0.55 | 3.73 |
+| Left when another finger helps | 0.08 | 0.12 | 0.31 | 0.18 | 0.19 | 0.16 | **0.07** | 0.24 | 0.20 | 0.91 |
+| Same finger, one key between | 3.16 | 2.99 | 2.79 | 3.73 | 3.72 | 4.27 | 2.94 | 3.52 | **2.61** | 7.11 |
+| Same key twice | 0.14 | 0.16 | 0.24 | **0.13** | 0.14 | 0.14 | 0.48 | 0.20 | 0.16 | **0.13** |
+| Redirects | 1.43 | **1.41** | 1.71 | 1.57 | 1.55 | 2.07 | 1.64 | 3.20 | 1.59 | 6.87 |
+| Redirects without the index | **0.09** | 0.11 | 0.24 | 0.19 | 0.19 | 0.13 | **0.09** | 0.12 | 0.23 | 0.68 |
+| Rolls | 22.2 | 21.7 | 23.6 | 21.6 | 21.6 | 20.7 | 17.1 | **26.1** | 15.0 | 21.7 |
+| Scissors | 1.06 | 1.03 | 1.20 | 1.61 | 1.33 | 1.64 | 1.79 | 1.33 | **0.99** | 6.74 |
+| Sideways stretches | 1.19 | 1.15 | 1.43 | 2.15 | 2.30 | 3.39 | **0.48** | 1.44 | 1.00 | 7.01 |
+| **Rules to learn** | 14 | 18 | 28 | 0 | 3 | 0 | 11 | 13 | 14 | 0 |
+| **Time against Gallium**, % | −1.1 / −1.3 | −1.2 / −1.5 | −1.7 / −1.9 | 0 | 0 / 0 | +0.1 / +0.1 | +0.2 / +0.2 | −0.2 / −0.2 | +0.3 / +0.3 | +2.9 / +4.0 |
+
+- "Left when another finger helps" counts the pairs that still need one finger twice after a neighbor takes a key where it can. On paper it always does. People won't.
+- The time is an estimate from the test above: every part of the score at the time it was measured to cost. Key places count as nothing, because no slowdown showed. The two numbers use the values with and without QWERTY. Thumbs, typos and thinking about rules aren't in it.
+- The numbers are also in [`comparison-24-december.json`](../layouts/comparison-24-december.json).
+
+### Earlier layouts
+
+<details>
+<summary>23 December, the best of T29: 18 rules</summary>
 
 ```
   p l m d y    f b u o -
@@ -358,7 +475,7 @@ q n r t s g    x h e a i ,
   z j k c v    . ' " : ?
 ```
 
-Thumbs: left Backspace, Space, Enter. Right Shift, Magic, W. Backspace is not in the score.
+Thumbs: left Backspace, Space, Enter. Right Shift, Magic, W.
 
 | Kind | Rules |
 |---|---|
@@ -370,59 +487,24 @@ Thumbs: left Backspace, Space, Enter. Right Shift, Magic, W. Backspace is not in
 | By the hand that pressed last | L and X trade · period and Z trade |
 | On Shift | `!` on the apostrophe key · W on the period key |
 
-It scores 2.86 by T29's prices, and 2.41 after the check on whole text ([`prices-t29.toml`](../layouts/prices-t29.toml)). On the same board and text Gallium scores -35.2, Cure -41.7 and chog-v2 -54.4. Over six texts it averages 0.17, the layout below -21.4, Gallium -37.2 and chog-v2 -58.6. These scores can't be compared with the ones further down, which use T23's prices.
-
-Where it is weaker than the others: the same finger with one key between (1.10% against Gallium's 0.83%), sideways stretches against chog-v2 (1.10% against 0.49%), and 18 rules to learn.
-
-### The 22 December layout
-
-These are the best layouts of T22 and T23, scored with their prices ([`prices-t23.toml`](../layouts/prices-t23.toml)). T25 was running when this was written, so they will change.
-
-![Full Troter EN so far: the keys and all 28 rules](images/full-troter-en.png)
-
-<details>
-<summary>All 28 rules as text</summary>
-
-| Kind | Rules |
-|---|---|
-| Magic | after `a`: L · after Space: C · after most other letters it repeats |
-| Two keys trade after one letter | after `i`: H and O · after `w`: H and U · after Space: period and M · after `e` or `n`: D and H · after `u`: E and W · after `v`: E and T |
-| Three keys rotate after one letter (all at once, not one by one) | after `s`: R types o, P types r, O types p · after Space: I types b, R types i, B types r · after `n`: R types g, K types r, G types k · after `r`: L types h, Y types l, H types y · after `b`: H types e, U types h, E types u |
-| Two keys trade after two letters | after Space `t`: O and S · after Space `a`: E and N · after `wh`: E and T, and A and R · after `ca`: E and N · after `it`: G and H · after Space `o`: F and U · after `so`: H and M · after `us`: E and N · after `me`: H and N · after `on`: E and R |
-| Magic swap | after `s`: Magic types a comma, X repeats |
-| Word pair | `l` + `d` types `like` |
-| By the hand that pressed last | B and X trade |
-| On Shift | `!` on the period |
-
-The same swap after a second letter counts as less than a full rule in the score, and symbols on Shift aren't counted as rules.
+Files: [`t29-best.json`](../layouts/t29-best.json), [`prices-t29.toml`](../layouts/prices-t29.toml).
 </details>
 
-This is the **steadiest** one, with 28 rules. It came second on the search text by 0.5 points, but it holds up best on texts it had never seen. The one with the highest score has 37 rules and drops by half on keyboard community chat.
+<details>
+<summary>22 December, T22 and T23: 28 rules</summary>
 
-### Scores on six texts
+![The 22 December layout: the keys and all 28 rules](images/layout-22-december.png)
 
-| Text | Used in the search? | Steadiest | Highest score | Gallium | Cure |
-| --- | --- | --- | --- | --- | --- |
-| Search text | Yes | 28.8 | **29.2** | −15.0 | −16.2 |
-| Web pages | Partly | 25.9 | **26.2** | −12.7 | −16.8 |
-| Reddit | Partly | 30.7 | **32.1** | −12.6 | −13.7 |
-| MonkeyRacer quotes | Partly | 29.0 | **29.2** | −21.4 | −18.8 |
-| Keyboard community chat | **No** | **24.8** | 15.0 | −15.6 | −13.2 |
-| TypeGG quotes | **No** | **24.0** | 21.7 | −19.3 | −19.4 |
+It held up best on texts it had never seen. Another one from that day scored higher on the search text, but it had 37 rules and dropped by half on keyboard chat.
 
-For scale, Colemak-DH scores −71 and QWERTY −201 on the search text. One point is about 4% of a key press per 100 presses, so even the gap to Gallium is a small share of typing time.
+![Every statistic for nine layouts on 22 December](images/comparison-22-december.png)
 
-### The full comparison
-
-![Every statistic for nine layouts, side by side](images/full-comparison.png)
-
-"Full Troter EN" is the steadiest layout, and "Highest score" the one that wins on the search text. The best value of a row is bold where one direction is clearly better.
-
-Same-finger numbers are the usual ones, before alternate fingering. With it, only about 0.02% of the steadiest layout's pairs couldn't be rescued, on paper. Shares are of letter pairs or groups of three, and leave out the thumbs except in their own row.
+This comparison uses T23's prices and leaves out the thumbs in its shares, so its numbers differ from the ones above. "Full Troter EN" in it is the layout above it. Files: [`full-troter-en.json`](../layouts/full-troter-en.json), [`prices-t23.toml`](../layouts/prices-t23.toml), [`comparison.json`](../layouts/comparison.json).
+</details>
 
 ### How much faster would it be?
 
-Not much. From the measured times and typos, I estimate about 2% less time per character than Gallium for the steadiest layout (1.3 to 2.4%), and about 3% for the one with the highest score. That counts no time for thinking about rules and leaves out the thumbs. Nobody has tested it.
+Not much. By the times measured above, about 1% less than Gallium, and Gallium is about 3 to 4% faster than QWERTY by the same count. That leaves out the time to think about rules. Nobody has tested it.
 
 ## What didn't work, and what I got wrong
 
@@ -442,6 +524,8 @@ A search is very good at finding the places where the score is wrong. Most of th
 - **A letter beside Shift looked free**, because its capital is rare.
 - **Long searches were mostly waiting.** Sharing rules did more in minutes than an hour of more shaking.
 - **Column stagger with shared keys.** I tried to combine them on one board. With a full key width per finger, shared keys end up too far from one of the two fingers.
+- **Repeats that weren't repeats.** Rounds with other random numbers came back the same, and I read that as a stable result.
+- **I scored speed and comfort in one number** and didn't know how much of it was which until I checked it against real typing.
 - **Bugs.** Two rules could claim one key press. Words in capitals came out wrong. A key could get lost between stages. The typing check exists because of these.
 
 ### What I changed my mind about
@@ -457,17 +541,18 @@ A search is very good at finding the places where the score is wrong. Most of th
 ## Reasons to doubt it
 
 1. **Nobody has typed on it**, and the board hasn't been built. Everything here is calculated.
-2. **The comparison favors my layout.** Every layout is scored on my board with my prices, and mine was searched for exactly that. The others were made for other boards and other goals.
-3. **The rules are a lot to learn.** Some of them change what a home key types. The score charges for that, but the price is a guess.
-4. **Alternate fingering is assumed.** The score picks the better finger every time. People won't.
-5. **The data is limited.** It comes from about 30 volunteers, many of them fast, on ordinary keyboards. The site works out the fingering itself.
-6. **The thumb prices are the newest and least certain.** They were measured on Space only, and Magic, Shift and Enter got the same ones.
-7. **Speed isn't comfort.** Several prices are my judgment about comfort.
+2. **Much of the score isn't about speed.** Against real typing, a point of it is worth about a fifth to a third of the time it stands for. The rest is my idea of comfort.
+3. **The comparison favors my layout.** Every layout is scored on my board with my prices, and mine was searched for exactly that. The others were made for other boards and other goals.
+4. **The rules are a lot to learn.** Some of them change what a home key types. The score charges for that, but the price is a guess.
+5. **Alternate fingering is assumed.** The score picks the better finger every time. People won't.
+6. **The data is limited.** It comes from about 30 volunteers, many of them fast, on ordinary keyboards. The site works out the fingering itself.
+7. **The thumb prices are the newest and least certain.** They were measured on Space only, and Magic, Shift and Enter got the same ones.
 8. **One board and one language.** I can't say yet how well Troter works on anything else.
 
 ## What is still open
 
-- [ ] Finish T25's run and check its best layouts on all six texts
+- [ ] Search with the measured times as prices, and see how much speed the comfort prices give away
+- [ ] Find out why reaching for a key shows no cost, before it decides anything else
 - [ ] Price what happens when a hand comes back after one key on the other hand. For letters it looks about 14% slower, and the score barely charges for it
 - [ ] Decide how many rules are worth learning
 - [ ] Compare the final layout on akl.gg and other analyzers
@@ -482,7 +567,7 @@ Setting + Troter + keyboard + language, using only the parts that make a layout 
 
 ## Reproduce it, sources and thanks
 
-The search is in [`row-stagger/search/`](../row-stagger/search/), with [instructions](../row-stagger/search/HOW_TO_RUN.txt), and the scorer in [`scorer/`](../scorer/README.md). You need Python 3.11 or newer, gcc and your own text file. The layout is [`full-troter-en.json`](../layouts/full-troter-en.json), and the numbers behind the comparison are in [`comparison.json`](../layouts/comparison.json). The texts and typing data aren't included, because they belong to others.
+The search is in [`row-stagger/search/`](../row-stagger/search/), with [instructions](../row-stagger/search/HOW_TO_RUN.txt), and the scorer in [`scorer/`](../scorer/README.md). You need Python 3.11 or newer, gcc and your own text file. The layout is [`t35-best.json`](../layouts/t35-best.json), and the numbers behind the comparison are in [`comparison-24-december.json`](../layouts/comparison-24-december.json). The texts and typing data aren't included, because they belong to others.
 
 - [mana2](https://codeberg.org/Zakkkk/mana2) and its contributors: the analyzer under every version up to T19, and still the outside check
 - [akl.gg](https://akl.gg/) and the authors of Gallium, Cure (deeroh), Eclipse (duodeath), chog-v2 (lenchog), Opal (zak.7) and Amber (nathrema)

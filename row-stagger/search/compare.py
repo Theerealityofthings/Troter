@@ -10,7 +10,6 @@ and prints the table. The reference layouts are scored as their authors designed
 import os, sys, json, glob
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-os.environ.setdefault('TETRA_CORPUS', 'mix9')
 os.environ.setdefault('TETRA_SPLAY', '1')       # T7: the same board model as the search (it ran without splay)
 os.environ.setdefault('TETRA_PINKY_ALT', '1')
 import driver as d, geo

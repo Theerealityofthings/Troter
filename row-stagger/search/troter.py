@@ -26,7 +26,7 @@ B, U, I, F, D = C.c_uint8, C.c_uint32, C.c_int, C.c_float, C.c_double
 class Key(C.Structure): _fields_ = [('x', F), ('y', F), ('row', I), ('col', I), ('f', I), ('na', I), ('af', I * 4), ('ad', F * 4), ('hx', F), ('hy', F), ('home', I), ('thumb', I), ('left', I), ('owncol', I), ('sy', F), ('drift', F * 10), ('stack', D * 4)]
 class Board(C.Structure): _fields_ = [('n', I), ('rowpitch', F), ('splay', F * 4), ('hassplay', I), ('share', D * 2), ('k', Key * 48)]
 class Line(C.Structure): _fields_ = [('kind', I), ('what', I), ('nb', I), ('m', D * 4), ('b', D * 4)]
-class Prices(C.Structure): _fields_ = [('nl', I), ('l', Line * 64)] + [(n, D) for n in 'base pair cover stacked skip skipcover skipstacked scissor skipscissor stretch skipstretch full skipfull thumbpair redirect weak third'.split()] + [('roll', D * 3 * 6), ('tothumb', D * 4), ('fromthumb', D * 2), ('scissorw', D * 2 * 4 * 4)]
+class Prices(C.Structure): _fields_ = [('nl', I), ('l', Line * 64)] + [(n, D) for n in 'base pair cover stacked skip skipcover skipstacked scissor skipscissor stretch skipstretch full skipfull thumbpair redirect weak third skipnear'.split()] + [('roll', D * 3 * 6), ('tothumb', D * 4), ('fromthumb', D * 2), ('scissorw', D * 2 * 4 * 4)]
 class Rules(C.Structure): _fields_ = [('rule', B * 64), ('press', B * 64), ('sym', B * 64), ('ph', B * 64), ('ck', B * 64), ('m1', B * 8 * 64), ('m2', B * 8 * 64 * 64), ('ad', B * 64 * 64), ('ms', B * 2 * 64), ('a2', B * 64 * 64 * 64), ('nw', I), ('wa', B * 256), ('wb', B * 256), ('wl', B * 256), ('w', B * 24 * 256)]
 class Hands(C.Structure): _fields_ = [('f', I * 64), ('hand', I * 64), ('x', D * 64), ('pos', I * 64), ('mk', I * 2), ('mt', I * 2), ('mth', I * 2), ('own', I), ('same', I), ('TA', I), ('pair', I * 64), ('ph', I * 64), ('memory', I), ('look', I)]
 
@@ -50,6 +50,7 @@ class PriceList:
         for n, k in (('pair', ('pair', 'same finger')), ('cover', ('pair', 'same finger, saved, reach')), ('stacked', ('pair', 'same finger, saved, crowding')), ('skip', ('skip', 'same finger')), ('skipcover', ('skip', 'same finger, saved, reach')),
                      ('skipstacked', ('skip', 'same finger, saved, crowding')), ('scissor', ('pair', 'scissor')), ('skipscissor', ('skip', 'scissor')), ('stretch', ('pair', 'stretch')), ('skipstretch', ('skip', 'stretch')), ('full', ('pair', 'full scissor')),
                      ('skipfull', ('skip', 'full scissor')), ('thumbpair', ('pair', 'same thumb')), ('redirect', ('triple', 'redirect')), ('weak', ('triple', 'redirect without the index')), ('third', ('triple', 'third key of a roll'))): setattr(p, n, one.get(k, 0))
+        p.skipnear = t['text'].get('same_finger_one_between_near', 1.0)      # T33
         fi = ['pinky', 'ring', 'middle', 'index']; ro = t['roll']; pairs = [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
         for i, (a, b) in enumerate(pairs): p.roll[i][:] = ro[f'{fi[a]}+{fi[b]}']
         p.tothumb[:] = [t['thumb'][f'{f} then thumb'] for f in fi]; p.fromthumb[:] = [t['thumb']['thumb then home or top row'], t['thumb']['thumb then bottom row']]
@@ -63,6 +64,7 @@ def clean(t):
     return re.sub('  +', ' ', t)      # (taking things out leaves double spaces)
 _TR = {**{ord(c): i for c, i in CODE.items() if c != '\0'}, **{ord(c.upper()): CODE[c] | CAP for c in LETTERS}}
 _TRB = bytes(_TR.get(i, 0) for i in range(256))
+_FOLD = bytes(i & 63 if i & CAP and 1 <= (i & 63) <= 26 else i for i in range(256))      # T33: a capital as its small letter
 def codes(t): return t.encode('latin-1', 'replace').translate(_TRB) if t.isascii() else re.sub('[^\0-\x7f]', '\0', t).encode('latin-1').translate(_TRB)
 def cycles(m, n):
     """The swaps in a rule table {(last letters..., typed): key}, as (last letters, (a, b)) or (last letters, (a, b, c)): a is typed with b's key, b with c's, c with a's."""
@@ -93,9 +95,9 @@ def from_json(ru):
 class Scorer:
     def __init__(s, text=None, prices=None, limit=0, memory=True, cleaned=False):
         """limit: count only the most common triples of keys (mana2 did: 2000); 0 = all. memory: see pick_copies in troter.c."""
-        s.p = prices if isinstance(prices, PriceList) else PriceList(prices); s.limit = limit; s.memory = memory; s._tab = OrderedDict(); s._typed = OrderedDict(); s._room = 0; s.texts = {}; s._wd = {}
+        s.p = prices if isinstance(prices, PriceList) else PriceList(prices); s.limit = limit; s.memory = memory; s._tab = OrderedDict(); s._typed = OrderedDict(); s._room = 0; s.texts = {}; s._wd = {}; s._fold = {}
         if text is not None: s.add_text('all', open(text, encoding='utf8', errors='ignore').read() if os.path.exists(text) else text, cleaned)
-    def add_text(s, name, t, cleaned=False): b = codes(t if cleaned else clean(t)); s.texts[name] = b; s._typed.clear(); s._wd.pop(name, None)
+    def add_text(s, name, t, cleaned=False): b = codes(t if cleaned else clean(t)); s.texts[name] = b; s._typed.clear(); s._wd.pop(name, None); s._fold.pop(name, None)
     # ---- the board
     def board(s, bd, rows, thumbs):
         """bd: fingermap, altFingermap, physical, thumbPhysical, scissorRowPitch, fingerDriftMM. Returns (tables, slots, finger keys): slots = the character of each key."""
@@ -207,9 +209,44 @@ class Scorer:
         th = th or {}; (T, b), slots, keys = s.board(bd, rows, thumbs); at = (I * 64)(*[-1] * 64); o = s._grams(rules, keys, th, text, want='raw'); n = len(o); q = limit // 8
         for i, c in enumerate(slots): at[CODE[c]] = i
         o = o if n <= limit else b''.join(o[i * n // 8:i * n // 8 + q] for i in range(8)); return LIB.whole(C.byref(b), C.byref(s.p.c), at, o, len(o))
+    def per10k(s, seq, text='all'):
+        """T33: how often a run of letters comes up, per 10,000 characters of the text, capitals counted as their small letters."""
+        if text not in s.texts: text = next(iter(s.texts))
+        f = s._fold.get(text)
+        if f is None: f = s._fold[text] = (s.texts[text].translate(_FOLD), {})
+        b = bytes(CODE[c] for c in seq)
+        if b not in f[1]: f[1][b] = 1e4 * f[0].count(b) / max(len(f[0]), 1)
+        return f[1][b]
+    def rule_weights(s, ru):
+        """T33: every rule with how hard it is to live with: [(what it is, the letters it is about, times the price, most common side, rarest side)].
+        A rule that seldom fires never becomes a habit; a rule whose odd side comes up now and then is a trap; three keys are harder than two; two letters before are harder than one."""
+        R = s.p.rules; out = []
+        def times(sides, rot=False, two=False):
+            fr = [s.per10k(x) for x in sides]; hi = max(fr); lo = min(fr) if len(fr) > 1 else None; m = 1.0
+            if hi < R.get('seldom_below', 0): m *= R.get('seldom_times', 1)
+            if lo is not None and R.get('trap_from', 1) <= lo <= R.get('trap_to', 0): m *= R.get('trap_times', 1)
+            if rot: m *= R.get('rotation_times', 1)
+            if two: m *= R.get('two_letters_times', 1)
+            return m, hi, lo
+        for (a,), c in cycles(ru.get('adapt') or {}, 1): out.append(('swap', (a,) + c, frozenset(c), *times([a + t for t in c], rot=len(c) > 2)))
+        for (x, y), c in cycles(ru.get('adapt2') or {}, 2): out.append(('swap', (x, y) + c, frozenset(c), *times([x + y + t for t in c], rot=len(c) > 2, two=True)))
+        for a, b in (ru.get('magic') or {}).items(): out.append(('magic', (a, b), None, *times([a + b] + ([a + a] if a != ' ' else []))))
+        for k, b in (ru.get('magic2') or {}).items(): out.append(('magic2', tuple(k) + (b,), None, *times([''.join(k) + b], two=True)))
+        for a, v in (ru.get('mswap') or {}).items(): out.append(('mswap', (a, *v), None, *times([a + v[0], a + a])))
+        for a, b in (ru.get('cswap') or {}).items(): out.append(('cswap', (a, b), None, *times([a, b])))
+        for w in (ru.get('wpair') or {}): out.append(('wpair', (w,), None, 1.0, None, None))
+        for c in (ru.get('shiftp') or {}):
+            if c.isupper(): out.append(('shift', (c,), None, 1.0, None, None))
+        return out
     def rule_price(s, ru):
-        sw = [frozenset(c) for _, c in cycles(ru.get('adapt') or {}, 1)] + [frozenset(c) for _, c in cycles(ru.get('adapt2') or {}, 2)]; k = len(set(sw)); n = sum(len(ru.get(x) or {}) for x in ('magic', 'magic2', 'mswap', 'cswap', 'wpair')) + sum(c.isupper() for c in ru.get('shiftp') or {})
-        return s.p.rules['each'] * (n + k) + s.p.rules['again'] * (len(sw) - k)
+        """Until T32 every rule cost `each` and the same swap after another letter `again`. T33: times what rule_weights says (1 where prices.toml sets no such line)."""
+        W = s.rule_weights(ru); tot = 0.0; first = {}
+        for kind, what, key, m, hi, lo in sorted(W, key=lambda w: w[3]):      # of the same swap after several letters, the easiest one is the full rule
+            if kind == 'swap' and key in first: tot += s.p.rules['again'] * m
+            else:
+                tot += s.p.rules['each'] * m
+                if kind == 'swap': first[key] = 1
+        return tot
     def evaluate(s, bd, rows, rules, thumbs, th=None, text='all'):
         """thumbs: the six thumb keys, left and right ('skip' = none). th: aside (the Magic thumb's side), m (letters mirrored on the thumbs), mode."""
         th = th or {}; (T, _), slots, keys = s.board(bd, rows, thumbs); g, fl, (ta, tb), presses, sv, ns = s._grams(rules, keys, th, text); at = (I * 64)(*[-1] * 64)

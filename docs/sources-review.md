@@ -100,7 +100,7 @@ My own analysis of its file `processed_bigram_data.csv` (61 participants, 4,490 
 2. **Redirects.** Drop the wall. Price the bad kinds more and the good kinds less, since the measured spread is wide.
 3. **One key between.** Keep it at or above its measured price. Two measured sources say the usual half weight is too low.
 4. **Comfort.** Test a higher price for pinky keys, the bottom row and two-row jumps.
-5. **Preferences that are not ours to fix.** Roll direction and finger loads should be the typist's settings, as Troter already plans.
+5. **Preferences that are not mine to fix.** Roll direction and finger loads should be the typist's settings, as Troter already plans.
 6. **Trade-off view.** Show the set of layouts no other layout beats on every statistic, with the number of rules as one of the statistics.
 7. **Bad things in a row.** Consider a cost for sequences where both halves are bad.
 

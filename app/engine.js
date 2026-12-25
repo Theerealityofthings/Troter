@@ -26,7 +26,7 @@ class Engine {
       const f = l.id.startsWith('afu-') ? { LP: 0, LR: 1, LM: 2, LI: 3, RI: 6, RM: 7, RR: 8, RP: 9 }[l.id.slice(4)] : -1;
       if (rest.includes(f)) { l.points = -2.5; l.steps = l.steps.map((v, i) => i % 2 ? v - 2.5 : v); }
     }
-    P.roll = P.roll.map(r => r.map(v => v > 0 ? v * rolls : v)); P.rules.each *= m('Rules'); P.rules.again *= m('Rules');
+    P.roll = P.roll.map(r => r.map(v => v > 0 ? v * rolls : v)); P.rules.each *= m('Rules'); P.rules.again *= m('Rules'); P.rules.two_ways = (P.rules.two_ways || 0) * m('Rules');
     w.prices_new();
     for (const l of P.lines) { const nb = 1 + l.steps.length / 2, a = Array(8).fill(0); a[0] = l.points; l.steps.forEach((v, i) => { a[i % 2 ? 1 + (i >> 1) : 4 + (i >> 1)] = v; }); this.put(a); w.price_line(l.kind, l.what, nb); }
     this.put(P.first); w.price_first(); this.put([...P.roll.flat(), ...P.tothumb, ...P.fromthumb, ...P.scissorw.flat(2)]); w.price_tables();
@@ -36,7 +36,7 @@ class Engine {
     return t.replace(/[@#<>|&{}[\]]/g, ' ').replace(/[\^$`_%]/g, '').replace(/[’‘´«»]/g, "'").replace(/[“”]/g, '"').replace(/[‐–—]/g, '-').replace(/…/g, '...').replace(/÷/g, '/').replace(/\r/g, '').replace(/  +/g, ' ');
   }
   codes(t) { const c = this.code, u = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) { const x = t[i]; u[i] = x >= 'A' && x <= 'Z' ? c[x.toLowerCase()] | 128 : c[x] ?? 0; } return u; }
-  text(t) { this.T = this.codes(this.clean(t)); }
+  text(t) { this.T = this.now = this.codes(this.clean(t)); }      /* now: the text being scored, for what a rule costs */
   use(u) { const p = this.w.text_room(u.length); new Uint8Array(this.w.memory.buffer, p, u.length).set(u); }
   /* ---- the board and the rules */
   setup(L) {
@@ -78,21 +78,61 @@ class Engine {
     for (const xy in ctx) for (const cy of by[xy[1]] || []) if (cy.some(t => ctx[xy].has(t))) for (const t of cy) if (!ctx[xy].has(t)) a2[xy + t] = t;
     return a2;
   }
+  /* how often a run of letters comes up in 10,000 characters of the text, capitals counted as small letters */
+  per10k(q) {
+    if (this.Fof !== this.now) { this.Fof = this.now; this.F = Array.from(this.now, i => String.fromCharCode(i & 128 && (i & 63) >= 1 && (i & 63) <= 26 ? i & 63 : i)).join(''); this.seen = {}; }
+    if (this.seen[q] === undefined) { const b = [...q].map(c => String.fromCharCode(this.code[c])).join(''); let n = 0, i = this.F.indexOf(b); while (i >= 0) { n++; i = this.F.indexOf(b, i + b.length); } this.seen[q] = 1e4 * n / Math.max(this.F.length, 1); }
+    return this.seen[q];
+  }
+  /* every rule with how hard it is to live with, as rule_weights in troter.py: [the keys that trade, or null, times the price] */
+  ruleWeights(R) {
+    const P = this.P.rules, o = [], one = Object.entries;
+    const times = (sides, rot, two) => {
+      const f = sides.map(q => this.per10k(q)), hi = Math.max(...f), lo = f.length > 1 ? Math.min(...f) : null; let m = 1;
+      if (hi < (P.seldom_below ?? 0)) m *= P.seldom_times ?? 1;
+      if (lo !== null && (P.trap_from ?? 1) <= lo && lo <= (P.trap_to ?? 0)) m *= P.trap_times ?? 1;
+      return m * (rot ? P.rotation_times ?? 1 : 1) * (two ? P.two_letters_times ?? 1 : 1);
+    };
+    for (const [x, c] of this.cycles(R.adapt || {}, 1)) o.push([[...c].sort().join(''), times(c.map(t => x + t), c.length > 2)]);
+    for (const [x, c] of this.cycles(R.adapt2 || {}, 2)) o.push([[...c].sort().join(''), times(c.map(t => x + t), c.length > 2, true)]);
+    for (const [a, b] of one(R.magic || {})) o.push([null, times(a === ' ' ? [a + b] : [a + b, a + a])]);
+    for (const [a, b] of one(R.magic2 || {})) o.push([null, times([a + b], false, true)]);
+    for (const [a, v] of one(R.mswap || {})) o.push([null, times([a + v[0], a + a])]);
+    for (const [a, b] of one(R.cswap || {})) o.push([null, times([a, b])]);
+    for (const w in R.wpair || {}) o.push([null, 1]);
+    for (const c in R.shiftp || {}) if (c >= 'A' && c <= 'Z') o.push([null, 1]);
+    return o;
+  }
+  /* of the same swap after several letters, the easiest one is the full rule and the others cost less */
   ruleCost(R) {
-    const sw = [...this.cycles(R.adapt || {}, 1), ...this.cycles(R.adapt2 || {}, 2)].map(q => [...q[1]].sort().join('')), k = new Set(sw).size;
-    const n = ['magic', 'magic2', 'mswap', 'cswap', 'wpair'].reduce((s, x) => s + Object.keys(R[x] || {}).length, 0) + Object.keys(R.shiftp || {}).filter(s => s >= 'A' && s <= 'Z').length;
-    return [this.P.rules.each * (n + k) + this.P.rules.again * (sw.length - k), n + sw.length];
+    const W = this.ruleWeights(R).map((w, i) => [...w, i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]), had = new Set(); let s = 0;
+    for (const [k, m] of W) { s += (k && had.has(k) ? this.P.rules.again : this.P.rules.each) * m; if (k) had.add(k); }
+    return [s, W.length];
+  }
+  /* the words that come with and without a capital, for twoWays */
+  words() {
+    if (this.Wof === this.now) return this.W; this.Wof = this.now; const n = new Map(), T = this.now, sp = this.K.SPACE, nl = this.code['\n'], low = c => c >= 1 && c <= 26;
+    for (let i = 1; i < T.length; i++) { if (T[i - 1] !== sp && T[i - 1] !== nl || !low(T[i] & 127)) continue; let j = i + 1; while (j < T.length && low(T[j])) j++; if (j - i > 1) { const w = String.fromCharCode(...T.subarray(i, j)); n.set(w, (n.get(w) || 0) + 1); } }
+    let all = 0; const F = []; for (const [w, c] of n) { all += c; const f = w.charCodeAt(0); if (f >= 128) { const q = String.fromCharCode(f & 63) + w.slice(1); if (n.has(q)) F.push([Math.min(c, n.get(q)), q, w]); } }
+    F.sort((a, b) => b[0] - a[0] || (a[1] < b[1] ? 1 : a[1] > b[1] ? -1 : 0) || (a[2] < b[2] ? 1 : -1)); F.length = Math.min(F.length, 400);
+    const S = String.fromCharCode(sp), join = k => Uint8Array.from(S + F.map(q => q[k]).join(S) + S, c => c.charCodeAt(0)); return this.W = [join(1), join(2), [0, ...F.map(q => q[0]), 0], F.length ? all : 0];
+  }
+  /* how many words, in %, are typed in another way with a capital than without one (after setup) */
+  twoWays() {
+    const W = this.words(); if (!W[3]) return 0;
+    const [a, b] = W.slice(0, 2).map(u => { this.use(u); const n = this.w.run_type(this.hands), S = String.fromCharCode(this.K.SHIFT); return String.fromCharCode(...new Uint8Array(this.w.memory.buffer, this.w.out_(), n)).replaceAll(S, '').split(String.fromCharCode(this.K.SPACE)); });
+    return a.length === b.length ? 100 * W[2].reduce((s, c, i) => s + (a[i] !== b[i] ? c : 0), 0) / W[3] : 0;
   }
   /* ---- the score */
   evaluate(L, text = this.T) {
-    const w = this.w, P = this.P, t = P.text, R = L.rules || {}, K = this.K; this.setup(L); this.use(text); const n = w.run_type(this.hands); w.run_count(n);
+    const w = this.w, P = this.P, t = P.text, R = L.rules || {}, K = this.K; this.now = text; this.setup(L); const tw = P.rules.two_ways ? this.twoWays() : 0; this.use(text); const n = w.run_type(this.hands); w.run_count(n);
     const [, sv, presses, ns, f0, f1, f2, f3] = this.box(0, 8), per = w.run_score(), val = this.box(16, P.lines.length).slice(), mono = (...k) => k.reduce((s, x) => s + w.run_mono(x), 0), xt = L.x && L.x !== '@' ? [this.code[L.x]] : [];
     const tot = Math.max(presses + sv, 1), a = 100 * (mono(K.SHIFT, K.MAGIC, K.XA, ...xt) + ns) / tot, b = 100 * mono(K.SPACE, K.ENTER, K.XB) / tot, saved = 100 * (1 - presses / tot), [rc, nr] = this.ruleCost(R);
     const ex = { 'Rolls': t.fourth_step_of_a_run * f1 + t.later_steps_of_a_run * f2 + t.roll_after_same_finger * f3, 'One key between': t.same_finger_two_between * f0, 'Saved presses': t.saved_press * saved,
       'Thumbs': t.thumb_overwork * (Math.max(0, a - t.magic_thumb_free) + Math.max(0, a + b - t.both_thumbs_free)) + t.shift_symbol * 100 * ns / Math.max(presses, 1),
-      'Rules': rc + P.rules.word_pair_on_one_finger * Object.entries(R.wpair || {}).filter(([q, k]) => this.keys[k] && this.keys[q[0]] && this.keys[k].f === this.keys[q[0]].f).length };
+      'Rules': rc + (P.rules.two_ways || 0) * tw + P.rules.word_pair_on_one_finger * Object.entries(R.wpair || {}).filter(([q, k]) => this.keys[k] && this.keys[q[0]] && this.keys[k].f === this.keys[q[0]].f).length };
     const by = {}, me = {}; P.lines.forEach((l, i) => { me[l.id] = val[i]; if (l.group) by[l.group] = (by[l.group] || 0) + price(l, val[i]); }); let s = per; for (const k in ex) { by[k] = (by[k] || 0) + ex[k]; s += ex[k]; }
-    return { score: s, groups: by, measures: me, saved, rules: nr, presses, chars: tot };
+    return { score: s, groups: by, measures: me, saved, rules: nr, twoways: tw, presses, chars: tot };
   }
   /* how often each key is pressed, % of all presses (after evaluate) */
   usage() { const u = {}, all = this.d.chars.reduce((s, c, i) => s + this.w.run_mono(i), 0) || 1; this.d.chars.forEach((c, i) => { const v = this.w.run_mono(i); if (v) u[c] = 100 * v / all; }); return u; }

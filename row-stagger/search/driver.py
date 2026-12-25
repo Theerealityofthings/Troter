@@ -4,8 +4,16 @@ from collections import Counter
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 import mk, troter
 from troter import cycles, swaps2 as a2_full
-CORPUS=os.environ.get('TETRA_CORPUS','mix9')
-RAW_CASE=re.sub('[\ue000-\ue1ff]','',troter.clean(open(os.path.join(HERE,CORPUS),encoding='utf8',errors='ignore').read()))
+CORPUS=os.environ.get('TETRA_CORPUS') or 'type_web+type_reddit+type_quotes+type_chat'      # T33: the four types of typing, equal parts (it was mix9: web pages, Reddit and quotes)
+def read_corpus(spec):
+    """T33: 'a+b:1500000+c' = the files a, b and c of this folder one after the other; ':n' takes n characters of that file, in 20 pieces spread evenly over it"""
+    out=[]
+    for part in spec.split('+'):
+        f,_,n=part.partition(':'); t=open(os.path.join(HERE,f),encoding='utf8',errors='ignore').read()
+        if n and int(n)<len(t): t='\n'.join(t[i*len(t)//20:i*len(t)//20+int(n)//20] for i in range(20))
+        out.append(t)
+    return '\n'.join(out)
+RAW_CASE=re.sub('[\ue000-\ue1ff]','',troter.clean(read_corpus(CORPUS)))
 RAW=RAW_CASE.lower()
 DEAD=''
 SHARE_NEAR=10.7   # alt within this many mm counts as a shared key in reports and candidate scoring
